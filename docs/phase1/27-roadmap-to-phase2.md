@@ -187,7 +187,7 @@ Phase 1 closed. **They are still none started.**
 | **10** | **`D-12` — the NFR revisions** | **`D-1`** | Split `NFR-101` now; **hold `NFR-102`/`NFR-103` unrevised until the engine is chosen**, so they keep constraining it. `R25` is the risk: revising a target because it was missed is how a specification stops meaning anything |
 | **11** | **`D-9` — the data-retention statement** | — | **Required before any human session, including items 2 and 3.** `S7`'s measurements determine what it can honestly say: "saved" is an overstatement unless it says **where** |
 | **12** | **`D-4` — `S12` measurement versus privacy** | `D-9` | **6 of Phase 0's 8 success criteria are unmeasurable without it** |
-| **13** | **`D-3` — the `S15` conflict** | — | `Q-5` and `Q-8` cannot both stand. **Leaving it open is the one outcome with no argument for it** |
+| **13** | **`D-3` — the `S15` conflict** | — | ~~`Q-5` and `Q-8` cannot both stand. **Leaving it open is the one outcome with no argument for it**~~ **SETTLED 2026-12-05: conditional deferral.** `Q-5` condition 5 retained, human review stays mandatory, `S15` deferred on reviewer availability, efficacy recorded `UNVALIDATED`. `../decisions/OWNER-DECISIONS-2026-12-05.md` |
 | **14** | **`D-2` — parser and editor** | Item 8 | And **`E-5` regardless**: put both behind interfaces, which makes this decision reversible |
 | **15** | **`D-6`, `D-7`, `D-8`, `D-10`** | `D-6` improves with item 2 | Cheap now, monotonically more expensive. **`D-10` is cheapest today and never cheaper** — two units authored |
 
@@ -197,7 +197,7 @@ Phase 1 closed. **They are still none started.**
 |---|---|---|
 | **16** | **`H-9` — iOS/Safari eviction** | **A multi-day waiting period that cannot be compressed.** If it will run, start it and let it sit |
 | **17** | **`H-3` — full `S2` cohort** | **Weeks of recruitment**, and it needs `D-9` and something to show |
-| **18** | **`H-6` — planted-error review** | Needs `D-3` and reviewers. **Must happen before content production scales** — testing the review process after twelve units are written tests nothing useful |
+| **18** | **`H-6` — planted-error review** | ~~Needs `D-3` and~~ **`D-3` is settled; `H-6` now needs only** reviewers — two or three, SQL-competent, independent of authoring. Protocol, planted-error methodology and pre-registered thresholds are **prepared**: `../content/sql-review-pack.md` §§7–9. **Must happen before content production scales** — testing the review process after twelve units are written tests nothing useful |
 | **19** | **`H-2` — stranger authoring** | **After item 2's complaints are fixed.** The participant is **single-use**: once someone has read the format they can never take this test again |
 
 ### Tier 4 — only after the engine decision

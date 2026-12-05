@@ -33,14 +33,32 @@ value of this log is that it stays honest about what we changed our minds about,
 
 ---
 
+## 2026-12-05 — The engine decision
+
+| # | Decision | Status | Record |
+|---|---|---|---|
+| D-019 | **`D-1` settled: PGlite 0.6.1 (real PostgreSQL 19.0 in WebAssembly) is the SQL execution engine, running locally in the learner's browser, with execution opt-in on slow or unknown connections.** | Accepted — owner decision, final | [ADR-0007](ADR-0007-sql-execution-engine.md). Chosen because PGlite is the only option Phase 1 measured that reports per-node `Actual Rows`, which is the entire evidential basis of `S4`'s refusal rule. Rejected `O-3`/`O-4` SQLite (12× smaller, no actual cardinalities), `O-6` hybrid, `O-5` server-side, `O-7` recorded plans. Costs 3.66 MiB brotli and a measured NFR failure, both recorded rather than softened. |
+| D-020 | **`D-12` settled consequentially: `NFR-102` splits into a reading path (≤ 1.5 s, unchanged) and an executing path (≤ 2.5 s); `NFR-103` keeps its ≤ 3 s target and starts its clock at the learner's explicit request rather than at page load.** | Accepted | [ADR-0007](ADR-0007-sql-execution-engine.md) §5. The hold `25` `D-12` recommended has served its purpose: the targets constrained the engine choice while it was open, and the choice was made with both failures visible. No target number is relaxed and no other NFR is touched. `R25` is the live risk; the guard is that both revisions are legible as revisions and each names the measurement that forced it. |
+| D-021 | **The lesson dataset is regenerated deterministically on every engine start, and no database state is persisted to browser storage.** | Accepted | [ADR-0007](ADR-0007-sql-execution-engine.md) §6. `S7` measured browser eviction removing IndexedDB and localStorage together and `navigator.storage.estimate()` under-reporting by ~400×. A persisted 15 MB database trades a faster second visit for an undetectable failure mode. Integer arithmetic over `generate_series` reproduces all 27,222 rows in about a second, with no quota and no eviction. |
+
+---
+
+## 2026-12-05 — The educational-review decision
+
+| # | Decision | Status | Record |
+|---|---|---|---|
+| D-022 | **`D-3` settled as a CONDITIONAL DEFERRAL.** `Q-5` condition 5 is **retained**; principle 11 is **retained**; human educational review stays **mandatory** before any content is considered reviewed. **`S15`/`H-6` is deferred** — not cancelled, not narrowed — because the independent SQL-competent reviewers it requires do not exist yet. Review-process efficacy is recorded as **`UNVALIDATED`, not passed.** `RQ-25` stays an open research obligation. Preparation of the experiment is authorised and under way. | Accepted — owner decision | [OWNER-DECISIONS-2026-12-05](OWNER-DECISIONS-2026-12-05.md). **The owner explicitly refused option (b)**, the one both `17-owner-decision-sheet.md` §3 and this log's own reasoning had leaned toward: dropping the condition. The decision is a fifth option neither decision document wrote down — keep the requirement, defer the test, label the gap. Gate `G-E` therefore stays a **process** gate, but **reversibly**: it becomes an efficacy gate the moment `S15` reports. No claim that the review checklist works may be made before then. |
+
+---
+
 ## Pending decisions
 
 Each is owned by a research question and must not be settled by assumption.
 
 | Decision | Owned by | Blocking |
 |---|---|---|
-| WASM SQL engine (PGlite vs SQLite) | `RQ-01` | **MVP** |
-| Whether real intermediate row sets are obtainable honestly | `RQ-02` | **MVP** |
+| ~~WASM SQL engine (PGlite vs SQLite)~~ | `RQ-01` | **Settled 2026-12-05 — D-019, [ADR-0007](ADR-0007-sql-execution-engine.md)** |
+| Whether real intermediate row sets are obtainable honestly | `RQ-02` | **Answered: no, and the refusal rule is the answer** — `S4`, [ADR-0008](ADR-0008-provenance-enforcement.md) §5, now running against the real engine |
 | SQL parser | `RQ-04` | **MVP** |
 | Content authoring format | `RQ-07` | **MVP** |
 | Editor component | `RQ-03` | High |

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odyssey</title>
+    <meta
+      name="description"
+      content="Odyssey shows what a database engine actually did with your query, and says so when it cannot."
+    />
+  </head>
+  <body>
+    <script>
+      // Applied before first paint so there is no flash of the wrong theme. Mirrors
+      // apps/web/src/app/theme.ts; the two must agree on the key and the attribute.
+      (function () {
+        try {
+          var c = localStorage.getItem('odyssey:theme') || 'system';
+          var dark = c === 'dark' || (c === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

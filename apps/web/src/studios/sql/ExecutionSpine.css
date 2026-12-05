@@ -1,0 +1,98 @@
+.spine { display: flex; flex-direction: column; gap: var(--s-3); }
+.spine__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+
+.spine__row {
+  display: grid;
+  grid-template-columns: auto 7.5rem minmax(3rem, 1fr) 4.5rem 4.5rem;
+  grid-template-areas: 'mark label track count word' '.    .     reason reason reason';
+  align-items: center;
+  column-gap: var(--s-3);
+  row-gap: var(--s-1);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border);
+  opacity: 0;
+  animation: spine-in var(--d-stage) var(--ease-out) forwards;
+}
+.spine__row:last-child { border-bottom: 0; }
+.spine__row:hover { background: var(--c-surface-hover); }
+
+@keyframes spine-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* Designed reduced state: no stagger, no slide, full spine at once. */
+@media (prefers-reduced-motion: reduce) {
+  .spine__row { opacity: 1; animation: none; transform: none; animation-delay: 0s !important; }
+}
+
+.spine__mark { grid-area: mark; display: flex; }
+.spine__label {
+  grid-area: label;
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spine__track { grid-area: track; display: block; height: var(--s-6); position: relative; }
+.spine__count { grid-area: count; font-size: var(--t-14); text-align: right; }
+.spine__word { grid-area: word; font-size: var(--t-12); text-align: right; }
+.spine__reason {
+  grid-area: reason;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  max-width: var(--measure);
+}
+
+.spine__bar {
+  position: absolute;
+  inset-block: var(--s-1);
+  inset-inline-start: 0;
+  width: var(--bar-pct, 0%);
+  border-radius: var(--r-sm);
+  background: var(--c-text-muted);
+}
+.spine__row[data-provenance='real'] .spine__bar { background: var(--c-real); }
+.spine__row[data-provenance='real'] .spine__word { color: var(--c-real); }
+.spine__row[data-provenance='derived'] .spine__bar {
+  background: color-mix(in oklab, var(--c-derived) 16%, transparent);
+  border: 1.5px solid var(--c-derived);
+}
+.spine__row[data-provenance='derived'] .spine__word { color: var(--c-derived); }
+.spine__row[data-provenance='modelled'] .spine__bar {
+  background: color-mix(in oklab, var(--c-modelled) 14%, transparent);
+  border: 1.5px dashed var(--c-modelled);
+}
+.spine__row[data-provenance='modelled'] .spine__word { color: var(--c-modelled); }
+.spine__row[data-provenance='curated'] .spine__bar {
+  background: color-mix(in oklab, var(--c-curated) 22%, transparent);
+  border-bottom: 3px solid var(--c-curated);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+.spine__row[data-provenance='curated'] .spine__word { color: var(--c-curated); }
+
+/* The lacuna: a gap in the record, hatched, with no fill and no number. */
+.spine__row[data-refused='true'] { background: transparent; }
+.spine__gap {
+  position: absolute;
+  inset-block: var(--s-1);
+  inset-inline: 0;
+  border: 1px dashed var(--c-lacuna);
+  border-radius: var(--r-sm);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    color-mix(in oklab, var(--c-lacuna) 55%, transparent) 4px 6px
+  );
+}
+.spine__row[data-refused='true'] .spine__count,
+.spine__row[data-refused='true'] .spine__word { color: var(--c-lacuna); }
+
+.spine__caption { font-size: var(--t-12); color: var(--c-text-muted); max-width: var(--measure); }
+
+@media (max-width: 767px) {
+  .spine__row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'mark label count' 'mark track word' '.    reason reason';
+  }
+  .spine__word { text-align: left; }
+}

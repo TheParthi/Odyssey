@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+test-results/
+playwright-report/
+*.local
+dist-types/
+*.tsbuildinfo
+
+# H-6 study material. The repository is PUBLIC, and a planted-error specification that anyone
+# can read is not sealed. The spec stays on the maintainer's disk and in the local snapshots
+# under C:\odyssey-snapshots, and is never pushed. Removing this line voids the study.
+docs/content/H-6-SEALED-planted-errors.md

@@ -1,0 +1,25 @@
+.plan { display: flex; flex-direction: column; gap: var(--s-3); }
+.plan__none { font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-muted); max-width: var(--measure); }
+.plan__attribution {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-secondary);
+  max-width: var(--measure);
+}
+.plan__list { display: flex; flex-direction: column; gap: var(--s-2); }
+.plan__node {
+  margin-left: calc(var(--depth) * var(--s-4));
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-left: 2px solid var(--c-real);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+.plan__type { font-size: var(--t-14); color: var(--c-text); font-weight: var(--w-semibold); }
+.plan__fields { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-2); }
+.plan__fields dt { font-size: var(--t-12); color: var(--c-text-secondary); }
+.plan__fields dd { font-size: var(--t-14); color: var(--c-text); }
+.plan__filter { font-size: var(--t-12); color: var(--c-text-secondary); margin-top: var(--s-2); }

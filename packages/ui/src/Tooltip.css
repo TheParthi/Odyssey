@@ -1,0 +1,19 @@
+.tooltip { position: relative; display: inline-flex; }
+.tooltip__bubble {
+  position: absolute;
+  inset-inline-start: calc(100% + var(--s-2));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--c-text);
+  color: var(--c-surface);
+  font-size: var(--t-12);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-feedback) var(--ease-out);
+}
+.tooltip:hover .tooltip__bubble,
+.tooltip:focus-within .tooltip__bubble { opacity: 1; }

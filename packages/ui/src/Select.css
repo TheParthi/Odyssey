@@ -1,0 +1,37 @@
+.select { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.select__label { font-size: var(--t-12); color: var(--c-text-secondary); }
+.select__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-left: var(--s-2);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  transition: border-color var(--d-feedback) var(--ease-out);
+}
+.select__field:hover { border-color: var(--c-text-muted); }
+.select__field:focus-within { border-color: var(--c-accent); }
+.select__leading { display: flex; color: var(--c-text-secondary); }
+.select__control {
+  appearance: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-8) 0 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  cursor: pointer;
+  width: 100%;
+}
+.select__control:focus { outline: none; }
+.select__field:focus-within { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.select__chevron {
+  position: absolute;
+  inset-inline-end: var(--s-3);
+  width: var(--s-3);
+  height: var(--s-3);
+  pointer-events: none;
+  color: var(--c-text-secondary);
+}

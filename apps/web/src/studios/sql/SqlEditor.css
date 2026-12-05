@@ -1,0 +1,19 @@
+.editor { display: flex; flex-direction: column; gap: var(--s-2); min-height: 0; }
+.editor__area {
+  width: 100%;
+  min-height: 8rem;
+  resize: vertical;
+  padding: var(--s-3);
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  font-size: var(--t-16);   /* body floor; never inherits an editor default */
+  line-height: var(--lh-prose);
+  tab-size: 2;
+  transition: border-color var(--d-feedback) var(--ease-out);
+}
+.editor__area:hover:not(:disabled) { border-color: var(--c-text-muted); }
+.editor__area:focus { border-color: var(--c-accent); }
+.editor__area:disabled { opacity: 0.6; }
+.editor__hint { font-size: var(--t-12); color: var(--c-text-muted); }

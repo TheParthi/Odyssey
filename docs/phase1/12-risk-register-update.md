@@ -112,6 +112,15 @@ programme.
 
 ## 3. `R14` — Incorrect educational explanations · 🔴 Critical → **🔴 Critical (unchanged)**
 
+> **`D-3` SETTLED 2026-12-05 — this entry's open question now has an answer, and the severity
+> still does not change.** The owner retained principle 11 and `Q-5` condition 5, kept human
+> educational review **mandatory**, and **deferred `S15`** until two or three SQL-competent
+> reviewers independent of authoring exist. `R14`'s two mitigations are therefore recorded as:
+> content CI — **measured effective once** (`S5`); human review — **efficacy `UNVALIDATED`,
+> not passed.** No claim that the review checklist is effective may be made until `S15`
+> reports. Normative record: `../decisions/OWNER-DECISIONS-2026-12-05.md`. The text below is
+> preserved as written.
+
 **Mitigation materially strengthened, by demonstration rather than by argument.**
 
 **The evidence** (`04-s5-authoring.md` §4): content CI caught a **real educational defect in the

@@ -1,0 +1,55 @@
+.smsg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-raised);
+}
+.smsg__heading { font-size: var(--t-16); font-weight: var(--w-medium); }
+.smsg__body { font-size: var(--t-14); color: var(--c-text-secondary); display: flex; flex-direction: column; gap: var(--s-2); }
+.smsg__action { margin-top: var(--s-1); }
+
+/* An engine fault and a storage loss are the only states that take the danger colour. */
+.smsg[data-kind='fault'], .smsg[data-kind='lost'] {
+  background: var(--c-danger-surface);
+  border-color: var(--c-danger);
+}
+.smsg[data-kind='fault'] .smsg__heading, .smsg[data-kind='lost'] .smsg__heading {
+  color: var(--c-danger);
+}
+
+/* A refusal is marked as a lacuna — a gap in the record — not as a failure. The hatch is the
+ * same device the execution spine uses, so the two read as one idea. */
+.smsg[data-kind='refusal'] {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in oklab, var(--c-lacuna) 18%, transparent) 6px 7px
+  );
+  border-style: dashed;
+  border-color: var(--c-lacuna);
+}
+
+.smsg[data-kind='blocked'] { border-inline-start: 3px solid var(--c-border-strong); }
+
+.smsg[data-kind='loading'] .smsg__heading::after {
+  content: '';
+  display: inline-block;
+  width: var(--s-2);
+  height: var(--s-2);
+  margin-left: var(--s-2);
+  border-radius: 50%;
+  background: var(--c-accent);
+  animation: smsg-pulse var(--d-pulse) var(--ease-in-out) infinite;
+}
+@keyframes smsg-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* Q-G2 — the next action, always present on a state that would otherwise be a dead end. */
+.smsg__next {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-14);
+  color: var(--c-text-primary);
+  font-weight: var(--w-medium);
+}

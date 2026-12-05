@@ -1,0 +1,29 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/contracts"
+    },
+    {
+      "path": "./packages/provenance"
+    },
+    {
+      "path": "./packages/progress"
+    },
+    {
+      "path": "./packages/curriculum"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/engine-sql"
+    },
+    {
+      "path": "./packages/persistence"
+    },
+    {
+      "path": "./apps/web"
+    }
+  ]
+}

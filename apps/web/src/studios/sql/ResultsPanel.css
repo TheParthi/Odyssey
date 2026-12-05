@@ -1,0 +1,92 @@
+.results { display: flex; flex-direction: column; gap: var(--s-4); }
+.results__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-3);
+  font-size: var(--t-16);
+  font-weight: var(--w-medium);
+}
+.results__metrics {
+  font-size: var(--t-14);
+  font-weight: var(--w-regular);
+  color: var(--c-text-secondary);
+}
+.results__prov {
+  font-size: var(--t-12);
+  font-weight: var(--w-regular);
+  color: var(--c-text-muted);
+}
+
+.results__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  border-bottom: 1px solid var(--c-border);
+}
+.results__tab {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.results__tab:hover { color: var(--c-text); }
+.results__tab:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.results__tab[aria-selected='true'] {
+  color: var(--c-accent-text);
+  border-bottom-color: var(--c-accent);
+  font-weight: var(--w-semibold);
+}
+
+.results__limitation,
+.results__timing {
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+  max-width: var(--measure);
+}
+.results__limitation {
+  border-left: 2px solid var(--c-lacuna);
+  padding-left: var(--s-3);
+}
+
+.results__history { display: flex; flex-direction: column; gap: var(--s-3); }
+.results__history-none { font-size: var(--t-14); color: var(--c-text-muted); }
+.results__history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.results__history-sql {
+  font-size: var(--t-12);
+  color: var(--c-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 100%;
+}
+.results__history-meta { font-size: var(--t-12); color: var(--c-text-secondary); }
+
+.results__envelope {
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--s-2);
+  word-break: break-word;
+}
+.results__spine-h {
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  color: var(--c-text-secondary);
+  letter-spacing: 0.01em;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+}

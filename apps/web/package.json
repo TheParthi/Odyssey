@@ -1,0 +1,24 @@
+{
+  "name": "@odyssey/web",
+  "version": "0.1.0-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node ../../scripts/check-budget.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@odyssey/contracts": "0.1.0-dev",
+    "@odyssey/engine-sql": "0.1.0-dev",
+    "@odyssey/persistence": "0.1.0-dev",
+    "@odyssey/provenance": "0.1.0-dev",
+    "@odyssey/ui": "0.1.0-dev",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@odyssey/curriculum": "0.1.0-dev",
+    "@odyssey/progress": "0.1.0-dev"
+  }
+}

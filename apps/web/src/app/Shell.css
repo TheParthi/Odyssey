@@ -1,0 +1,217 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--layout-rail) minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--c-bg);
+}
+.shell__col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.shell__skip {
+  position: absolute;
+  left: var(--s-2);
+  top: calc(var(--s-2) * -8);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  color: var(--c-text);
+  transition: top var(--d-feedback) var(--ease-out);
+}
+.shell__skip:focus { top: var(--s-2); }
+
+/* ---------------- studio rail ---------------- */
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--s-3);
+  gap: var(--s-2);
+  background: var(--c-surface);
+  border-inline-end: 1px solid var(--c-border);
+}
+.rail__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: var(--c-text);
+}
+.rail__brand:hover { background: var(--c-surface-hover); }
+.rail__brand-mark {
+  width: var(--s-4);
+  height: var(--s-4);
+  flex: none;
+  border-radius: var(--r-sm);
+  background: var(--c-accent);
+}
+.rail__brand-name { font-size: var(--t-16); font-weight: var(--w-semibold); letter-spacing: -0.01em; }
+
+.rail__section {
+  padding: var(--s-3) var(--s-2) var(--s-1);
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.rail__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+.rail__list > li { display: block; }
+.rail__list .tooltip { display: block; }
+
+.rail__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out);
+}
+.rail__item:hover:not(:disabled) { background: var(--c-surface-hover); color: var(--c-text); }
+.rail__item:disabled { cursor: not-allowed; color: var(--c-text-muted); }
+.rail__icon { display: flex; flex: none; color: var(--c-text-muted); }
+.rail__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail__soon { font-size: var(--t-12); color: var(--c-text-muted); }
+
+/* The one place the studio's identity is unmistakable. */
+.rail__item[aria-current='page'] {
+  background: var(--c-accent-subtle);
+  color: var(--c-accent-text);
+  font-weight: var(--w-medium);
+}
+.rail__item[aria-current='page'] .rail__icon { color: var(--c-accent); }
+.rail__item:hover:not(:disabled) .rail__icon { color: var(--c-accent); }
+
+.rail__foot { margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--c-border); }
+
+/* ---------------- header ---------------- */
+.shell__bar {
+  flex: none;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.shell__where { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.shell__crumb {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.shell__crumb:hover { color: var(--c-text); }
+.shell__sep { color: var(--c-border-strong); }
+.shell__studio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  color: var(--c-text);
+}
+.shell__studio-dot {
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.shell__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.shell__key:hover { border-color: var(--c-border); background: var(--c-surface-hover); color: var(--c-text); }
+
+.shell__main { flex: 1; min-height: 0; display: flex; }
+
+/* ---------------- provenance key dialog ---------------- */
+.key__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.key__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'mark title' '.    body';
+  column-gap: var(--s-2);
+  row-gap: var(--s-1);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+.key__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.key__mark { grid-area: mark; display: flex; align-items: center; height: var(--s-6); }
+.key__title { grid-area: title; font-size: var(--t-16); font-weight: var(--w-medium); line-height: var(--s-6); }
+.key__body { grid-area: body; font-size: var(--t-14); color: var(--c-text-secondary); }
+.key__item[data-provenance='real'] .key__title { color: var(--c-real); }
+.key__item[data-provenance='derived'] .key__title { color: var(--c-derived); }
+.key__item[data-provenance='modelled'] .key__title { color: var(--c-modelled); }
+.key__item[data-provenance='curated'] .key__title { color: var(--c-curated); }
+.key__item[data-provenance='refused'] .key__title { color: var(--c-lacuna); }
+
+/* ---- 1024px and below: the rail collapses to icons, with tooltips ---- */
+@media (max-width: 1023px) {
+  .shell { grid-template-columns: calc(var(--tap-min) + var(--s-4)) minmax(0, 1fr); }
+  .rail { padding: var(--s-2); align-items: stretch; }
+  .rail__brand-name, .rail__name, .rail__soon, .rail__section { display: none; }
+  .rail__brand, .rail__item { justify-content: center; padding: 0; }
+  .rail__foot .select__control { padding-inline: 0; font-size: var(--t-12); }
+  .rail__foot .select__chevron { display: none; }
+}
+
+/* ---- 768px and below: the rail becomes a scrollable strip above the workspace ---- */
+@media (max-width: 767px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .rail {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-2);
+    overflow-x: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  /* The brand is already in the breadcrumb below; it would only steal width here. */
+  .rail__brand { display: none; }
+  .rail__list { flex-direction: row; flex: 1; }
+  .rail__item { min-width: var(--tap-min); }
+  /* Pinned, so the theme control does not scroll out of reach with the studio strip. */
+  .rail__foot {
+    position: sticky;
+    inset-inline-end: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-inline-start: var(--s-2);
+    border-top: 0;
+    flex: none;
+    background: var(--c-surface);
+  }
+  .tooltip__bubble { display: none; }
+  .shell__key span:last-child { display: none; }
+}

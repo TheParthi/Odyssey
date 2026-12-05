@@ -22,6 +22,12 @@ revised in Phase 1 — an unvalidated target presented as a commitment is just a
 | NFR-108 | The UI shall remain responsive during query execution (no frozen tab) | No main-thread block > 50 ms | `[CONFIRMED]` |
 | NFR-109 | Result grid shall remain usable at 100k returned rows via virtualisation | No crash, scroll stays smooth | `[CONFIRMED]` |
 
+> `[FORWARD POINTER — added 2026-12-05, table above unaltered]` `NFR-101` was split by
+> [ADR-0010](../decisions/ADR-0010-low-bandwidth-delivery.md) §5. `NFR-102` and `NFR-103` were
+> revised by [ADR-0007](../decisions/ADR-0007-sql-execution-engine.md) §5 once the engine was
+> chosen, and the revisions and the measurements that forced them are recorded there. The rows
+> above are kept as written so the movement stays visible.
+
 `[CONSTRAINT]` **The WASM payload is the main performance risk and it is in tension with the
 engine choice.** A full PostgreSQL build in WebAssembly is in the multi-megabyte range, which
 is the single largest threat to NFR-101/104 — and P1 Aarav, on a mid-range laptop and a weak

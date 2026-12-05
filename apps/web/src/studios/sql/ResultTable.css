@@ -1,0 +1,31 @@
+.rtable { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.rtable__scroll {
+  overflow: auto;
+  max-height: 22rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+.rtable__scroll:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.rtable__table { border-collapse: collapse; width: 100%; font-family: var(--f-mono); font-size: var(--t-12); }
+.rtable__table th,
+.rtable__table td {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+.rtable__table th {
+  position: sticky;
+  top: 0;
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  font-weight: var(--w-semibold);
+  z-index: 1;
+}
+.rtable__table tbody tr:last-child td { border-bottom: 0; }
+.rtable__table td { color: var(--c-text); }
+/* NULL is absence, and it is marked as such: the word, plus italics. Never colour alone. */
+.rtable__table td[data-null] { color: var(--c-lacuna); font-style: italic; }
+.rtable__cap,
+.rtable__none { font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-muted); }

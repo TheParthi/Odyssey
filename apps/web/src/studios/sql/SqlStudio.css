@@ -1,0 +1,184 @@
+.studio { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.studio__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--layout-read) minmax(0, 1fr) var(--layout-reference);
+  gap: var(--s-4);
+  padding: var(--s-4);
+}
+.studio__col { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.studio__col--read > .panel { flex: 1; min-height: 0; }
+
+.studio__col--work { gap: var(--s-4); }
+.studio__col--work > * { min-height: 0; display: flex; flex-direction: column; }
+.studio__col--work > *:first-child { flex: none; }
+.studio__col--work > *:last-child { flex: 1; }
+.studio__col--work > * > .panel { flex: 1; min-height: 0; }
+
+.studio__col--reference > .panel { flex: 1; min-height: 0; }
+
+.studio__run {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  flex-wrap: wrap;
+}
+.studio__storage {
+  flex: 1;
+  min-width: 14rem;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  max-width: var(--measure);
+}
+.studio__storage[data-lost='true'] { color: var(--c-danger); font-weight: var(--w-medium); }
+
+.studio__drawer-toggle {
+  display: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.studio__drawer-toggle:hover { background: var(--c-surface-hover); color: var(--c-text); }
+
+/* Tabs exist only on the narrow layout. */
+.studio__tabs { display: none; }
+
+/* ---- 768px: Read over Work; Reference becomes a drawer ---- */
+@media (max-width: 1279px) {
+  /* Three stacked rows, each sized to its content, with the grid itself scrolling.
+     `minmax(0, 1fr)` on the middle row was a defect: with the schema drawer open the
+     drawer's own row claimed the height, the work row collapsed to 20px, and its editor and
+     Run button painted on top of the drawer, which then swallowed the clicks. Found at 768
+     by the end-to-end workflow test. */
+  .studio__grid {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+  .studio__drawer-toggle { display: inline-flex; align-items: center; }
+  .studio__col--reference { display: none; }
+  .studio__col--reference[data-open='true'] { display: flex; }
+}
+
+/* ---- 768px only: stack in normal flow, not in a grid ----
+
+   A grid whose container has a fixed height shrinks `auto` rows to fit it. With the schema
+   drawer open that pushed ~418px of result rows outside the work column's box, where they
+   painted underneath the schema panel — measured at 768 on 5 December 2026: work column
+   559px tall, its results child 662px, reference starting at 833. Rows the learner could
+   see but not reach.
+
+   Ordinary block flow has no such competition: each panel takes the height it needs and the
+   container scrolls. The 375 layout below keeps the grid, because there only one pane is in
+   the layout at a time and nothing competes. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .studio__grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .studio__col { flex: none; }
+  /* A fixed height rather than a max: the lesson panel is the one thing that should scroll
+     within itself here, so that the query and its results are always a short scroll away. */
+  .studio__col--read { height: 40vh; }
+  .studio__col--work > *:last-child { flex: none; }
+}
+
+/* ---- 375px: four panes, four tabs ---- */
+@media (max-width: 767px) {
+  .studio__tabs {
+    display: flex;
+    flex: none;
+    border-bottom: 1px solid var(--c-border);
+    background: var(--c-surface);
+  }
+  .studio__tab {
+    flex: 1;
+    min-height: var(--tap-min);
+    padding: 0 var(--s-1);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-size: var(--t-14);
+    color: var(--c-text-muted);
+    cursor: pointer;
+  }
+  .studio__tab[aria-selected='true'] {
+    color: var(--c-accent-text);
+    font-weight: var(--w-medium);
+    border-bottom-color: var(--c-accent);
+    background: var(--c-accent-subtle);
+  }
+
+  .studio__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: var(--s-3);
+    gap: 0;
+  }
+  .studio__col--read { max-height: none; }
+  .studio__col--work { display: contents; }
+  .studio__drawer-toggle { display: none; }
+
+  /* Only the active pane is in the layout. */
+  .studio [data-pane] { display: none; }
+  .studio[data-active-pane='read'] [data-pane='read'],
+  .studio[data-active-pane='write'] [data-pane='write'],
+  .studio[data-active-pane='result'] [data-pane='result'],
+  .studio[data-active-pane='schema'] [data-pane='schema'] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+}
+
+.studio__lesson-progress { margin-bottom: var(--s-4); }
+.studio__outline-btn {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.studio__outline-btn:hover { background: var(--c-surface-hover); color: var(--c-text); }
+
+/* Q-G4 — the storage disclosure and the two controls that make its promise true. */
+.workact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1;
+  min-width: 14rem;
+}
+.workact__controls {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.workact__said {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  max-width: var(--measure);
+  margin: 0;
+}
+
+/* Q-G5 — said only where it is true: the single-panel layout below 768 px. */
+.studio__narrow-note {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  margin: var(--s-2) 0 0;
+  max-width: var(--measure);
+}
+@media (min-width: 768px) {
+  .studio__narrow-note { display: none; }
+}

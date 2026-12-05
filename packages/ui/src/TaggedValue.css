@@ -1,0 +1,14 @@
+.tval { display: inline-flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.tval__value { font-size: var(--t-16); font-weight: var(--w-medium); color: var(--c-text); }
+.tval__label {
+  font-size: var(--t-12);
+  letter-spacing: 0.01em;
+  padding: 0 var(--s-1);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+}
+.tval[data-provenance='real'] .tval__label { color: var(--c-real); }
+.tval[data-provenance='derived'] .tval__label { color: var(--c-derived); }
+.tval[data-provenance='modelled'] .tval__label { color: var(--c-modelled); }
+.tval[data-provenance='curated'] .tval__label { color: var(--c-curated); }
+.tval__attr { font-size: var(--t-12); color: var(--c-text-muted); }

@@ -107,3 +107,42 @@ git status               # confirm exactly what is staged before committing
 ```
 
 Then review and commit. Nothing here touches a remote until you decide to add one.
+
+---
+
+## Running the application (v0.1 development build)
+
+```
+npm install
+npm run dev        # Vite dev server
+npm run build      # production build + the ADR-0010 payload budget check
+npm run check      # typecheck, token lint, provenance lint, contrast gate, unit tests
+npm run test:e2e   # Playwright, at 375 / 768 / 1280
+```
+
+### Workspace layout (ADR-0006)
+
+```
+apps/web/                   the shipped application; the SQL studio lives in src/studios/sql
+packages/contracts/         the platform vocabulary. Types only, zero runtime dependencies
+packages/provenance/        Tagged<T>, the four constructors, S4's refusal rule, mintReal
+packages/curriculum/        exercise checking — including what Odyssey refuses to mark
+packages/progress/          attempts, hints, completion and history, as a pure reduction
+packages/ui/                design tokens and primitives
+packages/engine-sql/        the SQL adapter boundary and the PGlite engine behind it
+packages/persistence/       local-first storage and the three load states
+```
+
+### The engine
+
+Pressing **Run query** starts **PGlite 0.6.1** — real PostgreSQL 19.0 compiled to WebAssembly —
+inside a Web Worker in the page, seeds a deterministic 22,685-row dataset, and runs your SQL.
+Results, timings and execution plans are the engine's own. ADR-0007 records the decision.
+
+Reading a lesson downloads none of it. The first visit is **93 KiB gzip** of JavaScript; the
+engine's 3.8 MiB arrives only when a learner asks for it, and on a slow or unreported
+connection they are asked first, with the measured cost in front of them. The build fails if
+the engine ever reappears in the initial download.
+
+There is still no mock that returns rows. When the engine is absent — declined, cancelled, or
+a failed download — the product says so and shows nothing.

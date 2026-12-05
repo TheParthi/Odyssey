@@ -1,0 +1,48 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(40rem, calc(100vw - var(--s-8)));
+  width: 100%;
+  color: var(--c-text);
+}
+.dialog::backdrop { background: var(--c-scrim); }
+
+.dialog__panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e-2);
+  overflow: hidden;
+}
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+}
+.dialog__title { font-size: var(--t-20); }
+.dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.dialog__close:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.dialog__body { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
+.dialog__foot {
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface-raised);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}

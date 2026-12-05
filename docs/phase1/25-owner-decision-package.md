@@ -63,6 +63,13 @@ consequences of postponing.
 
 ## `D-3` — The `S15` conflict
 
+> **RESOLVED 2026-12-05 — conditional deferral.** The owner retained `Q-5` condition 5 and
+> principle 11, kept human educational review mandatory, and **deferred `S15` on reviewer
+> availability** rather than dropping the condition. Review-process efficacy is recorded as
+> `UNVALIDATED`, not passed. **Option (b) was explicitly refused.** Normative record:
+> `../decisions/OWNER-DECISIONS-2026-12-05.md`. The text below is preserved as it was written
+> before the decision.
+
 | | |
 |---|---|
 | **Decision statement** | **`Q-5` requires scheduled educational review; `Q-8` did not authorise `S15`, the spike that tests whether review works. Which gives way?** |

@@ -97,6 +97,16 @@ additionally require authorisations the owner has not granted (`S2`, `S15`, `S11
 
 ## 6. `H-6` — Educational review with planted errors (`S15`, unauthorised)
 
+> **STATUS CHANGED 2026-12-05 — `S15` is now CONDITIONALLY AUTHORISED, deferred on reviewer
+> availability.** The heading's "unauthorised" is preserved because this document is a Phase 1
+> record and is not rewritten; it is no longer the current status. The owner retained `Q-5`
+> condition 5, kept human review mandatory, deferred execution until **two or three
+> SQL-competent reviewers independent of authoring** exist, and required the efficacy of the
+> review process to be recorded as `UNVALIDATED`. **Preparation is authorised and has been
+> done** — the protocol, reviewer criteria, planted-error methodology, pre-registered
+> thresholds and recording instrument are at `../content/sql-review-pack.md` §§7–9. Normative
+> record: `../decisions/OWNER-DECISIONS-2026-12-05.md`.
+
 | | |
 |---|---|
 | **Status** | **`S15` is not authorised, and `Q-5` requires scheduled educational review. The conflict is live and unresolved** (`17` item 3). This plan does not resolve it |

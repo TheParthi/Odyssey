@@ -1,0 +1,69 @@
+# Odyssey — the checks that already exist, run automatically.
+#
+# `Q-G9` asks for engines independently testable without the UI (satisfied: the engine suite
+# starts real PGlite in Node) AND "content CI green". Until this file existed, every check was
+# real and every check was MANUAL, so "CI" was not a true word. This makes it true.
+#
+# HONEST STATUS: this workflow has never run. It cannot run until the owner commits and pushes
+# — including `package-lock.json`, which is currently untracked and which `npm ci` requires.
+# Nobody may describe CI as green on the strength of this file alone.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The toolchain is developed on Windows; it is run here on Linux deliberately, because a
+    # contributor's machine will not be the maintainer's and a path assumption should fail in
+    # CI rather than in someone's first pull request.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # typecheck + lint:tokens + lint:provenance + lint:contrast + the unit suite, which
+      # includes the test that re-measures every curriculum figure against real PGlite.
+      - name: Check
+        run: npm run check
+
+      # Built explicitly, and before the budget, so a build failure and a browser failure are
+      # two different red lights rather than one.
+      - name: Build
+        run: npm run build
+
+      - name: Budget
+        run: node scripts/check-budget.mjs
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium
+
+      # Serves the production bundle and drives it at 375 / 768 / 1280. Playwright starts its
+      # own server here: `reuseExistingServer` is off when CI is set.
+      - name: End-to-end
+        run: npx playwright test
+
+      - name: Upload failure artefacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore

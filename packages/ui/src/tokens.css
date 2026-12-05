@@ -1,0 +1,297 @@
+/* Odyssey design tokens — approved direction: SLATE + VIOLET (owner decision, 2026-12-05).
+ *
+ * This file is the ONLY place a raw colour, size, radius or duration may appear.
+ * `scripts/lint-tokens.mjs` fails the build on a hard-coded value anywhere else, and also
+ * fails on a `var(--c-*)` name that is not declared here.
+ *
+ * Supersedes the cool-green palette in docs/design/01-art-direction.md §3. Everything else in
+ * that document — the critical-apparatus idea, the lacuna treatment, the type system, the
+ * three-column layout, the execution spine — is unchanged and still governs.
+ *
+ * Where a value differs from the approved list it is because it FAILED the contrast gate in
+ * `scripts/check-contrast.mjs`; each deviation is marked [RAISED] with its measured reason.
+ * No threshold was weakened. */
+
+:root {
+  color-scheme: light;
+
+  /* ---- surfaces ---- */
+  --c-bg: #f8f8fc;
+  --c-surface: #ffffff;
+  --c-surface-raised: #f0eff8;
+  --c-surface-hover: #f3f1fa;
+
+  /* ---- text ---- */
+  --c-text: #242139;
+  --c-text-secondary: #625e75;
+  /* [RAISED] approved #858096 measured 3.33:1 on --c-surface-raised, below the 4.5:1 body
+   * floor. Darkened to the nearest value that passes (4.58:1). */
+  --c-text-muted: #6e6a7d;
+  --c-on-primary: #ffffff;
+
+  /* ---- brand ---- */
+  --c-primary: #7c3aed;
+  --c-primary-hover: #6d28d9;
+  --c-primary-subtle: #f0eafe;
+
+  /* ---- studio accent: defaults to brand, overridden per studio below ---- */
+  --c-accent: #7c3aed;
+  --c-accent-hover: #6d28d9;
+  --c-accent-subtle: #f0eafe;
+  --c-accent-text: #7c3aed;
+  --c-on-accent: #ffffff;
+
+  /* ---- borders ----
+   * Three, because they do three different jobs and WCAG treats them differently.
+   * `control` bounds an interactive element and must reach 3:1 (WCAG 1.4.11). */
+  /* [RAISED] approved #e5e2f0 measured 1.20:1 on --c-bg; a panel edge that faint is not a
+   * boundary. Darkened to 1.51:1. */
+  --c-border: #cecbd8;
+  --c-border-strong: #cdc8df;
+  /* [RAISED] approved strong border measured 1.62:1 on --c-surface, far below the 3:1 a
+   * control boundary needs. A separate token carries that job at 3.03:1. */
+  --c-border-control: #8c8898;
+
+  --c-focus: #7c3aed;
+
+  /* ---- provenance: degrees of attestation, never status colours ----
+   * Each is paired with a distinct SHAPE and a TEXT label in the component layer.
+   * ADR-0013 §3: colour is reinforcement only. */
+  --c-real: #0f766e;
+  --c-derived: #1d4ed8;
+  --c-modelled: #be185d;
+  --c-curated: #9c5f07;  /* [RAISED] 4.32:1 on --c-surface-raised before darkening */
+  --c-lacuna: #6e6a7d; /* used only as a hatch stroke; a refusal has no fill */
+
+  /* ---- semantic state ---- */
+  --c-success: #047d57;
+  --c-warning: #946219;
+  --c-danger: #b42318;
+  --c-danger-surface: #fdf3f2;
+  --c-info: #7c3aed;
+  --c-scrim: rgb(17 17 27 / 55%);  /* dialog backdrop */
+
+  /* ---- type: one family, two voices ---- */
+  --f-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;      /* body floor: no interface text and no input is smaller */
+  --t-20: 1.25rem;
+  --t-26: 1.625rem;
+  --t-34: 2.125rem;
+
+  --lh-display: 1.3;
+  --lh-prose: 1.6;
+  /* Measured, not assumed: `ch` is the width of the digit zero, and in IBM Plex Sans that is
+   * noticeably wider than the average letter — 66ch renders about 82 characters. 54ch is the
+   * value that actually produces the ~66-character line the art direction asks for. */
+  --measure: 54ch;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  /* ---- spacing: 4px base, no value off the scale ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+
+  /* ---- radii: three, each with a job ---- */
+  --r-sm: 3px;   /* markers, chips */
+  --r-md: 6px;   /* controls, inputs */
+  --r-lg: 10px;  /* panels, dialogs */
+
+  /* ---- elevation: restrained. Panels are separated by rules; only things that genuinely
+   * float get a shadow. ---- */
+  --e-0: none;
+  --e-1: 0 1px 2px rgb(36 33 57 / 6%);
+  --e-2: 0 8px 24px -6px rgb(36 33 57 / 18%);
+
+  /* ---- motion: two durations, two easings ---- */
+  --d-instant: 1ms;   /* the designed reduced-motion state, not a disabled animation */
+  --d-feedback: 120ms;
+  --d-stage: 320ms;
+  --d-pulse: 1200ms;  /* the one indeterminate-progress loop */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.5, 1);
+
+  /* ---- layout ---- */
+  --layout-rail: 15rem;
+  --layout-read: 36%;
+  --layout-reference: 21%;
+  --tap-min: 44px;
+  --header-h: 3.25rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c-bg: #11111b;
+  --c-surface: #1b1b2b;
+  --c-surface-raised: #27273a;
+  --c-surface-hover: #303047;
+
+  --c-text: #f5f3ff;
+  --c-text-secondary: #c4c0d6;
+  /* [RAISED] approved #918ba7 measured 4.49:1 on --c-surface-raised, a hair under the floor. */
+  --c-text-muted: #9a94b0;
+  --c-on-primary: #11111b;
+
+  --c-primary: #a78bfa;
+  --c-primary-hover: #b9a3fc;
+  --c-primary-subtle: #2a2340;
+
+  --c-accent: #a78bfa;
+  --c-accent-hover: #b9a3fc;
+  --c-accent-subtle: #2a2340;
+  --c-accent-text: #a78bfa;
+  --c-on-accent: #11111b;
+
+  /* [RAISED] approved #34334b measured 1.39:1 on --c-surface; a divider that faint is not a
+   * boundary. Lightened to 1.52:1. */
+  --c-border: #3a3950;
+  --c-border-strong: #4a4764;
+  /* [RAISED] a control boundary needs 3:1; #4a4764 measures 1.92:1 on --c-surface. */
+  --c-border-control: #726e90;
+
+  --c-focus: #c4b5fd;
+
+  --c-real: #2dd4bf;
+  --c-derived: #93c5fd;
+  --c-modelled: #fda4af;
+  --c-curated: #fcd34d;
+  --c-lacuna: #9a94b0;
+
+  --c-success: #34d399;
+  --c-warning: #fbbf24;
+  --c-danger: #fca5a5;
+  --c-danger-surface: #2d1b1d;
+  --c-info: #a78bfa;
+  --c-scrim: rgb(5 5 10 / 70%);
+
+  --e-1: 0 1px 2px rgb(0 0 0 / 45%);
+  --e-2: 0 8px 24px -6px rgb(0 0 0 / 60%);
+}
+
+/* ---------------------------------------------------------------------------
+ * STUDIO ACCENTS
+ *
+ * One global interface, six identities. A studio changes `--c-accent` and nothing else:
+ * background, surfaces, typography, spacing, borders and component structure are shared, so
+ * a learner moving between studios is in the same product, not a different website.
+ *
+ * `--c-accent-text` exists because several approved accents are correct as a 3:1 GRAPHIC
+ * accent but fall below the 4.5:1 TEXT floor on a light ground. The identity colour is kept
+ * for marks, bars and active indicators; the darkened pair is used only where the accent
+ * carries words. Both are measured in scripts/check-contrast.mjs.
+ * ------------------------------------------------------------------------ */
+
+[data-studio='sql'] {
+  --c-accent: #7c3aed;
+  --c-accent-hover: #6d28d9;
+  --c-accent-subtle: #f0eafe;
+  --c-accent-text: #7c3aed;
+  --c-accent-solid: #7c3aed;
+  --c-on-accent: #ffffff;
+}
+[data-studio='dsa'] {
+  --c-accent: #0284c7;
+  --c-accent-hover: #0369a1;
+  --c-accent-subtle: #e4f2fb;
+  --c-accent-text: #0273ad;
+  --c-accent-solid: #027cbb;
+  --c-on-accent: #ffffff;
+}
+[data-studio='programming'] {
+  --c-accent: #059669;
+  --c-accent-hover: #047857;
+  --c-accent-subtle: #e2f5ee;
+  --c-accent-text: #047d57;
+  --c-accent-solid: #05875f;
+  --c-on-accent: #ffffff;
+}
+[data-studio='system-design'] {
+  --c-accent: #b7791f;
+  --c-accent-hover: #96621a;
+  --c-accent-subtle: #f8f0e0;
+  --c-accent-text: #946219;
+  --c-accent-solid: #a16a1b;
+  --c-on-accent: #ffffff;
+}
+[data-studio='lld'] {
+  --c-accent: #c2410c;
+  --c-accent-hover: #9a330a;
+  --c-accent-subtle: #fbede5;
+  --c-accent-text: #c2410c;
+  --c-accent-solid: #c2410c;
+  --c-on-accent: #ffffff;
+}
+[data-studio='engineering'] {
+  --c-accent: #db2777;
+  --c-accent-hover: #be185d;
+  --c-accent-subtle: #fcebf2;
+  --c-accent-text: #cc246f;
+  --c-accent-solid: #db2777;
+  --c-on-accent: #ffffff;
+}
+
+[data-theme='dark'] [data-studio='sql'],
+[data-theme='dark'][data-studio='sql'] {
+  --c-accent: #a78bfa;
+  --c-accent-hover: #b9a3fc;
+  --c-accent-subtle: #2a2340;
+  --c-accent-text: #a78bfa;
+  --c-accent-solid: #a78bfa;
+  --c-on-accent: #11111b;
+}
+[data-theme='dark'] [data-studio='dsa'],
+[data-theme='dark'][data-studio='dsa'] {
+  --c-accent: #38bdf8;
+  --c-accent-hover: #67ccf9;
+  --c-accent-subtle: #10293a;
+  --c-accent-text: #38bdf8;
+  --c-accent-solid: #38bdf8;
+  --c-on-accent: #11111b;
+}
+[data-theme='dark'] [data-studio='programming'],
+[data-theme='dark'][data-studio='programming'] {
+  --c-accent: #34d399;
+  --c-accent-hover: #5fddae;
+  --c-accent-subtle: #0f2e26;
+  --c-accent-text: #34d399;
+  --c-accent-solid: #34d399;
+  --c-on-accent: #11111b;
+}
+[data-theme='dark'] [data-studio='system-design'],
+[data-theme='dark'][data-studio='system-design'] {
+  --c-accent: #fbbf24;
+  --c-accent-hover: #fccf52;
+  --c-accent-subtle: #332514;
+  --c-accent-text: #fbbf24;
+  --c-accent-solid: #fbbf24;
+  --c-on-accent: #11111b;
+}
+[data-theme='dark'] [data-studio='lld'],
+[data-theme='dark'][data-studio='lld'] {
+  --c-accent: #fb923c;
+  --c-accent-hover: #fca966;
+  --c-accent-subtle: #331f12;
+  --c-accent-text: #fb923c;
+  --c-accent-solid: #fb923c;
+  --c-on-accent: #11111b;
+}
+[data-theme='dark'] [data-studio='engineering'],
+[data-theme='dark'][data-studio='engineering'] {
+  --c-accent: #f472b6;
+  --c-accent-hover: #f795c8;
+  --c-accent-subtle: #331a26;
+  --c-accent-text: #f472b6;
+  --c-accent-solid: #f472b6;
+  --c-on-accent: #11111b;
+}

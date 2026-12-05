@@ -1,0 +1,36 @@
+{
+  "name": "odyssey",
+  "private": true,
+  "version": "0.1.0-dev",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @odyssey/web",
+    "build": "npm run build -w @odyssey/web",
+    "typecheck": "tsc --build --force",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint:tokens": "node scripts/lint-tokens.mjs",
+    "lint:provenance": "node scripts/lint-provenance.mjs",
+    "check": "npm run typecheck && npm run lint:tokens && npm run lint:provenance && npm run lint:contrast && npm run test",
+    "lint:contrast": "node scripts/check-contrast.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "jsdom": "31.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/jest-dom": "6.9.1"
+  }
+}

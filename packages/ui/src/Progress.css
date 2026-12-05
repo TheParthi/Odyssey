@@ -1,0 +1,33 @@
+.progress { display: flex; flex-direction: column; gap: var(--s-1); }
+.progress__row { display: flex; justify-content: space-between; gap: var(--s-3); }
+.progress__label { font-size: var(--t-12); color: var(--c-text-secondary); }
+.progress__detail { font-size: var(--t-12); color: var(--c-text-muted); }
+.progress__track {
+  height: var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.progress__fill {
+  height: 100%;
+  width: var(--progress-pct, 0%);
+  background: var(--c-accent);
+  transition: width var(--d-feedback) var(--ease-out);
+}
+/* Indeterminate: a shuttle, clearly not a measurement. */
+.progress__track[data-indeterminate='true'] .progress__fill {
+  width: 35%;
+  animation: progress-shuttle var(--d-pulse) var(--ease-in-out) infinite;
+}
+@keyframes progress-shuttle {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress__track[data-indeterminate='true'] .progress__fill {
+    width: 100%;
+    animation: none;
+    opacity: 0.4;
+  }
+}

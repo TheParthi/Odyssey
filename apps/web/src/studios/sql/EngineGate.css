@@ -1,0 +1,95 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: var(--measure);
+}
+.gate__h {
+  font-size: var(--t-20);
+  line-height: var(--lh-display);
+  font-weight: var(--w-semibold);
+  color: var(--c-text);
+}
+.gate__why {
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text-secondary);
+}
+
+.gate__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.gate__fact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-1);
+}
+.gate__fact dt {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.gate__fact dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-size: var(--t-14);
+  color: var(--c-text);
+}
+.gate__fact dd strong { font-weight: var(--w-semibold); }
+
+/* Measured, estimated and unknown are told apart by the word first. The border weight is a
+   second channel, never the only one — ADR-0013 §3. */
+.gate__tag {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  padding: 0 var(--s-1);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-border-control);
+  color: var(--c-text-secondary);
+}
+.gate__tag[data-kind='measured'] {
+  border-color: var(--c-real);
+  color: var(--c-real);
+}
+.gate__tag[data-kind='estimate'] {
+  border-style: dashed;
+  border-color: var(--c-modelled);
+  color: var(--c-modelled);
+}
+.gate__tag[data-kind='unknown'] {
+  border-style: dotted;
+  border-color: var(--c-lacuna);
+  color: var(--c-lacuna);
+}
+.gate__note {
+  flex-basis: 100%;
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+
+.gate__because {
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  border-left: 2px solid var(--c-accent);
+  padding-left: var(--s-3);
+}
+.gate__because[data-confidence='unknown'] { border-left-color: var(--c-lacuna); }
+
+.gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.gate__after {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}

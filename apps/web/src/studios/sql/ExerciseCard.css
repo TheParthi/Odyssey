@@ -1,0 +1,99 @@
+.ex {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface-raised);
+}
+.ex[data-settled='true'] { border-inline-start: 3px solid var(--c-accent); }
+
+.ex__head { display: flex; align-items: baseline; gap: var(--s-2); }
+.ex__n { font-size: var(--t-12); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
+.ex__done { font-size: var(--t-12); color: var(--c-accent-text); font-weight: var(--w-medium); }
+.ex__tries { font-size: var(--t-12); color: var(--c-text-muted); margin-left: auto; }
+
+.ex__prompt { font-size: var(--t-16); font-weight: var(--w-medium); }
+
+.ex__choices { display: flex; flex-direction: column; gap: var(--s-1); border: 0; margin: 0; padding: 0; }
+.ex__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  font-size: var(--t-14);
+  cursor: pointer;
+}
+.ex__choice:hover { border-color: var(--c-border-control); }
+.ex__choice:has(input:checked) { border-color: var(--c-accent); background: var(--c-accent-subtle); }
+.ex__choice input { margin-top: var(--s-1); accent-color: var(--c-accent); min-width: var(--s-4); min-height: var(--s-4); }
+
+.ex__field { display: flex; flex-direction: column; gap: var(--s-1); }
+.ex__field-label { font-size: var(--t-12); color: var(--c-text-secondary); }
+.ex__input, .ex__area {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--s-2);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.ex__area { resize: vertical; line-height: var(--lh-prose); }
+.ex__input:focus, .ex__area:focus { border-color: var(--c-accent); }
+
+.ex__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.ex__hints { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.ex__hint {
+  padding: var(--s-2) var(--s-3);
+  border-inline-start: 2px solid var(--c-border-strong);
+  background: var(--c-surface);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+
+.ex__outcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+}
+.ex__outcome[data-status='correct'] { border-color: var(--c-success); }
+.ex__outcome[data-status='correct'] .ex__verdict { color: var(--c-success); }
+.ex__outcome[data-status='incorrect'] { border-color: var(--c-warning); }
+.ex__outcome[data-status='incorrect'] .ex__verdict { color: var(--c-warning); }
+.ex__verdict { font-size: var(--t-14); font-weight: var(--w-semibold); }
+.ex__explain, .ex__model { font-size: var(--t-14); color: var(--c-text-secondary); }
+.ex__model { padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--c-curated); }
+.ex__again { font-size: var(--t-12); color: var(--c-text-muted); }
+.ex__points-h { font-size: var(--t-12); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
+.ex__points { margin: 0; padding-inline-start: var(--s-4); font-size: var(--t-14); color: var(--c-text-secondary); }
+
+/* Q-G3 — locking a prediction. The locked state is a different thing on the page from the
+   editable one, because it is a different thing in the product: it cannot be taken back. */
+.ex__predict { display: flex; flex-direction: column; gap: var(--s-2); }
+.ex__predict-note { font-size: var(--t-12); color: var(--c-text-secondary); margin: 0; }
+
+.ex__locked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-md);
+  background: var(--c-surface-raised);
+}
+.ex__locked[data-after-execution='true'] { border-left-color: var(--c-warning); }
+.ex__locked-value { display: flex; flex-direction: column; gap: var(--s-1); margin: 0; }
+.ex__locked-value .u-mono { font-size: var(--t-18); color: var(--c-text-primary); }

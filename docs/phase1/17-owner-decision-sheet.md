@@ -97,6 +97,13 @@ and an interface is what converts the second into a bounded cost.**
 
 ## 3. The `S15` conflict — `Q-5` condition 5 vs `Q-8` 🟠 **Soon**
 
+> **RESOLVED 2026-12-05 — conditional deferral.** The owner retained `Q-5` condition 5 and
+> principle 11, kept human educational review mandatory, and **deferred `S15` on reviewer
+> availability** rather than dropping the condition. Review-process efficacy is recorded as
+> `UNVALIDATED`, not passed. **Option (b) was explicitly refused.** Normative record:
+> `../decisions/OWNER-DECISIONS-2026-12-05.md`. The text below is preserved as it was written
+> before the decision.
+
 `Q-5` required educational-review efficacy to be scheduled. `Q-8` did not authorise `S15`.
 **The conflict is live and unresolved.** `../phase0.5/16-open-owner-choices.md` §2 holds the four
 options; Phase 1 adds one piece of evidence to the weighing:
