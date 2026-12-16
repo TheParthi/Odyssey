@@ -1,10 +1,10 @@
 .progress { display: flex; flex-direction: column; gap: var(--s-1); }
 .progress__row { display: flex; justify-content: space-between; gap: var(--s-3); }
-.progress__label { font-size: var(--t-12); color: var(--c-text-secondary); }
-.progress__detail { font-size: var(--t-12); color: var(--c-text-muted); }
+.progress__label { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.progress__detail { font-family: var(--f-mono); font-size: var(--t-12); color: var(--c-text-muted); }
 .progress__track {
   height: var(--s-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: var(--c-surface-raised);
   border: 1px solid var(--c-border);
   overflow: hidden;
@@ -31,3 +31,38 @@
     opacity: 0.4;
   }
 }
+
+/* ---- ProgressBar: the list variant (no label row; counts live in the list's own column) ----
+ * Named gauge, not pbar: the problem page's title bar is .pbar, and once its stylesheet had
+ * loaded every bar here took that bar's 52px height and padding. */
+.gauge {
+  position: relative;
+  width: 100%;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-raised);
+  overflow: hidden;
+}
+.gauge[data-size='md'] { height: var(--s-2); border: 1px solid var(--c-border); }
+/* sm and xs carry no border: the fill alone measures 3:1 against the track. */
+.gauge[data-size='sm'] { height: var(--s-1); }
+.gauge[data-size='xs'] { height: var(--s-1); }
+.gauge__fill {
+  height: 100%;
+  width: var(--progress-pct, 0%);
+  background: var(--c-accent);
+  transition: width var(--d-feedback) var(--ease-out);
+}
+/* A grade's own bar is ink: the grade is named beside it, and the signal colour stays the only colour. */
+.gauge[data-tone='diff-1'] .gauge__fill,
+.gauge[data-tone='diff-2'] .gauge__fill,
+.gauge[data-tone='diff-3'] .gauge__fill { background: var(--c-text); }
+/* Coverage strip: solid where something is built, the lacuna hatch where it is not. */
+.gauge[data-pattern='lacuna'] {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 calc(var(--s-1) - 1px),
+    var(--c-lacuna) calc(var(--s-1) - 1px) var(--s-1)
+  );
+}
+.gauge[data-pattern='lacuna'] .gauge__fill { background: var(--c-text-secondary); }
+.gauge[data-indeterminate='true'] .gauge__fill { width: 0; }

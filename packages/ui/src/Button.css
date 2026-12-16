@@ -5,9 +5,9 @@
   gap: var(--s-2);
   min-height: var(--tap-min);
   padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-md);
+  border-radius: var(--r-pill);
   border: 1px solid var(--c-border-control);
-  background: var(--c-surface);
+  background: transparent;
   color: var(--c-text);
   font-size: var(--t-16);
   font-weight: var(--w-medium);
@@ -21,19 +21,18 @@
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* The studio's identity lands here: a primary action is the accent, everywhere in the product. */
+/* The action is the page's own ink, light on dark and dark on light: colour is kept for content. */
 .btn--primary {
-  background: var(--c-accent-solid);
-  border-color: var(--c-accent-solid);
-  color: var(--c-on-accent);
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-on-primary);
   font-weight: var(--w-semibold);
-  box-shadow: var(--e-1);
 }
 .btn--primary:hover:not(:disabled) {
-  background: var(--c-accent-hover);
-  border-color: var(--c-accent-hover);
-  color: var(--c-on-accent);
+  background: var(--c-primary-hover);
+  border-color: var(--c-primary-hover);
+  color: var(--c-on-primary);
 }
-.btn--primary:active:not(:disabled) { box-shadow: var(--e-0); }
 
 .btn--quiet { background: transparent; border-color: transparent; color: var(--c-text-secondary); }
 .btn--quiet:hover:not(:disabled) { background: var(--c-surface-hover); color: var(--c-text); }

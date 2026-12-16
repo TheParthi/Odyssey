@@ -1,10 +1,16 @@
 {
   "name": "@odyssey/progress",
   "version": "0.1.0-dev",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@odyssey/contracts": "0.1.0-dev" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@odyssey/contracts": "0.1.0-dev",
+    "@odyssey/persistence": "0.1.0-dev"
+  }
 }

@@ -1,0 +1,17 @@
+.icon { flex: none; display: block; }
+
+/* A language wordmark: text in a rounded box, monochrome, never a copied logo. */
+.icon-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--s-6);
+  height: var(--s-4);
+  padding-inline: var(--s-1);
+  border: 1px solid currentColor;
+  border-radius: var(--r-sm);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  line-height: 1;
+  letter-spacing: 0;
+}

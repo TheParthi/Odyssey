@@ -1,19 +1,29 @@
 .tooltip { position: relative; display: inline-flex; }
+/**
+ * Hidden with `display`, not opacity alone: an absolutely positioned bubble still adds to its
+ * scroll container's scrollable area, and in the collapsed sidebar that put a 271px horizontal
+ * scrollbar under a 48px rail (measured at 768 and 1024 on 2026-12-09). Taking it out of layout
+ * while idle removes that, and the trigger carries its own accessible name either way.
+ */
 .tooltip__bubble {
+  display: none;
   position: absolute;
   inset-inline-start: calc(100% + var(--s-2));
   top: 50%;
   transform: translateY(-50%);
   z-index: 20;
-  padding: var(--s-1) var(--s-2);
-  border-radius: var(--r-sm);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
   background: var(--c-text);
-  color: var(--c-surface);
+  color: var(--c-bg);
+  font-family: var(--f-mono);
   font-size: var(--t-12);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--d-feedback) var(--ease-out);
 }
 .tooltip:hover .tooltip__bubble,
-.tooltip:focus-within .tooltip__bubble { opacity: 1; }
+.tooltip:focus-within .tooltip__bubble { display: block; opacity: 1; }

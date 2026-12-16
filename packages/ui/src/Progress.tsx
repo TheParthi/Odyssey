@@ -42,3 +42,58 @@ export function Progress({
     </div>
   );
 }
+
+export type ProgressTone = 'accent' | 'diff-1' | 'diff-2' | 'diff-3';
+
+/**
+ * A bare bar for lists: no visible label row, because the list draws its own count beside it
+ * in a fixed column. The accessible values are the COUNTS, not a percentage — "12 of 40 done"
+ * is the fact; 30% is arithmetic on it.
+ *
+ * `pattern="lacuna"` is the coverage strip: the filled part is solid, the rest is the hatched
+ * lacuna — a gap Odyssey has not built, drawn as a gap rather than as an empty track.
+ */
+export function ProgressBar({
+  label,
+  value,
+  max,
+  tone = 'accent',
+  size = 'md',
+  pattern,
+  valueText,
+}: {
+  label: string;
+  /** `null` while the count is not known yet: an honest indeterminate track. */
+  value: number | null;
+  max: number;
+  tone?: ProgressTone;
+  size?: 'sm' | 'md' | 'xs';
+  pattern?: 'lacuna';
+  valueText?: string;
+}) {
+  const known = value !== null && max > 0;
+  const pct = known ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
+  return (
+    <div
+      className="gauge"
+      data-size={size}
+      data-tone={tone}
+      data-pattern={pattern}
+      data-indeterminate={value === null ? 'true' : undefined}
+      role="progressbar"
+      aria-label={label}
+      {...(known
+        ? {
+            'aria-valuenow': value,
+            'aria-valuemin': 0,
+            'aria-valuemax': max,
+            'aria-valuetext': valueText ?? `${String(value)} of ${String(max)}`,
+          }
+        : value === null
+          ? { 'aria-busy': true }
+          : {})}
+    >
+      <div className="gauge__fill" style={{ ['--progress-pct' as string]: `${String(pct)}%` }} />
+    </div>
+  );
+}

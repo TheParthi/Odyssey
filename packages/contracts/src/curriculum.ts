@@ -62,6 +62,14 @@ export interface WriteQueryExercise extends ExerciseBase {
   readonly referenceSql: string;
   /** True when the exercise is about ORDER BY and row order is part of the answer. */
   readonly ordered?: boolean;
+  /**
+   * Present only on an exercise that CHANGES data: the query that reads the state the change
+   * should leave behind. The exercise is then marked on that state — reference statement and
+   * learner statement each run from the same reset workspace, and the probe's two readings
+   * are compared — rather than on what either statement returned. `expectedColumns` and
+   * `expectedRowCount` then describe the probe's result.
+   */
+  readonly probeSql?: string;
 }
 
 /**
@@ -87,32 +95,88 @@ export interface LessonBlock {
   readonly body: string;
 }
 
-export interface Lesson {
+/**
+ * Write a sequence of operations that reaches a goal state.
+ *
+ * The data-structure sibling of `WriteQueryExercise`, and deliberately **not** a member of the
+ * `Exercise` union (ADR-0015 decision 5): adding it there would force every exhaustive `switch`
+ * in SQL Studio to carry a branch it can never reach, which `Q-G10` forbids. A studio that needs
+ * this kind declares its own union and parameterises `Lesson`.
+ *
+ * Marked the same way `WriteQueryExercise` is, for the same reason: `referenceOps` and the
+ * learner's own operations are **both executed** against the same engine from the same starting
+ * state, and the resulting structures are compared. A learner who arrives at the right structure
+ * by a different route passes.
+ */
+export interface WriteOperationsExercise extends ExerciseBase {
+  readonly kind: 'write-operations';
+  readonly goal: string;
+  /** Which structure the operations run against, e.g. `bst`. */
+  readonly structure: string;
+  /** The state the learner starts from, as an operation sequence. */
+  readonly setup: ReadonlyArray<string>;
+  readonly starter?: string;
+  /** The operations whose real resulting structure defines "right". Executed, never trusted. */
+  readonly referenceOps: ReadonlyArray<string>;
+  /** A measured counter the answer must also match, when the exercise is about cost. */
+  readonly expectedCounter?: { readonly name: string; readonly value: Tagged<number> };
+}
+
+/**
+ * Write a program that passes a set of cases.
+ *
+ * A sibling of `WriteQueryExercise` and `WriteOperationsExercise`, and not a member of the
+ * shared `Exercise` union for the same reason (ADR-0015 decision 5).
+ *
+ * `cases` is why this works at all. There are unboundedly many correct programs for any task,
+ * so `AC-MVP-06`'s rule — mark by executing, never by matching text — is not a nicety here but
+ * the only method available. More than one case is required by convention rather than by the
+ * type, because a single case is a target to hard-code against rather than a problem to solve.
+ */
+export interface WriteProgramExercise extends ExerciseBase {
+  readonly kind: 'write-program';
+  readonly goal: string;
+  readonly starter?: string;
+  /** Opaque to the platform: the studio's engine defines a case's shape and runs it. */
+  readonly cases: ReadonlyArray<unknown>;
+  /** Shown when the learner asks, after at least one real attempt. */
+  readonly referenceSolution?: string;
+}
+
+/**
+ * A lesson, generic in the exercise shapes its studio uses.
+ *
+ * The default is the shared `Exercise` union, so every existing call site is unchanged. A studio
+ * with a domain-specific exercise kind writes `Lesson<Exercise | MyKind>` (ADR-0015 decision 5).
+ */
+export interface Lesson<E = Exercise> {
   readonly id: string;
   readonly title: string;
   /** One sentence: what the learner will be able to do afterwards. */
   readonly objective: string;
   readonly blocks: ReadonlyArray<LessonBlock>;
-  readonly exercises: ReadonlyArray<Exercise>;
-  /** The query the lesson starts the learner with, if any. */
+  readonly exercises: ReadonlyArray<E>;
+  /** The program the lesson starts the learner with, if any. */
   readonly starter?: string;
   readonly provenance: Extract<Tagged<unknown>, { provenance: 'curated' }>;
 }
 
-export interface Unit {
+export interface Unit<E = Exercise> {
   readonly id: string;
   readonly title: string;
   readonly summary: string;
-  readonly lessons: ReadonlyArray<Lesson>;
+  readonly lessons: ReadonlyArray<Lesson<E>>;
 }
 
-export interface Curriculum {
+export interface Curriculum<E = Exercise> {
   readonly studioId: string;
   readonly title: string;
-  readonly units: ReadonlyArray<Unit>;
+  readonly units: ReadonlyArray<Unit<E>>;
 }
 
 /** Flat, ordered walk of a curriculum — what "next lesson" means. */
-export function lessonOrder(c: Curriculum): ReadonlyArray<{ unit: Unit; lesson: Lesson }> {
+export function lessonOrder<E>(
+  c: Curriculum<E>,
+): ReadonlyArray<{ unit: Unit<E>; lesson: Lesson<E> }> {
   return c.units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
 }

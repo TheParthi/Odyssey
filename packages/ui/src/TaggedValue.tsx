@@ -10,6 +10,14 @@ import './TaggedValue.css';
  * `attribution` is exposed as the accessible description rather than a hover-only tooltip,
  * because on a touch device there is no hover and the attribution is not optional detail.
  */
+/**
+ * An attribution in a learner's words. The data keeps the source document and the test that pins a
+ * measured value; neither file name means anything on the page.
+ */
+export function learnerAttribution(attribution: string): string {
+  return attribution.replace(/^docs\/[^;]*/, 'Written for Odyssey').replace(/ and pinned by [\w-]+(\.[\w-]+)*\.ts/, ' and checked by an automated test');
+}
+
 export function TaggedValue<T extends string | number>({
   tagged,
   format,
@@ -23,15 +31,16 @@ export function TaggedValue<T extends string | number>({
 }) {
   const l = label(tagged);
   const shown = format !== undefined ? format(l.value) : String(l.value);
+  const attribution = learnerAttribution(l.attribution);
   return (
     <span className="tval" data-provenance={l.provenance}>
       <ProvenanceMark provenance={l.provenance} />
       <span className="tval__value u-mono">{shown}</span>
       <span className="tval__label">{l.label}</span>
-      <span className="u-visually-hidden">{` — ${l.attribution}`}</span>
+      <span className="u-visually-hidden">{` — ${attribution}`}</span>
       {!compact && (
         <span className="tval__attr" aria-hidden="true">
-          {l.attribution}
+          {attribution}
         </span>
       )}
     </span>

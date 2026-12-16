@@ -2,19 +2,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
-  padding: var(--s-4);
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border);
-  background: var(--c-surface-raised);
+  /* A message is a ruled note in the page, not a filled card: a rule down its leading edge. */
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-inline-start: 1px solid var(--c-border-control);
+  border-radius: 0;
+  background: transparent;
 }
-.smsg__heading { font-size: var(--t-16); font-weight: var(--w-medium); }
+.smsg__heading { font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: var(--lh-display); letter-spacing: -0.015em; }
 .smsg__body { font-size: var(--t-14); color: var(--c-text-secondary); display: flex; flex-direction: column; gap: var(--s-2); }
 .smsg__action { margin-top: var(--s-1); }
 
 /* An engine fault and a storage loss are the only states that take the danger colour. */
 .smsg[data-kind='fault'], .smsg[data-kind='lost'] {
-  background: var(--c-danger-surface);
-  border-color: var(--c-danger);
+  border-inline-start: 2px solid var(--c-danger);
 }
 .smsg[data-kind='fault'] .smsg__heading, .smsg[data-kind='lost'] .smsg__heading {
   color: var(--c-danger);
@@ -28,11 +29,12 @@
     transparent 0 6px,
     color-mix(in oklab, var(--c-lacuna) 18%, transparent) 6px 7px
   );
-  border-style: dashed;
-  border-color: var(--c-lacuna);
+  border: 1px dashed var(--c-lacuna);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
 }
 
-.smsg[data-kind='blocked'] { border-inline-start: 3px solid var(--c-border-strong); }
+.smsg[data-kind='blocked'] { border-inline-start: 2px solid var(--c-text-secondary); }
 
 .smsg[data-kind='loading'] .smsg__heading::after {
   content: '';

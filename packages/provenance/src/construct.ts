@@ -29,6 +29,9 @@ export function isReal<T>(t: Tagged<T>): boolean {
  * What the interface needs to render a tagged value: the value, the provenance, and the
  * one-line attribution shown next to it.
  *
+ * The label is learner-facing wording (art direction §3.5, 2026-12-09): plain words, not the
+ * internal kind names, which stay unchanged in `provenance`.
+ *
  * ADR-0013 §3 forbids communicating provenance by colour alone, so this returns a `label`
  * that the UI is required to render. The shape of the marker is a second, independent
  * channel and lives in the UI package.
@@ -46,14 +49,14 @@ export function label<T>(t: Tagged<T>): LabelledValue<T> {
       return {
         value: t.value,
         provenance: 'real',
-        label: 'real',
+        label: 'from the engine',
         attribution: `${t.engine} reported this`,
       };
     case 'derived':
       return {
         value: t.value,
         provenance: 'derived',
-        label: 'derived',
+        label: 'worked out from the engine',
         attribution:
           t.reconciledWith === undefined
             ? `reasoned from ${t.derivedFrom}`
@@ -63,14 +66,14 @@ export function label<T>(t: Tagged<T>): LabelledValue<T> {
       return {
         value: t.value,
         provenance: 'modelled',
-        label: 'modelled',
+        label: 'our model',
         attribution: t.reason,
       };
     case 'curated':
       return {
         value: t.value,
         provenance: 'curated',
-        label: 'curated',
+        label: 'written by a person',
         attribution:
           t.reviewedBy === null
             ? `${t.source}; not reviewed yet`

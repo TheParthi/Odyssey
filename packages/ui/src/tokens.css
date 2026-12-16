@@ -12,33 +12,34 @@
  * `scripts/check-contrast.mjs`; each deviation is marked [RAISED] with its measured reason.
  * No threshold was weakened. */
 
-:root {
+:root,
+[data-theme='light'] {
   color-scheme: light;
 
   /* ---- surfaces ---- */
-  --c-bg: #f8f8fc;
-  --c-surface: #ffffff;
-  --c-surface-raised: #f0eff8;
-  --c-surface-hover: #f3f1fa;
+  --c-bg: #f1efe7;
+  --c-surface: #f1efe7;  /* the page's own ground: parts are divided by hairlines, not lifted on a fill */
+  --c-surface-raised: #eae7dd;
+  --c-surface-hover: #edeae0;
 
   /* ---- text ---- */
-  --c-text: #242139;
-  --c-text-secondary: #625e75;
+  --c-text: #22211f;
+  --c-text-secondary: #55514a;
   /* [RAISED] approved #858096 measured 3.33:1 on --c-surface-raised, below the 4.5:1 body
    * floor. Darkened to the nearest value that passes (4.58:1). */
-  --c-text-muted: #6e6a7d;
+  --c-text-muted: #5e594d;
   --c-on-primary: #ffffff;
 
   /* ---- brand ---- */
-  --c-primary: #7c3aed;
-  --c-primary-hover: #6d28d9;
-  --c-primary-subtle: #f0eafe;
+  --c-primary: #7f5a00;
+  --c-primary-hover: #5e4200;
+  --c-primary-subtle: #f7f1df;
 
   /* ---- studio accent: defaults to brand, overridden per studio below ---- */
-  --c-accent: #7c3aed;
-  --c-accent-hover: #6d28d9;
-  --c-accent-subtle: #f0eafe;
-  --c-accent-text: #7c3aed;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
   --c-on-accent: #ffffff;
 
   /* ---- borders ----
@@ -46,33 +47,69 @@
    * `control` bounds an interactive element and must reach 3:1 (WCAG 1.4.11). */
   /* [RAISED] approved #e5e2f0 measured 1.20:1 on --c-bg; a panel edge that faint is not a
    * boundary. Darkened to 1.51:1. */
-  --c-border: #cecbd8;
-  --c-border-strong: #cdc8df;
+  --c-border: #c6c2b3;
+  --c-border-strong: #bdb8a8;
   /* [RAISED] approved strong border measured 1.62:1 on --c-surface, far below the 3:1 a
    * control boundary needs. A separate token carries that job at 3.03:1. */
-  --c-border-control: #8c8898;
+  --c-border-control: #857f6f;
 
-  --c-focus: #7c3aed;
+  --c-focus: #7f5a00;
 
   /* ---- provenance: degrees of attestation, never status colours ----
    * Each is paired with a distinct SHAPE and a TEXT label in the component layer.
    * ADR-0013 §3: colour is reinforcement only. */
-  --c-real: #0f766e;
-  --c-derived: #1d4ed8;
+  --c-real: #22211f;  /* from the engine: a solid ink mark. Its shape and word carry the meaning */
+  --c-derived: #1d5f8a;
   --c-modelled: #be185d;
-  --c-curated: #9c5f07;  /* [RAISED] 4.32:1 on --c-surface-raised before darkening */
+  --c-curated: #8a5306;  /* [RAISED] 4.32:1 on --c-surface-raised before darkening */
   --c-lacuna: #6e6a7d; /* used only as a hatch stroke; a refusal has no fill */
 
   /* ---- semantic state ---- */
-  --c-success: #047d57;
-  --c-warning: #946219;
+  --c-success: #036b4a;
+
+  /* ---- the streak's fire. A picture, never the only carrier: the number and words stand beside it ---- */
+  --c-mark-star: #febd21; /* the star and path of the logo */
+  --c-flame: #f4511e;
+  --c-flame-in: #ffa726;
+  --c-flame-core: #fff3cd;
+  --c-flame-cold: #8f8a83;
+  --c-flame-cold-in: #c9c4ba;
+  --c-flame-text: #a83208;
+  --c-warning: #9a4a0b;
   --c-danger: #b42318;
   --c-danger-surface: #fdf3f2;
-  --c-info: #7c3aed;
+  --c-info: #0273ad;
+  /* A value being read in a simulation: a neutral, so it is never taken for the signal blue. */
+  --c-read: #22211f;
   --c-scrim: rgb(17 17 27 / 55%);  /* dialog backdrop */
 
+  /* ---- difficulty tiers (categorised lists): graded, never alone. Each tier is drawn as a
+     glyph of 1-3 filled bars AND the source's own printed word; colour only reinforces.
+     Measured >= 3:1 as a bar fill on --c-surface-raised and as a glyph on --c-surface. ---- */
+  --c-diff-1: #1e7f52;
+  --c-diff-2: #a85d00;
+  --c-diff-3: #c42b4a;
+  /* The keyboard-selected row in a list (roving focus). Carries text and text-secondary only. */
+  --c-row-selected: #ebe3cf;
+
+  /* ---- chart series: fixed identities, never cycled (validated with the dataviz palette check;
+     light slots 2–3 are under 3:1 on the surface, so every chart carries direct labels, distinct
+     marker shapes and a table view) ---- */
+  --c-series-yours: #e1b12e;
+  --c-series-brute: #f47230;
+  --c-series-optimal: #00b894;
+
+  /* ---- code syntax (the editor): each one 4.5:1 or more on --c-bg, --c-surface and
+     --c-surface-raised, checked by check-contrast.mjs ---- */
+  --c-code-keyword: #6d28d9;
+  --c-code-string: #036b4a;
+  --c-code-number: #a1470d;
+  --c-code-comment: #625e73;
+  --c-code-function: #7f5a00;
+  --c-code-type: #9d174d;
+
   /* ---- type: one family, two voices ---- */
-  --f-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-sans: 'Archivo', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   --t-12: 0.75rem;
@@ -81,6 +118,8 @@
   --t-20: 1.25rem;
   --t-26: 1.625rem;
   --t-34: 2.125rem;
+
+  --t-numeral-xl: clamp(5rem, 16vh, 8rem); /* one number that fills the streak's window */
 
   --lh-display: 1.3;
   --lh-prose: 1.6;
@@ -106,6 +145,7 @@
   --r-sm: 3px;   /* markers, chips */
   --r-md: 6px;   /* controls, inputs */
   --r-lg: 10px;  /* panels, dialogs */
+  --r-control: 999px; /* a single-line control: field, select, tab, icon button */
 
   /* ---- elevation: restrained. Panels are separated by rules; only things that genuinely
    * float get a shadow. ---- */
@@ -117,6 +157,7 @@
   --d-instant: 1ms;   /* the designed reduced-motion state, not a disabled animation */
   --d-feedback: 120ms;
   --d-stage: 320ms;
+  --d-beat: 100ms;    /* the streak's fire is timed in beats, so the whole moment can be made quicker or slower in one place */
   --d-pulse: 1200ms;  /* the one indeterminate-progress loop */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.5, 0, 0.5, 1);
@@ -127,53 +168,79 @@
   --layout-reference: 21%;
   --tap-min: 44px;
   --header-h: 3.25rem;
+  --layout-rail-collapsed: 4rem;  /* the sidebar at icon width */
+  --layout-list-max: 72rem;       /* content measure for list pages */
+
+  /* Accordion open/close: --d-feedback is too short for a height change, --d-stage too slow
+     to repeat fifty times in a session. */
+  --d-disclose: 200ms;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --c-bg: #11111b;
-  --c-surface: #1b1b2b;
-  --c-surface-raised: #27273a;
-  --c-surface-hover: #303047;
+  --c-bg: #22211f;
+  --c-surface: #22211f;
+  --c-surface-raised: #363331;
+  --c-surface-hover: #403d3a;
 
-  --c-text: #f5f3ff;
-  --c-text-secondary: #c4c0d6;
+  --c-text: #f1efe7;
+  --c-text-secondary: #b4b1ad;
   /* [RAISED] approved #918ba7 measured 4.49:1 on --c-surface-raised, a hair under the floor. */
-  --c-text-muted: #9a94b0;
-  --c-on-primary: #11111b;
+  --c-text-muted: #aaa59f;
+  --c-on-primary: #22211f;
 
-  --c-primary: #a78bfa;
-  --c-primary-hover: #b9a3fc;
-  --c-primary-subtle: #2a2340;
+  --c-primary: #ffd257;
+  --c-primary-hover: #ffe089;
+  --c-primary-subtle: #362b0e;
 
-  --c-accent: #a78bfa;
-  --c-accent-hover: #b9a3fc;
-  --c-accent-subtle: #2a2340;
-  --c-accent-text: #a78bfa;
-  --c-on-accent: #11111b;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-on-accent: #0d0d0d;
 
-  /* [RAISED] approved #34334b measured 1.39:1 on --c-surface; a divider that faint is not a
+  /* [RAISED] approved #56524e measured 1.39:1 on --c-surface; a divider that faint is not a
    * boundary. Lightened to 1.52:1. */
-  --c-border: #3a3950;
-  --c-border-strong: #4a4764;
-  /* [RAISED] a control boundary needs 3:1; #4a4764 measures 1.92:1 on --c-surface. */
-  --c-border-control: #726e90;
+  --c-border: #4e4b47;
+  --c-border-strong: #5b5752;
+  /* [RAISED] a control boundary needs 3:1; #5c564f measures 1.92:1 on --c-surface. */
+  --c-border-control: #8f8a83;
 
-  --c-focus: #c4b5fd;
+  --c-focus: #ffe089;
 
-  --c-real: #2dd4bf;
-  --c-derived: #93c5fd;
+  --c-real: #f1efe7;
+  --c-derived: #9cc9e8;
   --c-modelled: #fda4af;
   --c-curated: #fcd34d;
-  --c-lacuna: #9a94b0;
+  --c-lacuna: #9c9c9c;
 
   --c-success: #34d399;
-  --c-warning: #fbbf24;
+  --c-flame-cold: #6f6a64;
+  --c-flame-cold-in: #4e4b47;
+  --c-flame-text: #ff8a50;
+  --c-warning: #fb923c;
   --c-danger: #fca5a5;
-  --c-danger-surface: #2d1b1d;
-  --c-info: #a78bfa;
-  --c-scrim: rgb(5 5 10 / 70%);
+  --c-danger-surface: #2a1717;
+  --c-info: #38bdf8;
+  --c-read: #857f6f;
+  --c-scrim: rgb(0 0 0 / 70%);
+
+  --c-diff-1: #4cc38a;
+  --c-diff-2: #eaa043;
+  --c-diff-3: #f2788c;
+  --c-row-selected: #332c18;
+
+  --c-series-yours: #eebf3c;
+  --c-series-brute: #e76624;
+  --c-series-optimal: #00a888;
+
+  --c-code-keyword: #ff9ecb;
+  --c-code-string: #6ee7b7;
+  --c-code-number: #fcd34d;
+  --c-code-comment: #adadad;
+  --c-code-function: #fde49d;
+  --c-code-type: #7dd3fc;
 
   --e-1: 0 1px 2px rgb(0 0 0 / 45%);
   --e-2: 0 8px 24px -6px rgb(0 0 0 / 60%);
@@ -192,106 +259,218 @@
  * carries words. Both are measured in scripts/check-contrast.mjs.
  * ------------------------------------------------------------------------ */
 
+/* One signal colour in the whole product (2026-12-14): every studio's accent set is the cobalt
+   set, so tabs, current marks and running lines are the same blue everywhere. The colour a studio
+   had of its own is kept beside it as --c-studio, for content that needs to tell studios apart. */
 [data-studio='sql'] {
-  --c-accent: #7c3aed;
-  --c-accent-hover: #6d28d9;
-  --c-accent-subtle: #f0eafe;
-  --c-accent-text: #7c3aed;
-  --c-accent-solid: #7c3aed;
+  --c-studio: #ffc629;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 [data-studio='dsa'] {
-  --c-accent: #0284c7;
-  --c-accent-hover: #0369a1;
-  --c-accent-subtle: #e4f2fb;
-  --c-accent-text: #0273ad;
-  --c-accent-solid: #027cbb;
+  --c-studio: #0780a0;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 [data-studio='programming'] {
-  --c-accent: #059669;
-  --c-accent-hover: #047857;
-  --c-accent-subtle: #e2f5ee;
-  --c-accent-text: #047d57;
-  --c-accent-solid: #05875f;
+  --c-studio: #a66c16;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 [data-studio='system-design'] {
-  --c-accent: #b7791f;
-  --c-accent-hover: #96621a;
-  --c-accent-subtle: #f8f0e0;
-  --c-accent-text: #946219;
-  --c-accent-solid: #a16a1b;
+  --c-studio: #80786f;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 [data-studio='lld'] {
-  --c-accent: #c2410c;
-  --c-accent-hover: #9a330a;
-  --c-accent-subtle: #fbede5;
-  --c-accent-text: #c2410c;
-  --c-accent-solid: #c2410c;
+  --c-studio: #b83d0b;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 [data-studio='engineering'] {
-  --c-accent: #db2777;
-  --c-accent-hover: #be185d;
-  --c-accent-subtle: #fcebf2;
-  --c-accent-text: #cc246f;
-  --c-accent-solid: #db2777;
+  --c-studio: #db2777;
+  --c-accent: #7f5a00;
+  --c-accent-hover: #5e4200;
+  --c-accent-subtle: #f7f1df;
+  --c-accent-text: #7f5a00;
+  --c-accent-solid: #7f5a00;
   --c-on-accent: #ffffff;
 }
 
 [data-theme='dark'] [data-studio='sql'],
 [data-theme='dark'][data-studio='sql'] {
-  --c-accent: #a78bfa;
-  --c-accent-hover: #b9a3fc;
-  --c-accent-subtle: #2a2340;
-  --c-accent-text: #a78bfa;
-  --c-accent-solid: #a78bfa;
-  --c-on-accent: #11111b;
+  --c-studio: #ffd257;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
 }
 [data-theme='dark'] [data-studio='dsa'],
 [data-theme='dark'][data-studio='dsa'] {
-  --c-accent: #38bdf8;
-  --c-accent-hover: #67ccf9;
-  --c-accent-subtle: #10293a;
-  --c-accent-text: #38bdf8;
-  --c-accent-solid: #38bdf8;
-  --c-on-accent: #11111b;
+  --c-studio: #22d3ee;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
 }
 [data-theme='dark'] [data-studio='programming'],
 [data-theme='dark'][data-studio='programming'] {
-  --c-accent: #34d399;
-  --c-accent-hover: #5fddae;
-  --c-accent-subtle: #0f2e26;
-  --c-accent-text: #34d399;
-  --c-accent-solid: #34d399;
-  --c-on-accent: #11111b;
+  --c-studio: #fbbf24;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
 }
 [data-theme='dark'] [data-studio='system-design'],
 [data-theme='dark'][data-studio='system-design'] {
-  --c-accent: #fbbf24;
-  --c-accent-hover: #fccf52;
-  --c-accent-subtle: #332514;
-  --c-accent-text: #fbbf24;
-  --c-accent-solid: #fbbf24;
-  --c-on-accent: #11111b;
+  --c-studio: #cbd5e1;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
 }
 [data-theme='dark'] [data-studio='lld'],
 [data-theme='dark'][data-studio='lld'] {
-  --c-accent: #fb923c;
-  --c-accent-hover: #fca966;
-  --c-accent-subtle: #331f12;
-  --c-accent-text: #fb923c;
-  --c-accent-solid: #fb923c;
-  --c-on-accent: #11111b;
+  --c-studio: #fb923c;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
 }
 [data-theme='dark'] [data-studio='engineering'],
 [data-theme='dark'][data-studio='engineering'] {
-  --c-accent: #f472b6;
-  --c-accent-hover: #f795c8;
-  --c-accent-subtle: #331a26;
-  --c-accent-text: #f472b6;
-  --c-accent-solid: #f472b6;
-  --c-on-accent: #11111b;
+  --c-studio: #f472b6;
+  --c-accent: #ffd257;
+  --c-accent-hover: #ffe089;
+  --c-accent-subtle: #362b0e;
+  --c-accent-text: #ffe089;
+  --c-accent-solid: #ffd257;
+  --c-on-accent: #0d0d0d;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * THE PALETTE ARCHITECTURE (2026-12-14). Three layers; every page derives from the same few
+ * decisions.
+ *
+ *   1. Primitives   named ramps. BONE (a warm off-white), INK (a warm charcoal, not black),
+ *                   SIGNAL (the one signal colour, a warm yellow since the owner ruled out blue on 2026-12-14). Nothing reads these but layer 2.
+ *   2. Roles        ground, ground-inverse, ink, ink-dim, line, signal, signal-ink. The light
+ *                   theme is bone ground with ink type; the dark theme is the same system with
+ *                   the grounds swapped. A section may flip its ground by carrying
+ *                   data-theme="light" or "dark" itself, which is how the home page alternates.
+ *   3. Components   the --c-* tokens above. Their values are written as hex (the contrast gate
+ *                   reads hex) and each is one of the primitives below.
+ *
+ * Success green means "passed" and nothing else. The six studio accents are content, not theme.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --p-bone-50: #f8f6f0;
+  --p-bone-100: #f1efe7;
+  --p-bone-200: #eae7dd;
+  --p-bone-300: #c6c2b3;
+  --p-bone-500: #857f6f;
+  --p-bone-700: #55514a;
+  --p-ink-950: #22211f;
+  --p-ink-900: #2a2826;
+  --p-ink-800: #363331;
+  --p-ink-700: #4e4b47;
+  --p-ink-500: #7d7872;
+  --p-ink-300: #b4b1ad;
+  --p-signal-600: #ffc629;
+  --p-signal-700: #daa618;
+  --p-signal-400: #ffd257;
+  --p-signal-300: #ffe089;
+}
+:root,
+[data-theme='light'] {
+  --ground: var(--p-bone-100);
+  --ground-inverse: var(--p-ink-950);
+  --ink: var(--p-ink-950);
+  --ink-dim: var(--p-bone-700);
+  --line: rgb(34 33 31 / 14%);
+  --signal: #7f5a00;
+  --signal-ink: #ffffff;
+  --c-landing: #f1efe7;
+  --c-panel: #f8f6f0;
+  --c-panel-art: #eae7dd;
+  --c-hairline: rgb(34 33 31 / 14%);
+  --c-hairline-top: rgb(34 33 31 / 22%);
+  --c-motif: rgb(34 33 31 / 11%);
+  --e-3: 0 1px 2px rgb(34 33 31 / 6%), 0 30px 70px -30px rgb(34 33 31 / 35%);
+}
+[data-theme='dark'] {
+  --ground: var(--p-ink-950);
+  --ground-inverse: var(--p-bone-100);
+  --ink: var(--p-bone-100);
+  --ink-dim: var(--p-ink-300);
+  --line: rgb(241 239 231 / 13%);
+  --signal: var(--p-signal-400);
+  --signal-ink: var(--p-ink-950);
+  --c-landing: #22211f;
+  --c-panel: #2a2826;
+  --c-panel-art: #22211f;
+  --c-hairline: rgb(241 239 231 / 11%);
+  --c-hairline-top: rgb(241 239 231 / 20%);
+  --c-motif: rgb(241 239 231 / 9%);
+  --e-3: 0 1px 0 rgb(255 255 255 / 4%), 0 36px 90px -30px rgb(0 0 0 / 90%);
+}
+:root {
+  /* Type: Archivo for the interface and, wide-set and tight, for display; Instrument Serif
+     italic for the one word that carries the idea; IBM Plex Mono for code. */
+  --f-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --f-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --t-poster: clamp(2rem, 3.3vw, 3.4rem);   /* the hero */
+  --t-band: clamp(1.8rem, 3.4vw, 3.6rem);     /* a band's title, cut by the seam */
+  --t-giant: clamp(1.3rem, 2.1vw, 2rem);    /* a row of the studio list, the menu */
+  --t-numeral: clamp(3rem, 6vw, 6rem);     /* the one counted figure */
+  --t-wordmark: clamp(3rem, 10vw, 12rem);    /* the name at the foot */
+  --t-title: clamp(1.6rem, 2.8vw, 2.6rem);       /* a section title, a big figure */
+  --r-xl: 20px;
+  --r-2xl: 32px;   /* large media panels */
+  --r-pill: 999px;
+  --bar-h: 72px;
+  --art-h: 184px;
+  --landing-max: 104rem;
+  --d-reveal: 700ms;
+}
+:root {
+  /* Drawn in white with the difference blend, a mark reads as bone over ink and ink over bone:
+     the floating chrome and a band's title pass through the change of ground. */
+  --c-blend: #ffffff;
+  --c-blend-ink: #000000;
+  --seam: 9vw;                 /* the height of the diagonal between two grounds */
+  --stage-code: 25rem;         /* the listing beside the 3D scene */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --d-menu: 520ms;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }

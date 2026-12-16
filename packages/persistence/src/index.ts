@@ -7,3 +7,4 @@
 export * from './store.js';
 export * from './loss.js';
 export * from './export.js';
+export * from './local.js';

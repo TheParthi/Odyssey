@@ -1,4 +1,8 @@
-import type { Exercise } from '@odyssey/contracts';
+import type {
+  Exercise,
+  WriteOperationsExercise,
+  WriteProgramExercise,
+} from '@odyssey/contracts';
 import { label } from '@odyssey/provenance';
 
 /** What the learner submitted. One shape per exercise kind. */
@@ -6,7 +10,20 @@ export type Answer =
   | { readonly kind: 'choice'; readonly optionId: string }
   | { readonly kind: 'predict'; readonly value: number | null }
   | { readonly kind: 'write-query'; readonly sql: string }
+  | { readonly kind: 'write-operations'; readonly source: string }
+  | { readonly kind: 'write-program'; readonly source: string }
   | { readonly kind: 'explain'; readonly text: string };
+
+/**
+ * Every exercise shape this package can settle.
+ *
+ * `WriteOperationsExercise` is not a member of the shared `Exercise` union by design
+ * (ADR-0015 decision 5), but marking it is emphatically **not** a per-studio concern: the rule
+ * that an exercise whose answer can only be known by running it must be run, never text-matched,
+ * is the platform's (`AC-MVP-06`). So it is settled here, through the same code path, which is
+ * what stops the two studios drifting apart on the one rule that matters most.
+ */
+export type AnyExercise = Exercise | WriteOperationsExercise | WriteProgramExercise;
 
 /**
  * `needs-engine` is a first-class outcome, not an error. It is what the product says when the
@@ -35,7 +52,7 @@ export type CheckOutcome =
   | { readonly status: 'empty'; readonly message: string };
 
 /** True when Odyssey can decide this exercise by itself, with no engine and no human. */
-export function isAutoCheckable(e: Exercise): boolean {
+export function isAutoCheckable(e: AnyExercise): boolean {
   return e.kind === 'choice' || e.kind === 'predict';
 }
 
@@ -47,12 +64,15 @@ export function answerIsEmpty(a: Answer): boolean {
       return a.value === null || Number.isNaN(a.value);
     case 'write-query':
       return a.sql.trim().length === 0;
+    case 'write-operations':
+    case 'write-program':
+      return a.source.trim().length === 0;
     case 'explain':
       return a.text.trim().length === 0;
   }
 }
 
-export function check(exercise: Exercise, answer: Answer): CheckOutcome {
+export function check(exercise: AnyExercise, answer: Answer): CheckOutcome {
   if (exercise.kind !== answer.kind) {
     throw new Error(`check: a ${answer.kind} answer cannot settle a ${exercise.kind} exercise`);
   }
@@ -101,6 +121,25 @@ export function check(exercise: Exercise, answer: Answer): CheckOutcome {
           'way to know whether a query is right is to run it, so press Run: your query and the ' +
           'reference query both go to the real database and the rows that come back are ' +
           'compared.',
+      };
+
+    case 'write-operations':
+      return {
+        status: 'needs-engine',
+        message:
+          'Odyssey will not mark this by comparing your operations to an answer key. Press Run: ' +
+          'your operations and the reference operations are both executed against the same ' +
+          'engine from the same starting state, and the two resulting structures are compared. ' +
+          'A different route to the right structure passes.',
+      };
+
+    case 'write-program':
+      return {
+        status: 'needs-engine',
+        message:
+          'Odyssey will not mark this by reading your code. Press Run: your program is executed ' +
+          'against every case below, and what it actually produces is what is compared. Any ' +
+          'program that passes every case is right, however you wrote it.',
       };
 
     case 'explain':
