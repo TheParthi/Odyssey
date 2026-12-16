@@ -40,9 +40,11 @@ admin page for the owner.
 
 ## Tests
 
-On 2026-12-16 all 55,074 unit tests passed. The browser suite has 2,331 tests across phone, tablet and
-laptop sizes, with accessibility checks, and there is a separate suite for accounts. Reference
-solutions are run against their tests, except the C++ ones below.
+On 2026-12-16 all 55,074 unit tests passed. The browser suite covers phone, tablet and laptop sizes, with
+accessibility checks: 2,284 passed, 38 were skipped because they do not apply to that size, and 3 failed. One
+failed because the computer slept; two found a real defect, which was fixed. All three then passed, with
+the tests of every page the fix touched. The separate accounts suite passed 27 of 27. Reference solutions are
+run against their tests, except the C++ ones below.
 
 **What is not done:** no teacher has reviewed the lessons, Firefox and Safari are untested, and the C++
 versions of about 740 solutions have not been checked. The full list is in
