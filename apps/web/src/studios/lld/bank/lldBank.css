@@ -1,0 +1,469 @@
+/*
+ * The Low-Level Design problem bank and one problem's page. Tokens only (lint:tokens).
+ * Same visual language as the DSA bank (bank.css): a reading surface that scrolls as a page.
+ */
+
+.lbank,
+.lprob {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--s-6) var(--s-6) var(--s-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- bank list */
+
+.lbank__head,
+.lprob__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.lbank__title,
+.lprob__title {
+  font-size: var(--t-26);
+  line-height: var(--lh-display);
+  font-weight: 800;
+  margin: 0;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lbank__lede {
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+.lbank__actions,
+.lprob__crumbs,
+.lprob__actions,
+.lprob__loads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.lbank__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-3);
+  align-items: end;
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--c-border);
+}
+.lbank__search,
+.lprob__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.lbank__search label {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lprob__field label {
+  font-weight: var(--w-medium);
+}
+.lbank__search input {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  font: inherit;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+}
+
+.lbank__count {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lbank__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-border);
+}
+.lbank__row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--c-border);
+}
+.lbank__open {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-2);
+  text-align: left;
+  font: inherit;
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lbank__open:hover {
+  background: var(--c-surface-hover);
+}
+.lbank__name {
+  font-weight: 700;
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  letter-spacing: -0.015em;
+}
+.lbank__no {
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.lbank__sub {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------- one problem page */
+
+.lprob__crumbs {
+  font-size: var(--t-14);
+}
+.lprob__meta {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+/* The credit is shown in full, never folded away. */
+.lprob__credit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  border-left: 1px solid var(--c-text);
+}
+.lprob__credit p {
+  margin: 0;
+}
+.lprob__links {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.lprob__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--c-accent-text);
+  overflow-wrap: anywhere;
+}
+.lprob__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.lprob__section ul,
+.lprob__section ol {
+  margin: 0;
+}
+.lprob__h3 {
+  font-size: var(--t-26);
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-2);
+  letter-spacing: -0.025em;
+}
+.lprob__h4 {
+  font-size: var(--t-20);
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-1);
+  letter-spacing: -0.015em;
+}
+.lprob__label {
+  font-weight: var(--w-medium);
+}
+.lprob__muted,
+.lprob__why,
+.lprob__concern {
+  color: var(--c-text-muted);
+}
+.lprob__muted,
+.lprob__why {
+  margin: 0;
+  font-size: var(--t-14);
+}
+
+.lprob__dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.lprob__pair dt {
+  font-weight: var(--w-medium);
+}
+.lprob__pair dd {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+
+/* Tables and code scroll inside their own box so a 375px page never scrolls sideways. */
+.lprob__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-block: 1px solid var(--c-border);
+}
+.lprob__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-14);
+}
+.lprob__table th,
+.lprob__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  min-width: 8rem;
+}
+.lprob__table thead th {
+  font-weight: var(--w-medium);
+  background: var(--c-bg);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.lprob__table tbody th {
+  font-weight: var(--w-medium);
+}
+
+.lprob__classes,
+.lprob__cards,
+.lprob__notes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.lprob__classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+.lprob__class,
+.lprob__card,
+.lprob__note {
+  min-width: 0;
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.lprob__card p,
+.lprob__class p {
+  margin: 0 0 var(--s-2);
+}
+.lprob__class-h,
+.lprob__card-h {
+  font-weight: var(--w-semibold);
+}
+.lprob__kind,
+.lprob__comp {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  font-weight: var(--w-regular);
+}
+.lprob__class-sub {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.lprob__class-line {
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.lprob__members {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-14);
+  overflow-wrap: anywhere;
+}
+
+.lprob__pre {
+  max-width: 100%;
+  max-height: 32rem;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  overflow: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  tab-size: 2;
+}
+.lprob__src {
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+}
+.lprob__note-dl {
+  margin: 0;
+}
+.lprob__note-dl dt {
+  font-weight: var(--w-semibold);
+  font-size: var(--t-14);
+  margin-top: var(--s-2);
+}
+.lprob__note-dl dd {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- run panel */
+
+.lprob__run,
+.lprob__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.lprob__run p {
+  margin: 0;
+}
+.lprob__editor {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  tab-size: 2;
+  resize: vertical;
+}
+.lprob__error {
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  border-left: 2px solid var(--c-danger);
+  overflow-wrap: anywhere;
+}
+.lprob__error p {
+  margin: 0;
+}
+.lprob__verdict {
+  margin: 0;
+  padding: var(--s-1) var(--s-4);
+  border: 0;
+  border-left: 2px solid var(--c-success);
+}
+.lprob__verdict[data-agrees='false'] {
+  border-left: 2px solid var(--c-warning);
+}
+.lprob__verdict p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+.lprob__q {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.lprob__q legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+.lprob__option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.lprob__option:hover {
+  border-color: var(--c-text-secondary);
+}
+.lprob__option input {
+  accent-color: var(--c-accent);
+  flex: none;
+}
+.lprob__option:focus-within {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.lprob__model p {
+  margin: 0 0 var(--s-2);
+}
+
+/* Custom controls get the same focus ring as the shared components. */
+.lbank__open:focus-visible,
+.lprob__link:focus-visible,
+.lprob__scroll:focus-visible,
+.lprob__pre:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.lbank__search input:focus-visible,
+.lprob__editor:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .lbank,
+  .lprob {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+  }
+  .lprob__classes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lprob__class,
+  .lprob__card,
+  .lprob__note {
+    padding: var(--s-3);
+  }
+}
+
+/* ui1, 2026-12-14: the last boxes on the problem page: listings and scenarios sit under a hairline. */
+.lprob__pre { padding-inline: 0; border: 0; border-block: 1px solid var(--c-hairline); border-radius: 0; }
+.lprob__pre:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.lprob__scenarios { gap: 0; border-bottom: 1px solid var(--c-hairline); }
+.lprob__scenarios > .lprob__scenario { padding: var(--s-3) 0; border: 0; border-top: 1px solid var(--c-hairline); border-radius: 0; }
+.lprob__kind, .lprob__comp { font-family: var(--f-mono); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+/* Short columns take their own width, so the sentence in the last one has room to be read. */
+.lprob__table th, .lprob__table td { min-width: 0; }
+.lprob__table th:last-child, .lprob__table td:last-child { min-width: 14rem; }
+
+.lprob__data > summary { min-height: var(--tap-min); display: list-item; align-content: center; cursor: pointer; color: var(--c-text-secondary); }
+.lprob__data > summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }

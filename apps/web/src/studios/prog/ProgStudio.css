@@ -1,0 +1,532 @@
+/*
+ * The Programming workspace layout.
+ *
+ * Lesson on the left, code over output in the middle, debugger over tests on the right. The
+ * middle column is widest because the editor is where the learner's attention lives, and the
+ * debugger sits beside it rather than below so the current line and the variables can be read
+ * against each other without scrolling.
+ */
+
+.pstudio {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pstudio__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--layout-read) minmax(0, 1fr) var(--layout-reference);
+  gap: var(--s-4);
+  padding: var(--s-4);
+}
+.pstudio__col {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pstudio__col--read > .panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.pstudio__col--work,
+.pstudio__col--reference {
+  gap: var(--s-4);
+}
+.pstudio__col--work > *,
+.pstudio__col--reference > * {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Operations sized to content; the structure takes what is left, because it is the subject. */
+.pstudio__col--work > *:first-child {
+  flex: none;
+}
+.pstudio__col--work > *:last-child {
+  flex: 1;
+}
+.pstudio__col--work > * > .panel,
+.pstudio__col--reference > * > .panel {
+  flex: 1;
+  min-height: 0;
+}
+
+/*
+ * The reference column shares its height; neither pane sizes to its content.
+ *
+ * `flex-basis: 0` on both, for the reason recorded in the Data Structures layout: a pane that
+ * sizes to its content can squeeze its neighbour to zero height, and a zero-height pane is
+ * invisible while every test still passes.
+ */
+.pstudio__col--reference > * {
+  min-height: 0;
+}
+.pstudio__col--reference > *:first-child {
+  flex: 3 1 0;
+}
+.pstudio__col--reference > *:last-child {
+  flex: 2 1 0;
+}
+
+/* Tabs exist only on the narrow layout. */
+.pstudio__tabs {
+  display: none;
+}
+.pstudio__narrow-note {
+  display: none;
+}
+
+.pstudio__viz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.pstudio__derived {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+  border-left: 2px solid var(--c-derived);
+  padding-left: var(--s-3);
+}
+.pstudio__refusals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.pstudio__fault {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.pstudio__envelope {
+  margin: var(--s-3) 0 0;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--t-12);
+  font-family: var(--f-mono);
+  color: var(--c-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------- lesson */
+
+.plesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.plesson__objective {
+  margin: 0;
+  font-size: var(--t-16);
+  color: var(--c-text-secondary);
+}
+.plesson__exercises {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+.plesson__ex-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.plesson__next {
+  margin-top: var(--s-4);
+}
+
+/* ---- below 1280: lesson over work, inspector and cost beneath ---- */
+
+@media (max-width: 1279px) {
+  /*
+   * A flex column, not a grid with `auto` rows, and the grid itself is the only scroller.
+   *
+   * The grid version let its rows grow past the container: measured at 768 on 2026-12-06 the
+   * document scrolled 141 px beyond the viewport while `.shell` stayed at 1024, so the page and
+   * the grid were both scrollable. A control below the fold then could not be clicked — it was
+   * visible, enabled and uncovered, and the click simply never landed. This is the pattern SQL
+   * Studio already used, and the comment there records the same class of defect found at the
+   * same breakpoint.
+   */
+  .pstudio__grid {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .pstudio__col {
+    flex: none;
+  }
+  /*
+   * `:first-child` / `:last-child` here, not a bare `> *`.
+   *
+   * The three-column layout sizes stacked panes by ratio with
+   * `.pstudio__col--reference > *:first-child { flex: 3 1 0 }`. That selector is one class
+   * plus one pseudo-class; a bare `.pstudio__col > *` is one class, so it **loses on
+   * specificity however late it appears** and the ratios kept applying at 768. Two panes
+   * then shared one column by ratio while their content was taller, and the second pane's
+   * empty-state message painted on top of the first pane's buttons — which were visible,
+   * enabled, uncovered by their own reckoning, and completely unclickable. Diagnosed with
+   * `elementsFromPoint` after a click hung for the full test budget.
+   */
+  .pstudio__col > *,
+  .pstudio__col > *:first-child,
+  .pstudio__col > *:last-child,
+  .pstudio__col--work > *:first-child,
+  .pstudio__col--work > *:last-child,
+  .pstudio__col--reference > *:first-child,
+  .pstudio__col--reference > *:last-child,
+  .pstudio__col > .panel,
+  .pstudio__col > * > .panel {
+    flex: none;
+  }
+  /*
+   * The lesson gets a fixed height and scrolls inside itself, so the workspace below is
+   * always a short scroll away.
+   *
+   * Its panel must FILL that height rather than size to content: the blanket `flex: none`
+   * above was applied to it first, and a content-sized panel inside a fixed-height column
+   * overflows it visibly — which is what took the document 905px past the viewport at 768
+   * rather than fixing it.
+   */
+  .pstudio__col--read {
+    height: 40vh;
+  }
+  .pstudio__col--read > .panel {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* ---- below 768: one pane at a time, with tabs ---- */
+
+@media (max-width: 767px) {
+  .pstudio__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-3) 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .pstudio__tab {
+    min-height: var(--tap-min);
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--t-14);
+    color: var(--c-text-secondary);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .pstudio__tab:hover {
+    color: var(--c-text);
+  }
+  .pstudio__tab[aria-selected='true'] {
+    color: var(--c-text);
+    border-bottom-color: var(--c-accent);
+    font-weight: var(--w-medium);
+  }
+
+  .pstudio__narrow-note {
+    display: block;
+    margin: 0;
+    padding: var(--s-3);
+    max-width: var(--measure);
+    font-size: var(--t-12);
+    line-height: var(--lh-prose);
+    color: var(--c-text-muted);
+  }
+
+  .pstudio__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: var(--s-3);
+    gap: 0;
+    overflow: hidden;
+  }
+  .pstudio__col--read {
+    height: auto;
+  }
+  .pstudio__col--work,
+  .pstudio__col--reference {
+    display: contents;
+  }
+
+  /* Only the active pane is in the layout. */
+  .pstudio [data-pane] {
+    display: none;
+  }
+  .pstudio[data-active-pane='lesson'] [data-pane='lesson'],
+  .pstudio[data-active-pane='code'] [data-pane='code'],
+  .pstudio[data-active-pane='output'] [data-pane='output'],
+  .pstudio[data-active-pane='debug'] [data-pane='debug'],
+  .pstudio[data-active-pane='tests'] [data-pane='tests'] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+}
+
+/* ------------------------------------------------------------- code pane */
+
+.pcode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-height: 0;
+}
+.pcode__area {
+  width: 100%;
+  min-height: 11rem;
+  resize: vertical;
+  padding: var(--s-3);
+  background: transparent;
+  color: var(--c-text);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  font-size: var(--t-16);
+  line-height: var(--lh-prose);
+  tab-size: 4;
+  transition: border-color var(--d-feedback) var(--ease-out);
+}
+.pcode__area:hover:not(:disabled) {
+  border-color: var(--c-text-muted);
+}
+.pcode__area:focus {
+  border-color: var(--c-accent);
+}
+.pcode__area:disabled {
+  opacity: 0.6;
+}
+.pcode__hint {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.pcode__actions {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  padding-inline: var(--s-3);
+}
+@media (max-width: 767px) {
+  .pcode__actions { display: none; }
+}
+.pcode__label {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+}
+.pcode__stdin {
+  width: 100%;
+  padding: var(--s-2);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  resize: vertical;
+}
+
+/* ----------------------------------------------------------- output pane */
+
+.pout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.pout__lines {
+  margin: 0;
+  padding: var(--s-3);
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  border-radius: var(--r-lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--c-border);
+}
+.pout__none,
+.pout__stack,
+.pout__envelope {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+.pout__envelope {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+  font-family: var(--f-mono);
+  overflow-wrap: anywhere;
+}
+.pout__at-line {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  border-left: 2px solid var(--c-danger);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ------------------------------------------------------------ tests pane */
+
+.ptests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.ptests__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.ptests__h {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: baseline;
+  margin: 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ptests__score {
+  font-weight: var(--w-medium);
+  color: var(--c-warning);
+}
+.ptests__score[data-all='true'] {
+  color: var(--c-success);
+}
+.ptests__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ptests__case {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'mark name state' '.    detail detail';
+  column-gap: var(--s-2);
+  row-gap: var(--s-1);
+  align-items: baseline;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.ptests__case:last-child {
+  border-bottom: 0;
+}
+.ptests__mark {
+  grid-area: mark;
+  color: var(--c-success);
+}
+.ptests__case[data-passed='false'] .ptests__mark {
+  color: var(--c-danger);
+}
+.ptests__name {
+  grid-area: name;
+  font-size: var(--t-14);
+  color: var(--c-text);
+}
+.ptests__state {
+  grid-area: state;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.ptests__case[data-passed='false'] .ptests__state {
+  color: var(--c-danger);
+  font-weight: var(--w-medium);
+}
+.ptests__detail {
+  grid-area: detail;
+}
+.ptests__fault {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-danger);
+}
+.ptests__diff {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.ptests__diff div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.ptests__diff dt {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.ptests__diff dd {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ptests__note {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+
+/* ======================================================================
+ * On the shared problem layout (DESIGN-BACKLOG §4.C): Task | Lesson | Notes on the left;
+ * the Ody editor on the right, with Output / Input / Debugger / Tests in a bottom panel that
+ * stays closed until the first Run, and shows only views that have something real in them.
+ * ==================================================================== */
+.pprob > .plyt { flex: 1; min-height: 0; }
+.pprob__tab { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); }
+.plyt[data-bp='phone'] .pprob__tab { padding: var(--s-4); }
+/* The same frame as the compiler page: the program's bar on top, the editor edge to edge. */
+.pprob .pcode { flex: 1; min-height: 0; gap: 0; }
+.pprob .plyt .pbench__editor:has(> .pcode) { padding: 0; }
+.pcode__head { flex: none; display: flex; align-items: stretch; justify-content: space-between; min-height: 3.5rem; background: var(--c-surface-raised); border-bottom: 1px solid var(--c-border); }
+.pcode__lang { display: flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-6); margin-bottom: -1px; font-size: var(--t-16); font-weight: var(--w-medium); background: var(--c-bg); border-right: 1px solid var(--c-border); cursor: help; }
+.pcode .pcode__hint { flex: none; padding: var(--s-2) var(--s-6); border-top: 1px solid var(--c-border); }
+.pcode__lang-note { font-weight: var(--w-regular); color: var(--c-text-secondary); }
+.pcode__host {
+  flex: 1;
+  /* Low enough that the hint and the Run button under it always fit the pane,
+     which is clipped, not scrolled: a Run you cannot reach is a dead button. */
+  min-height: 6rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pcode__host .cm-editor { flex: 1; min-height: 0; }
+.pcode__input { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-2) 0; }
+.pprob > .pstudio__narrow-note { margin: 0; padding: var(--s-2) var(--s-4) 0; font-size: var(--t-12); color: var(--c-text-secondary); }

@@ -1,0 +1,315 @@
+/* "Write your own design" (LldPractice.tsx). Tokens only (lint:tokens). */
+
+.lpx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.lpx p {
+  margin: 0;
+}
+.lpx__h4 {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-16);
+  font-weight: var(--w-semibold);
+}
+.lpx__h5 {
+  margin: var(--s-3) 0 0;
+  font-size: var(--t-14);
+  font-weight: var(--w-semibold);
+}
+.lpx__muted {
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+}
+.lpx__contract,
+.lpx__notes,
+.lpx__derived,
+.lpx__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.lpx__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lpx__table {
+  border-collapse: collapse;
+  font-size: var(--t-14);
+  min-width: 100%;
+}
+.lpx__table th,
+.lpx__table td {
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--c-border);
+}
+.lpx__table thead th {
+  color: var(--c-text-secondary);
+  font-weight: var(--w-medium);
+}
+.lpx__dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--t-14);
+}
+.lpx__dl dt {
+  font-weight: var(--w-medium);
+}
+.lpx__dl dd {
+  margin: 0;
+  font-family: var(--f-mono);
+  overflow-wrap: anywhere;
+}
+.lpx__dl--wide dd {
+  font-family: var(--f-sans);
+}
+@media (max-width: 40rem) {
+  .lpx__dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lpx__code {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--c-surface-raised);
+  border-radius: var(--r-sm);
+}
+.lpx__code--file {
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre;
+}
+.lpx__details summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--t-14);
+}
+.lpx__list {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.lpx__prov {
+  font-size: var(--t-14);
+}
+.lpx__cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.lpx__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.lpx__card-h {
+  font-weight: var(--w-medium);
+}
+.lpx__shape {
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+}
+
+/* Scenario report */
+.lpx-report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-left: 2px solid var(--c-danger);
+  border-radius: var(--r-md);
+}
+.lpx-report[data-passed='true'] {
+  border-left-color: var(--c-success);
+}
+.lpx-report__list {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.lpx-scen__h {
+  font-size: var(--t-14);
+}
+.lpx-scen__status {
+  font-weight: var(--w-semibold);
+}
+.lpx-scen[data-status='pass'] .lpx-scen__status {
+  color: var(--c-success);
+}
+.lpx-scen:not([data-status='pass']) .lpx-scen__status {
+  color: var(--c-danger);
+}
+.lpx-scen__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  font-size: var(--t-14);
+}
+
+/* Class diagram */
+.lpx-diagram {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.lpx-diagram__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.lpx-diagram__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.lpx-diagram__scroll {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 40rem;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.lpx-diagram__svg {
+  display: block;
+}
+.lpx-node__box {
+  fill: var(--c-surface);
+  stroke: var(--c-border-control);
+}
+.lpx-node__rule {
+  stroke: var(--c-border);
+}
+.lpx-node__name {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  fill: var(--c-text);
+}
+.lpx-node__stereo,
+.lpx-node__none {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  fill: var(--c-text-muted);
+}
+.lpx-node__member {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  fill: var(--c-text);
+}
+.lpx-edge {
+  stroke-width: 1.5;
+}
+.lpx-edge--declared {
+  stroke: var(--c-derived);
+}
+.lpx-edge--run {
+  stroke: var(--c-real);
+  stroke-dasharray: 2 3;
+}
+.lpx-edge--creates {
+  stroke: var(--c-text-secondary);
+  stroke-dasharray: 6 4;
+}
+.lpx-mark {
+  stroke: var(--c-text-secondary);
+  stroke-width: 1.5;
+}
+.lpx-mark--hollow {
+  fill: var(--c-surface);
+}
+.lpx-mark--open {
+  fill: none;
+}
+.lpx-elabel__bg {
+  fill: var(--c-surface);
+  stroke: var(--c-border);
+}
+.lpx-elabel__top,
+.lpx-elabel__bottom {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  fill: var(--c-text);
+}
+.lpx-elabel__bottom {
+  fill: var(--c-text-secondary);
+}
+
+.lpx__scroll:focus-visible,
+.lpx-diagram__scroll:focus-visible,
+.lpx__code:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* Inside the shared problem page: the tab panel already pads; sections keep their rhythm. */
+.plyt .lprob--tab { padding: 0; overflow: visible; flex: none; }
+.plyt .lprob__about { border-top: 1px solid var(--c-border); padding-top: var(--s-6); }
+
+/* "How your files are run": a quiet disclosure under the editor, legible and clearly interactive. */
+.lpx__howrun { border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--c-surface); }
+.lpx__howrun > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r-md);
+}
+.lpx__howrun > summary::-webkit-details-marker { display: none; }
+.lpx__howrun > summary:hover { color: var(--c-text); background: var(--c-surface-hover); }
+.lpx__howrun-chev { display: inline-flex; transition: transform var(--d-feedback) var(--ease-out); }
+.lpx__howrun[open] .lpx__howrun-chev { transform: rotate(90deg); }
+.lpx__howrun-body { padding: 0 var(--s-3) var(--s-3); font-size: var(--t-14); color: var(--c-text-secondary); line-height: var(--lh-prose); }
+.lpx__howrun-body .lpx__muted { color: var(--c-text-secondary); }
+.lprob__scenarios { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.lprob__scenario { border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--s-2) var(--s-3); }
+.lprob__scenario-name { font-weight: var(--w-semibold); font-size: var(--t-14); margin-bottom: var(--s-1); }
+.lprob__ops { margin: 0; padding-left: var(--s-6); font-size: var(--t-14); line-height: var(--lh-prose); }
+.lprob__args { color: var(--c-text-secondary); }
+.lprob__expect { color: var(--c-text-secondary); }
+
+/* ui1, 2026-12-14 */
+/* The run report is text under its verdict's rule on the leading edge, as on the other problem
+   pages: no box and no second ground. */
+.lpx-report { padding-block: var(--s-1); background: none; border-block: 0; border-inline-end: 0; border-radius: 0; }
+/* The provenance mark sat on a line of its own above its word. */
+.lpx__prov .pmark { display: inline-block; vertical-align: middle; margin-inline-end: var(--s-1); }

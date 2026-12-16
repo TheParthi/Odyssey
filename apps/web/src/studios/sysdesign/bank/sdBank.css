@@ -1,0 +1,552 @@
+/*
+ * The System Design problem bank and one problem's page. Tokens only (lint:tokens).
+ * Same visual language as the LLD bank (lldBank.css): a reading surface that scrolls as a page.
+ */
+
+.sbank,
+.sprob {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--s-6) var(--s-6) var(--s-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- bank list */
+
+.sbank__head,
+.sprob__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sbank__title,
+.sprob__title {
+  font-size: var(--t-26);
+  line-height: var(--lh-display);
+  font-weight: 800;
+  margin: 0;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sbank__lede {
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+.sbank__actions,
+.sprob__crumbs,
+.sprob__actions,
+.sprob__loads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.sbank__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-3);
+  align-items: end;
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--c-border);
+}
+.sbank__search,
+.sprob__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.sbank__search label {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sprob__field label {
+  font-weight: var(--w-medium);
+}
+.sbank__search input {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  font: inherit;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+}
+
+.sbank__count {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sbank__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-border);
+}
+.sbank__row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--c-border);
+}
+.sbank__open {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-2);
+  text-align: left;
+  font: inherit;
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sbank__open:hover {
+  background: var(--c-surface-hover);
+}
+.sbank__name {
+  font-weight: 700;
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  letter-spacing: -0.015em;
+}
+.sbank__no {
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sbank__sub {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------- one problem page */
+
+.sprob__crumbs {
+  font-size: var(--t-14);
+}
+.sprob__meta {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+/* The credit is shown in full, never folded away. */
+.sprob__credit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  border-left: 1px solid var(--c-text);
+}
+.sprob__credit p {
+  margin: 0;
+}
+.sprob__links {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.sprob__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--c-accent-text);
+  overflow-wrap: anywhere;
+}
+.sprob__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.sprob__section ul,
+.sprob__section ol {
+  margin: 0;
+}
+.sprob__h3 {
+  font-size: var(--t-26);
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-2);
+  letter-spacing: -0.025em;
+}
+.sprob__h4 {
+  font-size: var(--t-20);
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-1);
+  letter-spacing: -0.015em;
+}
+.sprob__label {
+  font-weight: var(--w-medium);
+}
+.sprob__muted,
+.sprob__why,
+.sprob__concern {
+  color: var(--c-text-muted);
+}
+.sprob__muted,
+.sprob__why {
+  margin: 0;
+  font-size: var(--t-14);
+}
+
+.sprob__dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sprob__pair dt {
+  font-weight: var(--w-medium);
+}
+.sprob__pair dd {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+
+/* Tables and code scroll inside their own box so a 375px page never scrolls sideways. */
+.sprob__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-block: 1px solid var(--c-border);
+}
+.sprob__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-14);
+}
+.sprob__table th,
+.sprob__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  min-width: 8rem;
+}
+.sprob__table thead th {
+  font-weight: var(--w-medium);
+  background: var(--c-bg);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.sprob__table tbody th {
+  font-weight: var(--w-medium);
+}
+
+.sprob__classes,
+.sprob__cards,
+.sprob__notes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sprob__classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+.sprob__class,
+.sprob__card,
+.sprob__note {
+  min-width: 0;
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.sprob__card p,
+.sprob__class p {
+  margin: 0 0 var(--s-2);
+}
+.sprob__class-h,
+.sprob__card-h {
+  font-weight: var(--w-semibold);
+}
+.sprob__kind,
+.sprob__comp {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  font-weight: var(--w-regular);
+}
+.sprob__class-sub {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.sprob__class-line {
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.sprob__members {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-14);
+  overflow-wrap: anywhere;
+}
+
+.sprob__pre {
+  max-width: 100%;
+  max-height: 32rem;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  overflow: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  tab-size: 2;
+}
+.sprob__src {
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  overflow-x: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sprob__note-dl {
+  margin: 0;
+}
+.sprob__note-dl dt {
+  font-weight: var(--w-semibold);
+  font-size: var(--t-14);
+  margin-top: var(--s-2);
+}
+.sprob__note-dl dd {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- run panel */
+
+.sprob__run,
+.sprob__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.sprob__run p {
+  margin: 0;
+}
+.sprob__editor {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  tab-size: 2;
+  resize: vertical;
+}
+.sprob__error {
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  border-left: 2px solid var(--c-danger);
+  overflow-wrap: anywhere;
+}
+.sprob__error p {
+  margin: 0;
+}
+.sprob__verdict {
+  margin: 0;
+  padding: var(--s-1) var(--s-4);
+  border: 0;
+  border-left: 2px solid var(--c-success);
+}
+.sprob__verdict[data-agrees='false'] {
+  border-left: 2px solid var(--c-warning);
+}
+.sprob__verdict p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+.sprob__q {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sprob__q legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+.sprob__option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.sprob__option:hover {
+  border-color: var(--c-text-secondary);
+}
+.sprob__option input {
+  accent-color: var(--c-accent);
+  flex: none;
+}
+.sprob__option:focus-within {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.sprob__model p {
+  margin: 0 0 var(--s-2);
+}
+
+/* Custom controls get the same focus ring as the shared components. */
+.sbank__open:focus-visible,
+.sprob__link:focus-visible,
+.sprob__scroll:focus-visible,
+.sprob__pre:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.sbank__search input:focus-visible,
+.sprob__editor:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .sbank,
+  .sprob {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+  }
+  .sprob__classes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sprob__class,
+  .sprob__card,
+  .sprob__note {
+    padding: var(--s-3);
+  }
+}
+
+/* ------------------------------------------------------- System Design extras */
+
+.sbank__h3 {
+  font-size: var(--t-26);
+  font-weight: 700;
+  margin: var(--s-4) 0 var(--s-2);
+  letter-spacing: -0.025em;
+}
+.sbank__prompts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+/* Status is words in a bordered tag, never colour alone. */
+.sbank__tag {
+  display: inline-block;
+  margin-left: var(--s-1);
+  padding: 0 var(--s-3);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sbank__tag[data-built='true'] {
+  color: var(--c-text);
+  border-color: var(--c-text);
+}
+.sprob__pre--small {
+  max-height: 16rem;
+  font-size: var(--t-12);
+}
+.sprob__player,
+.sprob__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.sprob__step {
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.sprob__stepno {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.sprob__note-text {
+  margin: 0;
+  font-weight: var(--w-medium);
+  overflow-wrap: anywhere;
+}
+.sprob__step p,
+.sprob__result p {
+  margin: 0;
+}
+
+/* ---- on the shared problem layout (art direction Part 2): one tab's parts on the left, the
+   learner's editor and test panel (the shared PracticeBench) on the right. ---- */
+.sprob__tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-6);
+  max-width: calc(var(--measure) + var(--s-12));
+}
+/* Inside the shared tab panel the panel already supplies the page margin. */
+.ptabs__panel > .sprob__tab, .plyt[data-bp='phone'] .ptabs__panel > .sprob__tab { padding: 0; }
+.plyt[data-bp='phone'] .sprob__tab { padding: var(--s-4); }
+/* The shell's main area is a flex row; the problem layout fills it. */
+.sprob-host { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.sprob-host > .plyt { flex: 1; min-height: 0; }
+
+/* The learner's task, set apart so the question's end and the work's start are plain. */
+.sprob__task { padding: var(--s-3) var(--s-4);border-left: 1px solid var(--c-text);}
+.sprob__task p { margin: 0; }
+.sprob__load { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); font-size: var(--t-14); }
+.sprob__load select { min-height: var(--tap-min); max-width: 100%; min-width: 0; padding: var(--s-1) var(--s-3); font: inherit; color: var(--c-text); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-pill); }
+.sprob__load select:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.sprob__verdicts { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.sprob__case-sum { min-height: var(--tap-min); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: 0; cursor: pointer; overflow-wrap: anywhere; }
+.sprob__case-sum:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.sprob__case-dl dd { min-width: 0; }
+.sprob__value { max-height: 10rem; padding: var(--s-2) var(--s-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ui1, 2026-12-14: the last boxes on the problem page. A listing sits between two hairlines like
+   every other table and example on this page; the word over it is a label of the system. */
+.sprob__pre { padding-inline: 0; border: 0; border-block: 1px solid var(--c-hairline); border-radius: 0; }
+.sprob__pre:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.sprob__label { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.sprob__kind, .sprob__comp { font-family: var(--f-mono); letter-spacing: 0.04em; color: var(--c-text-secondary); }

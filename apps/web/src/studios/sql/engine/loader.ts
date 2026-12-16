@@ -1,12 +1,14 @@
 import {
   ENGINE_TAG,
   PGliteSqlEngine,
+  SqlFault,
   fromWireError,
   type EngineLoader,
   type PGliteLike,
   type WorkerRequest,
   type WorkerResponse,
 } from '@odyssey/engine-sql';
+import { noteEngineStarted, noteWorkerStarted, noteWorkerStopped } from '../../../app/diagnostics.js';
 import { DATASET } from '../../../content/dataset.js';
 import { CONTENT_VERSION } from '../../../content/sql-curriculum.js';
 
@@ -21,6 +23,22 @@ export function executionHost(): ExecutionHost | null {
   return lastHost;
 }
 
+/**
+ * How long one statement may run. PostgreSQL here cannot cancel a running statement, so the only
+ * honest stop is to end the worker it runs in. The datasets are small: a query that is still
+ * running after this long is looping or joining without end. Seeding gets longer.
+ */
+export const QUERY_LIMIT_MS = 15_000;
+const EXEC_LIMIT_MS = 60_000;
+
+export const STOPPED_MESSAGE = `Stopped after ${String(QUERY_LIMIT_MS / 1000)} seconds: the statement was still running.`;
+
+let stopped: () => void = () => undefined;
+/** Told when a running statement is stopped, so the page can let go of the dead engine. */
+export function onEngineStopped(fn: () => void): void {
+  stopped = fn;
+}
+
 /** A `PGliteLike` backed by the worker. One channel, one request id per call. */
 class WorkerBackedDb implements PGliteLike {
   #next = 1;
@@ -28,6 +46,8 @@ class WorkerBackedDb implements PGliteLike {
     number,
     { resolve: (v: unknown) => void; reject: (e: unknown) => void }
   >();
+  /** Set once the worker is gone: nothing sent after that could ever be answered. */
+  #dead: Error | null = null;
 
   constructor(
     private readonly worker: Worker,
@@ -58,29 +78,70 @@ class WorkerBackedDb implements PGliteLike {
    * "Downloading" for good. Found by the cancellation end-to-end test.
    */
   fail(reason: Error): void {
+    this.#dead = reason;
     for (const [, p] of this.#pending) p.reject(reason);
     this.#pending.clear();
   }
 
   #send(request: Unaddressed<WorkerRequest>): Promise<unknown> {
+    if (this.#dead !== null) return Promise.reject(this.#dead);
     const id = this.#next++;
+    const limit = request.kind === 'query' ? QUERY_LIMIT_MS : request.kind === 'exec' ? EXEC_LIMIT_MS : null;
     return new Promise((resolve, reject) => {
-      this.#pending.set(id, { resolve, reject });
+      const timer = limit === null ? undefined : setTimeout(() => this.#stop(), limit);
+      this.#pending.set(id, {
+        resolve: (v) => {
+          clearTimeout(timer);
+          resolve(v);
+        },
+        reject: (e) => {
+          clearTimeout(timer);
+          reject(e);
+        },
+      });
       this.worker.postMessage({ ...request, id } as WorkerRequest);
     });
+  }
+
+  #stop(): void {
+    this.worker.terminate();
+    noteWorkerStopped('odyssey-sql-engine');
+    const fault = new SqlFault(
+      STOPPED_MESSAGE,
+      undefined,
+      'Look for a join with no condition, or a recursive query that never reaches an end. The database restarts on your next run, with the data as it first was.',
+    );
+    this.fail(fault);
+    stopped();
   }
 
   init(): Promise<unknown> {
     return this.#send({ kind: 'init' });
   }
 
-  async query(sql: string): Promise<{
+  query(sql: string, params?: ReadonlyArray<unknown>, options?: { rowMode?: 'object' }): Promise<{
     rows: ReadonlyArray<Record<string, unknown>>;
     fields: ReadonlyArray<{ name: string }>;
+    affectedRows?: number;
+  }>;
+  query(sql: string, params: ReadonlyArray<unknown>, options: { rowMode: 'array' }): Promise<{
+    rows: ReadonlyArray<ReadonlyArray<unknown>>;
+    fields: ReadonlyArray<{ name: string }>;
+    affectedRows?: number;
+  }>;
+  async query(
+    sql: string,
+    _params?: ReadonlyArray<unknown>,
+    options?: { rowMode?: 'array' | 'object' },
+  ): Promise<{
+    rows: ReadonlyArray<Record<string, unknown>> | ReadonlyArray<ReadonlyArray<unknown>>;
+    fields: ReadonlyArray<{ name: string }>;
+    affectedRows?: number;
   }> {
-    return (await this.#send({ kind: 'query', sql })) as {
+    return (await this.#send({ kind: 'query', sql, rowMode: options?.rowMode ?? 'object' })) as {
       rows: ReadonlyArray<Record<string, unknown>>;
       fields: ReadonlyArray<{ name: string }>;
+      affectedRows?: number;
     };
   }
 
@@ -95,6 +156,7 @@ class WorkerBackedDb implements PGliteLike {
       // A worker that cannot answer is a worker we terminate anyway.
     } finally {
       this.worker.terminate();
+      noteWorkerStopped('odyssey-sql-engine');
       this.fail(new Error('The engine was shut down before this finished.'));
     }
   }
@@ -131,12 +193,14 @@ export const loadPGliteEngine: EngineLoader = async (onProgress, signal) => {
       type: 'module',
       name: 'odyssey-sql-engine',
     });
+    noteWorkerStarted('odyssey-sql-engine');
     const backed = new WorkerBackedDb(worker, report);
     const abort = (): void => {
       // Settle the in-flight init FIRST, then tear down. The other order leaves the caller
       // waiting on a promise whose worker no longer exists.
       backed.fail(new Error('cancelled'));
       worker.terminate();
+      noteWorkerStopped('odyssey-sql-engine');
     };
     signal.addEventListener('abort', abort, { once: true });
     try {
@@ -149,6 +213,7 @@ export const loadPGliteEngine: EngineLoader = async (onProgress, signal) => {
     } catch (workerError) {
       signal.removeEventListener('abort', abort);
       worker.terminate();
+      noteWorkerStopped('odyssey-sql-engine');
       // A cancelled load is not a failed one, and must not fall back to starting the engine
       // on the main thread — the learner asked for it to stop.
       if (signal.aborted) throw workerError;
@@ -177,6 +242,6 @@ export const loadPGliteEngine: EngineLoader = async (onProgress, signal) => {
     await engine.dispose();
     throw new Error('cancelled');
   }
-  void ENGINE_TAG;
+  noteEngineStarted(ENGINE_TAG);
   return engine;
 };

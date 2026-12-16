@@ -14,12 +14,18 @@ export function PlanView({
   engine,
   executionMs,
   planningMs,
+  why = null,
 }: {
   nodes: ReadonlyArray<PlanNode>;
   engine: string;
   executionMs: number | null;
   planningMs: number | null;
+  /** The specific reason there is no plan, when the engine knows one. */
+  why?: string | null;
 }) {
+  if (nodes.length === 0 && why !== null) {
+    return <p className="plan__none">{why}</p>;
+  }
   if (nodes.length === 0) {
     return (
       <p className="plan__none">
@@ -35,7 +41,7 @@ export function PlanView({
       <p className="plan__attribution">
         <ProvenanceMark provenance="real" />
         <span>
-          <strong>real</strong> — {engine} reported every number below
+          <strong>From the engine:</strong> {engine} reported every number below
           {executionMs === null ? '' : `, and timed its own execution at ${executionMs.toFixed(2)} ms`}
           {planningMs === null ? '' : ` after ${planningMs.toFixed(2)} ms of planning`}.
         </span>

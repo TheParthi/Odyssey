@@ -1,0 +1,164 @@
+/* A run's result, test by test: the row of tests, then the picked test in full. */
+.pcases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.pcases__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.pcases__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pcases__chip:hover {
+  color: var(--c-text);
+  border-color: var(--c-text);
+}
+/* Selected = a filled chip with a strong edge and heavier word: not colour alone. */
+.pcases__chip[aria-selected='true'] {
+  background: var(--c-surface-raised);
+  border-color: var(--c-border-strong);
+  color: var(--c-text);
+  font-weight: var(--w-semibold);
+  background: var(--c-text);
+  border-color: var(--c-text);
+  color: var(--c-bg);
+}
+.pcases__mark {
+  display: inline-flex;
+  color: var(--c-danger);
+}
+[data-status='pass'] > .pcases__mark,
+.pcases__panel[data-status='pass'] .pcases__verdict .pcases__mark {
+  color: var(--c-success);
+}
+
+.pcases__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-1) 0 var(--s-1) var(--s-4);
+  border: 0;
+  outline-offset: 2px;
+  border-left: 2px solid var(--c-danger);
+}
+.pcases__panel[data-status='pass'] {
+  border-left-color: var(--c-success);
+  border-left-color: var(--c-success);
+}
+.pcases__verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: var(--t-16);
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.pcases__title {
+  color: var(--c-text-secondary);
+  font-family: var(--f-sans);
+  font-size: var(--t-14);
+  font-weight: var(--w-regular);
+  letter-spacing: 0;
+}
+.pcases__ms {
+  margin-left: auto;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-regular);
+  letter-spacing: 0.04em;
+}
+.pcases__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.pcases__h {
+  margin: 0;
+  font-size: var(--t-14);
+  font-weight: var(--w-semibold);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pcases__pre {
+  margin: 0;
+  padding: 0 0 0 var(--s-3);
+  max-height: 12rem;
+  overflow: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 2px solid transparent;
+  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
+}
+.pcases__block[data-tone='danger'] > .pcases__pre {
+  border-left-color: var(--c-danger);
+}
+.pcases__block[data-tone='success'] > .pcases__pre {
+  border-left-color: var(--c-success);
+}
+.pcases__input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+.pcases__input dt {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.pcases__input dd {
+  margin: var(--s-1) 0 0;
+}
+/* The two outputs sit side by side when there is room, so a difference is seen at a glance. */
+.pcases__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s-3);
+}
+.pcases__none,
+.pcases__note {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+/* The summary line, the tests and the closing note of one judged run. */
+.bjudge__report.bjudge__cases {
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* ================= the system, in the test results (2026-12-14) ================= */
+/* What is left here could not be merged without changing which rule wins. */
+.pcases__chip { border-color: var(--c-hairline-top); border-radius: var(--r-pill); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; }
+.pcases__chip[aria-selected='true'] .pcases__mark { color: inherit; }

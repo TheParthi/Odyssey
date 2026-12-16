@@ -4,11 +4,11 @@
   color: var(--c-accent-text);
   font-weight: var(--w-medium);
 }
-.lesson__title { font-size: var(--t-26); margin-top: calc(var(--s-2) * -1); }
+/* The lesson title's size is set once for every studio, in learning/reading.css. */
 .lesson__block { font-size: var(--t-16); line-height: var(--lh-prose); }
 .lesson__block[data-kind='caution'] {
   padding: var(--s-3);
-  border-inline-start: 3px solid var(--c-lacuna);
+  border-inline-start: 2px solid var(--c-lacuna);
   background: var(--c-surface-raised);
   border-radius: 0 var(--r-md) var(--r-md) 0;
 }
@@ -17,10 +17,8 @@
 .lesson__exercises {
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  gap: var(--s-6);
   margin-top: var(--s-4);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--c-border);
 }
 .lesson__ex-h {
   font-size: var(--t-12);
@@ -36,3 +34,30 @@
   font-size: var(--t-12);
   color: var(--c-text-muted);
 }
+
+/* "Your task": what to do now, first and largest (DESIGN-BACKLOG §1). */
+.lesson__task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+.lesson__task-h { font-size: var(--t-14); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
+.lesson__task-goal { font-size: var(--t-20); font-weight: var(--w-medium); line-height: var(--lh-display); }
+.lesson__tables { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.lesson__tables-label { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.lesson__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.lesson__chip {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  font-family: var(--f-mono);
+  background: none;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  font-size: var(--t-14);
+  cursor: pointer;
+}
+.lesson__chip:hover { background: var(--c-surface-hover); }

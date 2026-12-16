@@ -1,33 +1,69 @@
-.outline__unit { display: flex; flex-direction: column; gap: var(--s-1); }
-.outline__unit-title { font-size: var(--t-16); }
-.outline__unit-sum { font-size: var(--t-14); color: var(--c-text-secondary); }
-.outline__list { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
-.outline__item {
+/*
+ * The lesson index: the path in its order, ruled rather than boxed. A unit is a mono label and a
+ * sentence; a lesson is one line with its place in the unit, its name and how much of it is settled.
+ * The lesson you are in carries the one signal colour, in its number and a rule at its head.
+ */
+.outline__unit { display: flex; flex-direction: column; gap: var(--s-2); counter-reset: outline; }
+.outline__unit + .outline__unit { margin-top: var(--s-6); }
+.outline__unit-title {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.outline__unit-sum { margin: 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.outline__list {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  border-bottom: 1px solid var(--c-hairline-top);
+}
+.outline__item {
+  counter-increment: outline;
+  display: flex;
+  align-items: baseline;
   gap: var(--s-3);
   width: 100%;
   min-height: var(--tap-min);
-  padding: 0 var(--s-3);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  font-size: var(--t-14);
+  padding: var(--s-3) var(--s-1);
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--c-hairline-top);
+  border-radius: 0;
+  font-size: var(--t-16);
   color: var(--c-text);
   text-align: start;
   cursor: pointer;
 }
-.outline__item:hover { background: var(--c-surface-hover); border-color: var(--c-border-control); }
-.outline__item[aria-current='true'] { border-color: var(--c-accent); background: var(--c-accent-subtle); }
+.outline__item::before {
+  content: counter(outline, decimal-leading-zero);
+  flex: none;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.outline__item:hover { background: var(--c-surface-hover); }
+.outline__item:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.outline__item[aria-current='true'] { border-top-color: var(--c-primary); box-shadow: inset 0 1px 0 var(--c-primary); }
+.outline__item[aria-current='true']::before { color: var(--c-accent-text); }
+.outline__item[aria-current='true'] .outline__name { font-weight: var(--w-semibold); }
+/* Status: hollow for not begun, half filled once begun, solid once every exercise is settled. */
 .outline__dot {
+  align-self: center;
+  order: 3;
   width: var(--s-2);
   height: var(--s-2);
   flex: none;
   border-radius: 50%;
-  border: 1.5px solid var(--c-border-control);
+  border: 1px solid var(--c-text-muted);
 }
-.outline__item[data-status='in-progress'] .outline__dot { border-color: var(--c-accent); }
-.outline__item[data-status='complete'] .outline__dot { background: var(--c-accent); border-color: var(--c-accent); }
-.outline__name { flex: 1; min-width: 0; }
-.outline__count { font-size: var(--t-12); color: var(--c-text-muted); }
-.outline__note { font-size: var(--t-12); color: var(--c-text-muted); }
+.outline__item[data-status='in-progress'] .outline__dot { border-color: var(--c-text); background: linear-gradient(to right, var(--c-text) 50%, transparent 50%); }
+.outline__item[data-status='complete'] .outline__dot { background: var(--c-text); border-color: var(--c-text); }
+.outline__name { flex: 1; min-width: 0; font-family: var(--f-display); font-weight: var(--w-medium); letter-spacing: -0.01em; }
+.outline__count { order: 2; font-size: var(--t-12); color: var(--c-text-secondary); }
+.outline__note { margin: var(--s-6) 0 0; font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-secondary); }

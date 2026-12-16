@@ -1,0 +1,379 @@
+/* The full-window simulation. Tokens only. */
+
+.sstage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.sstage[open] {
+  display: flex;
+  flex-direction: column;
+}
+.sstage__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.sstage__title {
+  margin: 0;
+  font-size: var(--t-16);
+  font-weight: var(--w-semibold);
+}
+.sstage__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* ---- code left, picture right: the learner's JavaScript run and the reference run ---- */
+.sstage .btrace {
+  display: grid;
+  gap: var(--s-3) var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'answer' 'stage' 'player' 'code' 'foot';
+}
+.sstage .btrace__answer { grid-area: answer; }
+.sstage .btrace__code { grid-area: code; min-width: 0; min-height: 0; }
+.sstage .btrace__stage { grid-area: stage; min-width: 0; min-height: 0; }
+.sstage .btrace__player { grid-area: player; }
+.sstage .btrace__foot { grid-area: foot; margin: 0; }
+
+/* ---- the same split for the shared frame (Java, C++, Python) ---- */
+.sstage .psim { border: 0; background: transparent; }
+.sstage .psim__stage { grid-template-columns: minmax(0, 1fr); }
+.sstage .psim__side { order: -1; }
+
+@media (min-width: 900px) {
+  .sstage .btrace {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'answer answer' 'code stage' 'code player' 'foot foot';
+  }
+  .sstage .btrace__code,
+  .sstage .btrace__stage { overflow: auto; }
+  .sstage .psim__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+  .sstage .psim__side { order: 0; }
+  .sstage .psim__code { max-height: 70dvh; overflow: auto; }
+}
+
+/* ---- the picture is the point here, so it is drawn large ---- */
+.sstage .viz-cell {
+  min-width: var(--layout-rail-collapsed);
+  padding: var(--s-2);
+}
+.sstage .viz-cell__value { font-size: var(--t-20); }
+.sstage .viz-cells__track { padding-block: var(--s-4); margin-inline: auto; }
+.sstage .viz-svg { min-height: 40dvh; }
+
+/* ================= the stage =================
+ * One bold thing: the glowing pillars and the way they move. Everything around them stays quiet. */
+.sstage { --spring: linear(0, 0.55 18%, 1.09 42%, 0.97 62%, 1.02 80%, 1); }
+.sstage .bwork__stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 62%, color-mix(in oklab, var(--c-accent) 16%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--c-surface), var(--c-bg));
+}
+/* What is happening, as a subtitle under the picture. */
+.sstage .bwork__explain {
+  order: 5;
+  margin: 0 auto;
+  max-width: 34rem;
+  font-size: var(--t-20);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.sstage .bwork__op {
+  display: block;
+  margin: 0 auto var(--s-1);
+  width: fit-content;
+  background: none;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+/* The variables, as chips above the picture. */
+.sstage .bwork__vars { order: -1; align-self: center; width: auto; }
+.sstage .bwork__vars caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sstage .bwork__vars tbody { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.sstage .bwork__vars tr {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--c-surface-raised) 80%, transparent);
+}
+.sstage .bwork__vars th,
+.sstage .bwork__vars td { padding: 0; border: 0; background: none; font-size: var(--t-14); }
+.sstage .bwork__vars th { color: var(--c-text-secondary); font-weight: var(--w-medium); }
+.sstage .bwork__vars td { font-family: var(--f-mono); font-weight: var(--w-semibold); color: var(--c-text); }
+.sstage .viz-legend { justify-content: center; }
+
+/* ---- numbers as glowing pillars on a lit floor ---- */
+.sstage .viz-cells[data-bars] { overflow: visible; }
+.sstage .viz-cells[data-bars] .viz-cells__track {
+  --bar-area: 36dvh;
+  padding: var(--s-8) var(--s-6) var(--s-2);
+}
+/* The floor: a grid that runs away from the viewer, and the bright edge the pillars stand on. */
+.sstage .viz-cells[data-bars] .viz-cells__track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--s-8) + var(--bar-area));
+  height: 5rem;
+  border-top: 2px solid var(--c-accent);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--c-accent) 30%, transparent) 0 1px, transparent 1px var(--s-8)),
+    repeating-linear-gradient(0deg, color-mix(in oklab, var(--c-accent) 30%, transparent) 0 1px, transparent 1px var(--s-6)),
+    linear-gradient(to bottom, color-mix(in oklab, var(--c-accent) 22%, transparent), transparent);
+  transform: perspective(18rem) rotateX(58deg);
+  transform-origin: top;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  pointer-events: none;
+}
+.sstage .viz-cells[data-bars] .viz-cells__row { gap: var(--s-6); align-items: flex-start; }
+.sstage .viz-cells[data-bars] .viz-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: var(--layout-rail-collapsed);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
+}
+.sstage .viz-cells[data-bars] .viz-cell__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  height: var(--bar-area);
+  transition: transform calc(var(--d-stage) * 1.6) var(--spring), opacity var(--d-stage) var(--ease-in-out);
+  animation: sstage-rise calc(var(--d-stage) * 2) var(--ease-out) backwards;
+  animation-delay: calc(var(--viz-i) * var(--d-feedback) / 2);
+}
+@keyframes sstage-rise {
+  from { opacity: 0; transform: translateY(var(--s-6)) scaleY(0.3); transform-origin: bottom; }
+}
+.sstage .viz-cells[data-bars] .viz-cell__value {
+  animation: none;
+  margin-bottom: var(--s-3);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-md);
+  font-size: var(--t-20);
+  font-weight: var(--w-semibold);
+  transition: background-color var(--d-stage) var(--ease-in-out), color var(--d-stage) var(--ease-in-out);
+}
+/* A pillar: a round column, lit from the front, with a bright cap and its own light on the floor. */
+.sstage .viz-cells[data-bars] .viz-cell__bar {
+  --hue: color-mix(in oklab, var(--c-accent) 55%, var(--c-border-strong));
+  display: block;
+  position: relative;
+  width: 100%;
+  height: calc(var(--viz-h) * (var(--bar-area) - 7rem) + var(--s-6));
+  border-radius: 50% / var(--s-2);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--hue) 55%, var(--c-bg)),
+    var(--hue) 28%,
+    color-mix(in oklab, var(--hue) 72%, var(--c-text)) 46%,
+    var(--hue) 68%,
+    color-mix(in oklab, var(--hue) 40%, var(--c-bg))
+  );
+  transition: --hue var(--d-stage) var(--ease-in-out), filter var(--d-stage) var(--ease-in-out), height calc(var(--d-stage) * 1.6) var(--spring);
+}
+.sstage .viz-cells[data-bars] .viz-cell__bar::before,
+.sstage .viz-cells[data-bars] .viz-cell__bar::after { content: ''; position: absolute; inset-inline: 0; height: var(--s-4); border-radius: 50%; }
+.sstage .viz-cells[data-bars] .viz-cell__bar::before {
+  top: 0;
+  background: color-mix(in oklab, var(--hue) 62%, var(--c-text));
+}
+.sstage .viz-cells[data-bars] .viz-cell__bar::after {
+  bottom: calc(-1 * var(--s-2));
+  z-index: -1;
+  background: var(--hue);
+  filter: blur(var(--s-2));
+  opacity: 0.55;
+}
+.sstage .viz-cells[data-bars] .viz-cell[data-outside] .viz-cell__col { opacity: 0.4; }
+/* Being looked at now: it jumps up, turns warm and glows. */
+.sstage .viz-cells[data-bars] .viz-cell[data-hot] .viz-cell__col { transform: translateY(calc(-1 * var(--s-6))); }
+.sstage .viz-cells[data-bars] .viz-cell[data-hot] .viz-cell__bar {
+  --hue: var(--c-warning);
+  filter: drop-shadow(0 0 var(--s-3) color-mix(in oklab, var(--c-warning) 60%, transparent));
+}
+.sstage .viz-cells[data-bars] .viz-cell[data-hot] .viz-cell__value { background: var(--c-warning); color: var(--c-bg); }
+/* In its final place: it turns green with one small bounce. */
+.sstage .viz-cells[data-bars] .viz-cell[data-settled] .viz-cell__bar {
+  --hue: var(--c-success);
+  transform-origin: bottom;
+  animation: sstage-lock calc(var(--d-stage) * 1.6) var(--spring);
+}
+.sstage .viz-cells[data-bars] .viz-cell[data-settled] .viz-cell__value { color: var(--c-success); }
+@keyframes sstage-lock {
+  from { transform: scaleY(1.12); filter: brightness(1.5); }
+}
+.sstage .viz-cells[data-bars] .viz-cell__index {
+  margin-top: var(--s-3);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+/* "5 > 2": the question the code is asking about the two lit pillars. */
+.sstage .viz-cells[data-bars] .viz-versus {
+  display: block;
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  transition: transform calc(var(--d-stage) * 1.6) var(--spring);
+  pointer-events: none;
+}
+.sstage .viz-versus__text {
+  display: block;
+  padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--c-warning);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--c-warning) 14%, var(--c-surface));
+  font-family: var(--f-mono);
+  font-size: var(--t-20);
+  font-weight: var(--w-semibold);
+  white-space: nowrap;
+  animation: sstage-pop calc(var(--d-stage) * 1.4) var(--spring);
+}
+@keyframes sstage-pop {
+  from { opacity: 0; transform: translateY(var(--s-3)) scale(0.7); }
+}
+.sstage .viz-cells[data-bars] .viz-window {
+  top: var(--s-6);
+  bottom: var(--s-6);
+  border: 1px dashed color-mix(in oklab, var(--c-accent) 60%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--c-accent) 6%, transparent);
+  transition: transform calc(var(--d-stage) * 1.6) var(--spring), width calc(var(--d-stage) * 1.6) var(--spring);
+}
+.sstage .viz-cells[data-bars] .viz-pointer {
+  padding: 0 var(--s-3);
+  border-radius: var(--r-lg);
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-size: var(--t-14);
+  line-height: var(--s-6);
+  transition: transform calc(var(--d-stage) * 1.6) var(--spring);
+}
+.sstage .viz-cells[data-bars] .viz-pointer::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: var(--s-1) solid transparent;
+  border-bottom-color: var(--c-text);
+}
+.sstage .viz:has(.viz-cells[data-bars]) .viz-legend__item[data-tone='hot']::before { background: var(--c-warning); border-color: var(--c-warning); }
+.sstage .viz:has(.viz-cells[data-bars]) .viz-legend__item[data-tone='settled']::before { background: var(--c-success); }
+
+@media (max-width: 700px) {
+  .sstage .viz-cells[data-bars] { overflow-x: auto; }
+  .sstage .viz-cells[data-bars] .viz-cells__track { --bar-area: 30dvh; padding-inline: var(--s-3); }
+  .sstage .viz-cells[data-bars] .viz-cells__row { gap: var(--s-2); }
+  .sstage .viz-cells[data-bars] .viz-cell { min-width: var(--s-8); }
+  .sstage .bwork__explain { font-size: var(--t-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sstage .viz-cells[data-bars] .viz-cell__col,
+  .sstage .viz-cells[data-bars] .viz-cell__bar,
+  .sstage .viz-versus,
+  .sstage .viz-versus__text,
+  .sstage .viz-cells[data-bars] .viz-window,
+  .sstage .viz-cells[data-bars] .viz-pointer { transition: none; animation: none; }
+}
+@property --hue { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
+/* ---- your own code (Java, C++, Python): the same stage as the solution's ---- */
+.sstage .bjudge__trace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.sstage .bwork__answer { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-6); padding: var(--s-2) var(--s-4); }
+.sstage .bwork__answer p { margin: 0; }
+.sstage .psim { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sstage .psim__head,
+.sstage .psim__code .bcode__note:has(.bcode__hint) { display: none; }
+.sstage .psim__foot { padding: 0; border: 0; font-size: var(--t-12); }
+.sstage .psim__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3) var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sstage .psim__stage { display: contents; }
+.sstage .psim__side {
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 62%, color-mix(in oklab, var(--c-accent) 16%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--c-surface), var(--c-bg));
+}
+.sstage .psim__picture { overflow: visible; }
+.sstage .psim__explain { order: 5; margin: 0 auto; max-width: 34rem; font-family: var(--f-mono); font-size: var(--t-16); text-align: center; }
+.sstage .psim__vars { order: -1; align-self: center; }
+.sstage .psim__vars tbody { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.sstage .psim__vars tr {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: color-mix(in oklab, var(--c-surface-raised) 80%, transparent);
+  transition: border-color var(--d-stage) var(--ease-in-out), background-color var(--d-stage) var(--ease-in-out);
+}
+.sstage .psim__vars tr[data-changed] { border-color: var(--c-warning); background: color-mix(in oklab, var(--c-warning) 16%, var(--c-surface)); }
+.sstage .psim__vars th,
+.sstage .psim__vars td { padding: 0; background: none; font-size: var(--t-14); }
+.sstage .psim__vars tr[data-changed] td { background: none; }
+/* A list is already drawn as pillars: its chip would only repeat it. */
+.sstage .psim__vars tr:has(td:is([class])):not(:only-child) td { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sstage .viz-panel { border: 0; padding: 0; background: none; }
+.sstage .viz-panel .viz-table__cap { text-align: center; font-size: var(--t-14); }
+.sstage .viz:has(.viz-cells[data-bars]) .viz-legend__item[data-tone='changed']::before { background: var(--c-warning); border-color: var(--c-warning); }
+@media (min-width: 900px) {
+  .sstage .psim__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .sstage .psim__code { grid-column: 1; grid-row: 1 / span 2; max-height: none; overflow: auto; }
+  .sstage .psim__side { grid-column: 2; grid-row: 1; overflow: auto; }
+  .sstage .psim__body > .bplayer { grid-column: 2; grid-row: 2; }
+}

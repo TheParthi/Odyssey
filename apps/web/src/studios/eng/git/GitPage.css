@@ -1,0 +1,76 @@
+/* The Git page. It stands in the compiler's frame: exercises in the rail, a terminal, and the picture of what Git holds. */
+.gitp .comp__lang[data-done]:not([aria-pressed='true']) { color: var(--c-accent-text); border-color: var(--c-accent); }
+
+.gitp__task { flex: none; max-height: 55%; overflow: auto; padding: var(--s-4) var(--s-6); }
+.gitp__title { margin: 0; font-size: var(--t-20); }
+.gitp__story { max-width: 60ch; margin: var(--s-1) 0 0; color: var(--c-text-secondary); }
+.gitp__step { max-width: 60ch; margin-top: var(--s-4); padding: var(--s-3) var(--s-4); background: var(--c-surface-raised); border-radius: var(--r-md); }
+.gitp__step p { margin: 0 0 var(--s-2); }
+.gitp__step .gitp__count { margin-bottom: var(--s-1); font-size: var(--t-14); font-weight: var(--w-semibold); color: var(--c-accent-text); }
+.gitp__step .gitp__type { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); margin: 0; }
+.gitp__type code { font-family: var(--f-mono); font-weight: var(--w-semibold); overflow-wrap: anywhere; }
+.gitp__list { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.gitp__chip { min-height: var(--tap-min); padding: 0 var(--s-3); font-family: var(--f-mono); font-size: var(--t-14); color: var(--c-text); background: none; border: 1px solid var(--c-border); border-radius: var(--r-md); cursor: pointer; }
+.gitp__chip:hover { border-color: var(--c-text); }
+
+.gitp__term { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--c-border); }
+.gitp .comp__quiet:disabled { color: var(--c-text-muted); cursor: default; }
+.gitp__log { flex: 1; min-height: 0; overflow: auto; padding: var(--s-3) var(--s-6); font-family: var(--f-mono); font-size: var(--t-14); line-height: var(--lh-prose); }
+.gitp__log .comp__hint { font-family: var(--f-body); }
+.gitp__cmd { margin: 0; font-weight: var(--w-semibold); }
+.gitp__out { margin: 0 0 var(--s-2); font: inherit; color: var(--c-text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-ok='false'] .gitp__out { color: var(--c-danger); }
+.gitp__help { margin: 0 0 var(--s-2); }
+.gitp__prompt { flex: none; display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-6); font-family: var(--f-mono); border-top: 1px solid var(--c-border); }
+.gitp__prompt input { flex: 1; min-width: 0; min-height: var(--tap-min); padding: 0 var(--s-1); font: inherit; font-size: var(--t-16); color: var(--c-text); background: transparent; border: 0; }
+.gitp__prompt input::placeholder { color: var(--c-text-muted); }
+
+.gitp__view { overflow: auto; }
+.gitp__places { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--c-border); }
+.gitp__box { min-height: 15rem; padding: var(--s-4); }
+.gitp__box + .gitp__box { border-left: 1px solid var(--c-border); }
+.gitp__name { margin: 0; font-size: var(--t-16); }
+.gitp__real { margin: var(--s-1) 0 var(--s-3); font-size: var(--t-14); color: var(--c-text-secondary); }
+.gitp__file { margin-bottom: var(--s-2); padding: var(--s-2) var(--s-3); background: var(--c-surface-raised); border-left: 3px solid var(--c-border-control); animation: gitp-in var(--d-stage) var(--ease-out); }
+.gitp__file[data-changed] { background: var(--c-accent-subtle); border-left-color: var(--c-accent); }
+.gitp__file[data-stuck] { border-left-color: var(--c-danger); }
+.gitp__file p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-2); margin: 0; font-size: var(--t-14); }
+.gitp__file p span { color: var(--c-text-secondary); }
+.gitp__file pre { margin: 0; font-family: var(--f-mono); font-size: var(--t-14); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.gitp__saves { flex: 1; padding: var(--s-4); }
+.gitp__scroll { overflow-x: auto; }
+.gitp__scroll svg { display: block; }
+.gitp__line { fill: none; stroke: var(--c-border-control); stroke-width: 3; }
+.gitp__commit { animation: gitp-in var(--d-stage) var(--ease-out); }
+.gitp__commit circle { fill: var(--c-surface-raised); stroke: var(--c-text-secondary); stroke-width: 3; }
+.gitp__commit[data-here] circle { fill: var(--c-primary); stroke: var(--c-primary); }
+.gitp__commit text { fill: var(--c-text); font-size: var(--t-14); }
+.gitp__commit > text { paint-order: stroke; stroke: var(--c-bg); stroke-width: 5; stroke-linejoin: round; }
+.gitp__flag rect { fill: var(--c-surface-raised); stroke: var(--c-border-control); }
+.gitp__flag text { font-family: var(--f-mono); }
+.gitp__flag[data-here] rect { fill: var(--c-primary); stroke: var(--c-primary); }
+.gitp__flag[data-here] text { fill: var(--c-on-primary); font-weight: 600; }
+@keyframes gitp-in { from { opacity: 0; transform: translateX(-0.75rem); } }
+
+.gitp :is(.gitp__chip, .gitp__prompt input, .gitp__scroll, .gitp__log):focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+
+/* Narrow: what to do, the terminal, then what it did, down one page. */
+@media (max-width: 1023.98px) {
+  .gitp .comp__work { flex-direction: column; }
+  .gitp .comp__work > [role='separator'] { display: none; }
+  .gitp .comp__rail { overflow-x: auto; }
+  .gitp .comp__rail > * { flex: none; }
+  .gitp .comp__work { overflow: auto; }
+  .gitp .comp__pane--code { display: contents; }
+  .gitp__task { order: 1; max-height: none; overflow: visible; padding: var(--s-3); }
+  .gitp .gitp__view { order: 3; flex: none; overflow: visible; }
+  .gitp__term { order: 2; flex: none; height: 17rem; }
+  .gitp__log, .gitp__prompt { padding-inline: var(--s-3); }
+}
+@media (max-width: 599.98px) {
+  .gitp__places { grid-template-columns: minmax(0, 1fr); }
+  .gitp__box { min-height: 0; padding: var(--s-3); }
+  .gitp__box + .gitp__box { border-left: 0; border-top: 1px solid var(--c-border); }
+}
+@media (prefers-reduced-motion: reduce) { .gitp__file, .gitp__commit { animation: none; } }

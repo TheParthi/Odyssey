@@ -1,0 +1,158 @@
+/* The structure drawing. Tokens only — `lint:tokens` fails the build on a hard-coded value. */
+
+.struct {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.struct__empty {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+
+.struct__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.struct__spare {
+  color: var(--c-text-muted);
+}
+
+/* ------------------------------------------------------------------- array */
+
+.struct__slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.struct__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--s-8);
+  padding: var(--s-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+/* A spare slot is drawn as what it is: allocated, owned, and holding nothing. */
+.struct__slot[data-used='false'] {
+  border-style: dashed;
+  background: transparent;
+}
+.struct__slot[data-used='false'] .struct__slot-index {
+  color: var(--c-text-muted);
+}
+.struct__slot[data-window='true'] {
+  background: var(--c-accent-subtle);
+}
+.struct__slot[data-touched='true'] {
+  border-color: var(--c-accent);
+  border-width: 2px;
+  padding: 0;
+}
+
+.struct__slot-value {
+  font-size: var(--t-16);
+  line-height: var(--lh-display);
+  color: var(--c-text);
+  min-height: var(--s-6);
+  display: flex;
+  align-items: center;
+}
+.struct__slot-index {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+
+/* -------------------------------------------------------------------- list */
+
+.struct__chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+}
+.struct__node-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.struct__head {
+  font-size: var(--t-12);
+  color: var(--c-accent-text);
+  margin-right: var(--s-1);
+}
+.struct__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--s-8);
+  min-height: var(--s-8);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+.struct__node[data-touched='true'] {
+  border-color: var(--c-accent);
+  border-width: 2px;
+}
+.struct__node-value {
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.struct__arrow {
+  font-size: var(--t-16);
+  color: var(--c-text-secondary);
+}
+.struct__orphans {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-danger);
+}
+
+/* -------------------------------------------------------------------- tree */
+
+.struct--tree {
+  overflow-x: auto;
+}
+.struct__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.struct__edge {
+  stroke: var(--c-border-strong);
+  stroke-width: 1.5;
+}
+.struct__tnode circle {
+  fill: var(--c-surface);
+  stroke: var(--c-border-strong);
+  stroke-width: 1.5;
+}
+.struct__tnode text {
+  fill: var(--c-text);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+}
+.struct__tnode[data-touched='true'] circle {
+  stroke: var(--c-accent);
+  stroke-width: 3;
+  fill: var(--c-accent-subtle);
+}

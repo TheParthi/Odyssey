@@ -17,6 +17,7 @@ import pgliteWasmUrl from '@electric-sql/pglite/pglite.wasm?url';
 import pgliteDataUrl from '@electric-sql/pglite/pglite.data?url';
 import initdbWasmUrl from '@electric-sql/pglite/initdb.wasm?url';
 import {
+  PGLITE_PARSERS,
   fetchWithProgress,
   toWireError,
   type WorkerRequest,
@@ -52,6 +53,7 @@ async function start(): Promise<PGlite> {
     initdbWasmModule,
     fsBundle: new Blob([dataBytes]),
     relaxedDurability: true,
+    parsers: PGLITE_PARSERS,
   });
   await instance.waitReady;
   return instance;
@@ -76,9 +78,14 @@ self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
         return null;
       }
       case 'query': {
-        const r = await live().query(request.sql);
-        // Only what crosses the boundary: rows and field names, both structured-cloneable.
-        return { rows: r.rows, fields: r.fields.map((f) => ({ name: f.name })) };
+        const r = await live().query(request.sql, [], { rowMode: request.rowMode ?? 'object' });
+        // Only what crosses the boundary: rows, field names and PostgreSQL's own count of
+        // what the statement changed — all structured-cloneable.
+        return {
+          rows: r.rows,
+          fields: r.fields.map((f) => ({ name: f.name })),
+          ...(typeof r.affectedRows === 'number' ? { affectedRows: r.affectedRows } : {}),
+        };
       }
       case 'exec': {
         await live().exec(request.sql);

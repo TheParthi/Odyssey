@@ -1,0 +1,207 @@
+import { oops, part, run, s, type Solution } from './types.js';
+
+/** Prompts 7 to 12, told as small stories. */
+export const SECOND: Readonly<Record<string, Solution>> = {
+  'sdi-07': {
+    goal: 'Let someone paste a text, get a link for it, and let anyone with the link read it until it runs out.',
+    idea: 'Keep the text itself and the facts about it apart. The text is big and goes to cheap file storage. The facts are small and go to a database.',
+    parts: {
+      client: part('Browser', 'It is where people paste a text or open a link.', 'Nobody would paste or read.', { prop: 'asking' }),
+      lb: part('Load balancer', 'It shares the requests between 12 paste servers.', 'One server would take all the work, and everything would stop with it.'),
+      app: part('Paste server', 'It checks the size, makes the code, saves the paste, and gives it back to readers.', 'Nobody would decide whether a paste is allowed, or still valid.'),
+      cache: part('Paste cache', 'It keeps the pastes that are being read a lot. 90 of 100 reads end here.', 'Every read would go to the slower stores, 10 times more than now.'),
+      blob: part('Text storage', 'It keeps the texts themselves, packed small. It is made for big files and it is cheap.', 'Big texts would fill the database and make it slow and costly.', { prop: 'disk' }),
+      meta: part('Facts database', 'It keeps the small facts of each paste: its code, where the text is, and when it runs out.', 'We would not know where a text is or when to stop showing it.'),
+    },
+    runs: [
+      run('Save a paste', 'Ana pastes an error report. It should run out after one day.', [
+        s('client>lb', 'save this text', 'Ana pastes the text and presses Save.', ''),
+        s('lb>app', 'save this text', 'The load balancer picks a paste server.', ''),
+        s('app', 'small enough? code x7', 'The server checks that the text is not too big, and makes a code: x7.', 'The code is hard to guess, so strangers cannot find the paste by trying.', { app: ['code x7'] }),
+        s('app>blob', 'the text', 'First the text is packed small and saved.', 'The text is saved before the facts. So a fact never points at a text that is not there.', { blob: ['x7: the text'] }),
+        s('app>meta', 'x7, 1 day', 'Then the facts are saved: code x7, where the text is, runs out tomorrow.', '', { meta: ['x7: until tomorrow'], app: [] }),
+        s('app>client', 'paste/x7', 'Ana gets the link paste/x7.', '', { client: ['paste/x7'] }),
+      ]),
+      run('Read a paste', 'Ben opens paste/x7. Two days later Carla opens it too.', [
+        s('client>app', 'open x7', 'Ben opens the link.', 'The load balancer passes it on, as before.'),
+        s('app>cache', 'x7?', 'The server asks the cache. It does not have x7 yet.', ''),
+        s('cache>meta', 'facts of x7?', 'The facts are read: where the text is, and that it is still valid.', ''),
+        s('cache>blob', 'text of x7?', 'Then the text is read from storage.', ''),
+        s('blob>cache', 'the text', 'The cache keeps both for the next reader.', '', { cache: ['x7: the text'] }),
+        s('cache>app', 'the text', 'The server checks once more that the paste is still valid.', ''),
+        s('app>client', 'the text', 'Ben reads the text.', '', { client: ['the text'] }),
+        s('meta', 'x7 has run out', 'One day later the paste runs out. A cleaning job removes the facts and the text.', 'Old pastes cost money to keep, and Ana asked for one day.', { meta: [], blob: [], cache: [], client: [] }),
+        s('client>app', 'open x7', 'On day two Carla opens the link.', ''),
+        oops('app>client', '404: not found', 'The server finds nothing and says so.', 'Even if the cleaning job is late, the server checks the date, so nobody sees a paste that has run out.', { client: ['not found'] }),
+      ], { meta: ['x7: until tomorrow'], blob: ['x7: the text'] }),
+    ],
+  },
+
+  'sdi-08': {
+    goal: 'Watch thousands of computers, keep their numbers, draw them, and wake someone up when something is wrong.',
+    idea: 'Every computer sends small numbers all the time. Catch them in a line, pack many together, and save them by time. A checker reads them and raises the alarm.',
+    parts: {
+      agents: part('Watched computers', 'A small helper on each computer reads its numbers, such as how busy it is, and sends them every few seconds.', 'We would know nothing about the computers.', { prop: 'server' }),
+      ingest: part('Number intake', 'It checks who is sending and decides in which line the numbers go.', 'A broken sender could flood everything behind it.'),
+      buffer: part('Waiting line', 'It holds the numbers until a writer is ready.', 'When many computers report at once, numbers would be lost.'),
+      writers: part('Writers', 'They gather many numbers in memory, pack them small, and save them together.', 'Each tiny number would be its own write. That is far too much work for a disk.', { prop: 'worker' }),
+      tsdb: part('Number store', 'It keeps the numbers sorted by time, so “the last hour” is quick to read. Old numbers are kept in less detail.', 'There would be no history, no charts and no alarms.'),
+      alarm: part('Alarm checker', 'It reads the numbers again and again and compares them with the rules.', 'Nobody can look at charts day and night. This does it for us.', { prop: 'bell', outsideAfter: 'tsdb' }),
+      ana: part('Ana, on duty', 'She gets the message and repairs the problem.', 'An alarm only helps when somebody hears it.', { prop: 'person', outsideAfter: 'tsdb' }),
+    },
+    runs: [
+      run('Save the numbers', 'Computer web-7 reports how busy it is: 40%, then 45%.', [
+        s('agents>ingest', 'web-7 busy: 40, 45', 'The helper on web-7 sends its last two numbers together.', 'If the network is down, it keeps them and sends them later.'),
+        s('ingest>buffer', 'web-7 busy: 40, 45', 'The intake checks the sender and puts the numbers in a line.', 'Numbers of one computer always use the same line, so they stay in order.', { buffer: ['web-7: 40, 45'] }),
+        s('buffer>writers', 'web-7 busy: 40, 45', 'A writer takes them when it is ready.', '', { buffer: [], writers: ['web-7: 38, 40, 45'] }),
+        s('writers', '38, +2, +5', 'It packs them: not 38, 40, 45, but 38, then +2, then +5.', 'The steps are small, so they take much less room.', { writers: ['web-7: 38, +2, +5'] }),
+        s('writers>tsdb', '2 hours of numbers', 'Every 2 hours the packed numbers are saved as one block.', 'One big write is far quicker than thousands of small ones.', { tsdb: ['web-7, 10:00 to 12:00'], writers: [] }),
+      ], { writers: ['web-7: 38'] }),
+      run('Raise the alarm', 'The rule says: warn us when a computer is over 90% busy for 5 minutes.', [
+        s('agents>ingest', 'web-7 busy: 96', 'Web-7 is now 96% busy.', 'The number goes through the same line and writer as before.'),
+        s('ingest>tsdb', 'web-7 busy: 96', 'A few seconds later it can be read in the store.', 'We skip the line and the writer in this picture. They work as in the first story.', { tsdb: ['web-7: 96'] }),
+        s('alarm>tsdb', 'web-7, last 5 min?', 'Every few seconds the checker asks for the last 5 minutes.', ''),
+        s('tsdb>alarm', '96, 95, 97, 96, 98', 'All of them are over 90.', 'One high number is not a problem. Five minutes of them is. This stops false alarms.', { alarm: ['web-7: over 90'] }),
+        oops('alarm>ana', 'web-7 is too busy', 'The checker calls Ana, who is on duty.', 'If 50 computers fail together, she gets one message and not 50.', { ana: ['web-7 is too busy'] }),
+      ]),
+    ],
+  },
+
+  'sdi-09': {
+    goal: 'Suggest how a search could end while the person is still typing. The answer must come before the next key press.',
+    idea: 'Work out the best endings for every beginning ahead of time. While someone types, only look the answer up.',
+    parts: {
+      client: part('Search box', 'It waits a tenth of a second after the last key, then sends what was typed.', 'Every key press would be a request, and most answers would come too late to use.', { prop: 'search' }),
+      gw: part('Front door', 'It sends the question to the nearest group of servers.', 'People far away would wait longer than it takes to type the next letter.', { prop: 'gateway' }),
+      cache: part('Beginnings cache', 'It remembers the answers for common beginnings, such as “w”. 90 of 100 questions end here.', 'The suggestion servers would get 10 times more questions.'),
+      trie: part('Suggestion server', 'It keeps a tree of letters in memory. At every place in the tree the best endings are already written down.', 'For each key press, someone would have to search through all past searches.'),
+      builder: part('Tree builder', 'It counts what people searched for and builds a new tree now and then.', 'Without it, new topics would never be suggested.', { prop: 'worker', outsideAfter: 'trie' }),
+    },
+    runs: [
+      run('Suggest while typing', 'Ana types “we”. She wants to know the weather.', [
+        s('client', 'w, e … wait', 'Ana types w and e quickly. The box waits until she pauses.', 'So one request is sent, not two.', { client: ['we'] }),
+        s('client>gw', 'we', 'The box sends “we”.', ''),
+        s('gw>cache', 'we', 'The cache is asked first.', 'It knows “w”, and not “we”.'),
+        s('cache>trie', 'we', 'The suggestion server is asked.', 'This happens for about 10 questions in 100.'),
+        s('trie', 'w, then e', 'It walks down the tree: first w, then e. The best endings are written right there.', 'It takes two steps, no matter how many millions of searches there are.', { trie: ['we: weather, web, west'] }),
+        s('trie>cache', 'weather, web, west', 'The answer is kept for the next person, for a short time.', '', { cache: ['w: weather, who, wifi', 'we: weather, web, west'] }),
+        s('cache>client', 'weather, web, west', 'Ana sees the suggestions and taps weather.', 'It took a few hundredths of a second.', { client: ['weather', 'web', 'west'] }),
+      ], { cache: ['w: weather, who, wifi'] }),
+      run('Learn a new topic', 'Today everyone searches for “wedding”, because a film with that name came out.', [
+        s('builder', 'count the searches', 'The builder counts what people searched for lately: wedding is now near the top.', 'It works in the background, so nobody who is typing has to wait for it.', { builder: ['weather 900', 'wedding 850', 'web 300'] }),
+        s('builder', 'build a new tree', 'It builds a whole new tree and takes out words that must never be suggested.', '', { builder: ['we: weather, wedding, web'] }),
+        s('builder>trie', 'the new tree', 'The servers load the new tree next to the old one, then change over in one moment.', 'People never see a half-built tree. If the new one is bad, the old one comes back.', { trie: ['we: weather, wedding, web'], builder: [] }),
+        s('client>cache', 'we', 'A little later someone types “we”. The old answer in the cache has run out.', 'Answers are kept only for a short time, for exactly this reason.', { cache: [] }),
+        s('cache>trie', 'we', 'The suggestion server is asked again.', ''),
+        s('trie>client', 'weather, wedding, web', 'Wedding is suggested now.', '', { client: ['weather', 'wedding', 'web'], cache: ['we: weather, wedding, web'] }),
+      ], { trie: ['we: weather, web, west'], cache: ['we: weather, web, west'] }),
+    ],
+  },
+
+  'sdi-10': {
+    goal: 'Show the comments under a post, with replies under replies, and let people add their own.',
+    idea: 'Give every comment an address that says where it hangs, such as 2.1 for the first reply to comment 2. Sorting by address puts the whole talk in the right order.',
+    parts: {
+      client: part('Ana’s phone', 'It shows the comments and sends new ones.', 'Nobody would read or write.', { prop: 'asking' }),
+      gw: part('Front door', 'It checks who is calling and stops people who send far too much.', 'Spam would reach the comments.', { prop: 'gateway' }),
+      svc: part('Comment server', 'It puts the page of comments together, and checks and saves new ones.', 'Nobody would turn saved rows into a tree of replies.'),
+      cache: part('Page cache', 'It keeps the first page of busy posts. 85 of 100 reads end here.', 'One famous post could overload the database.'),
+      db: part('Comment database', 'It keeps all comments. Comments of one post are kept together.', 'Comments would be lost. And if one post’s comments were spread out, reading them would be slow.'),
+      queue: part('News line', 'It carries “there is a new comment” to whoever must act on it.', 'The person who comments would have to wait until every notification is sent.'),
+      notify: part('Notifier', 'It tells people that someone replied to them, and updates the counts.', 'Nobody would know that they got a reply.', { prop: 'bell' }),
+    },
+    runs: [
+      run('Read the comments', 'Ana opens a post with three comments.', [
+        s('client>gw', 'comments of post 9', 'Ana opens post 9.', ''),
+        s('gw>svc', 'comments of post 9', 'The front door lets her through.', ''),
+        s('svc>cache', 'post 9, page 1?', 'The server asks the cache. It does not have this page yet.', ''),
+        s('cache>db', 'post 9, by address', 'The database reads the comments of post 9, sorted by address: 1, 2, 2.1.', 'Sorted this way, each reply comes right after the comment it belongs to. One read is enough.'),
+        s('db>cache', '1, 2, 2.1', 'The page is kept for the next reader.', '', { cache: ['post 9: 1, 2, 2.1'] }),
+        s('cache>svc', '1, 2, 2.1', 'The server turns the list into a tree: 2.1 hangs under 2.', ''),
+        s('svc>client', 'the comments', 'Ana sees the comments.', 'Only the first few levels are sent. “Show more” brings the rest.', { client: ['1 Nice!', '2 Why?', '— 2.1 Because'] }),
+      ], { db: ['1 Nice!', '2 Why?', '2.1 Because'] }),
+      run('Write a reply', 'Ana replies “Thank you” to comment 2, which Ben wrote.', [
+        s('client>gw', 'reply to 2', 'Ana writes “Thank you” under Ben’s comment. Her own phone shows it at once.', ''),
+        s('gw>svc', 'reply to 2', 'The front door checks that she is logged in and not sending too fast.', ''),
+        s('svc', 'address 2.2', 'The server works out the address. Comment 2 has one reply, so this one is 2.2.', '', { svc: ['2.2 Thank you'] }),
+        s('svc>db', '2.2 Thank you', 'The comment is saved.', '', { db: ['1 Nice!', '2 Why?', '2.1 Because', '2.2 Thank you'], svc: [] }),
+        s('svc>client', 'saved', 'Ana is told that it is saved.', 'She does not wait for what comes next.', { client: ['2.2 Thank you'] }),
+        s('svc>queue', 'new reply: 2.2', 'The server puts a note in the news line.', '', { queue: ['new reply: 2.2'] }),
+        s('queue>notify', 'new reply: 2.2', 'The notifier takes the note.', '', { queue: [], notify: ['tell Ben'] }),
+        s('notify>cache', 'forget post 9', 'It tells the cache to forget the old page, and it tells Ben that he got a reply.', 'The next reader gets a page with the new comment.', { cache: [], notify: [] }),
+      ], { db: ['1 Nice!', '2 Why?', '2.1 Because'], cache: ['post 9: 1, 2, 2.1'] }),
+    ],
+  },
+
+  'sdi-11': {
+    goal: 'Show each person the newest posts of everyone they follow, in a blink. People read about 20 times more often than they write.',
+    idea: 'Prepare the page before it is asked for. When someone posts, put the post in the list of each follower. For very famous people, fetch their posts only when a follower reads.',
+    parts: {
+      client: part('Ana’s phone', 'It shows Ana’s home page and sends her posts.', 'Nobody would read or write.', { prop: 'asking' }),
+      gw: part('Front door', 'It checks who is calling and passes the request on.', 'Anyone could post in Ana’s name.', { prop: 'gateway' }),
+      timeline: part('Timeline server', 'It puts the home page together, and takes in new posts.', 'Nobody would join the prepared list with the posts of famous people.'),
+      cache: part('Home lists', 'For every active person it keeps the numbers of the posts on their home page, in memory.', 'Each visit would mean searching the posts of hundreds of people.'),
+      queue: part('New post line', 'It holds “someone posted” until a worker takes it.', 'The person who posts would wait until thousands of lists are changed.'),
+      fanout: part('List workers', 'They add a new post to the list of every follower.', 'The prepared lists would never change.', { prop: 'worker' }),
+      tweets: part('Post store', 'It keeps the posts themselves.', 'The lists hold only numbers. There would be no text to show.'),
+    },
+    runs: [
+      run('Post something', 'Ben writes “Hello”. Ana and Carla follow him.', [
+        s('client>gw', 'Hello', 'Ben writes “Hello” and presses Post.', ''),
+        s('gw>timeline', 'Hello', 'The front door checks that it is Ben.', ''),
+        s('timeline>tweets', 'post 80: Hello', 'The post is saved and gets number 80.', 'It is saved once, in one place.', { tweets: ['80 Ben: Hello'] }),
+        s('timeline>queue', 'Ben posted 80', 'A note goes into the line, and Ben sees “posted” at once.', 'What comes next can take a few seconds. Ben does not wait.', { queue: ['Ben posted 80'], client: ['posted'] }),
+        s('queue>fanout', 'Ben posted 80', 'A worker takes the note and looks up who follows Ben: Ana and Carla.', '', { queue: [], fanout: ['Ana', 'Carla'] }),
+        s('fanout>cache', '80 for Ana, Carla', 'It puts number 80 at the top of both lists.', 'Only the number is copied, not the text, so the lists stay small. This is called fan-out.', { cache: ['Ana: 80, 77', 'Carla: 80, 79'], fanout: [] }),
+      ], { cache: ['Ana: 77', 'Carla: 79'] }),
+      run('Open the home page', 'Ana opens the app. She follows Ben, and also Star, who has 50 million followers.', [
+        s('client>gw', 'my home page', 'Ana opens the app.', ''),
+        s('gw>timeline', 'Ana’s home page', 'The front door says it is Ana.', ''),
+        s('timeline>cache', 'Ana’s list?', 'The server asks for her prepared list.', ''),
+        s('cache>timeline', '80, 77', 'The list is ready: 80 and 77.', 'Nothing had to be searched. This is why opening the app is fast.', { timeline: ['80, 77'] }),
+        s('timeline>tweets', 'Star’s newest?', 'Star is too famous to be in the lists. So the server asks for Star’s newest posts now.', 'Putting one post in 50 million lists would take far too long. A few famous people are cheap to ask for.'),
+        s('tweets>timeline', '81 from Star', 'Star has a new post, number 81.', '', { timeline: ['81, 80, 77'] }),
+        s('timeline>tweets', 'text of 81, 80, 77', 'Then it asks for the texts of all three together.', 'One question for three posts is quicker than three questions.'),
+        s('timeline>client', '3 posts', 'Ana sees her home page, newest first.', '', { client: ['Star: New song!', 'Ben: Hello', 'Dan: Good day'], timeline: [] }),
+      ], { cache: ['Ana: 80, 77'], tweets: ['81 Star: New song!', '80 Ben: Hello', '77 Dan: Good day'] }),
+    ],
+  },
+
+  'sdi-12': {
+    goal: 'Bring each message to the right phone, in order, and never lose one, even when the phone is off.',
+    idea: 'Every phone keeps one line open to the system. A message is saved first, then delivered. If the phone is off, the message waits and the phone is woken up.',
+    parts: {
+      client: part('Ana’s phone', 'It locks each message so that only Ben can read it, sends it, and sends it again if no answer comes.', 'Nobody would write.', { prop: 'asking' }),
+      gw: part('Open lines', 'It keeps the open line of every phone. Each of the 100 gateways holds very many phones.', 'Phones would have to ask for new messages all the time, and their batteries would be empty by noon.'),
+      chat: part('Chat server', 'It gives each message its number, saves it, finds the other phone, and delivers.', 'Nobody would know where a message has to go.'),
+      store: part('Message store', 'It keeps each message until the other phone has it.', 'A message to a phone that is off would be lost.'),
+      presence: part('Who is where', 'It knows which open line each person is on right now.', 'The chat server would have to ask all 100 gateways for each message.', { prop: 'book' }),
+      push: part('Wake-up sender', 'It asks the phone maker’s service to wake a sleeping phone.', 'Ben would see the message only when he opens the app by chance.', { prop: 'bell' }),
+      ben: part('Ben’s phone', 'It receives the message and says “I have it”.', 'It is where the message must arrive.', { prop: 'asking', outsideAfter: 'presence' }),
+    },
+    runs: [
+      run('Ben is online', 'Ana writes “Hi” to Ben. Both have the app open.', [
+        s('client>gw', 'Hi, for Ben', 'Ana sends “Hi”. Her phone has locked the text, so the system cannot read it.', 'Only Ben’s phone has the key.', { client: ['Hi (sending)'] }),
+        s('gw>chat', 'locked text, for Ben', 'The gateway passes it to a chat server.', ''),
+        s('chat>store', '5: for Ben', 'The message gets number 5 in this talk and is saved.', 'The numbers keep messages in order. Saved first means it cannot be lost.', { store: ['5: for Ben'] }),
+        s('chat>client', 'sent', 'Ana sees one tick: sent.', 'It means “the system has it”, not “Ben has it”.', { client: ['Hi (1 tick)'] }),
+        s('chat>presence', 'where is Ben?', 'The server asks where Ben is.', ''),
+        s('presence>chat', 'line 12', 'Ben is on line 12.', ''),
+        s('chat>ben', '5: Hi', 'The message goes down Ben’s open line.', '', { ben: ['Hi'] }),
+        s('ben>chat', 'I have 5', 'Ben’s phone answers: I have number 5.', 'Now the stored copy may go.', { store: [] }),
+        s('chat>client', 'delivered', 'Ana sees the second tick: delivered.', '', { client: ['Hi (2 ticks)'] }),
+      ], { presence: ['Ana: line 3', 'Ben: line 12'] }),
+      run('Ben’s phone is off', 'Ana writes “Call me”. Ben’s phone has no network.', [
+        s('client>gw', 'Call me, for Ben', 'Ana sends the message.', '', { client: ['Call me (sending)'] }),
+        s('gw>chat', 'locked text, for Ben', 'The gateway passes it on.', ''),
+        s('chat>store', '6: for Ben', 'It is saved as number 6, and Ana sees one tick.', '', { store: ['6: for Ben'], client: ['Call me (1 tick)'] }),
+        oops('chat>presence', 'where is Ben?', 'Ben is not on any line.', 'The message stays in the store. Nothing is lost.'),
+        s('chat>push', 'wake Ben', 'The server asks for a wake-up.', 'The phone maker’s service shows “new message” as soon as the phone has network.', { push: ['wake Ben'] }),
+        s('ben>chat', 'I am back, I have 5', 'Ben’s phone comes back. It says that the last message it has is number 5.', 'It does not need to know what it missed. It only knows how far it got.', { presence: ['Ana: line 3', 'Ben: line 40'], push: [] }),
+        s('store>chat', '6: for Ben', 'The server takes everything after 5 from the store: number 6.', ''),
+        s('chat>ben', '6: Call me', 'Ben gets the message and his phone says “I have it”.', 'If that answer is lost, the message is sent again. The phone sees number 6 twice and shows it once.', { ben: ['Call me'], store: [] }),
+        s('chat>client', 'delivered', 'Ana sees two ticks.', '', { client: ['Call me (2 ticks)'] }),
+      ], { presence: ['Ana: line 3'] }),
+    ],
+  },
+};

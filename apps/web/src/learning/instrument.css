@@ -1,0 +1,68 @@
+/*
+ * The instrument beside a lesson: the model, the design, the console and what they report.
+ *
+ * Each studio draws its own instrument with its own class names, and each had drawn it as raised,
+ * rounded boxes. Beside the reading that is two languages on one page. This file sets the parts
+ * they share, once: a mono label for the name of a group, a rule instead of a box around a thing
+ * you edit, and a report that stands under its state's rule instead of on a fill.
+ *
+ * Scoped to `.lsn`, the lesson page, so the same components on a problem page are untouched.
+ */
+.lsn :is(.sdesign__h, .sres__h, .lfind__h, .erepo__h, .escope__h, .ops__vocab-h) {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  line-height: var(--lh-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+
+/* A thing you edit (a component of the design, a type in the model): under a rule, not in a box. */
+.lsn :is(.sdesign__list, .lmodel__list) { gap: 0; }
+.lsn :is(.sdesign__item, .lmodel__type) {
+  padding: var(--s-4) 0;
+  border: 0;
+  border-top: 1px solid var(--c-text);
+  border-radius: 0;
+  background: none;
+}
+.lsn :is(.sdesign__name, .lmodel__name) {
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: -0.02em;
+}
+.lsn :is(.sdesign__kind, .lmodel__concern, .lmodel__parents) {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-regular);
+  letter-spacing: 0.04em;
+  color: var(--c-text-secondary);
+}
+.lsn :is(.lmodel__fields, .lmodel__methods) li { border-bottom-color: var(--c-hairline-top); }
+
+/* A report: no fill. The rule at its side is its kind, and the words say the kind too. */
+.lsn :is(.sres__banner, .lfind__item, .econ__entry, .ops__at-line) {
+  padding: 0 0 0 var(--s-4);
+  border-radius: 0;
+  background: none;
+}
+.lsn .lfind__item { gap: var(--s-2); }
+.lsn .lfind__principle {
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lsn .lfind__observed { font-size: var(--t-16); }
+.lsn .lcode__text {
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--c-hairline-top);
+  border-bottom: 1px solid var(--c-hairline-top);
+  border-radius: 0;
+  background: none;
+}
+.lsn :is(.lmodel__note, .lcode__note, .lfind__note, .lfind__envelope) { color: var(--c-text-secondary); }

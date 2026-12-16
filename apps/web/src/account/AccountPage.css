@@ -1,0 +1,145 @@
+/* Accounts. The plain page of page.css; only the forms are its own. */
+.acct .pg__inner { gap: var(--s-12); }
+/* Focus is sent here so a screen reader starts at the new page's name. It is not a control, so it
+   draws no ring. */
+.acct__title:focus,
+.acct__title:focus-visible { outline: none; }
+
+.acct__google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  background: none;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  font-size: var(--t-16);
+  font-weight: var(--w-medium);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background var(--d-feedback) var(--ease-out);
+}
+.acct__google:hover:not(:disabled) { background: var(--c-surface-hover); }
+.acct__google:active:not(:disabled) { background: var(--c-surface-raised); }
+.acct__google:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.acct__google:disabled { cursor: not-allowed; color: var(--c-text-muted); }
+.acct__or { display: flex; align-items: center; gap: var(--s-3); margin: 0; font-size: var(--t-14); color: var(--c-text-muted); }
+.acct__or::before,
+.acct__or::after { content: ''; flex: 1; border-top: 1px solid var(--c-border); }
+
+/* ---- fields ---- */
+.acct__form { display: flex; flex-direction: column; gap: var(--s-4); max-width: 30rem; }
+
+.acct__field { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.acct__label { font-size: var(--t-14); font-weight: var(--w-medium); color: var(--c-text); }
+.acct__input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  background: none;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  font: inherit;
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.acct__input:hover { border-color: var(--c-text-secondary); }
+.acct__input:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.acct__hint { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+.acct__secret { position: relative; }
+.acct__secret .acct__input { padding-inline-end: calc(var(--s-12) + var(--s-6)); }
+.acct__show {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  min-width: calc(var(--s-12) + var(--s-4));
+  padding: 0 var(--s-3);
+  background: none;
+  border: 0;
+  border-radius: var(--r-control);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.acct__show:hover { color: var(--c-text); text-decoration: underline; text-underline-offset: var(--s-1); }
+.acct__show:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+
+.acct__live:empty { display: none; }
+.acct__said { margin: 0; max-width: var(--measure); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text); }
+.acct__said[data-kind='fault'] { color: var(--c-danger); }
+.acct__send .btn { width: 100%; }
+.acct__ways { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-6); margin: 0; }
+.acct__link { display: inline-flex; align-items: center; min-height: var(--tap-min); font-size: var(--t-14); font-weight: var(--w-medium); color: var(--c-text); text-decoration: underline; text-decoration-color: var(--c-border-control); text-underline-offset: var(--s-1); border-radius: var(--r-sm); }
+.acct__link:hover { text-decoration-color: currentColor; }
+.acct__link:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* ---- signed in ---- */
+.acct__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.acct__who-text { flex: 1 1 12rem; min-width: 0; }
+.acct__email { margin: var(--s-1) 0 0; font-size: var(--t-16); overflow-wrap: anywhere; color: var(--c-text-secondary); }
+.acct__picture {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--s-8) * 2);
+  height: calc(var(--s-8) * 2);
+  object-fit: cover;
+  border: 1px solid var(--c-border-control);
+  border-radius: 50%;
+  font-family: var(--f-display);
+  font-size: var(--t-26);
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.acct__confirm { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4) 0; border-block: 1px solid var(--c-primary); }
+.acct__confirm-h { margin: 0; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; color: var(--c-text); }
+.acct__confirm strong { overflow-wrap: anywhere; }
+.acct__row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.acct__inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3); }
+.acct__inline .acct__field { flex: 1 1 14rem; }
+
+.acct__facts { margin: 0; border-bottom: 1px solid var(--c-hairline-top); }
+.acct__fact { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s-1) var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--c-hairline-top); }
+.acct__fact dt { font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.acct__fact dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); min-width: 0; margin: 0; font-size: var(--t-16); color: var(--c-text); overflow-wrap: anywhere; }
+.acct__status { font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-warning); }
+.acct__status[data-ok] { color: var(--c-success); }
+
+@media (max-width: 767px) {
+  .acct__row .btn,
+  .acct__inline .btn,
+  .acct__leave,
+  .acct__leave .btn { width: 100%; }
+  .acct__fact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acct__google { transition: none; }
+}
+
+/* Two questions side by side when there is room. */
+.acct__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: start; }
+.acct__pair[data-one] { grid-template-columns: minmax(0, 1fr); }
+.acct__select {
+  appearance: none;
+  padding-inline-end: var(--s-8);
+  /* Two small triangles of ink make the arrow, so it follows the theme. */
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) right calc(var(--s-4) + var(--s-1)) center / var(--s-1) var(--s-1) no-repeat,
+    linear-gradient(135deg, currentColor 50%, transparent 50%) right var(--s-4) center / var(--s-1) var(--s-1) no-repeat,
+    var(--c-bg);
+}
+.acct__select option { background: var(--c-bg); color: var(--c-text); }
+/* The same quiet titles as the profile beside it. */
+.acct .pg__title,
+.acct .pg__h { text-transform: none; font-stretch: normal; }
+.acct .pg__title { font-size: var(--t-34); }
+.acct .pg__h { font-size: var(--t-20); letter-spacing: -0.015em; }
+.acct__input::placeholder { color: var(--c-text-muted); opacity: 1; }
+@media (max-width: 599px) {
+  .acct__pair { grid-template-columns: minmax(0, 1fr); }
+}

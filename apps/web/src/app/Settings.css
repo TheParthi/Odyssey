@@ -1,0 +1,23 @@
+/* Settings. The plain page of page.css: a line of readings, the title, then each group as a ruled
+   section with its name at the left and its controls at the right. Only what is its own is here. */
+
+/* A three-word choice does not need the width of the column. */
+.settings .pg__body > .select { max-width: 20rem; }
+.settings__controls { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.settings__storage { margin: 0; max-width: var(--measure); color: var(--c-text-secondary); }
+.settings__storage[data-lost='true'] { color: var(--c-danger); }
+.settings__said:empty { display: none; }
+/* What the last action did: a ruled note under the controls. */
+.settings__said {
+  margin: 0;
+  max-width: var(--measure);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-hairline-top);
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+}
+
+@media (max-width: 767px) {
+  .settings__controls .btn { flex: 1 1 100%; }
+}

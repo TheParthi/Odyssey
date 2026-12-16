@@ -1,0 +1,129 @@
+import { Button, StateMessage } from '@odyssey/ui';
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
+import { Quiet } from '../app/Quiet.js';
+import { RouteLoading } from '../app/RouteLoading.js';
+import { StudioBoundary } from '../app/StudioBoundary.js';
+import { useAdmin } from '../admin/adminApi.js';
+import { parseRoute } from '../app/route.js';
+import { applyTheme, useThemeChoice } from '../app/theme.js';
+import { useProfile } from '../profile/model.js';
+import { useChoice } from '../share/choice.js';
+import './Entry.css';
+import { takeLink } from './link.js';
+import { retrySession, useSession, type AccountUser } from './session.js';
+
+/**
+ * Who sees what, in a build that has accounts (owner, 2026-12-16): a visitor sees the launch page,
+ * the credits, the terms and the door; everything else is for somebody signed in with a confirmed email.
+ *
+ * This decides what is shown. It is not a lock on the files: the site has no server, so the problems
+ * are in scripts anybody could download. Nothing private is in them.
+ */
+const PublicCredits = lazy(() => import('./PublicCredits.js').then((m) => ({ default: m.PublicCredits })));
+const PublicTerms = lazy(() => import('./PublicCredits.js').then((m) => ({ default: m.PublicTerms })));
+const Entry = lazy(() => import('./Entry.js').then((m) => ({ default: m.Entry })));
+const Confirm = lazy(() => import('./Entry.js').then((m) => ({ default: m.Confirm })));
+const Finish = lazy(() => import('./Entry.js').then((m) => ({ default: m.Finish })));
+
+const AskToShare = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.AskToShare })));
+const KeepCleared = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepCleared })));
+const KeepShared = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepShared })));
+
+const LinkPage = lazy(() => import('./LinkPage.js').then((m) => ({ default: m.LinkPage })));
+
+/** Taken once, when the page opens: StrictMode runs an initialiser twice, and the address is clean after the first. */
+const opened = takeLink();
+
+function useHash(): string {
+  const [hash, setHash] = useState(() => location.hash);
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
+  return hash;
+}
+
+const wait = <RouteLoading label="Opening Odyssey…" />;
+
+export function Gate({ children }: { children: ReactNode }) {
+  const session = useSession();
+  const route = parseRoute(useHash());
+  const [choice] = useThemeChoice();
+  // Outlives the form that set it: registering signs you in, which replaces the form.
+  const [note, setNote] = useState<string | null>(null);
+  const [link, setLink] = useState(opened);
+  useEffect(() => applyTheme(choice), [choice]);
+
+  if (link !== null) {
+    return (
+      <Suspense fallback={<div className="gate">{wait}</div>}>
+        <LinkPage
+          link={link}
+          onLeave={(to) => {
+            location.hash = to;
+            setLink(null);
+          }}
+        />
+      </Suspense>
+    );
+  }
+
+  if (session.kind === 'checking') return <div className="gate">{wait}</div>;
+  if (session.kind === 'failed') {
+    return (
+      <div className="gate">
+        <StateMessage kind="fault" heading="The sign-in service did not load." next="Check your connection and try again. Your work in this browser is not affected." action={<Button onClick={retrySession}>Try again</Button>} />
+      </div>
+    );
+  }
+  if (session.kind === 'in') {
+    return (
+      <Suspense fallback={<div className="gate">{wait}</div>}>
+        <Member key={session.user.uid} user={session.user} note={note} onNote={setNote}>
+          {children}
+        </Member>
+      </Suspense>
+    );
+  }
+  const part = route.view === 'studio' ? route.lessonId : null;
+  const view = route.view === 'studio' && route.studioId === 'account' && (part === 'register' || part === 'reset') ? part : 'sign-in';
+  return (
+    <StudioBoundary key={route.view === 'studio' ? route.studioId : 'index'} studioTitle="sign-in" onHome={() => (location.hash = '#/')}>
+      <Suspense fallback={<div className="gate">{wait}</div>}>
+        {route.view === 'index' ? (
+          <>{children}</>
+        ) : route.studioId === 'credits' ? (
+          <PublicCredits anchor={part} />
+        ) : route.studioId === 'terms' ? (
+          <PublicTerms />
+        ) : (
+          <Entry key={view} view={view} wanted={route.studioId !== 'account'} onNote={setNote} />
+        )}
+      </Suspense>
+    </StudioBoundary>
+  );
+}
+
+function Member({ user, note, onNote, children }: { user: AccountUser; note: string | null; onNote: (n: string | null) => void; children: ReactNode }) {
+  const [profile] = useProfile(user.uid);
+  const admin = useAdmin(user);
+  const choice = useChoice(user.uid);
+  if (!user.verified) return <Confirm user={user} note={note} onNote={onNote} />;
+  // The administrator is here to look after accounts, so the questions about college are not asked.
+  if (profile === null && admin === 'asking') return <div className="gate">{wait}</div>;
+  if (profile === null && admin === 'no') return <Finish user={user} />;
+  if (choice === null) return <AskToShare uid={user.uid} />;
+  return (
+    <>
+      {(choice.on || !choice.cleared) && (
+        <Quiet key={String(choice.on)}>
+          <Suspense fallback={null}>
+            {choice.on ? <KeepShared uid={user.uid} /> : <KeepCleared uid={user.uid} />}
+          </Suspense>
+        </Quiet>
+      )}
+      {children}
+    </>
+  );
+}

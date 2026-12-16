@@ -1,0 +1,6 @@
+.fire { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); min-width: var(--tap-min); min-height: var(--tap-min); margin-inline-start: auto; padding: 0 var(--s-2); background: none; border: 0; border-radius: var(--r-control); font: inherit; font-size: var(--t-16); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); cursor: pointer; }
+.fire[data-lit] { color: var(--c-text); }
+.fire:hover { background: var(--c-surface-hover); }
+.fire:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.fire:active .flame { transform: scale(0.9); }
+.fire .flame { transition: transform var(--d-feedback) var(--ease-out); }

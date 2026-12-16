@@ -1,0 +1,193 @@
+/* The Low-Level Design lesson page's own styles; the layout is the shared lesson page. */
+.llesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.llesson__next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ------------------------------------------------------------------- model */
+
+.lmodel,
+.lcode,
+.lfind {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.lmodel__note,
+.lcode__note,
+.lfind__note,
+.lfind__envelope {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+.lmodel__type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+}
+.lmodel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.lmodel__name {
+  margin: 0;
+  font-size: var(--t-16);
+  font-weight: var(--w-medium);
+  color: var(--c-text);
+}
+.lmodel__kind {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  font-size: var(--t-12);
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-sm);
+}
+.lmodel__parents {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-accent-text);
+}
+.lmodel__fields,
+.lmodel__methods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.lmodel__fields li,
+.lmodel__methods li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-12);
+  color: var(--c-text);
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.lmodel__fields li:last-child,
+.lmodel__methods li:last-child {
+  border-bottom: 0;
+}
+.lmodel__methods li[data-unsupported='true'] {
+  color: var(--c-danger);
+}
+.lmodel__concern {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  margin-right: auto;
+}
+
+/* -------------------------------------------------------------------- code */
+
+.lcode__text {
+  margin: 0;
+  padding: var(--s-3);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  background: var(--c-surface-raised);
+  border-radius: var(--r-sm);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------- findings */
+
+.lfind__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.lfind__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border-left: 2px solid var(--c-derived);
+  background: var(--c-surface-raised);
+  border-radius: var(--r-sm);
+}
+.lfind__principle {
+  margin: 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0.04em;
+  color: var(--c-accent-text);
+}
+.lfind__observed {
+  margin: 0;
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  max-width: var(--measure);
+}
+.lfind__consider {
+  margin: 0;
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-secondary);
+  max-width: var(--measure);
+}
+.lfind__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.lfind__h {
+  margin: 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0.04em;
+  color: var(--c-text-secondary);
+}
+.lfind__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-12);
+}
+.lfind__table th,
+.lfind__table td {
+  text-align: left;
+  padding: var(--s-1) var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
+}
+.lfind__table thead th {
+  color: var(--c-text-secondary);
+  font-weight: var(--w-medium);
+}
+.lfind__table td {
+  text-align: right;
+}
+.lfind__envelope {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+  font-family: var(--f-mono);
+  overflow-wrap: anywhere;
+}
+

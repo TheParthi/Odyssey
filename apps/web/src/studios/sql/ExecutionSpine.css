@@ -96,3 +96,25 @@
   }
   .spine__word { text-align: left; }
 }
+
+/* The inlet: how many rows reached this stage, drawn to scale behind the bar.
+   Dashed and unfilled so it reads as a reference line rather than a second measurement — the
+   solid bar is still the figure. Where the stage grew, the bar overruns it; where it shrank,
+   it overruns the bar and the rows that did not survive are the gap between them. */
+.spine__inlet {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--inlet-pct, 0%);
+  border: 1px dashed var(--c-text-muted);
+  border-radius: var(--r-sm);
+}
+.spine__row[data-change='grew'] .spine__inlet { border-color: var(--c-derived); }
+.spine__change { color: var(--c-text-muted); }
+/* Step-by-step mode: the current stage is marked by a rule at its start, not by colour alone
+   (it also carries aria-current="step" and the player names it in words). */
+.spine__row[aria-current='step'] { box-shadow: inset 3px 0 0 var(--c-accent); background: var(--c-accent-subtle); }
+.spine__row[hidden] { display: none; }
+.spinep { display: flex; flex-direction: column; gap: var(--s-3); }
+.spinep__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.spinep__count { font-size: var(--t-14); color: var(--c-text-secondary); }

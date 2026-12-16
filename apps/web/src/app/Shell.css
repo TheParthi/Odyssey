@@ -1,3 +1,10 @@
+/*
+ * The frame: a sidebar, a thin location bar, and the page.
+ *
+ * Surfaces have jobs (docs/design/reference-catalogue-2026-12-14.md): the page is --c-bg, the
+ * sidebar is --c-surface, and the two are told apart by that step plus one hairline. Nothing in
+ * the frame is green except the brand mark and the mark beside the current entry.
+ */
 .shell {
   display: grid;
   grid-template-columns: var(--layout-rail) minmax(0, 1fr);
@@ -17,128 +24,304 @@
   padding: 0 var(--s-3);
   background: var(--c-surface);
   border: 1px solid var(--c-border-control);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   color: var(--c-text);
   transition: top var(--d-feedback) var(--ease-out);
 }
 .shell__skip:focus { top: var(--s-2); }
 
-/* ---------------- studio rail ---------------- */
+/* ---------------- sidebar ----------------
+ * Expanded (15rem) at >=1280 by default, collapsed to icons (4rem) at 768-1279 by default,
+ * a drawer below 768. Labels are never display:none: collapsed, they are visually hidden so
+ * every button keeps its own text as its accessible name (axe 4.1.2 regression).
+ *
+ * Every entry is one row height with one left edge: a 1.5rem icon column, then the name. The row
+ * is the tap floor (--tap-min) for every pointer. On a short window the list scrolls inside the
+ * sidebar and the foot (Settings, Credits, theme) stays in view under it.
+ */
 .rail {
+  --rail-row: var(--tap-min);
+  /* Rows at the tap floor need no gap between them: the list then fits a 900px-tall window. */
+  --rail-gap: 0;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: var(--s-3);
-  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) var(--s-3);
   background: var(--c-surface);
   border-inline-end: 1px solid var(--c-border);
 }
+
+.rail__top { display: flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); margin-bottom: var(--s-2); }
 .rail__brand {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  min-height: var(--tap-min);
+  min-height: var(--rail-row);
   padding: 0 var(--s-2);
   background: none;
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
+  border: 0;
+  border-radius: var(--r-control);
   cursor: pointer;
   color: var(--c-text);
 }
 .rail__brand:hover { background: var(--c-surface-hover); }
-.rail__brand-mark {
-  width: var(--s-4);
-  height: var(--s-4);
-  flex: none;
-  border-radius: var(--r-sm);
-  background: var(--c-accent);
-}
+.rail__brand-mark { flex: none; display: block; }
 .rail__brand-name { font-size: var(--t-16); font-weight: var(--w-semibold); letter-spacing: -0.01em; }
+.rail__toggle,
+.shell__menu {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-row, var(--tap-min));
+  height: var(--rail-row, var(--tap-min));
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+.shell__menu { width: var(--tap-min); height: var(--tap-min); color: var(--c-text-secondary); }
+.rail__toggle:hover,
+.shell__menu:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.rail__toggle:active,
+.shell__menu:active { background: var(--c-surface-raised); }
 
+.rail__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* When it must scroll (a short window with the banks open): a thin, quiet bar, no arrow buttons. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+  /* Room for the focus ring and the current mark, which sit just outside an entry's box. */
+  margin-inline: calc(var(--s-1) * -1);
+  padding-inline: var(--s-1);
+}
 .rail__section {
-  padding: var(--s-3) var(--s-2) var(--s-1);
+  padding: var(--s-4) var(--s-2) var(--s-1);
   font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  line-height: var(--lh-display);
   color: var(--c-text-muted);
 }
-.rail__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-1); }
-.rail__list > li { display: block; }
-.rail__list .tooltip { display: block; }
+.rail__group,
+.rail__list,
+.rail__sub { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--rail-gap); }
+.rail__group > li,
+.rail__list > li,
+.rail__sub > li { display: block; }
+.rail .tooltip { display: block; }
+.rail__sub { margin-top: var(--rail-gap); }
 
 .rail__item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--s-2);
   width: 100%;
-  min-height: var(--tap-min);
+  min-height: var(--rail-row);
   padding: 0 var(--s-2);
   background: none;
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
+  border: 0;
+  border-radius: var(--r-control);
   color: var(--c-text-secondary);
   font-size: var(--t-14);
+  line-height: var(--lh-display);
   text-align: start;
   cursor: pointer;
   transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out);
 }
 .rail__item:hover:not(:disabled) { background: var(--c-surface-hover); color: var(--c-text); }
-.rail__item:disabled { cursor: not-allowed; color: var(--c-text-muted); }
-.rail__icon { display: flex; flex: none; color: var(--c-text-muted); }
+.rail__item:active:not(:disabled) { background: var(--c-surface-raised); }
+.rail__item:disabled { cursor: not-allowed; opacity: 0.5; }
+.rail__icon { display: flex; align-items: center; justify-content: center; width: var(--s-6); flex: none; color: var(--c-text-muted); }
 .rail__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rail__soon { font-size: var(--t-12); color: var(--c-text-muted); }
 
-/* The one place the studio's identity is unmistakable. */
+/* A fact at the end of a row: what is due, what is marked done. A plain number, never a badge
+   in the action colour. */
+.rail__due,
+.rail__tally {
+  flex: none;
+  min-width: var(--s-6);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  color: var(--c-text-secondary);
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--s-6);
+  text-align: center;
+}
+.rail__item[aria-current='page'] .rail__due,
+.rail__item[aria-current='page'] .rail__tally { background: var(--c-surface-hover); color: var(--c-text); }
+.rail__soon { font-size: var(--t-12); color: var(--c-text-muted); }
+.rail__chev { display: flex; color: var(--c-text-muted); transition: transform var(--d-feedback) var(--ease-out); }
+.rail__item[aria-expanded='true'] .rail__chev { transform: rotate(90deg); }
+/* Sub-items line their text up with the parent's label, not its icon. */
+.rail__item--sub { padding-inline-start: calc(var(--s-2) + var(--s-6) + var(--s-2)); }
+
+/* Current: a neutral raised ground, heavier text, and a 3px mark at the inline start, so it is
+   never colour alone. The mark is the action green, or the studio's own colour on a studio. */
 .rail__item[aria-current='page'] {
-  background: var(--c-accent-subtle);
-  color: var(--c-accent-text);
+  background: var(--c-surface-raised);
+  color: var(--c-text);
   font-weight: var(--w-medium);
 }
-.rail__item[aria-current='page'] .rail__icon { color: var(--c-accent); }
-.rail__item:hover:not(:disabled) .rail__icon { color: var(--c-accent); }
+.rail__item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--s-2);
+  inset-inline-start: calc(var(--s-1) * -1);
+  width: var(--r-sm);
+  border-radius: var(--r-sm);
+  background: var(--rail-mark, var(--c-primary));
+}
+.rail__list > li[data-studio] { --rail-mark: var(--c-accent); }
+.rail__item[aria-current='page'] .rail__icon { color: var(--rail-mark, var(--c-primary)); }
+.rail__item:hover:not(:disabled) .rail__icon { color: var(--c-text); }
+.rail__item[aria-current='page']:hover .rail__icon { color: var(--rail-mark, var(--c-primary)); }
 
-.rail__foot { margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--c-border); }
+.rail__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rail-gap);
+  padding-top: var(--s-1);
+  margin-top: var(--s-1);
+  border-top: 1px solid var(--c-border);
+}
+.rail__fault { color: var(--c-danger); }
+.rail__fault .rail__icon { color: var(--c-danger); font-weight: var(--w-semibold); }
+.rail__fault .rail__name { white-space: normal; padding-block: var(--s-2); }
 
-/* ---------------- header ---------------- */
+/* The provenance key, at the foot with the other things that are about Odyssey itself. */
+.rail .shell__key {
+  width: 100%;
+  min-height: var(--rail-row);
+  padding: 0 var(--s-2);
+  border: 0;
+  justify-content: flex-start;
+}
+.rail .shell__key:hover { background: var(--c-surface-hover); }
+
+/* The theme control reads as one more row: icon column, value, no box until it is used. */
+.rail__foot .select__field { padding-left: var(--s-2); border-color: transparent; background: none; color: var(--c-text-secondary); }
+.rail__foot .select__field:hover { border-color: transparent; background: var(--c-surface-hover); }
+.rail__foot .select__leading { width: var(--s-6); justify-content: center; color: var(--c-text-muted); }
+.rail__foot .select__control { min-height: var(--rail-row); color: var(--c-text-secondary); }
+
+/* Tooltips only when the labels are hidden. */
+.shell:not([data-rail='collapsed']) .rail .tooltip__bubble { display: none; }
+
+/* ---- collapsed (>=768 only; data-rail is never 'collapsed' in drawer mode) ---- */
+.shell[data-rail='collapsed'] { grid-template-columns: var(--layout-rail-collapsed) minmax(0, 1fr); }
+.shell[data-rail='collapsed'] .rail { padding-inline: var(--s-2); }
+.shell[data-rail='collapsed'] .rail__top { flex-direction: column; gap: var(--rail-gap); }
+.shell[data-rail='collapsed'] .rail__brand,
+.shell[data-rail='collapsed'] .rail__item,
+.shell[data-rail='collapsed'] .rail .shell__key { justify-content: center; padding: 0; }
+.shell[data-rail='collapsed'] .rail__brand { flex: none; width: 100%; }
+.shell[data-rail='collapsed'] .rail__brand-name,
+.shell[data-rail='collapsed'] .rail__name,
+.shell[data-rail='collapsed'] .rail__due,
+.shell[data-rail='collapsed'] .rail__tally,
+.shell[data-rail='collapsed'] .rail__soon,
+.shell[data-rail='collapsed'] .rail .shell__key-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.shell[data-rail='collapsed'] .rail__chev { display: none; }
+/* Collapsed, the bank list has nowhere to open; the group item carries the active state instead. */
+.shell[data-rail='collapsed'] .rail__sub { display: none; }
+.shell[data-rail='collapsed'] .rail__item--group[data-active] { background: var(--c-surface-raised); color: var(--c-text); }
+.shell[data-rail='collapsed'] .rail__item--group[data-active] .rail__icon { color: var(--c-primary); }
+/* Group labels become a 1px divider. */
+.shell[data-rail='collapsed'] .rail__section {
+  height: 0;
+  margin: var(--s-2) var(--s-2);
+  padding: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--c-border);
+  font-size: 0;
+}
+.shell[data-rail='collapsed'] .rail__item[aria-current='page']::before { inset-inline-start: 0; }
+/* The theme control at icon width: its icon alone, the native control laid over it. */
+.shell[data-rail='collapsed'] .rail__foot .select__field { padding: 0; justify-content: center; }
+.shell[data-rail='collapsed'] .rail__foot .select__control {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  opacity: 0;
+}
+.shell[data-rail='collapsed'] .rail__foot .select__chevron { display: none; }
+
+/* ---------------- header ----------------
+ * Where the sidebar is on screen the header is only the breadcrumb, on the page's own ground
+ * with no rule. The home page has no trail to show, so it has no header at all. On a problem
+ * page it is the problem's bar and takes the surface and the rule back (see the end of the file).
+ */
 .shell__bar {
   flex: none;
   height: var(--header-h);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  padding: 0 var(--s-4);
-  border-bottom: 1px solid var(--c-border);
-  background: var(--c-surface);
+  gap: var(--s-2);
+  padding: 0 var(--s-6);
 }
-.shell__where { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.shell__bar[data-bare='true'] { display: none; }
+.shell__bar[data-column='true'] { padding-inline: max(var(--s-6), calc((100% - var(--layout-list-max)) / 2 + var(--s-6))); }
+.shell__where { flex: 1; min-width: 0; margin-inline-start: calc(var(--s-1) * -1); }
+.crumbs { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; min-width: 0; }
+.crumbs__item { display: flex; align-items: center; min-width: 0; }
+.crumbs__item:last-child { flex: 1; }
 .shell__crumb {
   display: inline-flex;
   align-items: center;
+  gap: var(--s-2);
   min-height: var(--tap-min);
-  padding: 0;
+  padding: 0 var(--s-1);
   background: none;
   border: 0;
+  border-radius: var(--r-control);
   font-size: var(--t-14);
-  color: var(--c-text-secondary);
+  color: var(--c-text-muted);
   cursor: pointer;
+  white-space: nowrap;
 }
-.shell__crumb:hover { color: var(--c-text); }
-.shell__sep { color: var(--c-border-strong); }
-.shell__studio {
+@media (max-width: 767px) {
+  .shell__crumb { min-width: var(--tap-min); justify-content: center; }
+}
+.shell__crumb:hover { color: var(--c-text); text-decoration: underline; text-underline-offset: var(--r-sm); }
+.shell__sep { padding: 0 var(--s-1); color: var(--c-text-muted); font-size: var(--t-14); }
+.shell__studio,
+.shell__here {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
+  min-width: 0;
+  padding: 0 var(--s-1);
   font-size: var(--t-14);
   font-weight: var(--w-medium);
   color: var(--c-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.shell__studio-dot {
-  width: var(--s-2);
-  height: var(--s-2);
-  border-radius: 50%;
-  background: var(--c-accent);
-}
+.shell__studio-dot { flex: none; width: var(--s-2); height: var(--s-2); border-radius: 50%; background: var(--c-accent); }
 
 .shell__key {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -146,72 +329,266 @@
   padding: 0 var(--s-3);
   background: none;
   border: 1px solid transparent;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   font-size: var(--t-14);
   color: var(--c-text-secondary);
   cursor: pointer;
 }
-.shell__key:hover { border-color: var(--c-border); background: var(--c-surface-hover); color: var(--c-text); }
+.shell__key-mark { display: flex; align-items: center; justify-content: center; width: var(--s-6); flex: none; }
+/* On the button the mark is only a mark, so it is neutral; inside the key it keeps its own colour, where the colour means something. */
+.shell__key-mark .pmark circle { fill: var(--c-text-secondary); }
+.shell__key:hover { background: var(--c-surface-hover); color: var(--c-text); }
 
-.shell__main { flex: 1; min-height: 0; display: flex; }
+/* Sideways only: a phone page scrolls the window by growing past this box, so the vertical axis
+   stays open. Scrolling pages hold their own screen-reader-only text (position: relative). */
+.shell__main { flex: 1; min-height: 0; display: flex; overflow-x: clip; }
+/* Focused by the skip link: the ring is drawn inside so the viewport does not cut it off. */
+.shell__main:focus-visible { outline-offset: -2px; }
+/* A page that is still arriving, or failed to: a message on the page gutter, not a column that
+   stretches the height of the window. */
+.shell__main > .smsg { align-self: flex-start; margin: var(--s-6); max-width: calc(var(--measure) + var(--s-8)); }
 
 /* ---------------- provenance key dialog ---------------- */
-.key__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.key__list { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--c-hairline-top); }
+/* One mark to a ruled row: the shape, then its word in the display face, then what it promises. */
 .key__item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: 'mark title' '.    body';
-  column-gap: var(--s-2);
-  row-gap: var(--s-1);
-  padding-bottom: var(--s-3);
-  border-bottom: 1px solid var(--c-border);
+  grid-template-columns: var(--s-6) minmax(0, 12rem) minmax(0, 1fr);
+  grid-template-areas: 'mark title body';
+  column-gap: var(--s-3);
+  align-items: baseline;
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--c-hairline-top);
 }
-.key__item:last-child { border-bottom: 0; padding-bottom: 0; }
-.key__mark { grid-area: mark; display: flex; align-items: center; height: var(--s-6); }
-.key__title { grid-area: title; font-size: var(--t-16); font-weight: var(--w-medium); line-height: var(--s-6); }
-.key__body { grid-area: body; font-size: var(--t-14); color: var(--c-text-secondary); }
+.key__mark { grid-area: mark; align-self: start; display: flex; align-items: center; height: var(--s-6); }
+.key__title { grid-area: title; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: var(--s-6); letter-spacing: -0.02em; }
+.key__body { grid-area: body; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+@media (max-width: 767px) {
+  .key__item { grid-template-columns: var(--s-6) minmax(0, 1fr); grid-template-areas: 'mark title' '. body'; row-gap: var(--s-1); }
+}
 .key__item[data-provenance='real'] .key__title { color: var(--c-real); }
 .key__item[data-provenance='derived'] .key__title { color: var(--c-derived); }
 .key__item[data-provenance='modelled'] .key__title { color: var(--c-modelled); }
 .key__item[data-provenance='curated'] .key__title { color: var(--c-curated); }
 .key__item[data-provenance='refused'] .key__title { color: var(--c-lacuna); }
 
-/* ---- 1024px and below: the rail collapses to icons, with tooltips ---- */
-@media (max-width: 1023px) {
-  .shell { grid-template-columns: calc(var(--tap-min) + var(--s-4)) minmax(0, 1fr); }
-  .rail { padding: var(--s-2); align-items: stretch; }
-  .rail__brand-name, .rail__name, .rail__soon, .rail__section { display: none; }
-  .rail__brand, .rail__item { justify-content: center; padding: 0; }
-  .rail__foot .select__control { padding-inline: 0; font-size: var(--t-12); }
-  .rail__foot .select__chevron { display: none; }
+
+/* ---- the drawer: below 768 everywhere, and on a problem page at every width ---- */
+.shell[data-drawer] { grid-template-columns: minmax(0, 1fr); }
+.shell[data-drawer] .rail {
+  --rail-row: var(--tap-min);
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  width: min(85vw, 20rem);
+  box-shadow: var(--e-2);
+  border-inline-end: 0;
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  transition: transform var(--d-stage) var(--ease-out);
+}
+/* Closed: out of the layout AND out of the tab order (not merely off-screen). */
+.shell[data-drawer='closed'] .rail { display: none; }
+.shell__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  padding: 0;
+  border: 0;
+  background: var(--c-scrim);
+  cursor: pointer;
+}
+.shell[data-drawer] .tooltip__bubble { display: none; }
+/* With the sidebar a drawer, the header is the only chrome on screen: it takes the surface. */
+.shell[data-drawer] .shell__bar { padding: 0 var(--s-4); background: var(--c-surface); border-bottom: 1px solid var(--c-border); }
+.shell[data-drawer] .shell__crumb { color: var(--c-text-secondary); }
+
+@media (max-width: 767px) {
+  .shell[data-drawer] .shell__bar { padding: 0 var(--s-2); gap: var(--s-1); }
+  .tooltip__bubble { display: none; }
+  /* The key keeps its words as its name, visually hidden; the mark alone is shown. */
+  .shell__bar .shell__key { padding: 0; width: var(--tap-min); justify-content: center; }
+  .shell__bar .shell__key-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
-/* ---- 768px and below: the rail becomes a scrollable strip above the workspace ---- */
-@media (max-width: 767px) {
-  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .rail {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--s-2);
-    overflow-x: auto;
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--c-border);
-  }
-  /* The brand is already in the breadcrumb below; it would only steal width here. */
-  .rail__brand { display: none; }
-  .rail__list { flex-direction: row; flex: 1; }
-  .rail__item { min-width: var(--tap-min); }
-  /* Pinned, so the theme control does not scroll out of reach with the studio strip. */
-  .rail__foot {
-    position: sticky;
-    inset-inline-end: 0;
-    margin-top: 0;
-    padding-top: 0;
-    padding-inline-start: var(--s-2);
-    border-top: 0;
-    flex: none;
-    background: var(--c-surface);
-  }
-  .tooltip__bubble { display: none; }
-  .shell__key span:last-child { display: none; }
+/* Problem pages: the problem row lives in this header (see #shell-bar-slot). */
+.shell__slot { flex: 1; min-width: 0; display: flex; align-items: center; }
+.shell__slot:empty { display: none; }
+.shell__bar:has(.shell__slot:not(:empty)) .shell__where { display: none; }
+.shell__bar:has(.shell__slot:not(:empty)) {
+  padding-inline: 0 var(--s-4);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
 }
+.shell__bar:has(.shell__slot:not(:empty)) .shell__key-word {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.shell__bar:has(.shell__slot:not(:empty)) .shell__key { min-width: var(--tap-min); justify-content: center; padding: 0; }
+
+/* ---------------- home: chrome that floats over the page ----------------
+ * No bar: the name at the left, one pill in the signal colour and the menu at the right, over
+ * whatever ground is passing under them. The name and the menu are drawn in the difference
+ * blend, so they are bone over ink and ink over bone. The menu opens over the whole screen. */
+.shell[data-landing] .shell__col { position: relative; }
+.shell[data-landing][data-drawer] .shell__bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--bar-h);
+  min-height: var(--bar-h);
+  gap: var(--s-2);
+  padding: 0 var(--s-6);
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+.shell[data-landing] .shell__bar > * { position: relative; z-index: 20; pointer-events: auto; }
+/* Once the page has moved, the name and the menu stand on a bar of the page's ground with a
+   hairline under it, so nothing passes beneath them. A change of state, with no movement. */
+.shell[data-landing][data-drawer][data-scrolled] .shell__bar {
+  z-index: 19;
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-hairline-top);
+  pointer-events: auto;
+}
+.shell__brand {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  border-radius: var(--r-sm);
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-text);
+}
+.shell__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3) 0 var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  font-size: var(--t-14);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0.01em;
+  color: var(--c-on-primary);
+  text-decoration: none;
+  transition: background var(--d-feedback) var(--ease-out);
+}
+.shell__signin { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding: 0 var(--s-4); background: var(--c-bg); border: 1px solid var(--c-border-control); border-radius: var(--r-pill); font-size: var(--t-14); font-weight: var(--w-semibold); white-space: nowrap; color: var(--c-text); text-decoration: none; }
+@media (max-width: 479px) {
+  /* Beside the two ways in there is room for the mark alone. */
+  .shell__brand:has(~ .shell__signin) .shell__brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.shell__signin:hover { background: var(--c-surface-hover); }
+.shell__signin:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.shell__pill:hover { background: var(--c-primary-hover); }
+.shell__pill svg { transition: transform var(--d-feedback) var(--ease-out); }
+.shell__pill:hover svg { transform: translateX(calc(var(--s-1) / 2)); }
+.shell[data-landing] .shell__bar .shell__menu { border-radius: var(--r-pill); background: var(--c-text); color: var(--c-bg); }
+.shell[data-landing] .shell__bar .shell__menu:hover { background: var(--c-text); color: var(--c-bg); }
+.shell__brand:focus-visible,
+.shell__pill:focus-visible,
+.shell[data-landing] .shell__bar .shell__menu:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* The menu: the whole screen, the six studios in the display type, everything else beside them. */
+.shell[data-landing] .shell__scrim { display: none; }
+.shell[data-landing][data-drawer] .rail {
+  inset: 0;
+  width: 100%;
+  padding: 0 var(--s-6) var(--s-4);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--c-bg);
+  animation: menu-in var(--d-menu) var(--ease-reveal) both;
+}
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.shell[data-landing] .rail__top { min-height: var(--bar-h); margin: 0; }
+.shell[data-landing] .rail__brand { flex: none; margin-right: auto; padding: 0; font-family: var(--f-display); text-transform: uppercase; }
+.shell[data-landing] .rail__brand:hover { background: none; }
+.shell[data-landing] .rail__brand-mark { display: none; }
+.shell[data-landing] .rail__brand-name { font-size: var(--t-20); font-weight: 800; letter-spacing: 0.01em; }
+.shell[data-landing] .rail__toggle { width: var(--tap-min); height: var(--tap-min); border-radius: var(--r-pill); background: var(--c-text); color: var(--c-bg); }
+.shell[data-landing] .rail__scroll { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s-2) var(--s-12); padding-block: var(--s-6); border-top: 1px solid var(--c-hairline-top); }
+.shell[data-landing] .rail__section { padding: var(--s-4) 0 var(--s-2); font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.shell[data-landing] .rail__item { padding-inline: 0; border-radius: var(--r-sm); font-size: var(--t-20); color: var(--c-text); }
+.shell[data-landing] .rail__item:hover:not(:disabled) { background: none; color: var(--c-primary); }
+.shell[data-landing] .rail__item[aria-current='page'] { background: none; }
+.shell[data-landing] .rail__item[aria-current='page']::before { display: none; }
+.shell[data-landing] .rail__item[aria-current='page'] .rail__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--s-1); }
+.shell[data-landing] .rail__item--sub { padding-inline-start: calc(var(--s-6) + var(--s-2)); font-size: var(--t-16); }
+/* The studios, at the size of a page title. */
+.shell[data-landing] .rail__list:not(.rail__list--plain) { gap: 0; }
+.shell[data-landing] .rail__list:not(.rail__list--plain) .rail__item {
+  min-height: var(--tap-min);
+  padding-block: var(--s-1);
+  font-family: var(--f-display);
+  font-size: var(--t-title);
+  font-weight: 800;
+  font-stretch: 92%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.shell[data-landing] .rail__list:not(.rail__list--plain) .rail__icon { display: none; }
+.shell[data-landing] .rail__list:not(.rail__list--plain) .rail__name { overflow: visible; white-space: normal; transition: transform var(--d-stage) var(--ease-reveal); }
+.shell[data-landing] .rail__list:not(.rail__list--plain) .rail__item:hover:not(:disabled) .rail__name { transform: translateX(var(--s-3)); }
+.shell[data-landing] .rail__foot { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-6); margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); }
+.shell[data-landing] .rail__foot .rail__item { width: auto; font-size: var(--t-14); }
+.shell[data-landing] .rail__foot .tooltip { display: inline-block; }
+.shell[data-landing] .rail .shell__key { width: auto; padding: 0; }
+.shell[data-landing] .rail__foot .select { margin-left: auto; min-width: 11rem; }
+@media (min-width: 900px) {
+  .shell[data-landing] .rail__scroll { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: 'sh gh' 's g' 's ph' 's p'; }
+  .shell[data-landing] .rail__scroll > .rail__group { grid-area: g; }
+  .shell[data-landing] .rail__scroll > .rail__section:nth-of-type(1) { grid-area: sh; }
+  .shell[data-landing] .rail__scroll > .rail__list:not(.rail__list--plain) { grid-area: s; }
+  .shell[data-landing] .rail__scroll > .rail__section:nth-of-type(2) { grid-area: ph; }
+  .shell[data-landing] .rail__scroll > .rail__list--plain { grid-area: p; }
+}
+@media (max-width: 767px) {
+  .shell[data-landing][data-drawer] .shell__bar { padding: 0 var(--s-4); }
+  .shell[data-landing][data-drawer] .rail { padding-inline: var(--s-4); }
+  .shell[data-landing] .rail__foot .select { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell__pill,
+  .shell__pill svg,
+  .shell[data-landing] .rail__list:not(.rail__list--plain) .rail__name { transition: none; }
+  .shell[data-landing][data-drawer] .rail { animation: none; }
+  .shell[data-landing] .rail__list:not(.rail__list--plain) .rail__item:hover:not(:disabled) .rail__name { transform: none; }
+}
+
+/* ================= the system, away from home (2026-12-14) ================= */
+/* What is left here could not be merged without changing which rule wins. */
+.shell:not([data-landing]) .rail { background: var(--c-bg); border-inline-end-color: var(--c-hairline-top); }
+.shell:not([data-landing]) .rail__brand-name { font-family: var(--f-display); font-size: var(--t-16); font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+.shell:not([data-landing]) .rail__section { padding-top: var(--s-3); font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.shell:not([data-landing]) .rail__item { border-radius: var(--r-sm); }
+.shell:not([data-landing]) .rail__item[aria-current='page'] { background: none; font-weight: var(--w-semibold); }
+.shell:not([data-landing]) .rail__item[aria-current='page']:hover { background: var(--c-surface-hover); }
+.shell:not([data-landing]) .rail__due,
+.shell:not([data-landing]) .rail__tally { border-radius: var(--r-pill); background: none; box-shadow: inset 0 0 0 1px var(--c-hairline-top); font-family: var(--f-mono); }
+.shell:not([data-landing]) .rail__soon { font-family: var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.shell:not([data-landing]) .rail__foot { border-top-color: var(--c-hairline-top); }
+.shell:not([data-landing]) .shell__crumb,
+.shell:not([data-landing]) .shell__sep,
+.shell:not([data-landing]) .shell__studio,
+.shell:not([data-landing]) .shell__here { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.05em; text-transform: uppercase; }
+.shell:not([data-landing]) .shell__here { font-weight: var(--w-semibold); }
+.shell:not([data-landing])[data-drawer] .shell__bar { background: var(--c-bg); border-bottom-color: var(--c-hairline-top); }
+.shell:not([data-landing]) .shell__bar:has(.shell__slot:not(:empty)) { background: var(--c-bg); border-bottom-color: var(--c-hairline-top); }
+.shell:not([data-landing])[data-drawer] .rail { background: var(--c-surface); }

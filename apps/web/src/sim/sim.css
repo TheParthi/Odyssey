@@ -1,0 +1,267 @@
+/* The simulation workspace. Tokens only. */
+
+.shell__main { position: relative; }
+
+.simws {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.simws:focus { outline: none; }
+
+/* ---------------- status ---------------- */
+.simws__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.simws__what { min-width: 0; }
+.simws__backicon { display: inline-flex; transform: rotate(180deg); }
+.simws__title { margin: 0; font-size: var(--t-16); font-weight: var(--w-semibold); font-family: var(--f-display); font-weight: 700; letter-spacing: -0.02em; }
+.simws__mode { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+.simws__pick { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.simws__pick select { max-width: min(20rem, 100%); text-overflow: ellipsis; }
+.simws__seg { display: inline-flex; padding: var(--s-1); border: 1px solid var(--c-border); border-radius: var(--r-lg); background: var(--c-bg); border-radius: var(--r-pill); }
+.simws__segbtn {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--c-text-secondary);
+  font: inherit;
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  cursor: pointer;
+  border-radius: var(--r-pill);
+}
+.simws__segbtn:hover { color: var(--c-text); }
+.simws__segbtn[aria-pressed='true'] { background: none; color: var(--c-text); box-shadow: inset 0 0 0 1px var(--c-text); }
+.simws select,
+.simws__field input {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--t-14);
+}
+.simws__stats { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 0 auto; }
+.simws__stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 4.5rem;
+  padding: var(--s-1) var(--s-3);
+  border: 0;
+  border-inline-start: 1px solid var(--c-border-control);
+  border-radius: 0;
+  background: none;
+}
+.simws__stat dt { font-size: var(--t-12); color: var(--c-text-secondary); text-transform: uppercase; }
+.simws__stat dd { margin: 0; font-size: var(--t-16); font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.simws__stat--state { min-width: 9rem; }
+.simws__stat--state dd { color: var(--c-text); }
+
+/* ---------------- code and scene ---------------- */
+.simws__main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: 0; }
+.simws__left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--c-border); background: var(--c-surface); }
+.simws__code { position: relative; flex: 1; min-height: 6rem; overflow: auto; padding: var(--s-3) 0; }
+.simws__lines { list-style: none; margin: 0; padding: 0; font-family: var(--f-mono); font-size: var(--t-14); line-height: 1.7; }
+.simws__line { display: flex; border-left: 2px solid transparent; transition: background-color var(--d-feedback) var(--ease-out); }
+.simws__line[data-active] { background: var(--c-accent-subtle); border-left-color: var(--c-accent); }
+.simws__no { flex: none; width: 3rem; padding-right: var(--s-3); text-align: right; color: var(--c-text-muted); user-select: none; }
+.simws__text { white-space: pre; padding-right: var(--s-4); background: none; }
+.simws__text [data-tok='keyword'] { color: var(--c-code-keyword); }
+.simws__text [data-tok='type'] { color: var(--c-code-type); }
+.simws__text [data-tok='number'] { color: var(--c-code-number); }
+.simws__text [data-tok='string'] { color: var(--c-code-string); }
+.simws__text [data-tok='comment'] { color: var(--c-code-comment); }
+.simws__text [data-tok='function'] { color: var(--c-code-function); }
+
+.simws__vars { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--c-border); max-height: 9rem; overflow: auto; }
+.simws__var {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  transition: border-color var(--d-stage) var(--ease-in-out), background-color var(--d-stage) var(--ease-in-out);
+}
+.simws__varname { color: var(--c-text-secondary); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.05em; }
+.simws__varval { font-weight: var(--w-semibold); overflow-wrap: anywhere; white-space: pre-wrap; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.simws__var[data-loop] { border-color: var(--c-border-strong); background: none; }
+.simws__var[data-changed] { border-color: var(--c-accent); background: var(--c-accent-subtle); }
+.simws__quiet { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); border-radius: var(--r-pill); }
+.simws__about { padding: var(--s-3) var(--s-4); border-top: 1px solid var(--c-border); font-size: var(--t-14); max-height: 9rem; overflow: auto; }
+.simws__about p { margin: 0 0 var(--s-2); max-width: 60ch; }
+.simws__about p:last-child { margin: 0; }
+
+.simws__right { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-height: 0; min-width: 0; }
+.simws__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); padding: var(--s-2) var(--s-4); }
+.simws__input { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-2); }
+.simws__field { display: flex; flex-direction: column; gap: var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.simws__field input { min-width: 14rem; font-family: var(--f-mono); }
+.simws__legend { display: flex; gap: var(--s-4); margin: 0 0 0 auto; padding: 0; list-style: none; align-self: center; font-size: var(--t-14); color: var(--c-text-secondary); }
+.simws__legend li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.simws__legend li::before { content: ''; width: var(--s-3); height: var(--s-3); border-radius: var(--r-sm); background: var(--c-warning); }
+.simws__legend li[data-role='read']::before { background: var(--c-read); }
+.simws__legend li[data-role='swap']::before { background: var(--c-accent); }
+.simws__legend li[data-role='write']::before { background: var(--c-modelled); }
+.simws__legend li[data-role='fixed']::before { background: var(--c-success); }
+.simws__legend li[data-role='bad']::before { background: var(--c-danger); }
+.simws__legend li[data-role='look']::before { background: var(--c-accent); }
+.simws__legend li[data-role='derived']::before { background: var(--c-derived); }
+.simws__inputerr { flex-basis: 100%; margin: 0; font-size: var(--t-14); color: var(--c-danger); }
+.simws__stage { position: relative; min-height: 12rem; display: flex; align-items: center; justify-content: center; }
+.simws__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.simws__canvas:active { cursor: grabbing; }
+.simws__caption { padding: var(--s-2) var(--s-4) var(--s-3); text-align: center; min-height: 6.5rem; }
+.simws__say { margin: 0; font-size: var(--t-20); font-weight: var(--w-semibold); text-wrap: balance; font-family: var(--f-display); font-weight: 700; letter-spacing: -0.02em; }
+.simws__why { margin: var(--s-1) auto 0; max-width: 62ch; font-size: var(--t-16); color: var(--c-text); text-wrap: balance; }
+.simws__next { margin: var(--s-1) 0 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+/* A compiler's or interpreter's own words: kept as written, in the code face. */
+.simws__errtext { margin: 0; font-family: var(--f-mono); font-size: var(--t-14); white-space: pre-wrap; overflow-wrap: anywhere; }
+.simws__end { color: var(--c-danger); font-family: var(--f-mono); font-size: var(--t-14); overflow-wrap: anywhere; }
+.simws__end[data-kind='cut'] { color: var(--c-warning); font-family: inherit; font-size: var(--t-16); }
+.simws__answer[data-verdict='right'] { color: var(--c-success); }
+.simws__answer[data-verdict='wrong'] { color: var(--c-danger); }
+.simws__stat--state[data-tone='danger'] dd { color: var(--c-danger); }
+.simws__stat--state[data-tone='warning'] dd { color: var(--c-warning); }
+.simws__line[data-error] { background: var(--c-danger-surface); border-left-color: var(--c-danger); }
+.simws__note { margin: 0; padding: 0 var(--s-4) var(--s-2); text-align: center; font-size: var(--t-14); color: var(--c-warning); }
+
+/* ---------------- playback ---------------- */
+.simws__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.simws__buttons { display: flex; align-items: center; gap: var(--s-1); }
+.simws__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s-12);
+  height: var(--s-12);
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-accent-solid);
+  color: var(--c-on-accent);
+  cursor: pointer;
+  transition: transform var(--d-feedback) var(--ease-out), background-color var(--d-feedback) var(--ease-out);
+  border-radius: var(--r-pill);
+}
+.simws__play:hover { background: var(--c-accent-hover); }
+.simws__play:active { transform: scale(0.94); }
+.simws__play:disabled { opacity: 0.5; cursor: default; }
+.simws__timeline { position: relative; flex: 1; min-width: 6rem; display: flex; align-items: center; min-height: var(--tap-min); }
+.simws__seek { width: 100%; margin: 0; accent-color: var(--c-accent); }
+.simws__marks { position: absolute; inset-inline: var(--s-2); top: 0; height: var(--s-2); pointer-events: none; }
+.simws__mark { position: absolute; top: 0; width: 1px; height: var(--s-1); background: var(--c-text-secondary); opacity: 0.7; }
+.simws__mark[data-kind='pass'] { height: var(--s-2); width: 0; border-left: 2px solid var(--c-success); background: none; opacity: 1; }
+.simws__count { margin: 0; font-size: var(--t-14); white-space: nowrap; font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.05em; }
+.simws__speed { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+
+/* A phone gets one scrolling column: the animation first, its sentence, then the code. The
+   playback bar stays at the bottom of the screen. */
+@media (max-width: 899px) {
+  .simws { display: flex; flex-direction: column; overflow-y: auto; }
+  .simws__top { gap: var(--s-2); padding: var(--s-2) var(--s-3); }
+  .simws__title { display: none; }
+  .simws__stats { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-1); }
+  .simws__stat { min-width: 0; padding: var(--s-1) var(--s-2); }
+  .simws__stat dt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .simws__stat--state { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: var(--s-2); min-width: 0; }
+  .simws__main { display: flex; flex-direction: column; min-height: auto; }
+  .simws__right { order: -1; display: flex; flex-direction: column; }
+  .simws__stage { flex: none; height: 42dvh; }
+  .simws__row { padding: var(--s-2) var(--s-3); }
+  .simws__pick { flex-wrap: wrap; }
+  .simws__segbtn { white-space: nowrap; padding-inline: var(--s-3); }
+  .simws__input { width: 100%; }
+  .simws__field { flex: 1 1 40%; min-width: 0; }
+  .simws__field input, .simws__field select { min-width: 0; width: 100%; }
+  .simws__input > .btn { flex: 1 1 40%; min-width: 0; }
+  .simws__legend { margin: 0; width: 100%; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: var(--t-12); }
+  .simws__caption { min-height: 0; padding: var(--s-2) var(--s-3) var(--s-3); }
+  .simws__say { font-size: var(--t-16); }
+  .simws__why { font-size: var(--t-14); }
+  .simws__left { border-right: 0; border-top: 1px solid var(--c-border); min-height: auto; }
+  .simws__code { flex: none; max-height: 40dvh; }
+  .simws__about { max-height: none; }
+  .simws__bar { position: sticky; bottom: 0; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding: var(--s-1) var(--s-3) var(--s-2); }
+  .simws__timeline { order: -1; flex-basis: 100%; }
+  .simws__speed { margin-left: auto; }
+  .simws__speed span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simws__line, .simws__var, .simws__play { transition: none; }
+}
+
+/* ================= the system, in the simulator (2026-12-14) ================= */
+/* What is left here could not be merged without changing which rule wins. */
+.simws__stat dt { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.05em; }
+.simws__legend { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; }
+/* ui1, 2026-12-14: the scrubber is as tall as any other control under a thumb; the track stays a line. */
+.simws__seek { min-height: var(--tap-min); cursor: pointer; }
+/* A value too long for one line was cut by the pill's corner. The corner is now half a line's
+   height: a one-line value is still a pill, and a long one is a rounded block with all of its text. */
+.simws__var { border-radius: var(--s-4); max-width: 100%; min-width: 0; }
+.simws__varval { min-width: 0; }
+/* A phone, second pass: the step's sentence is the point of the screen, so the picture is short
+   enough for the sentence to be in view without scrolling (375x667), and the transport is two
+   rows: the scrubber with the step count, then the buttons with the speed. */
+@media (max-width: 899px) {
+  .simws__stage { height: clamp(10rem, 28dvh, 16rem); min-height: 10rem; }
+  /* Every figure on one line beside its name, so the sentence under the picture is in view. */
+  .simws__stats { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .simws__stat { flex-direction: row; align-items: baseline; gap: var(--s-2); padding-block: 0; }
+  .simws__stat dt { overflow: visible; }
+  .simws__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'time count' 'buttons speed';
+    align-items: center;
+    gap: 0 var(--s-3);
+    padding: 0 var(--s-3) var(--s-1);
+  }
+  .simws__timeline { grid-area: time; order: 0; min-width: 0; }
+  .simws__count { grid-area: count; }
+  .simws__buttons { grid-area: buttons; }
+  .simws__speed { grid-area: speed; margin-left: 0; justify-self: end; }
+}
+
+/* ---------------- explained without code ---------------- */
+.simws__explain { overflow: auto; gap: var(--s-4); padding: var(--s-4); font-size: var(--t-16); }
+.simws__explain p { margin: 0; max-width: 60ch; }
+.simx__head { margin: 0 0 var(--s-1); font-family: var(--f-display); font-size: var(--t-14); font-weight: 700; color: var(--c-text-secondary); }
+.simx__kept { margin: 0; }
+.simx__card { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--c-border); transition: background-color var(--d-stage) var(--ease-in-out); }
+.simx__card[data-changed] { background: var(--c-accent-subtle); box-shadow: inset 2px 0 0 var(--c-accent); }
+.simx__card dt { min-width: 0; }
+.simx__name { font-family: var(--f-mono); font-weight: var(--w-semibold); }
+.simx__means { display: block; font-size: var(--t-14); color: var(--c-text-secondary); }
+.simx__card dd { min-width: 5.5rem; margin: 0; font-family: var(--f-mono); font-size: var(--t-20); font-weight: var(--w-semibold); text-align: right; overflow-wrap: anywhere; }
+.simx__words { margin: 0; font-size: var(--t-14); }
+.simx__words div { margin-bottom: var(--s-2); }
+.simx__words dt { font-weight: var(--w-semibold); }
+.simx__words dd { margin: 0; color: var(--c-text-secondary); }
+.simws[data-explain] .simws__main { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+@media (max-width: 899px) { .simws__explain { overflow: visible; } }
+@media (prefers-reduced-motion: reduce) { .simx__card { transition: none; } }

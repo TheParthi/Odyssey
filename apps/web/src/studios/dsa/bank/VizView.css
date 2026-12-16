@@ -1,0 +1,612 @@
+/* The problem bank's visualizers. Tokens only — `lint:tokens` fails the build on a literal. */
+
+.viz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.viz--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+@media (min-width: 900px) {
+  .viz--split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .viz--split > .viz-note,
+  .viz--split > .viz-legend,
+  .viz--split > .viz-cells:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.viz-note {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  overflow-wrap: anywhere;
+}
+.viz-note[data-tone='yes'] {
+  color: var(--c-success);
+}
+.viz-note[data-tone='no'] {
+  color: var(--c-text);
+}
+
+.viz-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.viz-legend__item::before {
+  content: '';
+  display: inline-block;
+  width: var(--s-3);
+  height: var(--s-3);
+  margin-inline-end: var(--s-1);
+  vertical-align: middle;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+}
+.viz-legend__item[data-tone='hot']::before,
+.viz-legend__item[data-tone='current']::before {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.viz-legend__item[data-tone='range']::before,
+.viz-legend__item[data-tone='queued']::before {
+  background: var(--c-accent-subtle);
+}
+.viz-legend__item[data-tone='best']::before,
+.viz-legend__item[data-tone='done']::before,
+.viz-legend__item[data-tone='chosen']::before,
+.viz-legend__item[data-tone='prime']::before,
+.viz-legend__item[data-tone='settled']::before {
+  border-color: var(--c-success);
+  border-width: 2px;
+}
+.viz-legend__item[data-tone='dep']::before,
+.viz-legend__item[data-tone='active']::before,
+.viz-legend__item[data-tone='hit']::before {
+  border-color: var(--c-warning);
+  border-style: dashed;
+}
+.viz-legend__item[data-tone='composite']::before,
+.viz-legend__item[data-tone='rejected']::before {
+  background: var(--c-surface-hover);
+  border-style: dotted;
+}
+
+/* ------------------------------------------------------------------- cells */
+
+.viz-cells {
+  margin: 0;
+  overflow-x: auto;
+}
+.viz-cells__row {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--s-1);
+  display: flex;
+  gap: var(--s-1);
+}
+.viz-cell {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  min-width: var(--s-8);
+  padding: var(--s-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  font-family: var(--f-mono);
+}
+.viz-cell__value {
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.viz-cell__index {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.viz-cell__marks {
+  min-height: var(--s-4);
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  color: var(--c-accent-text);
+}
+.viz-cell[data-range] {
+  background: var(--c-accent-subtle);
+}
+.viz-cell[data-best] {
+  border-color: var(--c-success);
+  box-shadow: inset 0 0 0 1px var(--c-success);
+}
+.viz-cell[data-settled] .viz-cell__value {
+  color: var(--c-success);
+}
+.viz-cell[data-hot] {
+  border-color: var(--c-accent);
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+
+/* ------------------------------------------------- movement between two steps */
+
+.viz-cells__track {
+  position: relative;
+  width: max-content;
+  padding: var(--s-1) 0 var(--s-3);
+}
+.viz-cell {
+  transition: background-color var(--d-stage) var(--ease-in-out), border-color var(--d-stage) var(--ease-in-out),
+    opacity var(--d-stage) var(--ease-in-out), transform var(--d-stage) var(--ease-out);
+}
+.viz-cell[data-hot] { transform: translateY(calc(-1 * var(--s-1))); }
+.viz-cell[data-outside] { opacity: 0.55; }
+.viz-cell__value { animation: viz-arrive var(--d-stage) var(--ease-out); }
+/* The pointer chip says the name; the cell keeps the same words for readers of the text. */
+.viz-cell__marks { visibility: hidden; }
+.viz-window,
+.viz-best,
+.viz-pointer {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  pointer-events: none;
+  transition: transform var(--d-stage) var(--ease-in-out), width var(--d-stage) var(--ease-in-out);
+}
+.viz-window {
+  bottom: var(--s-2);
+  border: 2px solid var(--c-accent);
+  border-radius: var(--r-md);
+}
+.viz-best {
+  top: auto;
+  bottom: 0;
+  height: var(--s-1);
+  border-radius: var(--r-sm);
+  background: var(--c-success);
+}
+.viz-pointer {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  line-height: var(--s-4);
+  color: var(--c-accent-text);
+  white-space: nowrap;
+}
+@keyframes viz-arrive {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--s-3))) scale(0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viz-cell,
+  .viz-window,
+  .viz-best,
+  .viz-pointer { transition: none; }
+  .viz-cell__value { animation: none; }
+}
+
+/* ------------------------------------------------- solid boxes and nodes
+ * Each box is drawn as a block: a lit top face and a thick side under it. The text is never
+ * tilted, so it stays sharp. */
+
+.viz-cell,
+.viz-node {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--c-surface-raised) 88%, var(--c-text)), var(--c-surface-raised));
+  box-shadow: 0 var(--s-1) 0 var(--c-border-strong), 0 var(--s-2) var(--s-2) color-mix(in oklab, var(--c-bg) 70%, transparent);
+}
+.viz-cell[data-range] {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--c-accent) 34%, var(--c-surface-raised)), var(--c-accent-subtle));
+}
+.viz-cell[data-hot],
+.viz-node[data-marked] {
+  border-color: var(--c-accent);
+  box-shadow: inset 0 0 0 1px var(--c-accent), 0 var(--s-2) 0 color-mix(in oklab, var(--c-accent) 55%, var(--c-bg)), 0 var(--s-3) var(--s-3) color-mix(in oklab, var(--c-accent) 30%, transparent);
+}
+.viz-svg__node circle {
+  filter: drop-shadow(0 var(--s-1) 0 var(--c-border-strong));
+  transition: fill var(--d-stage) var(--ease-in-out), stroke var(--d-stage) var(--ease-in-out);
+}
+.viz-svg__node[data-tone='current'] circle {
+  filter: drop-shadow(0 var(--s-1) 0 color-mix(in oklab, var(--c-accent) 55%, var(--c-bg)));
+}
+
+/* Outside the full-window simulation a box is just a box. */
+.viz-cell__col { display: contents; }
+.viz-cell__bar,
+.viz-versus { display: none; }
+
+/* ------------------------------------------------------------------- tables */
+
+.viz-table,
+.viz-grid,
+.viz-bits {
+  border-collapse: collapse;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+}
+.viz-table__cap {
+  margin: 0 0 var(--s-1);
+  text-align: start;
+  font-family: var(--f-sans);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.viz-table th,
+.viz-table td,
+.viz-grid th,
+.viz-grid td,
+.viz-bits th,
+.viz-bits td {
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--c-border);
+  text-align: center;
+}
+.viz-table th,
+.viz-grid th,
+.viz-bits th {
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  background: var(--c-surface-raised);
+}
+/* A long value (a map, a list) wraps inside its column instead of being cut off at the right. */
+.viz-table { max-width: 100%; }
+.viz-table td:last-child { overflow-wrap: anywhere; }
+.viz-table__empty {
+  color: var(--c-text-muted);
+}
+.viz-table tr[data-hot] td {
+  background: var(--c-accent-subtle);
+}
+.viz-table tr[data-found] td {
+  color: var(--c-success);
+  font-weight: var(--w-semibold);
+}
+
+.viz-grid-wrap {
+  overflow-x: auto;
+}
+.viz-grid td {
+  min-width: var(--s-6);
+}
+.viz-grid td[data-tone='off'] {
+  color: var(--c-text-muted);
+  background: var(--c-surface);
+}
+.viz-grid td[data-tone='on'] {
+  background: var(--c-accent-subtle);
+}
+.viz-grid td[data-tone='done'] {
+  color: var(--c-success);
+}
+.viz-grid td[data-tone='muted'] {
+  color: var(--c-text-muted);
+}
+.viz-grid td[data-dep] {
+  outline: 2px dashed var(--c-warning);
+  outline-offset: -3px;
+}
+.viz-grid td[data-current] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.viz-bits td[data-on] {
+  background: var(--c-accent-subtle);
+  color: var(--c-accent-text);
+}
+.viz-bits tr[data-hot] th {
+  color: var(--c-accent-text);
+}
+.viz-bits__dec {
+  color: var(--c-text-secondary);
+}
+
+/* ------------------------------------------------------------------- list */
+
+.viz-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: stretch;
+}
+.viz-list__head {
+  align-self: center;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.viz-node {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+}
+.viz-node__value {
+  font-size: var(--t-16);
+}
+.viz-node__id,
+.viz-node__next {
+  color: var(--c-text-secondary);
+}
+.viz-node__marks {
+  font-weight: var(--w-semibold);
+  color: var(--c-accent-text);
+}
+.viz-node[data-marked] {
+  border-color: var(--c-accent);
+}
+.viz-node[data-detached] {
+  border-style: dashed;
+}
+
+/* ------------------------------------------------------------------- svg */
+
+/*
+ * Drawn at its natural size and only ever scaled down to fit: a two-node heap stays small
+ * instead of being blown up to the full width of the panel.
+ */
+.viz-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+}
+.viz-svg__edge,
+.viz-svg__gedge line {
+  stroke: var(--c-border-strong);
+  stroke-width: 1.5;
+}
+.viz-svg__gedge text {
+  fill: var(--c-text-secondary);
+  paint-order: stroke;
+  stroke: var(--c-bg);
+  stroke-width: 3;
+}
+.viz-svg__gedge[data-tree] line {
+  stroke: var(--c-success);
+  stroke-width: 3;
+}
+.viz-svg__gedge[data-active] line {
+  stroke: var(--c-warning);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+.viz-svg__node circle {
+  fill: var(--c-surface);
+  stroke: var(--c-border-strong);
+  stroke-width: 1.5;
+}
+.viz-svg__node text {
+  fill: var(--c-text);
+}
+.viz-svg__sub {
+  fill: var(--c-text-muted);
+  /* A halo in the panel colour, so an edge passing behind a caption does not cut through it. */
+  paint-order: stroke;
+  stroke: var(--c-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.viz-svg__node[data-tone='queued'] circle {
+  fill: var(--c-accent-subtle);
+}
+.viz-svg__node[data-tone='done'] circle {
+  stroke: var(--c-success);
+  stroke-width: 3;
+}
+.viz-svg__node[data-tone='current'] circle {
+  fill: var(--c-accent);
+  stroke: var(--c-accent);
+}
+.viz-svg__node[data-tone='current'] text {
+  fill: var(--c-on-accent);
+}
+/* The caption sits outside the circle, on the panel, so it keeps the panel's text colour. */
+.viz-svg__node[data-tone='current'] .viz-svg__sub {
+  fill: var(--c-text-muted);
+  /* A halo in the panel colour, so an edge passing behind a caption does not cut through it. */
+  paint-order: stroke;
+  stroke: var(--c-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------------- stack */
+
+.viz-stack__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-family: var(--f-mono);
+}
+.viz-stack__list li {
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+.viz-stack__list li[data-top] {
+  border-color: var(--c-accent);
+}
+.viz-stack__empty {
+  color: var(--c-text-muted);
+}
+
+/* ------------------------------------------------------------------- sieve */
+
+.viz-sieve {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--s-8), 1fr));
+  gap: var(--s-1);
+  font-family: var(--f-mono);
+}
+.viz-sieve li {
+  padding: var(--s-1);
+  text-align: center;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+.viz-sieve li[data-mark='none'] {
+  color: var(--c-text-muted);
+  border-style: dotted;
+}
+.viz-sieve li[data-mark='prime'] {
+  border-color: var(--c-success);
+  border-width: 2px;
+  color: var(--c-success);
+}
+.viz-sieve li[data-mark='composite'] {
+  color: var(--c-text-muted);
+  text-decoration: line-through;
+  background: var(--c-surface-hover);
+}
+.viz-sieve li[data-hit] {
+  outline: 2px dashed var(--c-warning);
+  outline-offset: -3px;
+}
+.viz-sieve li[data-current] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* ------------------------------------------------------------------- intervals */
+
+.viz-intervals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.viz-interval {
+  display: grid;
+  grid-template-columns: calc(var(--s-12) * 2) minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+}
+.viz-interval__track {
+  display: block;
+  height: var(--s-3);
+  background: var(--c-surface-hover);
+  border-radius: var(--r-sm);
+}
+.viz-interval__bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-sm);
+  background: var(--c-border-strong);
+}
+.viz-interval[data-state='chosen'] .viz-interval__bar {
+  background: var(--c-success);
+}
+.viz-interval[data-state='rejected'] .viz-interval__bar {
+  background: transparent;
+  border: 1px dashed var(--c-text-muted);
+}
+.viz-interval[data-state='current'] .viz-interval__bar {
+  background: var(--c-accent);
+}
+.viz-interval[data-state='current'] .viz-interval__label {
+  color: var(--c-accent-text);
+  font-weight: var(--w-semibold);
+}
+
+/* ------------------------------------------------------------------- the learner's own run */
+
+/* A wide tree keeps its size and scrolls inside its box, instead of shrinking until unreadable. */
+.viz-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.viz-scroll .viz-svg {
+  max-width: none;
+}
+.viz-chains {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  overflow-wrap: anywhere;
+}
+.viz-svg__arrow {
+  fill: var(--c-text-secondary);
+}
+.viz-calls {
+  min-width: 0;
+}
+.viz-calls .viz-stack__list {
+  max-height: calc(var(--s-12) * 5);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: var(--t-14);
+}
+
+.psim__picture > .viz-calls:not(:first-child) {
+  margin-top: var(--s-3);
+}
+
+/* ------------------------------------------------------------------- the learner's data */
+
+.viz-panel {
+  min-width: 0;
+}
+.viz-panel__name {
+  font-family: var(--f-mono);
+  font-weight: var(--w-semibold);
+  color: var(--c-text);
+}
+.viz-set {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+}
+.viz-set li {
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+.viz-set li[data-changed] {
+  border-color: var(--c-accent);
+  box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+.viz-grid td[data-changed] {
+  background: var(--c-accent-subtle);
+  box-shadow: inset 0 0 0 2px var(--c-accent);
+}
+.viz-legend__item[data-tone='changed']::before {
+  border-color: var(--c-accent);
+  border-width: 2px;
+}

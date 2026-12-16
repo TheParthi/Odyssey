@@ -1,0 +1,224 @@
+/*
+ * The Project Lab.
+ *
+ * One long piece of work rather than a list of lessons: a project is read, built, journalled,
+ * debugged, changed and reviewed in that order, so the six stages are numbered and one is open
+ * at a time. The page scrolls as a whole; nothing here is a card. Parts are divided by one rule,
+ * small names are mono labels, the display face carries the statement, and colour is kept for
+ * state: the warning for a part that is honestly absent, green for passed, red for failed.
+ */
+
+.pjstudio {
+  --pj-gutter: max(var(--s-6), calc((100% - var(--layout-list-max)) / 2));
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+
+/* ---------------- the head ---------------- */
+.pjstudio__mark { display: flex; align-items: baseline; gap: var(--s-6); margin: var(--s-6) var(--pj-gutter) 0; padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+.pjstudio__mark > :first-child { color: var(--c-primary); font-weight: var(--w-medium); }
+.pjstudio__mark > :last-child { margin-left: auto; text-align: end; }
+.pjstudio .shead { padding-inline: var(--pj-gutter); }
+.pjstudio .shead:not([data-compact]) { padding-block: var(--s-6) var(--s-4); gap: var(--s-6); }
+.pjstudio .shead:not([data-compact]) .shead__title { font-size: var(--t-band); line-height: 1.05; }
+.pjstudio .shead:not([data-compact]) .shead__lede { max-width: 48rem; line-height: var(--lh-prose); }
+
+/*
+ * Choosing a project, and knowing what will mark your work. The engine line sits beside the
+ * picker because it is the most important thing to know before typing: what runs this.
+ */
+.pjstudio__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-4) var(--s-6); padding: var(--s-4) var(--pj-gutter) 0; }
+.pjstudio__engine { margin: 0; min-height: var(--tap-min); display: flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pjstudio__engine strong { font-weight: var(--w-medium); color: var(--c-text); }
+
+/* A storage problem is the learner's business, so it is stated where they are working. */
+.pjstudio__storage-warn { margin: var(--s-4) var(--pj-gutter) 0; padding: var(--s-3) 0 0; max-width: var(--measure); border-top: 1px solid var(--c-warning); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text); }
+
+/* The six stages: numbered, because they are done in order. The open one takes the page's ink. */
+.pjstudio__tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-6); padding: 0 var(--pj-gutter) var(--s-4); border-bottom: 1px solid var(--c-text); }
+.pjstudio__tab { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); padding: 0 var(--s-4); font-size: var(--t-14); font-weight: var(--w-medium); color: var(--c-text); background: none; border: 1px solid var(--c-border-control); border-radius: var(--r-pill); cursor: pointer; transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out), border-color var(--d-feedback) var(--ease-out); }
+.pjstudio__tab-n { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-regular); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+.pjstudio__tab:hover { background: var(--c-surface-hover); border-color: var(--c-text-muted); }
+.pjstudio__tab[aria-selected='true'] { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); font-weight: var(--w-semibold); }
+.pjstudio__tab[aria-selected='true'] .pjstudio__tab-n { color: inherit; }
+.pjstudio__tab:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* The open stage is a part of the page: its panel has no frame and does not scroll by itself. */
+.pjstudio__body { padding: 0 var(--pj-gutter) calc(var(--s-12) * 2); }
+.pjstudio__body > .panel { border: 0; border-radius: 0; }
+.pjstudio__body > .panel > .panel__head { padding: var(--s-3) 0 0; border: 0; border-radius: 0; }
+.pjstudio__body > .panel > .panel__head .panel__title { color: var(--c-text-secondary); }
+.pjstudio__body > .panel > .panel__body { padding: var(--s-8) 0 0; overflow: visible; }
+
+.pjbrief,
+.pjbuild,
+.pjjournal,
+.pjdebug,
+.pjchange,
+.pjreview { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
+
+/* ---------------- the brief ---------------- */
+/* The statement of the project, in the display face. */
+.pjbrief__summary { margin: 0; max-width: 28ch; font-family: var(--f-display); font-size: var(--t-giant); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; color: var(--c-text); }
+.pjbrief__depends { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+/* A part of the brief: a display title under a strong rule. */
+.pjbrief__h { margin: var(--s-12) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--c-text); font-family: var(--f-display); font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; color: var(--c-text); }
+.pjbrief__note,
+.pjbuild__note,
+.pjjournal__intro,
+.pjdebug__note,
+.pjreview__intro { margin: 0; max-width: var(--measure); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjbrief__prov,
+.pjjournal__storage,
+.pjreview__envelope { margin: 0; max-width: var(--measure); font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjbrief__prov,
+.pjreview__envelope { margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); }
+
+/* The twelve parts: a numbered list of ruled rows, the name at the left and its text at the right. */
+.pjbrief__parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-hairline-top); }
+.pjbrief__part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-12); padding: var(--s-6) 0; border-bottom: 1px solid var(--c-hairline-top); }
+.pjbrief__part-title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; color: var(--c-text); }
+.pjbrief__n { min-width: var(--s-8); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-regular); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+.pjbrief__absent { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-warning); }
+.pjbrief__part-body { margin: 0; font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjbrief__why { margin: var(--s-2) 0 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-warning); }
+
+/* The evaluation gate and the projects behind it: ruled rows, the same shape as the parts. */
+.pjbrief__gate,
+.pjbrief__planned { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-hairline-top); }
+.pjbrief__gate li { display: grid; grid-template-columns: var(--s-12) minmax(0, 1fr); gap: var(--s-1) var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--c-hairline-top); }
+.pjbrief__gid { grid-row: span 2; font-size: var(--t-12); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+.pjbrief__gq { max-width: 60ch; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--c-text); }
+.pjbrief__gev { max-width: 68ch; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjbrief__planned li { display: grid; grid-template-columns: var(--s-12) minmax(0, 18rem) minmax(0, 1fr); gap: var(--s-1) var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-hairline-top); font-size: var(--t-14); line-height: var(--lh-prose); }
+.pjbrief__pnum { font-size: var(--t-12); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+.pjbrief__ptitle { font-weight: var(--w-medium); color: var(--c-text); }
+.pjbrief__pwhy { color: var(--c-text-secondary); }
+
+/* ---------------- build ---------------- */
+.pjbuild__nav { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pjbuild__step { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); padding: 0 var(--s-4); font-size: var(--t-14); color: var(--c-text); background: none; border: 1px solid var(--c-border-control); border-radius: var(--r-pill); cursor: pointer; transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out); }
+.pjbuild__step .u-mono { font-size: var(--t-12); color: var(--c-text-secondary); }
+.pjbuild__step:hover { background: var(--c-surface-hover); }
+.pjbuild__step[aria-current='step'] { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); font-weight: var(--w-semibold); }
+.pjbuild__step[aria-current='step'] .u-mono { color: inherit; }
+.pjbuild__step:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* ---------------- the runner: the task, the editor, what the run said ---------------- */
+.pjrun { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4) 0 0; border-top: 1px solid var(--c-text); }
+.pjrun__title { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; color: var(--c-text); }
+.pjrun__goal { margin: 0; font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjrun__src { width: 100%; padding: var(--s-4); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-border-control); border-radius: var(--r-lg); resize: vertical; tab-size: 4; }
+.pjrun__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.pjrun__hints { margin: 0; padding-left: var(--s-6); max-width: var(--measure); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); display: flex; flex-direction: column; gap: var(--s-1); }
+/* What the run said: under a rule in the colour of its state, with the state in words beside it. */
+.pjrun__result { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3) 0 0; border-top: 1px solid var(--c-warning); }
+.pjrun__result[data-all='true'] { border-top-color: var(--c-success); }
+.pjrun__score { margin: 0; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--c-text); }
+.pjrun__cases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-hairline-top); }
+.pjrun__cases li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'mark name state' '. detail detail'; gap: var(--s-1) var(--s-3); padding: var(--s-2) 0; border-bottom: 1px solid var(--c-hairline-top); font-size: var(--t-14); color: var(--c-text); }
+.pjrun__case-name { grid-area: name; }
+.pjrun__case-state { grid-area: state; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-success); }
+.pjrun__cases li[data-passed='false'] .pjrun__case-state { color: var(--c-danger); }
+.pjrun__case-detail { grid-area: detail; font-size: var(--t-12); color: var(--c-text-secondary); overflow-wrap: anywhere; }
+.pjrun__why { margin: 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjrun__gate { margin-top: var(--s-2); }
+.pjrun__cols { margin: 0; font-size: var(--t-12); color: var(--c-text-secondary); }
+.pjrun__disagree,
+.pjrun__fault { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+.pjrun__fault { font-size: var(--t-12); overflow-wrap: anywhere; }
+
+/* Starting the database, from inside a project rather than a lesson. */
+.pjengine { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-4) 0; border-block: 1px solid var(--c-hairline-top); }
+.pjengine__note { margin: 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjengine__loading,
+.pjengine__failed { margin: 0; font-size: var(--t-14); }
+.pjengine__failed { color: var(--c-danger); }
+
+/* ---------------- journal ---------------- */
+.pjjournal__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-12); padding: var(--s-4) 0 0; border-top: 1px solid var(--c-text); }
+.pjjournal__at { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pjjournal__q { margin: 0; max-width: 30ch; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: var(--c-text); }
+.pjjournal__options { display: flex; flex-direction: column; border-top: 1px solid var(--c-hairline-top); }
+.pjjournal__option { display: flex; align-items: center; gap: var(--s-3); min-height: calc(var(--tap-min) + var(--s-2)); padding: var(--s-2) 0; font-size: var(--t-16); border-bottom: 1px solid var(--c-hairline-top); cursor: pointer; }
+.pjjournal__option:hover { background: var(--c-surface-hover); }
+.pjjournal__option:has(input:checked) { font-weight: var(--w-semibold); }
+.pjjournal__option:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.pjjournal__recorded { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+/* What a decision cost: worked out from the learner's own choice, so it carries the mark of that. */
+.pjjournal__consequence,
+.pjchange__cost { margin: 0; padding-left: var(--s-4); border-left: 1px solid var(--c-derived); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text); }
+
+/* ---------------- debug and change ---------------- */
+/* What someone said, set as a statement under a rule: no fill and no coloured edge. */
+.pjdebug__symptom,
+.pjchange__request { margin: 0; max-width: 34ch; font-family: var(--f-display); font-size: var(--t-26); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; color: var(--c-text); }
+/* Code named inside the statement keeps the statement's size, a step down, not the small label size. */
+.pjdebug__symptom code,
+.pjchange__request code { font-size: 0.8em; font-weight: var(--w-regular); letter-spacing: 0; }
+.pjdebug__symptom > strong,
+.pjchange__request > strong { display: block; margin-bottom: var(--s-3); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pjchange__reveal { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); font-size: var(--t-16); color: var(--c-text-secondary); }
+.pjchange__consequences { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--c-hairline-top); }
+.pjchange__consequences li { display: grid; gap: var(--s-2); padding: var(--s-4) 0; border-bottom: 1px solid var(--c-hairline-top); }
+.pjchange__choice { margin: 0; font-size: var(--t-16); color: var(--c-text-secondary); }
+.pjchange__choice strong { font-weight: var(--w-semibold); color: var(--c-text); }
+
+/* ---------------- review ---------------- */
+.pjreview__list { list-style: none; counter-reset: review; margin: 0; padding: 0; border-top: 1px solid var(--c-hairline-top); }
+.pjreview__list li { counter-increment: review; display: grid; grid-template-columns: var(--s-12) minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--c-hairline-top); max-width: none; font-size: var(--t-20); line-height: 1.4; color: var(--c-text); }
+.pjreview__list li::before { content: counter(review, decimal-leading-zero); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+
+/*
+ * The exchange log. A request line, the status it earned, and the headers Odyssey derived around
+ * it. The `derived` marker is not decoration: those headers were not written by the learner's
+ * handler, and this workspace must not let them read as if they were.
+ */
+.pjrun__transport { margin: 0; max-width: var(--measure); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pjexch { grid-area: detail; margin: var(--s-2) 0 0; padding: 0 0 0 var(--s-6); display: grid; gap: var(--s-2); }
+.pjexch__step { display: grid; gap: var(--s-1); padding: 0 0 0 var(--s-3); border-left: 1px solid var(--c-border-control); }
+.pjexch__step[data-passed='false'] { border-left-color: var(--c-danger); }
+.pjexch__step[data-passed='true'] { border-left-color: var(--c-success); }
+.pjexch__req,
+.pjexch__status,
+.pjexch__headers,
+.pjexch__want { font-size: var(--t-12); overflow-wrap: anywhere; }
+.pjexch__req { color: var(--c-text); }
+.pjexch__status,
+.pjexch__headers { color: var(--c-text-secondary); }
+.pjexch__derived { margin-left: var(--s-2); font-size: var(--t-12); text-transform: none; color: var(--c-text-secondary); }
+.pjexch__fault,
+.pjexch__want { color: var(--c-danger); }
+
+@media (min-width: 900px) {
+  .pjbrief__part { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .pjbrief__why { grid-column: 2; margin-top: 0; }
+  .pjjournal__item { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .pjjournal__at { grid-column: 1 / -1; }
+  .pjjournal__recorded,
+  .pjjournal__consequence { grid-column: 2; }
+}
+@media (max-width: 767px) {
+  .pjstudio { --pj-gutter: var(--s-4); }
+  .pjstudio__mark { gap: var(--s-4); margin-top: var(--s-4); }
+  .pjstudio__mark > :nth-child(2) { display: none; }
+  /* The six stages stay on one line and are scrolled sideways, rather than wrapping to three. */
+  /* A scrolling strip is a flex child that may be squeezed; it keeps its own height. */
+  .pjstudio__tabs { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pjstudio__tab { flex: none; }
+  .pjbrief__h { margin-top: var(--s-8); }
+  .pjbrief__planned li { grid-template-columns: var(--s-8) minmax(0, 1fr); }
+  .pjbrief__pwhy { grid-column: 2; }
+  .pjbrief__gate li { grid-template-columns: var(--s-8) minmax(0, 1fr); }
+  .pjreview__list li { grid-template-columns: var(--s-8) minmax(0, 1fr); font-size: var(--t-16); line-height: var(--lh-prose); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pjstudio__tab,
+  .pjbuild__step { transition: none; }
+}

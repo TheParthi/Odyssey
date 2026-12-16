@@ -1,0 +1,33 @@
+/*
+ * The route-level loading state: the mark in the middle of the page area, the star going round it,
+ * and one plain sentence. Tokens only.
+ */
+.rload {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s-6) var(--s-4) calc(var(--s-12) * 1.5);
+  overflow: hidden;
+  animation: rload-in var(--d-disclose) var(--ease-out) calc(var(--d-beat) * 1.5) backwards;
+}
+.rload__mark { inline-size: calc(var(--s-12) * 2.5); block-size: auto; overflow: visible; color: var(--c-text); }
+.rload__orbit { fill: none; stroke: var(--c-border-control); stroke-width: 1.2; opacity: 0.5; }
+/* In front of the O the path is cut out of it, as in the logo. */
+.rload__orbit--front { stroke: var(--c-bg); stroke-width: 5; opacity: 1; }
+.rload__tail { fill: none; stroke: var(--c-mark-star); stroke-width: 3.4; stroke-dashoffset: -88; }
+.rload__star { fill: var(--c-mark-star); offset-rotate: 0deg; offset-distance: 88%; }
+.rload__status { margin: 0; font-size: var(--t-16); text-align: center; color: var(--c-text-secondary); }
+
+/* With reduced motion the star rests where the logo has it, and the sentence carries the meaning. */
+@media (prefers-reduced-motion: no-preference) {
+  .rload__tail { animation: rload-tail calc(var(--d-pulse) * 1.4) linear infinite; }
+  .rload__star { animation: rload-star calc(var(--d-pulse) * 1.4) linear infinite; }
+}
+@keyframes rload-in { from { opacity: 0; } }
+@keyframes rload-tail { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes rload-star { from { offset-distance: 0%; } to { offset-distance: 100%; } }

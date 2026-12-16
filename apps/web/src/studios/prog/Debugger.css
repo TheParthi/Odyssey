@@ -1,0 +1,215 @@
+.dbg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s-4);
+  min-width: 0;
+  /* The panel it sits in has a fixed height; without this the call stack fell
+     below the fold with nothing to scroll (UI standard §9). */
+  /* max-height, not height: a definite height would let grid shrink the
+     program listing (a scroll container) down to a single line. */
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Wide enough for two columns: the program stays beside the state it produces,
+   which is the whole point of stepping through it. */
+@media (min-width: 1280px) {
+  .dbg {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--s-6);
+  }
+  .dbg__controls,
+  .dbg__where,
+  .dbg__capped {
+    grid-column: 1 / -1;
+  }
+  .dbg__code {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+  .dbg__block {
+    grid-column: 2;
+  }
+}
+.dbg__none,
+.dbg__empty,
+.dbg__note,
+.dbg__capped {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+.dbg__capped {
+  border-left: 2px solid var(--c-lacuna);
+  padding-left: var(--s-3);
+}
+
+
+/*
+ * A range control must never collapse.
+ *
+ * In the reference column at 1280 the Back and Forward buttons took the width and `flex: 1`
+ * with `min-width: 0` let the slider shrink to **zero** — present in the DOM, reported hidden
+ * by the browser, and completely unusable. Found on 2026-12-06 by a test that could not see it.
+ * The controls now wrap before the slider is squeezed out.
+ */
+.dbg__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.dbg__range {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  min-height: var(--tap-min);
+  accent-color: var(--c-accent);
+}
+.dbg__range:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.dbg__state {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.dbg__state[data-state='failed'] {
+  color: var(--c-danger);
+  font-weight: var(--w-medium);
+}
+.dbg__out {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.dbg__where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: var(--t-12);
+}
+.dbg__count,
+.dbg__line {
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+}
+.dbg__label {
+  color: var(--c-text);
+}
+
+.dbg__code {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  overflow-x: auto;
+}
+.dbg__code-line {
+  display: flex;
+  gap: var(--s-3);
+  padding: 0 var(--s-3);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  white-space: pre;
+}
+/* Never colour alone: the current line also carries a left bar and `aria-current`. */
+.dbg__code-line[data-current='true'] {
+  background: var(--c-accent-subtle);
+  box-shadow: inset 2px 0 0 0 var(--c-accent);
+}
+.dbg__ln {
+  color: var(--c-text-muted);
+  text-align: right;
+  min-width: 2ch;
+  user-select: none;
+}
+.dbg__src {
+  color: var(--c-text);
+}
+
+.dbg__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.dbg__h {
+  margin: 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0.04em;
+  color: var(--c-text-secondary);
+}
+
+.dbg__vars {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.dbg__var {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+  gap: var(--s-2);
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.dbg__var:last-child {
+  border-bottom: 0;
+}
+.dbg__var dt {
+  font-size: var(--t-12);
+  color: var(--c-accent-text);
+}
+.dbg__var dd {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.dbg__stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.dbg__frame {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-2);
+  font-size: var(--t-12);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+}
+.dbg__frame[data-innermost='true'] {
+  border-color: var(--c-accent);
+  background: var(--c-accent-subtle);
+}
+.dbg__frame-line {
+  color: var(--c-text-secondary);
+}

@@ -1,0 +1,21 @@
+/** The shared problem page (art direction Part 2 + 3, UI standard §13). Unmounted until a studio adopts it. */
+export * from './types.js';
+export { ProblemLayout, SPLIT_DEFAULT, SPLIT_MIN, SPLIT_MAX, SPLIT_MAX_TABLET, type PhonePane } from './ProblemLayout.js';
+export { ProblemBar, DifficultyChip, TierGlyph } from './ProblemBar.js';
+export { LeftTabs, type LeftTab } from './LeftTabs.js';
+export { StepIndicator, STEP_PRESETS, completedCount, FixAndRunAgain, AttemptNotSaved, SubmissionTooLong, type StepDef, type StepProgress } from './StepIndicator.js';
+export { SolutionReveal } from './SolutionReveal.js';
+export { SolutionTab } from './SolutionTab.js';
+export { SimulationFrame } from './SimulationFrame.js';
+export { PredictQuiz } from './PredictQuiz.js';
+export { ProblemTab } from './ProblemTab.js';
+export { TestPanel, Workbench, VerdictLine, type PanelTab } from './TestPanel.js';
+export { TestCaseForm, SampleResults, HiddenResults, ConsoleView, ExpectedGot } from './TestContent.js';
+export { ProblemActions, IdeFooter, FullscreenButton, useExclusive, useProblemShortcuts, SIMULATE_JS_ONLY, type Action } from './IdeToolbar.js';
+export { SubmissionsList, VERDICT_WORD } from './SubmissionsList.js';
+export { useSubmissions, addSubmission, readSubmissions, SUBMISSIONS_KEY } from './submissions.js';
+export { NotesPanel } from './NotesPanel.js';
+export { useProblemNote, readNotes, NOTES_KEY } from './notes.js';
+export { useBreakpoint, type ProblemBreakpoint } from './useMedia.js';
+export { stepState, NO_EVENTS, type ProgressEvents, type StepState } from './progress.js';
+export { difficultyFrom } from './difficulty.js';

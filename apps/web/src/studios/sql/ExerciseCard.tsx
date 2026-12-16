@@ -1,4 +1,6 @@
 import { useId, useState } from 'react';
+import { useSavedText } from '../../app/useSavedDraft.js';
+import { InlineText } from '../../practice/InlineText.js';
 import type { Exercise, WriteQueryExercise } from '@odyssey/contracts';
 import { check, type Answer, type CheckOutcome } from '@odyssey/curriculum';
 import type { WriteQueryVerdict } from '@odyssey/engine-sql';
@@ -35,7 +37,16 @@ export function ExerciseCard({
   engineHasRun,
   onVerify,
   verdict,
+  hintsLocked = false,
+  editorText = null,
+  onOpenInEditor,
 }: {
+  /** The editor's text while it holds this exercise's answer; null when it holds something else. */
+  editorText?: string | null;
+  /** Put this query exercise's answer in the page's one editor. */
+  onOpenInEditor: (exercise: WriteQueryExercise) => void;
+  /** A timed session hides hints until it ends (practice/timedLock). */
+  hintsLocked?: boolean;
   exercise: Exercise;
   index: number;
   progress: ExerciseProgress | undefined;
@@ -52,7 +63,16 @@ export function ExerciseCard({
   verdict: WriteQueryVerdict | undefined;
 }) {
   const promptId = useId();
-  const [answer, setAnswer] = useState<Answer>(() => emptyAnswer(exercise));
+  // A prose answer is kept between visits. A query answer is kept by the editor that holds it.
+  const [draft, setDraft] = useSavedText(exercise.kind === 'explain' ? `exercise:${exercise.id}` : `exercise-card:${exercise.id}`, '');
+  const [answer, setAnswerState] = useState<Answer>(() => {
+    const start = emptyAnswer(exercise);
+    return start.kind === 'explain' ? { kind: 'explain', text: draft } : start;
+  });
+  const setAnswer = (next: Answer) => {
+    setAnswerState(next);
+    if (next.kind === 'explain') setDraft(next.text);
+  };
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
 
   const locked = progress?.prediction ?? null;
@@ -63,13 +83,17 @@ export function ExerciseCard({
   function submit() {
     // A query-writing exercise is not marked here. It is marked by running it, which is the
     // only way to know, so this hands off to the engine instead of comparing text.
-    if (exercise.kind === 'write-query' && answer.kind === 'write-query') {
-      if (answer.sql.trim().length === 0) {
+    if (exercise.kind === 'write-query') {
+      if (editorText === null) {
+        onOpenInEditor(exercise);
+        return;
+      }
+      if (editorText.trim().length === 0) {
         setOutcome({ status: 'empty', message: 'Write a query first.' });
         return;
       }
       setOutcome(null);
-      onVerify(exercise, answer.sql);
+      onVerify(exercise, editorText);
       return;
     }
     // Q-G3: a prediction is checked against a LOCKED value, never against whatever is in the
@@ -105,7 +129,7 @@ export function ExerciseCard({
       </header>
 
       <p className="ex__prompt u-measure" id={promptId}>
-        {exercise.prompt}
+        <InlineText text={exercise.prompt} />
       </p>
 
       {/* The visible prompt names the radio group, so a screen reader does not hear it twice. */}
@@ -120,7 +144,9 @@ export function ExerciseCard({
                 checked={answer.kind === 'choice' && answer.optionId === o.id}
                 onChange={() => setAnswer({ kind: 'choice', optionId: o.id })}
               />
-              <span>{o.label}</span>
+              <span>
+                <InlineText text={o.label} />
+              </span>
             </label>
           ))}
         </fieldset>
@@ -189,17 +215,14 @@ export function ExerciseCard({
         </div>
       )}
 
+      {/* No box of its own: the query is written in the page's editor, one place per exercise. */}
       {exercise.kind === 'write-query' && (
-        <label className="ex__field">
-          <span className="ex__field-label">Your query — {exercise.goal}</span>
-          <textarea
-            className="ex__area u-mono"
-            rows={3}
-            spellCheck={false}
-            value={answer.kind === 'write-query' ? answer.sql : ''}
-            onChange={(e) => setAnswer({ kind: 'write-query', sql: e.target.value })}
-          />
-        </label>
+        <div className="ex__field">
+          <span className="ex__field-label">Your query: {exercise.goal}</span>
+          <p className="ex__predict-note u-measure">
+            {editorText === null ? 'Write it in the query editor, then check it here.' : 'The query editor holds your answer to this exercise.'}
+          </p>
+        </div>
       )}
 
       {exercise.kind === 'explain' && (
@@ -220,17 +243,20 @@ export function ExerciseCard({
           {exercise.kind === 'explain'
             ? 'Compare with the model answer'
             : exercise.kind === 'write-query'
-              ? 'Run it and check'
+              ? editorText === null
+                ? 'Write it in the editor'
+                : 'Run it and check'
               : 'Check my answer'}
         </Button>
-        {hintsShown < exercise.hints.length && (
+        {!hintsLocked && hintsShown < exercise.hints.length && (
           <Button variant="quiet" onClick={onHint}>
             {hintsShown === 0 ? 'Give me a hint' : 'Another hint'}
           </Button>
         )}
       </div>
 
-      {hintsShown > 0 && (
+      {hintsLocked && exercise.hints.length > 0 && <p className="ex__locked">Hints are hidden while a timed session runs.</p>}
+      {!hintsLocked && hintsShown > 0 && (
         <ul className="ex__hints">
           {exercise.hints.slice(0, hintsShown).map((h, i) => (
             <li className="ex__hint" key={i}>

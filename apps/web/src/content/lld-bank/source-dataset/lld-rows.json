@@ -1,0 +1,1734 @@
+{
+ "checked": "2026-12-07",
+ "method": "WebSearch/WebFetch, automated; no page read by a person. Owner-list rows (lld-02..34 pending set) were collected on 2026-12-07 by WebSearch/WebFetch; WebSearch budget was exhausted early, so most links come from fetched index pages (awesome-low-level-design, tssovi, kumaransg/LLD, prasadgujar questions.md, techinterview.org sitemap) and each exact link was fetched to confirm it.",
+ "listNote": "OFFICIAL: the owner's 34 (LLD brief §5: 8 Beginner, 15 Intermediate, 11 Advanced; copied to E:/odyssey-status/LLD-LIST-owner-34.md) as lld-01..34 in that order, then 13 non-duplicate extras from awesome-low-level-design flagged origin added-from-public-list (lld-35..47). Total 47.",
+ "blocked": [],
+ "rows": [
+  {
+   "id": "lld-01",
+   "title": "Vending Machine",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Vending machine states, inventory, payment handling"
+    },
+    {
+     "site": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/?p=1126608",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Vending machine LLD: requirements, classes, design principles"
+    },
+    {
+     "site": "Refactoring.Guru",
+     "url": "https://refactoring.guru/design-patterns/state",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "State pattern explained; the usual pattern for machine states"
+    }
+   ],
+   "carriedFrom": [
+    "Vending Machine"
+   ]
+  },
+  {
+   "id": "lld-02",
+   "title": "Parking Ticket",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233466145/lld-parking-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Parking LLD with ParkingTicket, entry/exit flow, hourly and dynamic fees"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-parking-lot.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Parking lot use cases incl. entry tickets, exit payment, hourly rates"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Parking lot spots, levels, vehicle types; no tickets or fees"
+    }
+   ],
+   "checkNote": "No source titled \"parking ticket\" alone; exact match is a parking-lot design centred on ticketing and fees. Second pass 2026-12-07 (builder C, WebSearch + one fetch of each candidate): no stronger free source found (Hello Interview parking-lot breakdown is premium past requirements)."
+  },
+  {
+   "id": "lld-03",
+   "title": "Library Book Management",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233466169/lld-library-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Library LLD: catalog, copies, members, loans, reservations, fines"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/library-management-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Books, members, borrow/return limits, availability tracking"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-library-management-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Library use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Library Management System"
+   ]
+  },
+  {
+   "id": "lld-04",
+   "title": "Shopping Cart",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464444/lld-shopping-cart-checkout/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Cart operations, checkout with inventory reservation, coupons, payments"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-shopping-service.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Catalog, cart, orders, payments, shipment"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-amazon-online-shopping-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Amazon shopping use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Online Shopping System like Amazon"
+   ]
+  },
+  {
+   "id": "lld-05",
+   "title": "Bank Account",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464368/lld-bank-account-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Accounts, deposit, withdraw, transfer; double-entry, thread-safe, reversals"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/digital-wallet-service.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Wallet accounts with deposit/withdraw, payment methods, transfers"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "ATM design over bank accounts: cash withdrawal, balance, transactions"
+    }
+   ]
+  },
+  {
+   "id": "lld-06",
+   "title": "Employee Management",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "One-line prompt: unified employee platform for payroll, IT, benefits, HR"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464881/lld-employee-leave-management/",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Employee leave LLD: accrual, approvals, balances; employees only referenced"
+    }
+   ],
+   "checkNote": "Only exact source is a one-line problem statement (no solution); no full free class design of employee records/departments found. Web search budget ran out mid-task, so coverage is thin. Second pass 2026-12-07 (builder C, WebSearch + one fetch of each candidate): no stronger free source found (results were student projects and generated code pages)."
+  },
+  {
+   "id": "lld-07",
+   "title": "Notification System",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464069/lld-notification-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "OOP notification design: channel strategy handlers (push, email, SMS, in-app)"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Prompt: push notifications to users via iOS, Android or email"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Pub-sub topics, publishers, subscribers; observer-style delivery"
+    }
+   ]
+  },
+  {
+   "id": "lld-08",
+   "title": "Logging Framework",
+   "level": "Beginner",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Logger levels, appenders, formatters, configuration"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-logging-framework/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Logging framework OOP design: levels, sinks, thread safety"
+    },
+    {
+     "site": "Hello Interview",
+     "url": "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/logging-service",
+     "kind": "article",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Logging service LLD breakdown; body cut off behind premium"
+    }
+   ],
+   "carriedFrom": [
+    "Logging Framework"
+   ]
+  },
+  {
+   "id": "lld-09",
+   "title": "Parking Lot",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Parking lot requirements, classes and multi-language code"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-parking-lot.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Parking lot use cases, class and activity diagrams, code"
+    },
+    {
+     "site": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/?p=1108313",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Parking lot system: requirements, schema, high- and low-level design"
+    },
+    {
+     "site": "LeetCode",
+     "url": "https://leetcode.doocs.org/en/lc/1603/",
+     "kind": "problem",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Mirror of LeetCode 1603 Design Parking System, a tiny counter version"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-parking-lot",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Parking lot chapter; entity and code sections are premium"
+    }
+   ],
+   "carriedFrom": [
+    "Parking Lot"
+   ]
+  },
+  {
+   "id": "lld-10",
+   "title": "Elevator System",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/elevator-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Elevators, requests, scheduling and controller"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233463535/low-level-design-elevator-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Elevator OOP design: states, dispatch strategy, controller"
+    },
+    {
+     "site": "Hello Interview",
+     "url": "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/elevator",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Elevator LLD breakdown; no lock icon in sidebar"
+    }
+   ],
+   "carriedFrom": [
+    "Elevator System"
+   ]
+  },
+  {
+   "id": "lld-11",
+   "title": "ATM",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "ATM card auth, withdrawals, deposits, cash dispenser"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-an-atm.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "ATM use cases, class diagram, activity diagrams, code"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-atm-machine/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "ATM modelled with the State pattern"
+    }
+   ],
+   "carriedFrom": [
+    "ATM"
+   ]
+  },
+  {
+   "id": "lld-12",
+   "title": "Movie Ticket Booking",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Movies, shows, theaters, seats, bookings, payments"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-movie-ticket-booking-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Movie booking use cases, class diagram and code"
+    },
+    {
+     "site": "Hello Interview",
+     "url": "https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/bookmyshow",
+     "kind": "article",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "BookMyShow LLD breakdown; sidebar shows it locked"
+    }
+   ],
+   "carriedFrom": [
+    "Movie Ticket Booking System"
+   ]
+  },
+  {
+   "id": "lld-13",
+   "title": "Hotel Reservation",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464423/lld-hotel-reservation-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Rooms, guests, bookings; availability, pricing strategies, double-booking guard"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/hotel-management-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Room booking first requirement; check-in/out, payments, concurrency"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-hotel-management-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Hotel use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Hotel Management System"
+   ]
+  },
+  {
+   "id": "lld-14",
+   "title": "Food Ordering System",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233465495/lld-food-ordering-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Food ordering: order placement classes, state machine, dispatch, tracking"
+    },
+    {
+     "site": "LLD collection (kumaransg)",
+     "url": "https://github.com/kumaransg/LLD/tree/main/FoodKart",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "FoodKart machine-coding: users, restaurants by pincode, ordering, ratings"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/food-delivery-service.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Browse restaurants, menus, place orders, delivery agents, tracking"
+    },
+    {
+     "site": "LeetCode Discuss",
+     "url": "https://leetcode.com/discuss/interview-question/system-design/874074/Food-Delivery-App-or-Low-Level-Design-or-Interview-Question",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Community food delivery LLD: services for menu, cart, order, delivery"
+    }
+   ],
+   "carriedFrom": [
+    "Restaurant Management System",
+    "Online Food Delivery Service like Swiggy"
+   ],
+   "checkNote": "LeetCode Discuss link carried over, not re-fetched; free status assumed."
+  },
+  {
+   "id": "lld-15",
+   "title": "Splitwise",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Groups, expenses, split types, balances, settle-up"
+    },
+    {
+     "site": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/?p=1002298",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Splitwise backend: happy flow, requirements, LLD, debt simplification"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-splitwise",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Splitwise chapter; core sections premium"
+    }
+   ],
+   "carriedFrom": [
+    "Splitwise"
+   ]
+  },
+  {
+   "id": "lld-16",
+   "title": "Chess",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/chess-game.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Board, pieces, moves, rules and game state"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-chess.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Chess use cases, class diagram and code"
+    },
+    {
+     "site": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/design-a-chess-game/amp/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Chess game OOP design with game status and turns"
+    }
+   ],
+   "carriedFrom": [
+    "Chess Game"
+   ]
+  },
+  {
+   "id": "lld-17",
+   "title": "Snake and Ladder",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/snake-and-ladder.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Board, snakes, ladders, dice, players, turns"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233463735/lld-snake-and-ladder-game/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Snake and ladder OOP design with jump map"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/snake-and-ladder",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Snake and ladder LLD notes: classes and roles"
+    }
+   ],
+   "carriedFrom": [
+    "Snake and Ladder game"
+   ]
+  },
+  {
+   "id": "lld-18",
+   "title": "Car Rental System",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/car-rental-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Cars, reservations, customers, payments"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-a-car-rental-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Car rental use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Car Rental System"
+   ]
+  },
+  {
+   "id": "lld-19",
+   "title": "Meeting Room Booking",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Prompt: book meetings into available rooms per interval, notify, keep history"
+    },
+    {
+     "site": "Hello Interview (community question)",
+     "url": "https://www.hellointerview.com/community/questions/meeting-room-reservations/cmqt1bn3q0am80cadgplx62k5",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Problem prompt only: rooms with capacities, bookable intervals, no overlaps"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233473163/lld-booking-reservation-system/",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Generic time-bounded resource booking, conflict detection, holds, locking"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233465765/lld-calendar-app/",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Calendar scheduling, recurring events, conflict detection"
+    }
+   ],
+   "checkNote": "Exact source is a problem statement only (no solution); no free full meeting-room class design found before search budget ran out. Second pass 2026-12-07 (builder C, WebSearch + one fetch of each candidate): added a second exact problem statement (Hello Interview community). Still no free full class design found; a LeetCode Discuss write-up returned 403 and a GitHub booking app is an implementation, not a design write-up."
+  },
+  {
+   "id": "lld-20",
+   "title": "Rate Limiter",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233466721/lld-api-rate-limiter/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Rate limiter LLD: token bucket, sliding window log/counter, distributed"
+    },
+    {
+     "site": "LLD collection (kumaransg)",
+     "url": "https://github.com/kumaransg/LLD/tree/main/Low_level_Design_Problems/RateLimiter",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Java rate limiter code: sliding window with counter, Redis-backed"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Prompt: mechanism controlling how often clients may call an API"
+    }
+   ],
+   "checkNote": "kumaransg folder judged from file names only; LeetCode rate-limiter problems not checked (search budget exhausted)."
+  },
+  {
+   "id": "lld-21",
+   "title": "Payment Processing",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233468382/lld-payment-processing/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Payment processing LLD: data model, idempotency, webhooks, refunds"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "One-line prompt: design a payment system"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/digital-wallet-service.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Wallet accounts, payment methods, fund transfers"
+    }
+   ]
+  },
+  {
+   "id": "lld-22",
+   "title": "Inventory Management",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464456/lld-inventory-management-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Inventory LLD: stock tracking, reservations, multi-warehouse allocation"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "One-line prompt: design an inventory tracking system"
+    }
+   ]
+  },
+  {
+   "id": "lld-23",
+   "title": "Ride Booking",
+   "level": "Intermediate",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233465615/lld-ride-sharing/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Ride request, driver matching, trip state machine, surge and fares"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/ride-sharing-service.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Passengers request rides, driver matching, fares, tracking"
+    },
+    {
+     "site": "LLD collection (kumaransg)",
+     "url": "https://github.com/kumaransg/LLD/tree/main/Low_level_Problem_set_2/cabBooking",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Cab booking machine-coding code (model, dao, driver)"
+    }
+   ],
+   "carriedFrom": [
+    "Ride-Sharing Service like Uber"
+   ],
+   "checkNote": "Replaced old techinterview.org/lld-ride-sharing-app link with the canonical post URL (same article); dropped GfG Uber HLD link. kumaransg cabBooking has no visible statement, so kept related."
+  },
+  {
+   "id": "lld-24",
+   "title": "Airline Reservation",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233472320/lld-airline-reservation/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Flights, seats, booking states, PNR, fare classes, seat holds, waitlist"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/airline-management-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Search flights, book seats, pay; crew, baggage, cancellations"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-an-airline-management-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Airline use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Airline Management System"
+   ]
+  },
+  {
+   "id": "lld-25",
+   "title": "Online Auction",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-auction-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Listings, bids, auction lifecycle, notifications"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-online-auction-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Auction OOP design: bidding, closing, concurrency"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/online-auction-system",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Auction LLD notes with thread-safe collections"
+    }
+   ],
+   "carriedFrom": [
+    "Online Auction System"
+   ]
+  },
+  {
+   "id": "lld-26",
+   "title": "Distributed Job Scheduler",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "Software Engineering Mastery Handbook (ankur-glitchtracer)",
+     "url": "https://ankur-glitchtracer.github.io/docs/machine_coding/distributed/job_scheduler/PROBLEM",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Machine-coding distributed job scheduler: requirements, class diagram, patterns, trade-offs (code section empty when fetched)"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233469520/lld-distributed-scheduler/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Partitioned scheduling, leader election, atomic claims, retries, stuck-claim recovery"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233465349/lld-job-scheduler/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Cron jobs, distributed locking, workers, retries, dependencies, monitoring"
+    },
+    {
+     "site": "LLD collection (kumaransg)",
+     "url": "https://github.com/kumaransg/LLD/tree/main/Low_level_Problem_set_2/TaskSchedulerLLD",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Task scheduler LLD code (single-process)"
+    },
+    {
+     "site": "Coding Shuttle",
+     "url": "https://www.codingshuttle.com/low-level-system-design-lld-handbook/design-a-job-scheduler",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Single-leader job scheduler LLD: heap queue, triggers, lifecycle, leases, idempotency"
+    }
+   ],
+   "checkNote": "Distributed-scheduler post is component/schema level, not class diagrams. kumaransg folder not opened. Second pass 2026-12-07 (builder C, WebSearch + one fetch of each candidate): added a free exact class-level design (ankur-glitchtracer handbook) and a related single-leader LLD (Coding Shuttle)."
+  },
+  {
+   "id": "lld-27",
+   "title": "Multi-channel Notification Platform",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233468728/lld-notification-routing/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Routing across email/SMS/push/in-app/webhook; preferences, quiet hours, retries"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464069/lld-notification-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "OOP multi-channel notifications: strategy handlers, orchestrator service"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Prompt: event-triggered notifications via iOS, Android, email"
+    }
+   ]
+  },
+  {
+   "id": "lld-28",
+   "title": "Workflow Engine",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233466769/lld-workflow-engine/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "DAG execution, step retry, state persistence, branching"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233468595/lld-approval-workflow/",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Approval workflow: templates, steps, statuses, delegation, escalation"
+    }
+   ]
+  },
+  {
+   "id": "lld-29",
+   "title": "File Storage Manager",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233467091/lld-file-storage/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Drive/Dropbox-style: metadata, chunked uploads, versioning, sharing, sync"
+    },
+    {
+     "site": "LLD collection (kumaransg)",
+     "url": "https://github.com/kumaransg/LLD/tree/main/Low_level_Design_Problems/FileAndDirectorySystem",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Java File/Directory/Entry classes with search"
+    }
+   ],
+   "checkNote": "kumaransg folder judged from file names; no problem statement visible."
+  },
+  {
+   "id": "lld-30",
+   "title": "Expense Management Platform",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233472034/lld-expense-management/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Expense reports, approval workflows, reimbursement processing"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Splitwise expense sharing among users and groups"
+    }
+   ]
+  },
+  {
+   "id": "lld-31",
+   "title": "Subscription and Billing System",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464521/lld-subscription-billing-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Plans, subscriptions, invoices, proration, payment retry, coupons"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233471265/lld-billing-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Billing: plans, trials, recurring renewals, dunning, cancellation"
+    }
+   ]
+  },
+  {
+   "id": "lld-32",
+   "title": "Order Management System",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233464646/lld-ecommerce-order-management/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Order state machine, inventory reservation, partial fulfillment, returns"
+    },
+    {
+     "site": "low-level-design-primer (prasadgujar)",
+     "url": "https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "One-line prompt: design an order management system"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-shopping-service.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Catalog, cart, orders, payments, shipment"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-amazon-online-shopping-system.md",
+     "kind": "repo",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Amazon shopping use cases, class diagram and code"
+    }
+   ],
+   "carriedFrom": [
+    "Online Shopping System like Amazon"
+   ]
+  },
+  {
+   "id": "lld-33",
+   "title": "Digital Wallet",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/digital-wallet-service.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Wallets, transfers, transactions, payment methods"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-digital-wallet/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Wallet balances, transfers, ledger, transaction limits"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/digital-wallet-service",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Digital wallet LLD notes"
+    }
+   ],
+   "carriedFrom": [
+    "Digital Wallet Service"
+   ]
+  },
+  {
+   "id": "lld-34",
+   "title": "Event Booking System",
+   "level": "Advanced",
+   "origin": "owner-brief",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233465705/lld-event-booking/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Event booking: seat holds with expiry, payment, ticket issuance, concurrency"
+    },
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/concert-ticket-booking-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Browse events, seats, concurrent booking guard, payments, waitlist"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/concert-ticket-booking-system",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Concert booking LLD notes: booking status, double-booking guard"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://www.techinterview.org/post/3233467045/lld-ticket-booking/",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Generic ticket booking LLD: seat inventory, holds, payment"
+    }
+   ],
+   "carriedFrom": [
+    "Concert Ticket Booking System"
+   ],
+   "checkNote": "Replaced carried techinterview ticket-booking link (post/3233472820) with the sitemap-listed lld-ticket-booking post; neither ticket-booking link re-fetched. cses-analyses link not re-fetched."
+  },
+  {
+   "id": "lld-35",
+   "title": "Stack Overflow",
+   "level": "Easy",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/stack-overflow.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Q&A site classes: questions, answers, votes, reputation"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-stack-overflow.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Stack Overflow use cases, class diagram and code"
+    }
+   ]
+  },
+  {
+   "id": "lld-36",
+   "title": "Traffic Signal Control System",
+   "level": "Easy",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/traffic-signal.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Traffic lights, signal timing and intersection controller classes"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/traffic-signal",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Traffic signal LLD notes: roads, lights, singleton controller"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-traffic-control-system",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Traffic control chapter; core sections premium"
+    }
+   ]
+  },
+  {
+   "id": "lld-37",
+   "title": "Coffee Vending Machine",
+   "level": "Easy",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/coffee-vending-machine.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Coffee menu, ingredient stock, payment and dispensing"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/coffee-vending-machine",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Coffee machine classes: recipes, ingredients, payment, singleton"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-coffee-vending-machine",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Coffee vending chapter; core sections premium"
+    }
+   ]
+  },
+  {
+   "id": "lld-38",
+   "title": "Task Management System",
+   "level": "Easy",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/task-management-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Tasks, users, status, priority, assignment and search"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-task-management-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Task boards, workflows, assignments, due dates, notifications"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-task-management-system",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Task management chapter; entities premium"
+    }
+   ]
+  },
+  {
+   "id": "lld-39",
+   "title": "LinkedIn",
+   "level": "Medium",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/linkedin.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Professional network: profiles, connections, jobs, messaging"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-linkedin.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "LinkedIn use cases and class model"
+    }
+   ]
+  },
+  {
+   "id": "lld-40",
+   "title": "LRU Cache",
+   "level": "Medium",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/lru-cache.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "LRU cache with hash map and doubly linked list"
+    },
+    {
+     "site": "LeetCode",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "kind": "problem",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "LeetCode 146: O(1) get/put LRU cache class"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-lru-cache",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "LRU cache LLD chapter; likely premium sections"
+    }
+   ]
+  },
+  {
+   "id": "lld-41",
+   "title": "Tic Tac Toe Game",
+   "level": "Medium",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/tic-tac-toe.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Board, players, move validation and win detection"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-tic-tac-toe-game/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Tic-tac-toe OOP design and win checks"
+    },
+    {
+     "site": "doocs LeetCode mirror",
+     "url": "https://leetcode.doocs.org/en/lc/348/",
+     "kind": "problem",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Mirror of LeetCode 348 Design Tic-Tac-Toe (Premium on LeetCode per secondary tag)"
+    }
+   ]
+  },
+  {
+   "id": "lld-42",
+   "title": "Pub Sub System",
+   "level": "Medium",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Topics, publishers, subscribers and message delivery"
+    },
+    {
+     "site": "techinterview.org",
+     "url": "https://techinterview.org/lld-pub-sub-event-system/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "In-process event bus pub/sub design with thread safety"
+    },
+    {
+     "site": "Refactoring.Guru",
+     "url": "https://refactoring.guru/files/design-patterns-en-demo.pdf",
+     "kind": "article",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "Free demo of the patterns book, includes Observer chapter"
+    }
+   ]
+  },
+  {
+   "id": "lld-43",
+   "title": "Social Network like Facebook",
+   "level": "Medium",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/social-networking-service.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Users, profiles, posts, friends, feed, notifications"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-facebook.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Facebook social network use cases and class model"
+    }
+   ]
+  },
+  {
+   "id": "lld-44",
+   "title": "CricInfo",
+   "level": "Hard",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/cricinfo.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Matches, teams, players, scorecards, commentary"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-cricinfo.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Cricinfo use cases, class diagram and code"
+    }
+   ]
+  },
+  {
+   "id": "lld-45",
+   "title": "Course Registration System",
+   "level": "Hard",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/course-registration-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Students, courses, registration, capacity checks"
+    },
+    {
+     "site": "cses-analyses LLD notes (phuongdinh1411)",
+     "url": "https://phuongdinh1411.github.io/cses-analyses/low_level_design/course-registration-system",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Course registration LLD notes"
+    },
+    {
+     "site": "University of Chicago MPCS 51410",
+     "url": "https://classes.cs.uchicago.edu/archive/2024/winter/51410-1/project.description.html",
+     "kind": "course",
+     "match": "related",
+     "free": true,
+     "license": null,
+     "covers": "OO course project spec for a registration system with prerequisites"
+    }
+   ]
+  },
+  {
+   "id": "lld-46",
+   "title": "Online Stock Brokerage System",
+   "level": "Hard",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-stock-brokerage-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Accounts, orders, portfolios, trade execution"
+    },
+    {
+     "site": "grokking-the-object-oriented-design-interview (tssovi)",
+     "url": "https://github.com/tssovi/grokking-the-object-oriented-design-interview/blob/master/object-oriented-design-case-studies/design-an-online-stock-brokerage-system.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Stock brokerage use cases, class diagram and code"
+    }
+   ]
+  },
+  {
+   "id": "lld-47",
+   "title": "Music Streaming Service like Spotify",
+   "level": "Hard",
+   "origin": "added-from-public-list",
+   "status": "verified",
+   "resources": [
+    {
+     "site": "awesome-low-level-design",
+     "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/music-streaming-service.md",
+     "kind": "repo",
+     "match": "exact",
+     "free": true,
+     "license": "GPL-3.0",
+     "covers": "Songs, albums, playlists, playback, recommendations"
+    },
+    {
+     "site": "LeetCode Discuss",
+     "url": "https://leetcode.com/discuss/post/7246970/spotify-lld-by-anonymous_user-vdon/",
+     "kind": "article",
+     "match": "exact",
+     "free": true,
+     "license": null,
+     "covers": "Community Spotify LLD with layered Java design"
+    },
+    {
+     "site": "AlgoMaster",
+     "url": "https://algomaster.io/learn/lld/design-spotify",
+     "kind": "course",
+     "match": "exact",
+     "free": false,
+     "license": null,
+     "covers": "Spotify LLD chapter; likely premium sections"
+    }
+   ]
+  }
+ ]
+}

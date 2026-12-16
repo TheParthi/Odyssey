@@ -1,0 +1,66 @@
+/* The compiler: a language rail, the program, and what it printed. Panes fill the page edge to edge. */
+.comp { flex: 1; min-height: 0; min-width: 0; display: flex; }
+
+.comp__rail { flex: none; display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-2); border-right: 1px solid var(--c-border); background: var(--c-surface-raised); }
+.comp__lang { width: var(--tap-min); height: var(--tap-min); padding: 0; display: grid; place-items: center; font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-semibold); color: var(--c-text); background: var(--c-bg); border: 1px solid var(--c-border); border-radius: var(--r-md); cursor: pointer; transition: border-color var(--d-feedback) var(--ease-out); }
+.comp__lang--named { width: 5.25rem; font-family: inherit; font-weight: var(--w-medium); }
+.comp__lang:hover { border-color: var(--c-text); }
+.comp__lang[aria-pressed='true'] { color: var(--c-on-primary); background: var(--c-primary); border-color: var(--c-primary); }
+.comp__lessons { margin-top: auto; width: var(--tap-min); min-height: var(--tap-min); padding: 0; font: inherit; font-size: var(--t-12); color: var(--c-text-secondary); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.comp__lessons:hover { color: var(--c-text); }
+
+.comp__work { flex: 1; min-width: 0; min-height: 0; display: flex; }
+.comp__pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.comp__pane--code { flex: 0 0 var(--comp-share); }
+.comp__pane--out { flex: 1 1 0; }
+
+.comp__bar { flex: none; min-height: 3.5rem; display: flex; align-items: stretch; background: var(--c-surface-raised); border-bottom: 1px solid var(--c-border); }
+.comp__file { display: flex; align-items: center; padding: 0 var(--s-6); margin-bottom: -1px; font-size: var(--t-16); font-weight: var(--w-medium); color: var(--c-text); background: var(--c-bg); border-right: 1px solid var(--c-border); }
+.comp__file--tab { font-family: inherit; color: var(--c-text-secondary); background: none; border-width: 0 1px 0 0; border-radius: 0; cursor: pointer; }
+.comp__file--tab[aria-selected='true'] { color: var(--c-text); background: var(--c-bg); }
+.comp__file--tab:hover { color: var(--c-text); }
+.comp__tools { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-3); }
+.comp__play { width: 0.625rem; height: 0.75rem; margin-left: var(--s-2); }
+.comp__quiet { min-height: var(--tap-min); padding: 0 var(--s-2); font: inherit; font-size: var(--t-14); color: var(--c-text-secondary); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.comp__quiet:hover { color: var(--c-text); }
+
+.comp .ide-editor { flex: 1; min-height: 0; }
+.comp .ide-editor__host { flex: 1; min-height: 0; border: 0; border-radius: 0; }
+.comp .ide-editor__host .cm-editor { height: 100%; min-height: 0; max-height: none; font-size: var(--t-16); }
+.comp .ide-editor__host:focus-within { outline-offset: -2px; outline-width: 1px; }
+.comp .ide-editor__host .cm-gutters { border-right: 0; }
+
+.comp__view { flex: 1; min-height: 0; overflow: auto; }
+.comp__out { padding: var(--s-4) var(--s-6); }
+.comp__text { margin: 0; font-family: var(--f-mono); font-size: var(--t-16); line-height: var(--lh-prose); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--c-text); }
+.comp__text--bad { color: var(--c-danger); }
+.comp__hint, .comp__fine { margin: 0; color: var(--c-text-muted); }
+.comp__end { margin: var(--s-4) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--c-border); font-size: var(--t-14); color: var(--c-text-muted); }
+.comp__end[data-end='failed'], .comp__end[data-end='compile-error'], .comp__end[data-end='too-long'], .comp__end[data-end='unavailable'] { color: var(--c-danger); }
+.comp__link { padding: 0; font: inherit; color: var(--c-accent-text); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.comp__foot { flex: none; display: flex; justify-content: flex-end; padding: 0 var(--s-3); border-top: 1px solid var(--c-border); }
+.comp__wait { display: flex; flex-direction: column; gap: var(--s-2); max-width: var(--measure); }
+.comp__wait p { margin: 0; }
+.comp__wait progress { width: 100%; height: var(--s-2); accent-color: var(--c-primary); }
+
+.comp__input { height: 100%; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4) var(--s-6); color: var(--c-text-secondary); }
+.comp__input p { margin: 0; font-size: var(--t-14); }
+.comp__stdin { flex: 1; min-height: 8rem; padding: var(--s-3); font-family: var(--f-mono); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-md); resize: none; }
+
+.comp :is(.comp__lang, .comp__lessons, .comp__file--tab, .comp__quiet, .comp__link, .comp__stdin):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.comp .comp__file--tab:focus-visible { outline-offset: -4px; }
+
+/* Narrow: languages run along the top, and the output sits under the code, both in view. */
+@media (max-width: 767.98px) {
+  .comp { flex-direction: column; }
+  .comp__rail { flex-direction: row; padding: var(--s-2) var(--s-3); border-right: 0; border-bottom: 1px solid var(--c-border); }
+  .comp__lessons { margin: 0 0 0 auto; width: auto; padding: 0 var(--s-2); font-size: var(--t-14); }
+  .comp__work { flex-direction: column; }
+  .comp__work > [role='separator'] { display: none; }
+  .comp__pane--code { flex: 1.3 1 0; }
+  .comp__pane--out { border-top: 1px solid var(--c-border); }
+  .comp__file { padding: 0 var(--s-3); }
+  .comp__tools { padding: 0 var(--s-2); gap: var(--s-1); }
+  .comp__out, .comp__input { padding: var(--s-3); }
+}
+@media (prefers-reduced-motion: reduce) { .comp__lang { transition: none; } }

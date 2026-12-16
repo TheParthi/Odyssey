@@ -1,0 +1,4490 @@
+{
+  "checked": "2026-12-07",
+  "method": "WebSearch/WebFetch, automated; no page read by a person",
+  "blocked": [
+    {
+      "site": "WebSearch (tool budget)",
+      "note": "Shared per-turn limit of 200 WebSearch calls was reached partway through the Distributed Data Structures section; remaining rows used WebFetch on pages linked from already-fetched pages (microservices.io, Google SRE book/workbook, System Design Primer README)."
+    },
+    {
+      "site": "static.googleusercontent.com (PDFs)",
+      "note": "WebFetch returned raw PDF bytes; titles of the MapReduce, Dapper and Chubby PDFs were confirmed by extracting page-1 text locally."
+    }
+  ],
+  "rows": [
+    {
+      "id": "sd-001",
+      "number": 1,
+      "title": "Calculate System Availability",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/calculate-system-availability",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Calculate System Availability"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#availability-patterns",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Availability in numbers, series vs parallel availability"
+        },
+        {
+          "site": "EventHelix",
+          "url": "https://eventhelix.com/fault-handling/system-reliability-availability",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Series and parallel availability formulas with MTBF/MTTR"
+        },
+        {
+          "site": "QNX Developer Docs",
+          "url": "https://qnx.com/developers/docs/7.1/com.qnx.doc.neutrino.cookbook/topic/s1_ha_Parallel_calculations.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Worked parallel availability calculation"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Availability",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Availability definitions and calculations"
+        }
+      ]
+    },
+    {
+      "id": "sd-002",
+      "number": 2,
+      "title": "Solve Little's Law",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/solve-littles-law",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Solve Little's Law"
+        },
+        {
+          "site": "Marc Brooker's Blog",
+          "url": "https://brooker.co.za/blog/2018/06/20/littles-law.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Little's Law applied to distributed systems"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#latency-vs-throughput",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Latency versus throughput trade-off"
+        }
+      ]
+    },
+    {
+      "id": "sd-003",
+      "number": 3,
+      "title": "Plan Reliability Recovery Targets",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/plan-reliability-recovery-targets",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Plan Reliability Recovery Targets"
+        },
+        {
+          "site": "IBM",
+          "url": "https://ibm.com/think/topics/mttr-vs-mtbf",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "MTBF versus MTTR definitions and formulas"
+        },
+        {
+          "site": "AWS Well-Architected",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "RTO and RPO recovery objectives"
+        },
+        {
+          "site": "EventHelix",
+          "url": "https://eventhelix.com/fault-handling/system-reliability-availability",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Series and parallel availability formulas with MTBF/MTTR"
+        }
+      ]
+    },
+    {
+      "id": "sd-004",
+      "number": 4,
+      "title": "Calculate Amdahl's Law Speedup",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/calculate-amdahls-law-speedup",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Calculate Amdahl's Law Speedup"
+        },
+        {
+          "site": "Brown University (CS handout)",
+          "url": "https://cs.brown.edu/courses/csci1760/handouts/amdahl.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Derivation of Amdahl's law speedup"
+        },
+        {
+          "site": "University of Virginia RC Learning",
+          "url": "https://learning.rc.virginia.edu/courses/parallel-computing-introduction/performance_analysis/",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Amdahl's law limits on parallel speedup"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#performance-vs-scalability",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Performance versus scalability framing"
+        }
+      ]
+    },
+    {
+      "id": "sd-005",
+      "number": 5,
+      "title": "Find Keys Reassigned After Node Removal",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/find-keys-reassigned-after-node-removal",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Find Keys Reassigned After Node Removal"
+        },
+        {
+          "site": "Karger et al. 1997 (Brown course copy)",
+          "url": "https://cs.brown.edu/courses/csci2950-u/f09/papers/chash97stoc.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Original consistent hashing paper: minimal remapping"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Consistent hashing ring and key movement on node changes"
+        }
+      ]
+    },
+    {
+      "id": "sd-006",
+      "number": 6,
+      "title": "Analyze Capacity Bottlenecks",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/analyze-capacity-bottlenecks",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Analyze Capacity Bottlenecks"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/software-engineering-in-sre/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Auxon case study on intent-based capacity planning"
+        },
+        {
+          "site": "Google SRE (;login: article)",
+          "url": "https://sre.google/static/pdf/login_winter20_10_torres.pdf",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "SRE best practices for capacity management"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#performance-vs-scalability",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Performance versus scalability framing"
+        },
+        {
+          "site": "Marc Brooker's Blog",
+          "url": "https://brooker.co.za/blog/2018/06/20/littles-law.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Little's Law applied to distributed systems"
+        }
+      ]
+    },
+    {
+      "id": "sd-007",
+      "number": 7,
+      "title": "Simulate Partition Quorums",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-partition-quorums",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate Partition Quorums"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#availability-vs-consistency",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "CAP theorem, CP vs AP trade-offs"
+        },
+        {
+          "site": "Gilbert & Lynch (MIT)",
+          "url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Formal proof of the CAP theorem"
+        },
+        {
+          "site": "The Paper Trail",
+          "url": "https://www.the-paper-trail.org/page/cap-faq/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "CAP FAQ clarifying partition behaviour"
+        },
+        {
+          "site": "University of Notre Dame (course notes)",
+          "url": "https://www3.nd.edu/~dthain/courses/cse40822/fall2018/notes/Consistency.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "CAP and N/R/W quorum consistency notes"
+        }
+      ]
+    },
+    {
+      "id": "sd-008",
+      "number": 8,
+      "title": "Audit Failure Domains",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/audit-failure-domains",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Audit Failure Domains"
+        },
+        {
+          "site": "AWS Whitepaper",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Fault isolation boundaries: AZs, Regions, avoiding SPOFs"
+        },
+        {
+          "site": "AWS Builders' Library",
+          "url": "https://aws.amazon.com/builders-library/minimizing-correlated-failures-in-distributed-systems",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Minimizing correlated failures across failure domains"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#availability-patterns",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Availability in numbers, series vs parallel availability"
+        }
+      ]
+    },
+    {
+      "id": "sd-009",
+      "number": 9,
+      "title": "Validate Session Consistency",
+      "section": "Core Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/validate-session-consistency",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Validate Session Consistency"
+        },
+        {
+          "site": "Terry et al. 1994 (UChicago course copy)",
+          "url": "https://classes.cs.uchicago.edu/archive/2026/spring/23380-1/papers/terry_sessionguarantees.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Session guarantees: read-your-writes, monotonic reads"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#consistency-patterns",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Weak, eventual and strong consistency patterns"
+        }
+      ]
+    },
+    {
+      "id": "sd-010",
+      "number": 10,
+      "title": "Resolve DNS CNAME Chains",
+      "section": "Networking",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/resolve-dns-cname-chains",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Resolve DNS CNAME Chains"
+        },
+        {
+          "site": "RFC 1034 (freesoft mirror)",
+          "url": "https://www.freesoft.org/CIE/RFC/1034/41.htm",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Resolver algorithm restarting lookup at CNAME target"
+        },
+        {
+          "site": "Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "CNAME chains, per-record TTL caching in a resolver"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#domain-name-system",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "DNS records, resolution and TTL caching"
+        }
+      ]
+    },
+    {
+      "id": "sd-011",
+      "number": 11,
+      "title": "Compute the Internet Checksum",
+      "section": "Networking",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/compute-the-internet-checksum",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Compute the Internet Checksum"
+        },
+        {
+          "site": "RFC Editor",
+          "url": "https://rfc-editor.org/rfc/rfc1071",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Computing the Internet one's-complement checksum"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Internet_checksum",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Internet checksum worked example"
+        }
+      ]
+    },
+    {
+      "id": "sd-012",
+      "number": 12,
+      "title": "Implement a DNS TTL Cache",
+      "section": "Networking",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/implement-a-dns-ttl-cache",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Implement a DNS TTL Cache"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#domain-name-system",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "DNS records, resolution and TTL caching"
+        },
+        {
+          "site": "Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "CNAME chains, per-record TTL caching in a resolver"
+        },
+        {
+          "site": "RFC Editor",
+          "url": "https://www.rfc-editor.org/rfc/rfc8767.html",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "DNS serve-stale and TTL semantics"
+        }
+      ]
+    },
+    {
+      "id": "sd-013",
+      "number": 13,
+      "title": "Evaluate Shared HTTP Cache Policy",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/evaluate-shared-http-cache-policy",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Evaluate Shared HTTP Cache Policy"
+        },
+        {
+          "site": "RFC Editor",
+          "url": "https://rfc-editor.org/rfc/rfc9111",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "HTTP caching: shared caches, s-maxage, private, no-store"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#content-delivery-network",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Push and pull CDNs and caching at the edge"
+        }
+      ]
+    },
+    {
+      "id": "sd-014",
+      "number": 14,
+      "title": "Perform Longest-Prefix Route Lookup",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/perform-longest-prefix-route-lookup",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Perform Longest-Prefix Route Lookup"
+        },
+        {
+          "site": "Eatherton, Dittia, Varghese (UCSD)",
+          "url": "https://cseweb.ucsd.edu/~varghese/PAPERS/ccr2004.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Tree Bitmap trie for longest-prefix IP lookup"
+        }
+      ]
+    },
+    {
+      "id": "sd-015",
+      "number": 15,
+      "title": "Match Reverse-Proxy Routes",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "DigitalOcean Community",
+          "url": "https://www.digitalocean.com/community/tutorials/understanding-nginx-server-and-location-block-selection-algorithms",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "How nginx selects location blocks: exact, prefix, regex"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#reverse-proxy-web-server",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Reverse proxy role and routing"
+        }
+      ]
+    },
+    {
+      "id": "sd-016",
+      "number": 16,
+      "title": "Reassemble TCP Segments",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "RFC Editor",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "TCP sequence numbers and segment arrival processing"
+        },
+        {
+          "site": "University of Tartu (course)",
+          "url": "https://courses.cs.ut.ee/all/MTAT.08.003/mat/1int/course/module7/7.2.2.1/7.2.2.1.html",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Resequencing out-of-order TCP segments"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#communication",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "HTTP, TCP, UDP, RPC and REST"
+        }
+      ]
+    },
+    {
+      "id": "sd-026",
+      "number": 26,
+      "title": "Analyze GraphQL Query Cost",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/analyze-graphql-query-cost",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Analyze GraphQL Query Cost"
+        },
+        {
+          "site": "Shopify Engineering",
+          "url": "https://shopify.engineering/rate-limiting-graphql-apis-calculating-query-complexity",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Calculated query cost for GraphQL rate limiting"
+        },
+        {
+          "site": "GraphQL Golden Path",
+          "url": "https://goldenpath.graphql.org/solutions/query-complexity-limits/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Query complexity limits before execution"
+        },
+        {
+          "site": "arXiv (Cha et al.)",
+          "url": "https://arxiv.org/pdf/2108.11139v1",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Principled static cost analysis of GraphQL queries"
+        }
+      ]
+    },
+    {
+      "id": "sd-027",
+      "number": 27,
+      "title": "Propagate a gRPC Deadline",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/propagate-a-grpc-deadline",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Propagate a gRPC Deadline"
+        },
+        {
+          "site": "gRPC.io",
+          "url": "https://grpc.io/docs/guides/deadlines/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Setting and propagating deadlines; checking cancellation"
+        },
+        {
+          "site": "gRPC.io Blog",
+          "url": "https://grpc.io/blog/deadlines/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Why every RPC should set a deadline"
+        },
+        {
+          "site": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/aspnet/core/grpc/deadlines-cancellation",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Deadlines, cancellation and propagation to child calls"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Queue limits, deadline propagation, retry budgets, per-client caps"
+        }
+      ]
+    },
+    {
+      "id": "sd-028",
+      "number": 28,
+      "title": "Encode a Protobuf Varint",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/encode-a-protobuf-varint",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Encode a Protobuf Varint"
+        },
+        {
+          "site": "protobuf.dev",
+          "url": "https://protobuf.dev/programming-guides/encoding/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Protobuf wire format and base-128 varints"
+        }
+      ]
+    },
+    {
+      "id": "sd-029",
+      "number": 29,
+      "title": "Design a Sliding Window Log Rate Limiter",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-sliding-window-log-rate-limiter",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Sliding Window Log Rate Limiter"
+        },
+        {
+          "site": "Redis Blog",
+          "url": "https://redis.io/blog/api-throttling-algorithms-patterns/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Throttling algorithms incl. sliding log and token bucket"
+        },
+        {
+          "site": "Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Sliding-window rate limiting at the edge"
+        },
+        {
+          "site": "Stripe Blog",
+          "url": "https://stripe.com/blog/rate-limiters",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Token bucket and other rate limiters at Stripe"
+        }
+      ]
+    },
+    {
+      "id": "sd-030",
+      "number": 30,
+      "title": "Design a Token Bucket Rate Limiter",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-token-bucket-rate-limiter",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Token Bucket Rate Limiter"
+        },
+        {
+          "site": "Stripe Blog",
+          "url": "https://stripe.com/blog/rate-limiters",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Token bucket and other rate limiters at Stripe"
+        },
+        {
+          "site": "Redis Blog",
+          "url": "https://redis.io/blog/api-throttling-algorithms-patterns/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Throttling algorithms incl. sliding log and token bucket"
+        }
+      ]
+    },
+    {
+      "id": "sd-031",
+      "number": 31,
+      "title": "Implement Stable Cursor Pagination",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "GitLab Docs",
+          "url": "https://docs.gitlab.com/development/database/keyset_pagination/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Keyset pagination with distinct order columns"
+        },
+        {
+          "site": "GitLab Docs",
+          "url": "https://docs.gitlab.com/development/database/pagination_performance_guidelines",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Tie-breaker columns and indexes for stable paging"
+        }
+      ]
+    },
+    {
+      "id": "sd-032",
+      "number": 32,
+      "title": "Validate Protobuf Schema Evolution",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "protobuf.dev",
+          "url": "https://protobuf.dev/programming-guides/proto3/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Field numbers, reserved fields, updating message types"
+        },
+        {
+          "site": "protobuf.dev",
+          "url": "https://protobuf.dev/best-practices/dos-donts/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Schema evolution do's and don'ts"
+        },
+        {
+          "site": "Buf Docs",
+          "url": "https://docs.buf.build/breaking/rules",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Breaking-change rule categories for protobuf schemas"
+        }
+      ]
+    },
+    {
+      "id": "sd-033",
+      "number": 33,
+      "title": "Enforce Hierarchical API Quotas",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Usage plans, per-key throttling and quotas"
+        },
+        {
+          "site": "AWS Architecture Blog",
+          "url": "https://aws.amazon.com/blogs/architecture/throttling-a-tiered-multi-tenant-rest-api-at-scale-using-api-gateway-part-1",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Tiered multi-tenant throttling with API Gateway"
+        },
+        {
+          "site": "Stripe Blog",
+          "url": "https://stripe.com/blog/rate-limiters",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Token bucket and other rate limiters at Stripe"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/handling-overload/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Per-customer quotas, load shedding, client throttling"
+        }
+      ]
+    },
+    {
+      "id": "sd-034",
+      "number": 34,
+      "title": "Detect Refresh Token Reuse",
+      "section": "Caching",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Auth0 Docs",
+          "url": "https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Refresh token rotation and automatic reuse detection"
+        }
+      ]
+    },
+    {
+      "id": "sd-044",
+      "number": 44,
+      "title": "Apply Versioned Invalidation Events",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/apply-versioned-invalidation-events",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Apply Versioned Invalidation Events"
+        },
+        {
+          "site": "Meta Engineering",
+          "url": "https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Out-of-order fills vs invalidations; versioned cache consistency"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#cache",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Cache-aside, write-through, write-behind, refresh-ahead"
+        }
+      ]
+    },
+    {
+      "id": "sd-045",
+      "number": 45,
+      "title": "Coalesce Concurrent Cache Misses",
+      "section": "Caching",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/coalesce-concurrent-cache-misses",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Coalesce Concurrent Cache Misses"
+        },
+        {
+          "site": "rednafi.com",
+          "url": "https://rednafi.com/go/request-coalescing/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Request coalescing with Go singleflight"
+        },
+        {
+          "site": "Upstash KB",
+          "url": "https://upstash.com/kb/thundering-herd-problem-cache-stampede",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Cache stampede causes and mitigations"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#cache",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Cache-aside, write-through, write-behind, refresh-ahead"
+        }
+      ]
+    },
+    {
+      "id": "sd-017",
+      "number": 17,
+      "title": "Drain Backends Without Dropping Work",
+      "section": "Load Balancing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/drain-backends-without-dropping-work",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Drain Backends Without Dropping Work"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-connection-draining.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Deregistration delay and connection draining"
+        },
+        {
+          "site": "Google Cloud Docs",
+          "url": "https://docs.cloud.google.com/load-balancing/docs/enabling-connection-draining",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Connection draining timeout on backend services"
+        }
+      ]
+    },
+    {
+      "id": "sd-018",
+      "number": 18,
+      "title": "Balance by Smoothed Latency",
+      "section": "Load Balancing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/balance-by-smoothed-latency",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Balance by Smoothed Latency"
+        },
+        {
+          "site": "Linkerd Blog",
+          "url": "https://linkerd.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Peak EWMA latency-aware balancing vs round robin"
+        },
+        {
+          "site": "Envoy Docs",
+          "url": "https://www.envoyproxy.io/docs/envoy/v1.37.0/api-v3/config/contrib/load_balancing_policies/peak_ewma/peak_ewma",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Peak EWMA cost from RTT and active requests"
+        }
+      ]
+    },
+    {
+      "id": "sd-019",
+      "number": 19,
+      "title": "Design a Least Requests Load Balancer",
+      "section": "Load Balancing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-least-requests-load-balancer",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Least Requests Load Balancer"
+        },
+        {
+          "site": "Envoy Docs",
+          "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Least request, P2C, weighted round robin in Envoy"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#load-balancer",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Load balancer algorithms and active-passive setups"
+        }
+      ]
+    },
+    {
+      "id": "sd-020",
+      "number": 20,
+      "title": "Implement Power of Two Choices",
+      "section": "Load Balancing",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Mitzenmacher (Harvard)",
+          "url": "https://eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "The power of two choices in randomized load balancing"
+        },
+        {
+          "site": "Envoy Docs",
+          "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Least request, P2C, weighted round robin in Envoy"
+        }
+      ]
+    },
+    {
+      "id": "sd-021",
+      "number": 21,
+      "title": "Design a Smooth Weighted Round Robin Scheduler",
+      "section": "Load Balancing",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "GitHub (smallnest/weighted)",
+          "url": "https://github.com/smallnest/weighted/blob/master/README.md",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Smooth weighted round robin as used by nginx"
+        },
+        {
+          "site": "freenginx source mirror",
+          "url": "https://freenginx.org/hg/nginx/file/c90801720a0c/auto/cc/acc",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Nginx smooth weighted round-robin commit reference"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#load-balancer",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Load balancer algorithms and active-passive setups"
+        }
+      ]
+    },
+    {
+      "id": "sd-022",
+      "number": 22,
+      "title": "Deduplicate Idempotent Requests",
+      "section": "API Fundamentals",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/deduplicate-idempotent-requests",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Deduplicate Idempotent Requests"
+        },
+        {
+          "site": "Stripe Blog",
+          "url": "https://stripe.com/blog/idempotency",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotency keys, safe retries, backoff with jitter"
+        },
+        {
+          "site": "Stripe Docs",
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent request semantics and key lifetime"
+        },
+        {
+          "site": "brandur.org",
+          "url": "https://brandur.org/idempotency-keys",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Implementing idempotency keys in Postgres"
+        }
+      ]
+    },
+    {
+      "id": "sd-023",
+      "number": 23,
+      "title": "Validate JWT Time Claims",
+      "section": "API Fundamentals",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/validate-jwt-time-claims",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Validate JWT Time Claims"
+        },
+        {
+          "site": "RFC Editor",
+          "url": "https://www.rfc-editor.org/rfc/inline-errata/rfc7519.html",
+          "kind": "rfc",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "JWT exp, nbf, iat claims and leeway"
+        }
+      ]
+    },
+    {
+      "id": "sd-024",
+      "number": 24,
+      "title": "Route API Gateway Method Templates",
+      "section": "API Fundamentals",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/route-api-gateway-method-templates",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Route API Gateway Method Templates"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-routes.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Route selection priority, path variables, greedy proxy+"
+        }
+      ]
+    },
+    {
+      "id": "sd-025",
+      "number": 25,
+      "title": "Batch GraphQL DataLoader Keys",
+      "section": "API Fundamentals",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/batch-graphql-dataloader-keys",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Batch GraphQL DataLoader Keys"
+        },
+        {
+          "site": "GitHub (graphql/dataloader)",
+          "url": "https://github.com/graphql/dataloader",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Per-request batching and caching of keys"
+        },
+        {
+          "site": "GraphQL Golden Path",
+          "url": "https://goldenpath.graphql.org/solutions/batching-caching/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Batching and caching to avoid N+1"
+        }
+      ]
+    },
+    {
+      "id": "sd-035",
+      "number": 35,
+      "title": "Classify Retry Outcomes",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/classify-retry-outcomes",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Classify Retry Outcomes"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dead-letter queues, maxReceiveCount redrive policy"
+        }
+      ]
+    },
+    {
+      "id": "sd-036",
+      "number": 36,
+      "title": "Build an Idempotent Consumer",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/build-an-idempotent-consumer",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Build an Idempotent Consumer"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer pattern with processed-message table"
+        },
+        {
+          "site": "Apache Camel Wiki",
+          "url": "https://cwiki.apache.org/confluence/display/CAMEL/Idempotent+Consumer",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer EIP and repositories"
+        }
+      ]
+    },
+    {
+      "id": "sd-037",
+      "number": 37,
+      "title": "Apply Ordered CDC Changes",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/apply-ordered-cdc-changes",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Apply Ordered CDC Changes"
+        },
+        {
+          "site": "RisingWave Blog",
+          "url": "https://risingwave.com/blog/debezium-tombstone-events-streaming-sql/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Debezium delete and tombstone events in downstream views"
+        }
+      ]
+    },
+    {
+      "id": "sd-038",
+      "number": 38,
+      "title": "Resume Long Polling with a Cursor",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/resume-long-polling-with-a-cursor",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Resume Long Polling with a Cursor"
+        },
+        {
+          "site": "etcd Docs",
+          "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Resuming watches from a revision; KV guarantees"
+        },
+        {
+          "site": "Kubernetes KEP-1904",
+          "url": "https://www.kubernetes.dev/resources/keps/1904/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Resuming watches by resource version after restart"
+        }
+      ]
+    },
+    {
+      "id": "sd-039",
+      "number": 39,
+      "title": "Design a Delayed Priority Queue",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-delayed-priority-queue",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Delayed Priority Queue"
+        },
+        {
+          "site": "Redis patterns (antirez)",
+          "url": "https://redis.antirez.com/fundamental/delayed-queue.md",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Delayed queue with a sorted set scored by due time"
+        }
+      ]
+    },
+    {
+      "id": "sd-040",
+      "number": 40,
+      "title": "Simulate a Queue Visibility Timeout",
+      "section": "Communication Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-a-queue-visibility-timeout",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate a Queue Visibility Timeout"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "SQS visibility timeout semantics and extension"
+        }
+      ]
+    },
+    {
+      "id": "sd-041",
+      "number": 41,
+      "title": "Commit Contiguous Consumer Offsets",
+      "section": "Communication Patterns",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Spring for Apache Kafka Docs",
+          "url": "https://docs.spring.io/spring-kafka/reference/4.1/kafka/receiving-messages/ooo-commits.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Deferring out-of-order acks until offsets are contiguous"
+        },
+        {
+          "site": "Apache Kafka Javadoc",
+          "url": "https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Committed position and consumer group offsets"
+        },
+        {
+          "site": "GitHub (confluentinc/parallel-consumer)",
+          "url": "https://github.com/confluentinc/parallel-consumer",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Parallel processing with safe offset commits"
+        }
+      ]
+    },
+    {
+      "id": "sd-042",
+      "number": 42,
+      "title": "Match Pub/Sub Topic Subscriptions",
+      "section": "Communication Patterns",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "ThingsBoard Docs",
+          "url": "https://thingsboard.io/docs/mqtt-broker/user-guide/topics/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "MQTT single-level and multi-level topic wildcards"
+        }
+      ]
+    },
+    {
+      "id": "sd-043",
+      "number": 43,
+      "title": "Schedule Webhook Retries",
+      "section": "Communication Patterns",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "AWS Builders' Library",
+          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Timeouts, retries, exponential backoff and jitter"
+        },
+        {
+          "site": "AWS Architecture Blog",
+          "url": "https://aws.amazon.com/fr/blogs/architecture/exponential-backoff-and-jitter/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Full, equal and decorrelated jitter compared"
+        },
+        {
+          "site": "Svix",
+          "url": "https://www.svix.com/resources/webhook-best-practices/retries/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Webhook retry schedules and stop conditions"
+        },
+        {
+          "site": "Hookdeck",
+          "url": "https://hookdeck.com/webhooks/guides/webhook-retry-best-practices",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Webhook retry best practices with backoff and DLQ"
+        }
+      ]
+    },
+    {
+      "id": "sd-046",
+      "number": 46,
+      "title": "Promote a Key During a B-Tree Split",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/promote-a-key-during-a-b-tree-split",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Promote a Key During a B-Tree Split"
+        },
+        {
+          "site": "University of Maryland CMSC 420",
+          "url": "https://www.cs.umd.edu/class/fall2020/cmsc420-0201/Lects/lect11-btree.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "B-tree insertion, node split, median promotion"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://Www.wikipedia.org/wiki/B-Tree",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "B-tree structure and split on overflow"
+        }
+      ]
+    },
+    {
+      "id": "sd-047",
+      "number": 47,
+      "title": "Find Nearest Vectors by Cosine Similarity",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/find-nearest-vectors-by-cosine-similarity",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Find Nearest Vectors by Cosine Similarity"
+        },
+        {
+          "site": "arXiv (Bruch, Foundations of Vector Retrieval)",
+          "url": "https://arxiv.org/pdf/2401.09350",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Top-k retrieval and similarity measures for vectors"
+        },
+        {
+          "site": "IBM",
+          "url": "https://ibm.com/think/topics/vector-search",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Vector search and similarity metrics overview"
+        }
+      ]
+    },
+    {
+      "id": "sd-048",
+      "number": 48,
+      "title": "Encode Time-Series Timestamps",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/encode-time-series-timestamps",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Encode Time-Series Timestamps"
+        },
+        {
+          "site": "GitHub (Beringei, Gorilla implementation)",
+          "url": "https://github.com/huydx/beringei",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Gorilla-style delta-of-delta timestamp compression"
+        },
+        {
+          "site": "Redis Blog",
+          "url": "https://redis.io/blog/redistimeseries-performance-optimizations/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Gorilla compression in RedisTimeSeries"
+        }
+      ]
+    },
+    {
+      "id": "sd-049",
+      "number": 49,
+      "title": "Rank Documents with an Inverted Index",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/rank-documents-with-an-inverted-index",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Rank Documents with an Inverted Index"
+        },
+        {
+          "site": "Stanford NLP (Introduction to Information Retrieval)",
+          "url": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Inverted index, positional index, phrase queries, tf-idf"
+        },
+        {
+          "site": "Stanford CS276",
+          "url": "https://web.stanford.edu/class/cs276/19handouts/lecture2-intro-boolean-1per.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Postings lists and phrase query processing"
+        }
+      ]
+    },
+    {
+      "id": "sd-050",
+      "number": 50,
+      "title": "Execute a Positional Phrase Query",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Stanford NLP (Introduction to Information Retrieval)",
+          "url": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Inverted index, positional index, phrase queries, tf-idf"
+        },
+        {
+          "site": "Stanford CS276",
+          "url": "https://web.stanford.edu/class/cs276/19handouts/lecture2-intro-boolean-1per.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Postings lists and phrase query processing"
+        }
+      ]
+    },
+    {
+      "id": "sd-051",
+      "number": 51,
+      "title": "Find WAL Transactions to Undo",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "ARIES (Mohan et al., Berkeley copy)",
+          "url": "https://dsf.berkeley.edu/cs262/Aries.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "WAL recovery: analysis, redo, undo of loser transactions"
+        },
+        {
+          "site": "The Morning Paper",
+          "url": "https://blog.acolyer.org/2016/01/08/aries/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Readable summary of ARIES recovery"
+        }
+      ]
+    },
+    {
+      "id": "sd-052",
+      "number": 52,
+      "title": "Build a Versioned TTL Key-Value Store",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "etcd Docs",
+          "url": "https://etcd.io/docs/v3.7/learning/api/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Revisions, compare-and-swap transactions, leases with TTL"
+        }
+      ]
+    },
+    {
+      "id": "sd-053",
+      "number": 53,
+      "title": "Determine MVCC Row Visibility",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Heroku Dev Center",
+          "url": "https://devcenter.heroku.com/articles/postgresql-concurrency",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "PostgreSQL MVCC, xmin/xmax row versions"
+        },
+        {
+          "site": "arXiv (Ports & Grittner)",
+          "url": "https://arxiv.org/pdf/1208.4179",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Snapshot isolation and SSI in PostgreSQL"
+        }
+      ]
+    },
+    {
+      "id": "sd-054",
+      "number": 54,
+      "title": "Compact Multiple SSTables",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Log-structured_merge-tree",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "LSM trees, SSTables and compaction"
+        },
+        {
+          "site": "Apache Cassandra Docs",
+          "url": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Compaction, newest-wins merge, tombstone purging"
+        },
+        {
+          "site": "ScyllaDB Wiki (GitHub)",
+          "url": "https://github.com/scylladb/scylla/wiki/SSTable-compaction-and-compaction-strategies",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "SSTable compaction strategies and merging"
+        }
+      ]
+    },
+    {
+      "id": "sd-055",
+      "number": 55,
+      "title": "Compact Two SSTables",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Log-structured_merge-tree",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "LSM trees, SSTables and compaction"
+        },
+        {
+          "site": "Apache Cassandra Docs",
+          "url": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/overview.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Compaction, newest-wins merge, tombstone purging"
+        }
+      ]
+    },
+    {
+      "id": "sd-056",
+      "number": 56,
+      "title": "Analyze Transaction Serializability",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Duke CPS 216 notes",
+          "url": "https://courses.cs.duke.edu/fall10/cps216/Lectures/notes11.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Precedence graph test for conflict serializability"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Precedence_graph",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Precedence graph and conflict-serializability"
+        }
+      ]
+    },
+    {
+      "id": "sd-057",
+      "number": 57,
+      "title": "Replay WAL to a Point in Time",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "PostgreSQL Docs",
+          "url": "https://www.postgresql.org/docs/18/continuous-archiving.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "WAL archiving and point-in-time recovery"
+        },
+        {
+          "site": "PostgreSQL Docs",
+          "url": "https://www.postgresql.org/docs/10/recovery-target-settings.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "recovery_target_time and inclusive stop points"
+        },
+        {
+          "site": "ARIES (Mohan et al., Berkeley copy)",
+          "url": "https://dsf.berkeley.edu/cs262/Aries.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "WAL recovery: analysis, redo, undo of loser transactions"
+        }
+      ]
+    },
+    {
+      "id": "sd-060",
+      "number": 60,
+      "title": "Design a Connection Pool Queue",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-connection-pool-queue",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Connection Pool Queue"
+        },
+        {
+          "site": "GitHub (brettwooldridge/HikariCP)",
+          "url": "https://github.com/brettwooldridge/HikariCP",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Connection pool sizing and connection timeout"
+        }
+      ]
+    },
+    {
+      "id": "sd-061",
+      "number": 61,
+      "title": "Merge Cross-Shard Top-K Results",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/merge-cross-shard-top-k-results",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Merge Cross-Shard Top-K Results"
+        },
+        {
+          "site": "Elastic Docs",
+          "url": "https://www.elastic.co/guide/en/elasticsearch/reference/6.x/search-request-search-type.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "query_then_fetch scatter-gather and per-shard top-k merge"
+        },
+        {
+          "site": "Elastic Guide",
+          "url": "https://www.elastic.co/guide/en/elasticsearch/guide/current/_fetch_phase.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Coordinating node merges shard results then fetches"
+        }
+      ]
+    },
+    {
+      "id": "sd-062",
+      "number": 62,
+      "title": "Design a Dictionary Encoder",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/design-a-dictionary-encoder",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Design a Dictionary Encoder"
+        },
+        {
+          "site": "Apache Parquet Docs",
+          "url": "https://parquet.apache.org/docs/file-format/data-pages/encodings",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dictionary encoding and RLE/bit-packing hybrid"
+        }
+      ]
+    },
+    {
+      "id": "sd-063",
+      "number": 63,
+      "title": "Calculate Hash Shard Load",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/calculate-hash-shard-load",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Calculate Hash Shard Load"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Partition_(database)",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Range vs hash partitioning, skew and hot spots"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#database",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Replication, federation, sharding, denormalization, SQL vs NoSQL"
+        }
+      ]
+    },
+    {
+      "id": "sd-064",
+      "number": 64,
+      "title": "Page with a Compound Keyset Cursor",
+      "section": "Databases",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/page-with-a-compound-keyset-cursor",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Page with a Compound Keyset Cursor"
+        },
+        {
+          "site": "GitLab Docs",
+          "url": "https://docs.gitlab.com/development/database/keyset_pagination/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Keyset pagination with distinct order columns"
+        },
+        {
+          "site": "GitLab Docs",
+          "url": "https://docs.gitlab.com/development/database/pagination_performance_guidelines",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Tie-breaker columns and indexes for stable paging"
+        }
+      ]
+    },
+    {
+      "id": "sd-065",
+      "number": 65,
+      "title": "Maintain an Incremental Materialized View",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "arXiv (DBSP)",
+          "url": "https://arxiv.org/pdf/2203.16684",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Incremental view maintenance over change streams"
+        },
+        {
+          "site": "arXiv",
+          "url": "https://arxiv.org/pdf/2404.17679",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Recent work on incremental view maintenance"
+        }
+      ]
+    },
+    {
+      "id": "sd-066",
+      "number": 66,
+      "title": "Count Keys Moved by Resharding",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "arXiv (Lamping & Veach)",
+          "url": "https://arxiv.org/pdf/1406.2294",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Jump consistent hash; minimal key movement on resize"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Consistent_hashing",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Consistent hashing ring and key movement on node changes"
+        },
+        {
+          "site": "Karger et al. 1997 (Brown course copy)",
+          "url": "https://cs.brown.edu/courses/csci2950-u/f09/papers/chash97stoc.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Original consistent hashing paper: minimal remapping"
+        }
+      ]
+    },
+    {
+      "id": "sd-067",
+      "number": 67,
+      "title": "Schedule Connection Pool Waiters",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "GitHub (brettwooldridge/HikariCP)",
+          "url": "https://github.com/brettwooldridge/HikariCP",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Connection pool sizing and connection timeout"
+        }
+      ]
+    },
+    {
+      "id": "sd-068",
+      "number": 68,
+      "title": "Classify a Composite Index Plan",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Use The Index, Luke",
+          "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Concatenated index column order and leftmost prefix"
+        },
+        {
+          "site": "MySQL Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Multiple-column indexes and leftmost prefixes"
+        },
+        {
+          "site": "MySQL Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/index-extensions.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Index extensions enabling index-only (covering) access"
+        }
+      ]
+    },
+    {
+      "id": "sd-069",
+      "number": 69,
+      "title": "Optimize a Left-Deep Join Order",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Selinger et al. 1979 (Wisconsin copy)",
+          "url": "https://pages.cs.wisc.edu/~yxy/cs764-f20/papers/selinger.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "System R optimizer: left-deep join order via dynamic programming"
+        },
+        {
+          "site": "mwhittaker paper notes",
+          "url": "https://mwhittaker.github.io/papers/html/selinger1979access.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Summary of System R join enumeration"
+        }
+      ]
+    },
+    {
+      "id": "sd-070",
+      "number": 70,
+      "title": "Balance Contiguous Range Shards",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Partition_(database)",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Range vs hash partitioning, skew and hot spots"
+        },
+        {
+          "site": "CockroachDB Docs",
+          "url": "https://www.cockroachlabs.com/docs/dev/load-based-splitting",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Choosing range split keys to balance load"
+        },
+        {
+          "site": "Cloudera Docs (Kudu)",
+          "url": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/kudu-planning/topics/kudu-range-partitioning.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Range partitioning with split points"
+        }
+      ]
+    },
+    {
+      "id": "sd-071",
+      "number": 71,
+      "title": "Route Session-Consistent Replica Reads",
+      "section": "Databases",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "DZone",
+          "url": "https://dzone.com/articles/postgresql-read-your-write-wal-replica-routing",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Routing reads by WAL LSN for read-your-writes"
+        },
+        {
+          "site": "Google Cloud Docs",
+          "url": "https://docs.cloud.google.com/sql/docs/mysql/replication/replication-lag?hl=ko",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Replication lag on read replicas"
+        }
+      ]
+    },
+    {
+      "id": "sd-058",
+      "number": 58,
+      "title": "Run-Length Encode Data",
+      "section": "Database Scaling Techniques",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/run-length-encode-data",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Run-Length Encode Data"
+        },
+        {
+          "site": "Apache Parquet Docs",
+          "url": "https://parquet.apache.org/docs/file-format/data-pages/encodings",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dictionary encoding and RLE/bit-packing hybrid"
+        }
+      ]
+    },
+    {
+      "id": "sd-059",
+      "number": 59,
+      "title": "Match a Composite Index Prefix",
+      "section": "Database Scaling Techniques",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/match-a-composite-index-prefix",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Match a Composite Index Prefix"
+        },
+        {
+          "site": "Use The Index, Luke",
+          "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Concatenated index column order and leftmost prefix"
+        },
+        {
+          "site": "MySQL Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Multiple-column indexes and leftmost prefixes"
+        }
+      ]
+    },
+    {
+      "id": "sd-072",
+      "number": 72,
+      "title": "Place Rack-Aware Replicas",
+      "section": "Storage Systems",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/place-rack-aware-replicas",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Place Rack-Aware Replicas"
+        },
+        {
+          "site": "Apache Hadoop Docs",
+          "url": "https://hadoop.apache.org/docs/r3.4.1/hadoop-project-dist/hadoop-hdfs/HdfsBlockPlacementPolicies.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Rack-aware block replica placement policies"
+        },
+        {
+          "site": "Apache Hadoop Docs",
+          "url": "https://hadoop.apache.org/docs/r3.0.1/hadoop-project-dist/hadoop-common/RackAwareness.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Rack awareness topology mapping"
+        }
+      ]
+    },
+    {
+      "id": "sd-073",
+      "number": 73,
+      "title": "Recover a Missing XOR Block",
+      "section": "Storage Systems",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/recover-a-missing-xor-block",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Recover a Missing XOR Block"
+        },
+        {
+          "site": "Princeton COS 518",
+          "url": "https://www.cs.princeton.edu/courses/archive/spr19/cos518/docs/L14-coding.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "XOR parity and erasure coding recovery"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Erasure_code",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Erasure codes, parity, k-of-n recovery"
+        }
+      ]
+    },
+    {
+      "id": "sd-074",
+      "number": 74,
+      "title": "Analyze Erasure-Coded Stripe Health",
+      "section": "Storage Systems",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/analyze-erasure-coded-stripe-health",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Analyze Erasure-Coded Stripe Health"
+        },
+        {
+          "site": "Backblaze Blog",
+          "url": "https://www.backblaze.com/blog/reed-solomon/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Reed-Solomon data and parity shards"
+        },
+        {
+          "site": "Backblaze Blog",
+          "url": "https://backblaze.com/blog/?p=23801",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "17+3 erasure-coded vault stripes and durability"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Erasure_code",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Erasure codes, parity, k-of-n recovery"
+        }
+      ]
+    },
+    {
+      "id": "sd-075",
+      "number": 75,
+      "title": "Coordinate a Multipart Upload",
+      "section": "Storage Systems",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Multipart upload initiate, upload parts, complete"
+        }
+      ]
+    },
+    {
+      "id": "sd-076",
+      "number": 76,
+      "title": "Implement Object Versioning",
+      "section": "Storage Systems",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "How S3 Versioning works"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Delete markers in versioned buckets"
+        }
+      ]
+    },
+    {
+      "id": "sd-077",
+      "number": 77,
+      "title": "Detect Missed Heartbeats",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/detect-missed-heartbeats",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Detect Missed Heartbeats"
+        },
+        {
+          "site": "Hayashibara et al. (JAIST report)",
+          "url": "https://dspace02.jaist.ac.jp/dspace/bitstream/10119/4784/1/IS-RR-2004-010.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Phi accrual failure detector from heartbeats"
+        }
+      ]
+    },
+    {
+      "id": "sd-078",
+      "number": 78,
+      "title": "Elect a Leader with the Bully Rule",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/elect-a-leader-with-the-bully-rule",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Elect a Leader with the Bully Rule"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bully_algorithm",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Bully leader election algorithm"
+        },
+        {
+          "site": "University at Buffalo CSE 486",
+          "url": "https://cse.buffalo.edu/~stevko/courses/cse486/spring17/lectures/18-election.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Leader election: ring and bully algorithms"
+        }
+      ]
+    },
+    {
+      "id": "sd-079",
+      "number": 79,
+      "title": "Validate Fencing Tokens",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/validate-fencing-tokens",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Validate Fencing Tokens"
+        },
+        {
+          "site": "Martin Kleppmann",
+          "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Fencing tokens for safe distributed locks"
+        },
+        {
+          "site": "Hazelcast Docs",
+          "url": "https://docs.hazelcast.com/imdg/4.2/cp-subsystem/fencedlock",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "FencedLock with monotonic fencing tokens"
+        }
+      ]
+    },
+    {
+      "id": "sd-080",
+      "number": 80,
+      "title": "Merge Two G-Counters",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/merge-two-g-counters",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Merge Two G-Counters"
+        },
+        {
+          "site": "Shapiro et al. 2011 (IISc copy)",
+          "url": "https://www.csa.iisc.ac.in/~raghavan/CleanedPods2021/crdt-shapiro-2011-techreport.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "CRDT study including the G-Counter"
+        }
+      ]
+    },
+    {
+      "id": "sd-081",
+      "number": 81,
+      "title": "Simulate Gossip Rumor Spread",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-gossip-rumor-spread",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate Gossip Rumor Spread"
+        },
+        {
+          "site": "Demers et al. (UMass copy)",
+          "url": "https://none.cs.umass.edu/~shenoy/courses/fall04/readings/demers.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Epidemic algorithms: anti-entropy and rumor mongering"
+        },
+        {
+          "site": "Cornell CS 6410",
+          "url": "https://www.cs.cornell.edu/courses/cs6410/2025fa/slides/02-gossip.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Gossip protocols lecture"
+        }
+      ]
+    },
+    {
+      "id": "sd-082",
+      "number": 82,
+      "title": "Advance a Lamport Logical Clock",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/advance-a-lamport-logical-clock",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Advance a Lamport Logical Clock"
+        },
+        {
+          "site": "Lamport 1978 (Princeton copy)",
+          "url": "https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/time-clocks.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Happened-before and logical clocks"
+        }
+      ]
+    },
+    {
+      "id": "sd-083",
+      "number": 83,
+      "title": "Elect a Leader on the Majority Side",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/elect-a-leader-on-the-majority-side",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Elect a Leader on the Majority Side"
+        },
+        {
+          "site": "Raft paper (Princeton copy)",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Raft leader election, commitIndex, joint consensus"
+        }
+      ]
+    },
+    {
+      "id": "sd-084",
+      "number": 84,
+      "title": "Resolve a Quorum Read",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/resolve-a-quorum-read",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Resolve a Quorum Read"
+        },
+        {
+          "site": "Dynamo paper (CMU course copy)",
+          "url": "https://www.andrew.cmu.edu/course/14-848-f18/applications/ln/Dynamo.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Quorums, vector clocks, read-time reconciliation"
+        }
+      ]
+    },
+    {
+      "id": "sd-085",
+      "number": 85,
+      "title": "Calculate the Raft Commit Index",
+      "section": "Distributed System Concepts",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/calculate-the-raft-commit-index",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Calculate the Raft Commit Index"
+        },
+        {
+          "site": "Raft paper (Princeton copy)",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Raft leader election, commitIndex, joint consensus"
+        },
+        {
+          "site": "The Morning Paper",
+          "url": "https://blog.acolyer.org/2015/03/12/in-search-of-an-understandable-consensus-algorithm/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Summary of Raft commit rules and joint consensus"
+        }
+      ]
+    },
+    {
+      "id": "sd-086",
+      "number": 86,
+      "title": "Check a Raft Joint-Consensus Quorum",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Raft extended (BU copy)",
+          "url": "https://www.cs.bu.edu/~jappavoo/jappavoo.github.com/451/papers/raft-extended.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Extended Raft incl. membership changes"
+        },
+        {
+          "site": "The Morning Paper",
+          "url": "https://blog.acolyer.org/2015/03/12/in-search-of-an-understandable-consensus-algorithm/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Summary of Raft commit rules and joint consensus"
+        }
+      ]
+    },
+    {
+      "id": "sd-087",
+      "number": 87,
+      "title": "Compare Two Vector Clocks",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vector_clock",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Vector clock update and comparison rules"
+        },
+        {
+          "site": "WSU (Birman book slides)",
+          "url": "https://eecs.wsu.edu/~bakken/564-Fall2011-Slides/VectorTimestamps-BirmanBook.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Comparing vector timestamps; concurrency"
+        }
+      ]
+    },
+    {
+      "id": "sd-088",
+      "number": 88,
+      "title": "Update a Vector Clock on Receive",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vector_clock",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Vector clock update and comparison rules"
+        }
+      ]
+    },
+    {
+      "id": "sd-089",
+      "number": 89,
+      "title": "Advance a Hybrid Logical Clock",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Kulkarni et al. (Buffalo copy)",
+          "url": "https://www.cse.buffalo.edu//~demirbas/publications/hlc.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Hybrid logical clocks algorithm"
+        }
+      ]
+    },
+    {
+      "id": "sd-090",
+      "number": 90,
+      "title": "Implement a Lease Lock with Fencing Tokens",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Martin Kleppmann",
+          "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Fencing tokens for safe distributed locks"
+        },
+        {
+          "site": "Gray & Cheriton 1989 (Duke copy)",
+          "url": "https://courses.cs.duke.edu/spring15/cps210/readings/leases-sosp89.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Leases for time-bounded ownership"
+        },
+        {
+          "site": "Hazelcast Docs",
+          "url": "https://docs.hazelcast.com/imdg/4.2/cp-subsystem/fencedlock",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "FencedLock with monotonic fencing tokens"
+        },
+        {
+          "site": "Google Research (Chubby paper)",
+          "url": "https://static.googleusercontent.com/external_content/untrusted_dlcp/research.google.com/en/us/archive/chubby-osdi06.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Chubby coarse-grained lock service"
+        }
+      ]
+    },
+    {
+      "id": "sd-091",
+      "number": 91,
+      "title": "Transform an Edit Position",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Operational_transformation",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Operational transformation of insert/delete positions"
+        },
+        {
+          "site": "NTU (C. Sun OT FAQ)",
+          "url": "https://www3.ntu.edu.sg/scse/staff/czsun/projects/otfaq",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "OT FAQ: transformation functions and properties"
+        }
+      ]
+    },
+    {
+      "id": "sd-092",
+      "number": 92,
+      "title": "Implement a Paxos Acceptor",
+      "section": "Distributed System Concepts",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Lamport, Paxos Made Simple (Princeton copy)",
+          "url": "https://www.cs.princeton.edu/courses/archive/fall07/cos518/papers/paxos-simple.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Acceptor promise/accept rules in Paxos"
+        }
+      ]
+    },
+    {
+      "id": "sd-093",
+      "number": 93,
+      "title": "Decide a Two-Phase Commit Outcome",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/decide-a-two-phase-commit-outcome",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Decide a Two-Phase Commit Outcome"
+        },
+        {
+          "site": "University of Washington CSE 550",
+          "url": "https://courses.cs.washington.edu/courses/cse550/14au/notes/lect5.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Two-phase and three-phase commit"
+        },
+        {
+          "site": "UCSD CSE 223A",
+          "url": "https://cseweb.ucsd.edu/classes/wi09/cse223a/ACP.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Atomic commitment protocols"
+        }
+      ]
+    },
+    {
+      "id": "sd-094",
+      "number": 94,
+      "title": "Select Events for an Outbox Relay",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/select-events-for-an-outbox-relay",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Select Events for an Outbox Relay"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transactional-outbox",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transactional outbox and message relay"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/polling-publisher.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Polling publisher relay for outbox"
+        }
+      ]
+    },
+    {
+      "id": "sd-095",
+      "number": 95,
+      "title": "Simulate a Three-Phase Commit Participant",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-a-three-phase-commit-participant",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate a Three-Phase Commit Participant"
+        },
+        {
+          "site": "FSU COP 5611",
+          "url": "https://www.cs.fsu.edu/~xyuan/cop5611/lecture16.html",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Three-phase commit states and termination"
+        },
+        {
+          "site": "Cornell CS 5412",
+          "url": "https://www.cs.cornell.edu/courses/cs5412/2016sp/slides/XI%20-%202PC%20and%203PC.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "2PC blocking and 3PC states"
+        }
+      ]
+    },
+    {
+      "id": "sd-096",
+      "number": 96,
+      "title": "Detect a Three-Phase Commit Split Decision",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/detect-a-three-phase-commit-split-decision",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Detect a Three-Phase Commit Split Decision"
+        },
+        {
+          "site": "FSU COP 5611",
+          "url": "https://www.cs.fsu.edu/~xyuan/cop5611/lecture16.html",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Three-phase commit states and termination"
+        },
+        {
+          "site": "Cornell CS 5412",
+          "url": "https://www.cs.cornell.edu/courses/cs5412/2016sp/slides/XI%20-%202PC%20and%203PC.pdf",
+          "kind": "course",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "2PC blocking and 3PC states"
+        }
+      ]
+    },
+    {
+      "id": "sd-097",
+      "number": 97,
+      "title": "Audit Distributed Transaction Outcomes",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/audit-distributed-transaction-outcomes",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Audit Distributed Transaction Outcomes"
+        },
+        {
+          "site": "PingCAP",
+          "url": "https://www.pingcap.com/article/transforming-fintech-with-real-time-data-processing-and-tidb/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Ledger reconciliation via CDC"
+        },
+        {
+          "site": "techinterview.org",
+          "url": "https://www.techinterview.org/post/3233470343/lld-payment-reconciliation/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Reconciliation discrepancy detection design"
+        }
+      ]
+    },
+    {
+      "id": "sd-098",
+      "number": 98,
+      "title": "Advance a Safe Outbox Checkpoint",
+      "section": "Distributed Transactions",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/advance-a-safe-outbox-checkpoint",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Advance a Safe Outbox Checkpoint"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transactional-outbox",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transactional outbox and message relay"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transaction-log-tailing.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transaction log tailing relay"
+        }
+      ]
+    },
+    {
+      "id": "sd-099",
+      "number": 99,
+      "title": "Retry and Dead-Letter Outbox Events",
+      "section": "Distributed Transactions",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transactional-outbox",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transactional outbox and message relay"
+        },
+        {
+          "site": "AWS Builders' Library",
+          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Timeouts, retries, exponential backoff and jitter"
+        },
+        {
+          "site": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dead-letter queues, maxReceiveCount redrive policy"
+        }
+      ]
+    },
+    {
+      "id": "sd-100",
+      "number": 100,
+      "title": "Build a Saga Compensation Order",
+      "section": "Distributed Transactions",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Saga pattern with compensating transactions"
+        },
+        {
+          "site": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Saga orchestration vs choreography, compensation"
+        },
+        {
+          "site": "DEV Community (Temporal)",
+          "url": "https://dev.to/temporalio/paper-summary-sagas-4bb6",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Summary of the 1987 Sagas paper"
+        }
+      ]
+    },
+    {
+      "id": "sd-101",
+      "number": 101,
+      "title": "Plan Saga Retries and Compensation",
+      "section": "Distributed Transactions",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Saga pattern with compensating transactions"
+        },
+        {
+          "site": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Saga orchestration vs choreography, compensation"
+        }
+      ]
+    },
+    {
+      "id": "sd-102",
+      "number": 102,
+      "title": "Consume Outbox Events Idempotently and in Order",
+      "section": "Distributed Transactions",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transactional-outbox",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transactional outbox and message relay"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer pattern with processed-message table"
+        }
+      ]
+    },
+    {
+      "id": "sd-103",
+      "number": 103,
+      "title": "Build an Idempotent Saga Reservation Service",
+      "section": "Distributed Transactions",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Saga pattern with compensating transactions"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer pattern with processed-message table"
+        }
+      ]
+    },
+    {
+      "id": "sd-104",
+      "number": 104,
+      "title": "Estimate Frequencies with Count-Min Sketch",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/estimate-frequencies-with-count-min-sketch",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Estimate Frequencies with Count-Min Sketch"
+        },
+        {
+          "site": "Cormode & Muthukrishnan (Tufts copy)",
+          "url": "https://www.cs.tufts.edu/~nr/cs257/archive/graham-cormode/count-min.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Count-Min sketch and its applications"
+        }
+      ]
+    },
+    {
+      "id": "sd-105",
+      "number": 105,
+      "title": "Encode a Geohash",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/encode-a-geohash",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Encode a Geohash"
+        }
+      ]
+    },
+    {
+      "id": "sd-106",
+      "number": 106,
+      "title": "Merge HyperLogLog Sketches",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/merge-hyperloglog-sketches",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Merge HyperLogLog Sketches"
+        },
+        {
+          "site": "DMTCS (Flajolet et al.)",
+          "url": "https://dmtcs.episciences.org/3545/pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "HyperLogLog cardinality estimation"
+        },
+        {
+          "site": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/HyperLogLog",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "HyperLogLog registers and union by max"
+        }
+      ]
+    },
+    {
+      "id": "sd-107",
+      "number": 107,
+      "title": "Count Quad-Tree Quadrants",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/count-quad-tree-quadrants",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Count Quad-Tree Quadrants"
+        }
+      ]
+    },
+    {
+      "id": "sd-108",
+      "number": 108,
+      "title": "Query R-Tree Bounding Boxes",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/query-r-tree-bounding-boxes",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Query R-Tree Bounding Boxes"
+        }
+      ]
+    },
+    {
+      "id": "sd-109",
+      "number": 109,
+      "title": "Find Count-Min Sketch Heavy Hitters",
+      "section": "Distributed Data Structures",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/find-count-min-sketch-heavy-hitters",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Find Count-Min Sketch Heavy Hitters"
+        },
+        {
+          "site": "Cormode & Muthukrishnan (Tufts copy)",
+          "url": "https://www.cs.tufts.edu/~nr/cs257/archive/graham-cormode/count-min.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Count-Min sketch and its applications"
+        },
+        {
+          "site": "Cormode & Hadjieleftheriou (MIT course copy)",
+          "url": "https://people.csail.mit.edu/rrw/6.045-2017/p97-cormode.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Finding frequent items (heavy hitters) in streams"
+        }
+      ]
+    },
+    {
+      "id": "sd-110",
+      "number": 110,
+      "title": "Find Adjacent Geohash Cells",
+      "section": "Distributed Data Structures",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-111",
+      "number": 111,
+      "title": "Find MinHash LSH Candidates",
+      "section": "Distributed Data Structures",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-112",
+      "number": 112,
+      "title": "Compose a Partial BFF Response",
+      "section": "Microservices",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/compose-a-partial-bff-response",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Compose a Partial BFF Response"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/apigateway.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "API gateway and Backends for Frontends variant"
+        }
+      ]
+    },
+    {
+      "id": "sd-113",
+      "number": 113,
+      "title": "Enforce Bulkhead Pool Admission",
+      "section": "Microservices",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/enforce-bulkhead-pool-admission",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Enforce Bulkhead Pool Admission"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Queue limits, deadline propagation, retry budgets, per-client caps"
+        }
+      ]
+    },
+    {
+      "id": "sd-114",
+      "number": 114,
+      "title": "Simulate a Circuit Breaker",
+      "section": "Microservices",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-a-circuit-breaker",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate a Circuit Breaker"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/reliability/circuit-breaker.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Circuit breaker tripping after consecutive failures, timed retry"
+        }
+      ]
+    },
+    {
+      "id": "sd-115",
+      "number": 115,
+      "title": "Build a Lease-Based Service Registry",
+      "section": "Microservices",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/service-registry.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Service registry: registration, deregistration, health checks"
+        },
+        {
+          "site": "Google Research (Chubby paper)",
+          "url": "https://static.googleusercontent.com/external_content/untrusted_dlcp/research.google.com/en/us/archive/chubby-osdi06.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Chubby coarse-grained lock service"
+        }
+      ]
+    },
+    {
+      "id": "sd-116",
+      "number": 116,
+      "title": "Checkpoint Sidecar Log Delivery",
+      "section": "Microservices",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/observability/application-logging.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Centralized log aggregation for services"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer pattern with processed-message table"
+        }
+      ]
+    },
+    {
+      "id": "sd-117",
+      "number": 117,
+      "title": "Route a Sticky Strangler Rollout",
+      "section": "Microservices",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/refactoring/strangler-application.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Strangler application: incremental migration off a monolith"
+        }
+      ]
+    },
+    {
+      "id": "sd-118",
+      "number": 118,
+      "title": "Execute an ETL Transform Pipeline",
+      "section": "Big Data Processing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/execute-an-etl-transform-pipeline",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Execute an ETL Transform Pipeline"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/data-processing-pipelines/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Periodic pipelines, ETL, uneven chunk sizes"
+        }
+      ]
+    },
+    {
+      "id": "sd-119",
+      "number": 119,
+      "title": "Find the Most Frequent Word with MapReduce",
+      "section": "Big Data Processing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/find-the-most-frequent-word-with-mapreduce",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Find the Most Frequent Word with MapReduce"
+        },
+        {
+          "site": "Google Research (MapReduce paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/zh-CN/us/archive/mapreduce-osdi04.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "MapReduce model, word count, partitioning"
+        }
+      ]
+    },
+    {
+      "id": "sd-120",
+      "number": 120,
+      "title": "Replay CDC into a Materialized View",
+      "section": "Big Data Processing",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/replay-cdc-into-a-materialized-view",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Replay CDC into a Materialized View"
+        },
+        {
+          "site": "RisingWave Blog",
+          "url": "https://risingwave.com/blog/debezium-tombstone-events-streaming-sql/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Debezium delete and tombstone events in downstream views"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/data/transaction-log-tailing.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Transaction log tailing relay"
+        },
+        {
+          "site": "arXiv (DBSP)",
+          "url": "https://arxiv.org/pdf/2203.16684",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Incremental view maintenance over change streams"
+        }
+      ]
+    },
+    {
+      "id": "sd-121",
+      "number": 121,
+      "title": "Analyze MapReduce Reducer Skew",
+      "section": "Big Data Processing",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google Research (MapReduce paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/zh-CN/us/archive/mapreduce-osdi04.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "MapReduce model, word count, partitioning"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/data-processing-pipelines/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Periodic pipelines, ETL, uneven chunk sizes"
+        }
+      ]
+    },
+    {
+      "id": "sd-122",
+      "number": 122,
+      "title": "Assign Events to Session Windows",
+      "section": "Big Data Processing",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-123",
+      "number": 123,
+      "title": "Compact Adjacent Small Files",
+      "section": "Big Data Processing",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-124",
+      "number": 124,
+      "title": "Deduplicate Stream Events with TTL",
+      "section": "Big Data Processing",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Idempotent consumer pattern with processed-message table"
+        }
+      ]
+    },
+    {
+      "id": "sd-125",
+      "number": 125,
+      "title": "Aggregate Tumbling Windows",
+      "section": "Big Data Processing",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-126",
+      "number": 126,
+      "title": "Coordinate Optimistic Lakehouse Commits",
+      "section": "Big Data Processing",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-127",
+      "number": 127,
+      "title": "Evaluate a Canary Release",
+      "section": "Deployment Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/evaluate-a-canary-release",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Evaluate a Canary Release"
+        },
+        {
+          "site": "Google SRE Workbook",
+          "url": "https://sre.google/workbook/canarying-releases/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Canary vs control metrics, windows, promote or roll back"
+        }
+      ]
+    },
+    {
+      "id": "sd-128",
+      "number": 128,
+      "title": "Build Sticky Feature-Flag Buckets",
+      "section": "Deployment Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/build-sticky-feature-flag-buckets",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Build Sticky Feature-Flag Buckets"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Staged rollouts, canaries, config and flag changes"
+        }
+      ]
+    },
+    {
+      "id": "sd-129",
+      "number": 129,
+      "title": "Audit a Blue-Green Cutover",
+      "section": "Deployment Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/audit-a-blue-green-cutover",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Audit a Blue-Green Cutover"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Staged rollouts, canaries, config and flag changes"
+        }
+      ]
+    },
+    {
+      "id": "sd-130",
+      "number": 130,
+      "title": "Analyze Canary Health Windows",
+      "section": "Deployment Patterns",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/analyze-canary-health-windows",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Analyze Canary Health Windows"
+        },
+        {
+          "site": "Google SRE Workbook",
+          "url": "https://sre.google/workbook/canarying-releases/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Canary vs control metrics, windows, promote or roll back"
+        }
+      ]
+    },
+    {
+      "id": "sd-131",
+      "number": 131,
+      "title": "Evaluate Ordered Feature-Flag Rules",
+      "section": "Deployment Patterns",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Staged rollouts, canaries, config and flag changes"
+        }
+      ]
+    },
+    {
+      "id": "sd-132",
+      "number": 132,
+      "title": "Audit a Rolling Deployment Trace",
+      "section": "Deployment Patterns",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Staged rollouts, canaries, config and flag changes"
+        }
+      ]
+    },
+    {
+      "id": "sd-133",
+      "number": 133,
+      "title": "Audit Correlation ID Propagation",
+      "section": "Observability",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/observability/distributed-tracing.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Propagating a request ID across services; tracing"
+        }
+      ]
+    },
+    {
+      "id": "sd-134",
+      "number": 134,
+      "title": "Deduplicate Alert Notifications",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/deduplicate-alert-notifications",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Deduplicate Alert Notifications"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/practical-alerting/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Rule evaluation, counter rates across resets, alert duration, dedupe"
+        }
+      ]
+    },
+    {
+      "id": "sd-135",
+      "number": 135,
+      "title": "Evaluate Duration-Based Alerts",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/evaluate-duration-based-alerts",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Evaluate Duration-Based Alerts"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/practical-alerting/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Rule evaluation, counter rates across resets, alert duration, dedupe"
+        }
+      ]
+    },
+    {
+      "id": "sd-136",
+      "number": 136,
+      "title": "Aggregate Histogram Buckets",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/aggregate-histogram-buckets",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Aggregate Histogram Buckets"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Latency buckets, tail percentiles, alerting principles"
+        }
+      ]
+    },
+    {
+      "id": "sd-137",
+      "number": 137,
+      "title": "Calculate Nearest-Rank Latency Percentiles",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/calculate-nearest-rank-latency-percentiles",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Calculate Nearest-Rank Latency Percentiles"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Latency buckets, tail percentiles, alerting principles"
+        }
+      ]
+    },
+    {
+      "id": "sd-138",
+      "number": 138,
+      "title": "Simulate Log Pipeline Backpressure",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/simulate-log-pipeline-backpressure",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Simulate Log Pipeline Backpressure"
+        },
+        {
+          "site": "Mechanical Sympathy blog",
+          "url": "https://mechanical-sympathy.blogspot.com/2012/05/apply-back-pressure-when-overloaded.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Bounded queues and back pressure under overload"
+        },
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/handling-overload/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Per-customer quotas, load shedding, client throttling"
+        },
+        {
+          "site": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer#asynchronism",
+          "kind": "repo",
+          "match": "related",
+          "free": true,
+          "license": "CC BY 4.0",
+          "covers": "Message queues, task queues, back pressure"
+        }
+      ]
+    },
+    {
+      "id": "sd-139",
+      "number": 139,
+      "title": "Detect Structured Log Schema Drift",
+      "section": "Observability",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/detect-structured-log-schema-drift",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Detect Structured Log Schema Drift"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/observability/application-logging.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Centralized log aggregation for services"
+        }
+      ]
+    },
+    {
+      "id": "sd-140",
+      "number": 140,
+      "title": "Control Metric Label Cardinality",
+      "section": "Observability",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-141",
+      "number": 141,
+      "title": "Calculate Counter Rates Across Resets",
+      "section": "Observability",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google SRE Book",
+          "url": "https://sre.google/sre-book/practical-alerting/",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Rule evaluation, counter rates across resets, alert duration, dedupe"
+        }
+      ]
+    },
+    {
+      "id": "sd-142",
+      "number": 142,
+      "title": "Build a Service Dependency Map",
+      "section": "Observability",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google Research (Dapper paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dapper tracing: span trees, timing, sampling"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/observability/distributed-tracing.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Propagating a request ID across services; tracing"
+        }
+      ]
+    },
+    {
+      "id": "sd-143",
+      "number": 143,
+      "title": "Redact Sensitive Structured Log Fields",
+      "section": "Observability",
+      "status": "not-found",
+      "resources": []
+    },
+    {
+      "id": "sd-145",
+      "number": 145,
+      "title": "Find a Trace Critical Path",
+      "section": "Observability",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google Research (Dapper paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dapper tracing: span trees, timing, sampling"
+        },
+        {
+          "site": "microservices.io",
+          "url": "https://microservices.io/patterns/observability/distributed-tracing.html",
+          "kind": "article",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Propagating a request ID across services; tracing"
+        }
+      ]
+    },
+    {
+      "id": "sd-146",
+      "number": 146,
+      "title": "Calculate Trace Span Exclusive Time",
+      "section": "Observability",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google Research (Dapper paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dapper tracing: span trees, timing, sampling"
+        }
+      ]
+    },
+    {
+      "id": "sd-144",
+      "number": 144,
+      "title": "Apply a Tail-Based Trace Sampling Policy",
+      "section": "Security",
+      "status": "partial",
+      "resources": [
+        {
+          "site": "Google Research (Dapper paper)",
+          "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf",
+          "kind": "paper",
+          "match": "related",
+          "free": true,
+          "license": null,
+          "covers": "Dapper tracing: span trees, timing, sampling"
+        }
+      ]
+    },
+    {
+      "id": "sd-147",
+      "number": 147,
+      "title": "Analyze Encryption-Key Blast Radius",
+      "section": "Security",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/analyze-encryption-key-blast-radius",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Analyze Encryption-Key Blast Radius"
+        }
+      ]
+    },
+    {
+      "id": "sd-148",
+      "number": 148,
+      "title": "Check Effective RBAC Permissions",
+      "section": "Security",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/check-effective-rbac-permissions",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Check Effective RBAC Permissions"
+        }
+      ]
+    },
+    {
+      "id": "sd-149",
+      "number": 149,
+      "title": "Enforce RBAC Separation of Duty",
+      "section": "Security",
+      "status": "verified",
+      "resources": [
+        {
+          "site": "AlgoMaster",
+          "url": "https://algomaster.io/practice/system-design/enforce-rbac-separation-of-duty",
+          "kind": "problem",
+          "match": "exact",
+          "free": true,
+          "license": null,
+          "covers": "Original practice problem: Enforce RBAC Separation of Duty"
+        }
+      ]
+    },
+    {
+      "id": "sd-150",
+      "number": 150,
+      "title": "Rotate Credentials Without Downtime",
+      "section": "Security",
+      "status": "not-found",
+      "resources": []
+    }
+  ],
+  "statusRule": "verified = at least one free resource posing the same exercise (match exact); partial = only related free material; not-found = nothing usable. 49 rows re-labelled verified->partial by this rule on 2026-12-07. 10 rows with an exact free page re-labelled partial->verified by the same rule."
+}

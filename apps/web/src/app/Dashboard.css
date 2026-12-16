@@ -1,0 +1,294 @@
+/*
+ * Progress. Read top to bottom: the one counted figure and how it splits, the problem practice
+ * beside its calendar, each studio as a row of type, the attempt record, and last and quietest,
+ * what is stored and how to take it or delete it.
+ *
+ * The home page's language (StudioIndex.css): a line of readings over the title, Archivo heavy
+ * and tight in capitals, the serif for one word, mono for every label that is a reading, parts
+ * divided by one rule and never boxed. The signal colour marks what is the learner's own; green is kept
+ * for "passed".
+ */
+
+.dash {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.app-progress { scrollbar-width: thin; scrollbar-color: var(--c-border) transparent; }
+.dash__inner {
+  max-width: var(--layout-list-max);
+  margin-inline: auto;
+  padding: var(--s-6) var(--s-6) calc(var(--s-12) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--s-12) * 1.5);
+}
+
+/* ---------------- the head: readings, then the title ---------------- */
+.dash__head { display: grid; gap: var(--s-6); }
+.dash__mark { display: flex; align-items: baseline; gap: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.dash__mark > :first-child { color: var(--c-primary); font-weight: var(--w-medium); }
+.dash__mark > :last-child { margin-left: auto; text-align: end; }
+.dash__title {
+  margin: 0;
+  font-size: var(--t-band);
+  line-height: 1.05;
+  font-weight: 700;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+/* The one word: the serif, in italics, in the signal colour. */
+.dash__title em { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-stretch: normal; font-size: 1.14em; line-height: 0.9; letter-spacing: -0.02em; text-transform: none; color: var(--c-primary); }
+
+/* A section's own title, with a reading at the far end of its line. */
+.dash__sec { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); }
+.dash__h {
+  margin: 0;
+  font-size: var(--t-giant);
+  font-weight: 700;
+  font-stretch: 92%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+.dash__h3,
+.dash__sec-note { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+
+/* A well is a ruled part of the page: one strong rule over it, no fill and no shadow. */
+.dash__well { border-top: 1px solid var(--c-text); }
+
+/* ---------------- the top: the count, then the practice ---------------- */
+.dash__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--s-12) * 1.5); align-items: start; }
+.dash__top .smsg { border: 0; padding: 0; }
+.dash__top > .smsg { border-top: 1px solid var(--c-text); padding-top: var(--s-4); }
+.dash__totals,
+.dash__practice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding-top: var(--s-3); min-width: 0; }
+
+.dash__figures { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-12); }
+.dash__figure { display: flex; flex-direction: column-reverse; gap: var(--s-2); min-width: 0; }
+.dash__figure dt { display: flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; line-height: var(--lh-display); color: var(--c-text-secondary); }
+.dash__figure dd {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--t-title);
+  font-weight: 700;
+  font-stretch: 92%;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+/* The one counted figure, at the size of the page. */
+.dash__figure--lead { gap: var(--s-3); }
+.dash__figure--lead dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); font-size: var(--t-numeral); line-height: 0.9; }
+.dash__of { font-family: var(--f-mono); font-size: var(--t-16); font-weight: var(--w-regular); font-stretch: 100%; line-height: var(--lh-display); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+/* The two kinds of done: each a ruled line, its figure first, its name after. */
+.dash__totals .dash__figure:not(.dash__figure--lead) { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); }
+.dash__totals .dash__figure:not(.dash__figure--lead) dd { min-width: 1.1em; }
+/* Practice figures: the figure, a rule under it, its name under the rule. */
+.dash__practice .dash__figures { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--s-6); align-content: start; }
+.dash__practice .dash__figure dt { padding-top: var(--s-2); border-top: 1px solid var(--c-hairline-top); }
+
+/* Two kinds of done. Verified is solid; marked-by-you is hatched, so the two are told apart by
+   pattern as well as by tone, and by the swatches beside the figures. */
+.dash__swatch { flex: none; width: var(--s-3); height: var(--s-3); border-radius: var(--r-sm); }
+.dash__swatch[data-kind='verified'],
+.dash__split-seg[data-kind='verified'] { background: var(--c-primary); }
+.dash__swatch[data-kind='self'],
+.dash__split-seg[data-kind='self'] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--c-text-secondary) 0 calc(var(--s-1) / 2),
+    transparent calc(var(--s-1) / 2) var(--s-1)
+  );
+}
+.dash__split { display: flex; height: var(--s-3); border-radius: var(--r-pill); background: var(--c-surface-raised); overflow: hidden; }
+.dash__split-seg { transform-origin: left center; animation: dash-grow var(--d-reveal) var(--ease-reveal) both; }
+.dash__split-seg[data-kind='verified'] { width: calc(var(--verified, 0) * 100%); }
+.dash__split-seg[data-kind='self'] { width: calc(var(--self, 0) * 100%); }
+/* Nothing settled yet is a dotted track, plainly waiting to be filled. */
+.dash__split[data-empty='true'],
+.dash__bar[data-empty='true'] {
+  background: radial-gradient(circle, var(--c-border-control) 0 calc(var(--s-1) / 4), transparent calc(var(--s-1) / 4 + 1px)) 0 50% / var(--s-2) var(--s-1) repeat-x;
+}
+@keyframes dash-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.dash__notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-12); align-items: start; }
+.dash__caveat,
+.dash__data-text,
+.dash__lab-text {
+  margin: 0;
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  color: var(--c-text-secondary);
+}
+.dash__caveat strong,
+.dash__data-text strong,
+.dash__lab-text strong { font-weight: var(--w-semibold); color: var(--c-text); }
+
+.dash__why { font-size: var(--t-14); color: var(--c-text-secondary); }
+.dash__why summary { display: inline-flex; align-items: center; min-height: var(--s-8); border-radius: var(--r-sm); cursor: pointer; text-decoration: underline; text-decoration-color: var(--c-border-control); text-underline-offset: var(--s-1); }
+.dash__why summary:hover { color: var(--c-text); text-decoration-color: currentColor; }
+.dash__why summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.dash__why p { margin: var(--s-1) 0 0; line-height: var(--lh-prose); }
+@media (pointer: coarse) { .dash__why summary { min-height: var(--tap-min); } }
+
+/* The calendar fills its column: one square a day, in the signal colour. */
+.dash .act { gap: var(--s-3); }
+.dash .act__summary { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; }
+.dash .act__grid { width: 100%; grid-template-rows: repeat(7, minmax(0, 1fr)); grid-auto-columns: minmax(0, 1fr); aspect-ratio: 18 / 7; gap: var(--s-1); justify-content: stretch; }
+.dash .act__grid .act__day { width: auto; height: auto; }
+.dash .act__key { font-family: var(--f-mono); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+
+/* ---------------- a new learner: the figure they really have ---------------- */
+.dash__blank { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-12); align-items: end; padding-top: var(--s-4); border-top: 1px solid var(--c-text); }
+.dash__zero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); margin: 0; }
+.dash__zero-n { font-family: var(--f-serif); font-style: italic; font-size: var(--t-numeral); line-height: 0.9; color: var(--c-primary); }
+.dash__zero-of { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.dash__blank .smsg { gap: var(--s-3); }
+.dash__blank .smsg__heading { font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.dash__blank .smsg__body { font-size: var(--t-16); }
+.dash__blank .smsg__next { margin: 0; font-size: var(--t-16); font-weight: var(--w-regular); color: var(--c-text-secondary); }
+.dash__blank .smsg__action { margin-top: var(--s-3); }
+.dash__blank .smsg__action .btn { min-height: var(--s-12); padding: 0 var(--s-6); font-size: var(--t-14); }
+
+/* ---------------- studios: six rows of type, each row one button ---------------- */
+.dash__studios { display: flex; flex-direction: column; gap: var(--s-4); }
+.dash__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dash__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--s-12) minmax(0, 1fr) minmax(0, 14rem) 9rem;
+  grid-template-areas: 'n text bar action';
+  align-items: center;
+  column-gap: var(--s-6);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--c-hairline-top);
+}
+.dash__row:has(.dash__go:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.dash__n { grid-area: n; align-self: start; padding-top: var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; color: var(--c-text-secondary); transition: color var(--d-feedback) var(--ease-out); }
+.dash__row-text { grid-area: text; min-width: 0; display: grid; gap: var(--s-2); transition: transform var(--d-stage) var(--ease-reveal); }
+.dash__row-title { margin: 0; font-family: var(--f-display); font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; color: var(--c-text); }
+.dash__row-stat { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+/* Work in hand is in the signal colour: the number of a studio the learner has started. */
+.dash__row[data-started='true'] .dash__n { color: var(--c-primary); }
+.dash__go {
+  grid-area: action;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+/* The whole row is this one button. */
+.dash__go::after { content: ''; position: absolute; inset: 0; }
+.dash__go:focus-visible { outline: none; }
+.dash__go-mark { display: flex; align-items: center; justify-content: center; width: var(--s-8); height: var(--s-8); border: 1px solid var(--c-border-control); border-radius: 50%; color: var(--c-text); transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out), border-color var(--d-feedback) var(--ease-out); }
+.dash__row:hover .dash__go,
+.dash__row:has(.dash__go:focus-visible) .dash__go { color: var(--c-text); }
+.dash__row:hover .dash__row-text,
+.dash__row:has(.dash__go:focus-visible) .dash__row-text { transform: translateX(var(--s-3)); }
+.dash__row:hover .dash__n,
+.dash__row:has(.dash__go:focus-visible) .dash__n { color: var(--c-primary); }
+.dash__row:hover .dash__go-mark,
+.dash__row:has(.dash__go:focus-visible) .dash__go-mark { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+.dash__bar {
+  grid-area: bar;
+  display: block;
+  height: var(--s-1);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  position: relative;
+  overflow: hidden;
+}
+.dash__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 0));
+  background: var(--c-primary);
+}
+.dash__bar[data-empty='true']::after { content: none; }
+
+/* A note under the list, not another box. */
+.dash__lab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+/* ---------------- what is stored, and what is running: the quiet end of the page ---------------- */
+.dash__data,
+.dash__diag { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-12); align-items: start; padding-top: var(--s-4); border-top: 1px solid var(--c-hairline-top); }
+.dash__h--quiet { font-size: var(--t-20); line-height: 1.05; letter-spacing: -0.02em; }
+.dash__data-body { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.dash__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.dash__cleared { margin: 0; font-size: var(--t-14); color: var(--c-success); }
+
+/* Plain counters: not a feature, a fact about the page that a learner or a test can read. */
+.dash__diag-figures { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-8); }
+.dash__diag-fig { display: flex; flex-direction: column; gap: var(--s-1); }
+.dash__diag-fig dt { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.dash__diag-fig dd { margin: 0; font-size: var(--t-14); color: var(--c-text); }
+.dash__diag-none { margin: 0; font-size: var(--t-12); color: var(--c-text-secondary); }
+
+/* The reason a stored record could not be read. Specific enough to be worth reading. */
+.dash__detail { margin: var(--s-2) 0 0; font-size: var(--t-12); color: var(--c-text-secondary); }
+
+/* ---------------- widths ---------------- */
+@media (min-width: 900px) {
+  /* The count stands at the left at full size; its two parts are ruled lines beside it. */
+  .dash__totals .dash__figures { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto; align-items: end; row-gap: var(--s-4); }
+  .dash__figure--lead { grid-row: 1 / -1; }
+  .dash__totals .dash__figure:not(.dash__figure--lead) { grid-column: 2; }
+  .dash__notes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* The three figures stand in a column the height of the activity grid beside them, so the
+     section has one bottom edge instead of an empty area under a row of figures. */
+  .dash__practice { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); column-gap: var(--s-12); align-items: stretch; }
+  .dash__practice .dash__figures { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); align-content: space-between; }
+  .dash__practice > .dash__h3 { grid-column: 1 / -1; }
+  .dash__blank { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dash__data,
+  .dash__diag { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (max-width: 767px) {
+  .dash__inner { padding: var(--s-4) var(--s-4) var(--s-12); gap: var(--s-12); }
+  .dash__top { gap: var(--s-12); }
+  .dash__mark { gap: var(--s-4); }
+  /* The middle reading is the first to go; the head keeps the page's name and where it is kept. */
+  .dash__mark > :nth-child(2) { display: none; }
+  .dash__row {
+    grid-template-columns: var(--s-6) minmax(0, 1fr) auto;
+    /* The track starts at the text, not at the row's edge, so it is never read as a second divider. */
+    grid-template-areas: 'n text action' '. bar bar';
+    row-gap: var(--s-3);
+    column-gap: var(--s-3);
+    padding: var(--s-4) 0;
+  }
+  .dash__lab .btn { margin-inline-start: calc(var(--s-4) * -1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash__split-seg { animation: none; }
+  .dash__row-text,
+  .dash__n,
+  .dash__go-mark { transition: none; }
+  .dash__row:hover .dash__row-text,
+  .dash__row:has(.dash__go:focus-visible) .dash__row-text { transform: none; }
+}

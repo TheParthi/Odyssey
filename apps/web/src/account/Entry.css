@@ -1,0 +1,25 @@
+/* The door: the form on the page's own ground, the running program on yellow beside it. */
+.gate { display: flex; align-items: center; justify-content: center; height: 100%; padding: var(--s-6); background: var(--c-bg); color: var(--c-text); }
+
+.door { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); height: 100%; background: var(--c-bg); color: var(--c-text); }
+.door__main { display: flex; flex-direction: column; min-width: 0; overflow-y: auto; padding: var(--s-6) clamp(var(--s-4), 4vw, calc(var(--s-12) * 1.5)) var(--s-12); }
+.door__brand { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; letter-spacing: -0.015em; color: var(--c-text); text-decoration: none; border-radius: var(--r-sm); }
+.door__brand:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+/* Auto margins centre a short form and let a long one scroll from its top. */
+.door__col { display: flex; flex-direction: column; gap: var(--s-4); width: 100%; max-width: 34rem; margin: auto; padding-top: var(--s-6); }
+.door__title { margin: 0; font-family: var(--f-display); font-size: var(--t-34); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.door__lede { margin: 0 0 var(--s-2); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.door__lede strong { font-weight: var(--w-semibold); color: var(--c-text); overflow-wrap: anywhere; }
+.door .door__form { max-width: none; }
+.door__out { padding: 0; background: none; border: 0; cursor: pointer; }
+.door__side { display: flex; justify-content: center; min-width: 0; overflow-y: auto; padding: var(--s-12); background: var(--c-primary); }
+
+@media (max-width: 1023px) {
+  .door { grid-template-columns: minmax(0, 1fr); }
+  .door__side { display: none; }
+}
+@media (max-width: 767px) {
+  .door__main { padding-top: var(--s-3); }
+  .door__col { margin: 0; }
+  .door__title { font-size: var(--t-26); }
+}

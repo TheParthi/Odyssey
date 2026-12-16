@@ -1,0 +1,3 @@
+/* HARNESS ONLY: gives the demo a viewport-tall frame, as the app shell will. */
+html, body, #root { height: 100%; }
+.harness__idehead { display: flex; justify-content: flex-end; }

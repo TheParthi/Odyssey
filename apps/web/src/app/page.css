@@ -1,0 +1,56 @@
+/*
+ * The head and the ruled sections of a plain page (Revision, Settings, Credits): the home page's
+ * language carried inward. A line of readings over the title; the title in Archivo, heavy and
+ * tight in capitals; parts divided by one rule, never boxed; the column capped and centred.
+ */
+.pg { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--c-border) transparent; }
+.pg__inner { max-width: var(--layout-list-max); margin-inline: auto; padding: var(--s-6) var(--s-6) calc(var(--s-12) * 2); display: flex; flex-direction: column; gap: calc(var(--s-12) * 1.5); }
+
+.pg__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.pg__mark { display: flex; align-items: baseline; gap: var(--s-6); margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+.pg__mark > :first-child { color: var(--c-primary); font-weight: var(--w-medium); }
+.pg__mark > :last-child { margin-left: auto; text-align: end; }
+.pg__title { margin: 0; font-size: var(--t-band); line-height: 1.05; font-weight: 700; font-stretch: 92%; letter-spacing: -0.02em; text-transform: uppercase; overflow-wrap: anywhere; color: var(--c-text); }
+/* The one word: the serif, in italics, in the signal colour. */
+.pg__title em { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-stretch: normal; font-size: 1.14em; line-height: 0.9; letter-spacing: -0.02em; text-transform: none; color: var(--c-primary); }
+.pg__lede { margin: 0; max-width: 48rem; font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+
+/* The one counted figure of a page, standing beside its title. */
+.pg__figure { display: flex; flex-direction: column; gap: var(--s-2); margin: 0; min-width: 0; }
+.pg__figure-n { font-family: var(--f-display); font-size: var(--t-numeral); font-weight: 700; font-stretch: 92%; line-height: 0.9; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c-text); }
+.pg__figure[data-zero='true'] .pg__figure-n { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-stretch: normal; letter-spacing: 0; color: var(--c-primary); }
+.pg__figure-of { padding-top: var(--s-2); border-top: 1px solid var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+
+/* A ruled section: its name stands at the left, what it holds at the right. */
+.pg__sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-12); align-items: start; padding-top: var(--s-4); border-top: 1px solid var(--c-text); }
+.pg__h { margin: 0; font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; color: var(--c-text); }
+.pg__body { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.pg__text { margin: 0; max-width: var(--measure); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pg__text strong { font-weight: var(--w-semibold); color: var(--c-text); }
+/* A link in running text: the text's own ink, underlined. Colour is kept for the one action. */
+.pg__link { display: inline; color: var(--c-text); font-weight: var(--w-medium); text-decoration: underline; text-decoration-color: var(--c-border-control); text-underline-offset: var(--s-1); border-radius: var(--r-sm); }
+.pg__link:hover { text-decoration-color: currentColor; }
+.pg__link:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+/* A link that stands alone is a row with an arrow circle, tall enough for a thumb. */
+.pg__go { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); align-self: flex-start; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; letter-spacing: -0.015em; color: var(--c-text); text-decoration: none; border-radius: var(--r-sm); }
+.pg__go-mark { display: flex; align-items: center; justify-content: center; width: var(--s-8); height: var(--s-8); border: 1px solid var(--c-border-control); border-radius: 50%; transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out), border-color var(--d-feedback) var(--ease-out); }
+.pg__go:hover .pg__go-mark,
+.pg__go:focus-visible .pg__go-mark { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+.pg__go:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  .pg__head--figure { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'mark mark' 'title figure' 'lede figure'; align-items: end; column-gap: var(--s-12); }
+  .pg__head--figure > .pg__mark { grid-area: mark; }
+  .pg__head--figure > .pg__title { grid-area: title; }
+  .pg__head--figure > .pg__lede { grid-area: lede; }
+  .pg__head--figure > .pg__figure { grid-area: figure; min-width: 12rem; }
+  .pg__sec { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (max-width: 767px) {
+  .pg__inner { padding: var(--s-4) var(--s-4) var(--s-12); gap: var(--s-12); }
+  .pg__mark { gap: var(--s-4); }
+  .pg__mark > :nth-child(2):not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg__go-mark { transition: none; }
+}

@@ -25,6 +25,24 @@
       "path": "../../packages/engine-sql"
     },
     {
+      "path": "../../packages/learner-js"
+    },
+    {
+      "path": "../../packages/engine-dsa"
+    },
+    {
+      "path": "../../packages/engine-git"
+    },
+    {
+      "path": "../../packages/engine-lld"
+    },
+    {
+      "path": "../../packages/engine-sysdesign"
+    },
+    {
+      "path": "../../packages/engine-prog"
+    },
+    {
       "path": "../../packages/persistence"
     },
     {

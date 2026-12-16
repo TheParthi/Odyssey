@@ -1,0 +1,62 @@
+/* The terminal, the whole-solution viewer and "Your own program" (LLD). Tokens only (lint:tokens). */
+
+.term { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--c-border); border-radius: var(--r-md); overflow: hidden; background: var(--c-bg); }
+.term__bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-2) var(--s-1) var(--s-3); border-bottom: 1px solid var(--c-border); background: var(--c-surface-raised); }
+.term__state { flex: 1; min-width: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+.term__screen { flex: 1; min-height: 14rem; max-height: 28rem; overflow: auto; padding: var(--s-3); cursor: text; }
+.term__screen:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.term__text { font-family: var(--f-mono); font-size: var(--t-14); line-height: var(--lh-prose); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--c-text); }
+.term__text [data-kind='typed'] { color: var(--c-accent-text); }
+.term__text [data-kind='err'], .term__bad { color: var(--c-danger); }
+.term .term__bad { margin: var(--s-2) 0 0; font-family: var(--f-mono); font-size: var(--t-14); white-space: pre-wrap; overflow-wrap: anywhere; }
+.term__entry { width: 60%; min-width: 8rem; padding: 0; font: inherit; color: var(--c-accent-text); background: none; border: 0; border-bottom: 1px solid var(--c-border-control); outline: none; caret-color: var(--c-accent-text); }
+.term__entry:focus-visible { border-bottom-color: var(--c-focus); box-shadow: 0 1px 0 var(--c-focus); }
+.term__idle { color: var(--c-text-secondary); font-size: var(--t-14); cursor: auto; }
+.term__idle p { margin: 0 0 var(--s-2); }
+/* In the output panel the panel itself is the frame. */
+.ptest__kept:not([hidden]) { height: 100%; }
+.own__term { height: 100%; }
+.own__term .term { height: 100%; border: 0; border-radius: 0; }
+.own__term .term__bar { padding: 0 var(--s-2) 0 var(--s-4); background: none; }
+.own__term .term__screen { padding: var(--s-3) var(--s-4); }
+.ptest[data-slim] .ptest__content:has(.own__term) { padding: 0; }
+.ptest[data-slim] .ptest__kept:not([hidden]):has(.try) { padding: var(--s-3) var(--s-4); }
+.own__term .term__screen { max-height: none; min-height: 6rem; }
+
+/* The two ways to practise, and the list of things to try: the left of the bar under the editor. */
+.lpways { display: flex; gap: var(--s-1); }
+.lpways__one, .lpways__try { min-height: var(--tap-min); padding: 0 var(--s-3); font: inherit; font-size: var(--t-14); font-weight: var(--w-medium); white-space: nowrap; color: var(--c-text-secondary); background: none; border: 0; cursor: pointer; }
+.lpways__one:hover, .lpways__try:hover { color: var(--c-text); }
+.lpways__one[aria-pressed='true'] { color: var(--c-text); box-shadow: inset 0 2px 0 var(--c-primary); }
+.lpways__one:focus-visible, .lpways__try:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.lpways + .lpways__try { border-left: 1px solid var(--c-border); }
+
+.try { display: flex; flex-direction: column; gap: var(--s-3); font-size: var(--t-14); }
+.try p { margin: 0; }
+.try__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.try__one { padding-top: var(--s-2); border-top: 1px solid var(--c-border); }
+.try__name { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-weight: var(--w-medium); cursor: pointer; }
+.try__name input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--c-primary); }
+.try__steps { margin: 0 0 var(--s-2); padding-left: var(--s-6); font-family: var(--f-mono); line-height: var(--lh-prose); overflow-wrap: anywhere; }
+.try__gives { color: var(--c-accent-text); }
+.try__why { color: var(--c-text-secondary); }
+
+.full { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.full p { margin: 0; }
+.full__files { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: 0; margin: 0; list-style: none; }
+.full__file { min-height: var(--tap-min); padding: 0 var(--s-3); font-family: var(--f-mono); font-size: var(--t-14); color: var(--c-text-secondary); background: none; border: 1px solid var(--c-border); border-radius: var(--r-md); cursor: pointer; }
+.full__file:hover { color: var(--c-text); }
+.full__file[aria-pressed='true'] { color: var(--c-text); border-color: var(--c-primary); background: var(--c-surface-raised); }
+.full__file:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.full__job { color: var(--c-text-secondary); }
+.full__box { border: 1px solid var(--c-border); border-radius: var(--r-md); overflow: hidden; }
+.full__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: 0 var(--s-1) 0 var(--s-3); border-bottom: 1px solid var(--c-border); background: var(--c-surface-raised); font-family: var(--f-mono); font-size: var(--t-14); }
+.full__code { margin: 0; padding: var(--s-3); max-height: 34rem; overflow: auto; font-family: var(--f-mono); font-size: var(--t-14); line-height: var(--lh-prose); }
+.full__code:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.full__code [data-tok='keyword'] { color: var(--c-code-keyword); }
+.full__code [data-tok='type'] { color: var(--c-code-type); }
+.full__code [data-tok='number'] { color: var(--c-code-number); }
+.full__code [data-tok='string'] { color: var(--c-code-string); }
+.full__code [data-tok='comment'] { color: var(--c-code-comment); }
+.full__code [data-tok='function'] { color: var(--c-code-function); }
+.full__play { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); align-items: center; }

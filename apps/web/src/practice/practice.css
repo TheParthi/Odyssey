@@ -1,0 +1,603 @@
+/* Cross-studio practice components. Tokens only (lint:tokens); the studio accent arrives
+ * through `data-studio` on each root. Personality, from the art direction: exact, calm,
+ * candid; not gamified, salesy or cramped. The one bold element is the timer's digits. */
+
+/* ------------------------------------------------------------------ shared */
+
+.ts-label {
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+}
+.ts-note {
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  max-width: var(--measure);
+}
+.ts-over { color: var(--c-danger); font-weight: var(--w-medium); }
+
+/* ------------------------------------------------------------------ TimedSession */
+
+.ts { display: grid; gap: var(--s-4); color: var(--c-text); }
+
+.ts-setup,
+.ts-summary {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  max-width: 40rem;
+}
+.ts-setup__title,
+.ts-summary__title { font-size: var(--t-20); }
+.ts-setup__problem,
+.ts-summary__problem {
+  margin-top: calc(var(--s-3) * -1);
+  font-size: var(--t-16);
+  color: var(--c-text-secondary);
+}
+.ts-setup__lede { max-width: var(--measure); color: var(--c-text); }
+.ts-setup__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.ts-durations { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ts-durations__row {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(5.5rem, 1fr);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.ts-duration {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  font-size: var(--t-16);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+  align-content: center;
+  flex-wrap: wrap;
+}
+.ts-duration + .ts-duration { border-inline-start: 1px solid var(--c-border-control); }
+.ts-duration input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ts-duration:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.ts-duration:has(input:checked) {
+  background: var(--c-accent-subtle);
+  color: var(--c-text);
+  font-weight: var(--w-semibold);
+  box-shadow: inset 0 calc(var(--s-1) * -0.75) 0 var(--c-accent);
+}
+.ts-duration:has(input:focus-visible) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+
+.ts-plan__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: phase;
+  border-top: 1px solid var(--c-border);
+}
+.ts-plan__item {
+  counter-increment: phase;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: var(--tap-min);
+  border-bottom: 1px solid var(--c-border);
+  font-size: var(--t-16);
+}
+.ts-plan__item::before {
+  content: counter(phase);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+.ts-plan__min { font-size: var(--t-14); color: var(--c-text-secondary); }
+
+/* The running bar: digits left, controls right, phase rail across the full width. */
+.ts-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4) var(--s-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+.ts-bar__clock { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-2) var(--s-3); min-width: 0; }
+.ts-digits {
+  font-size: var(--t-34);
+  font-weight: var(--w-semibold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+.ts[data-status='paused'] .ts-digits { color: var(--c-text-muted); }
+.ts-bar__of { font-size: var(--t-14); color: var(--c-text-secondary); }
+.ts-paused {
+  margin-inline-start: var(--s-2);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-sm);
+  font-weight: var(--w-medium);
+  color: var(--c-text);
+}
+.ts-bar__actions { display: flex; gap: var(--s-2); }
+
+.ts-phases { grid-column: 1 / -1; display: grid; gap: var(--s-3); }
+.ts-rail { display: flex; gap: var(--s-1); height: var(--s-2); }
+.ts-rail__seg {
+  flex-basis: 0;
+  position: relative;
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  overflow: hidden;
+}
+.ts-rail__seg::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ts-fill, 0%);
+  background: var(--c-accent);
+}
+.ts-rail__seg[data-state='next'] { background: var(--c-surface-raised); }
+.ts-rail__seg[data-state='done']::after { background: var(--c-text-muted); }
+.ts-rail__seg[data-state='current'] { box-shadow: inset 0 0 0 1px var(--c-accent); }
+
+.ts-phase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+.ts-phase--solo { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; }
+.ts-phase__name { font-size: var(--t-16); min-width: 0; }
+.ts-phase__step { color: var(--c-text-secondary); font-size: var(--t-14); }
+.ts-phase__time { font-size: var(--t-14); color: var(--c-text-secondary); }
+
+.ts-work { min-width: 0; }
+
+/* Summary */
+.ts-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--c-border);
+}
+.ts-fact { display: grid; gap: var(--s-1); align-content: start; padding: var(--s-4) var(--s-4) var(--s-4) 0; }
+.ts-fact + .ts-fact { border-inline-start: 1px solid var(--c-border); padding-inline-start: var(--s-4); }
+.ts-fact dt { font-size: var(--t-14); color: var(--c-text-secondary); }
+.ts-fact dd { margin: 0; display: grid; gap: var(--s-1); }
+.ts-fact__big { font-size: var(--t-26); font-weight: var(--w-semibold); line-height: var(--lh-display); }
+.ts-fact__sub { font-size: var(--t-14); color: var(--c-text-secondary); }
+.ts-fact__plain { font-size: var(--t-16); color: var(--c-text-secondary); }
+.ts-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-20);
+  font-weight: var(--w-semibold);
+}
+.ts-verdict[data-verdict='passed'] .icon { color: var(--c-success); }
+.ts-verdict[data-verdict='failed'] .icon { color: var(--c-danger); }
+.ts-verdict[data-verdict='not-judged'] .icon { color: var(--c-text-muted); }
+
+.ts-phase-table { width: 100%; border-collapse: collapse; font-size: var(--t-14); }
+.ts-phase-table caption { text-align: start; }
+.ts-phase-table th,
+.ts-phase-table td {
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border);
+  text-align: start;
+  font-weight: var(--w-regular);
+}
+.ts-phase-table thead th { color: var(--c-text-secondary); font-weight: var(--w-medium); }
+.ts-phase-table tbody th { font-size: var(--t-16); color: var(--c-text); }
+
+@media (max-width: 640px) {
+  .ts-setup,
+  .ts-summary { padding: var(--s-4); }
+  .ts-bar { padding: var(--s-3) var(--s-4); grid-template-columns: minmax(0, 1fr); }
+  .ts-bar__actions { justify-content: stretch; }
+  .ts-bar__actions .btn { flex: 1; }
+  .ts-phase { grid-template-columns: minmax(0, 1fr) auto; }
+  .ts-phase .btn { grid-column: 1 / -1; }
+  .ts-facts { grid-template-columns: minmax(0, 1fr); }
+  .ts-fact + .ts-fact { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--c-border); }
+  .ts-durations__row { display: grid; }
+}
+
+/* ------------------------------------------------------------------ RevisionQueue */
+
+.rq {
+  display: grid;
+  gap: var(--s-4);
+  /* A studio's queue is a ruled section of the page, not a card. */
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-text);
+  color: var(--c-text);
+}
+.rq-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); flex-wrap: wrap; }
+.rq-title { font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.rq-count { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); font-variant-numeric: tabular-nums; }
+/* A count that is the learner's own to act on is in the signal colour. */
+.rq-count[data-due='true'] { color: var(--c-accent-text); }
+
+/* The stated schedule: three ruled columns, the outcome over what follows from it. */
+.rq-rule { display: grid; gap: var(--s-4); }
+.rq-rule__lede { font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.rq-rule__list { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.rq-rule__row { display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); }
+.rq-rule__row dt { font-size: var(--t-14); color: var(--c-text-secondary); }
+.rq-rule__row dd { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; color: var(--c-text); }
+
+.rq-group {
+  margin-top: var(--s-4);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+  margin-bottom: calc(var(--s-2) * -1);
+}
+.rq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-hairline-top); }
+.rq-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem 11rem 10rem;
+  align-items: center;
+  gap: var(--s-2) var(--s-6);
+  min-height: calc(var(--tap-min) + var(--s-6));
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-hairline-top);
+}
+.rq-row--later { grid-template-columns: minmax(0, 1fr) 16rem 11rem 10rem; min-height: var(--tap-min); padding: var(--s-2) 0; }
+.rq-row__title { font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rq-row--later .rq-row__title { font-size: var(--t-20); letter-spacing: -0.015em; }
+.rq-row__why,
+.rq-row__when { font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+.rq-row__when[data-late='true'] { color: var(--c-text); font-weight: var(--w-medium); }
+.rq-row__act { justify-self: end; }
+.rq-row--later .rq-row__title { color: var(--c-text-secondary); }
+.rq-empty { color: var(--c-text-secondary); max-width: var(--measure); }
+.rq-empty--inline { font-size: var(--t-14); padding: var(--s-3) 0; border-block: 1px solid var(--c-hairline-top); max-width: none; }
+.rq-more { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  /* Tablet: the title gets its own line instead of being cut to a few characters. */
+  .rq-row,
+  .rq-row--later {
+    grid-template-columns: minmax(0, 1fr) 11rem auto;
+    grid-template-areas: 'title title act' 'why when act';
+    gap: var(--s-1) var(--s-4);
+  }
+  .rq-row--later { grid-template-columns: minmax(0, 1fr) 11rem; grid-template-areas: 'title title' 'why when'; }
+  .rq-row__title { grid-area: title; white-space: normal; }
+  .rq-row__why { grid-area: why; }
+  .rq-row__when { grid-area: when; }
+  .rq-row__act { grid-area: act; }
+}
+@media (max-width: 767px) {
+  .rq-rule__list { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .rq-rule__row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+  .rq-rule__row dd { font-size: var(--t-16); letter-spacing: -0.01em; text-align: end; }
+  .rq-row,
+  .rq-row--later {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'why' 'when' 'act';
+    gap: var(--s-1);
+    padding: var(--s-4) 0;
+  }
+  .rq-row--later { grid-template-areas: 'title' 'why' 'when'; padding: var(--s-3) 0; }
+  .rq-row__title { grid-area: title; white-space: normal; }
+  .rq-row__why { grid-area: why; }
+  .rq-row__when { grid-area: when; }
+  .rq-row__act { grid-area: act; justify-self: stretch; padding-top: var(--s-3); }
+  .rq-row__act .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------------ ContinueCard */
+
+.cc {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  padding: var(--s-6) 0 0;
+  border-top: 1px solid var(--c-text);
+  color: var(--c-text);
+}
+.cc-heading { font-size: var(--t-26); }
+/* The fault message is its own bordered surface; the card does not frame it a second time. */
+.cc--fault { padding: 0; border: 0; background: transparent; }
+.cc-sub { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.cc-block { display: grid; gap: var(--s-2); }
+.cc-block + .cc-block { padding-top: var(--s-4); border-top: 1px solid var(--c-border); }
+.cc-block--primary { padding-inline-start: var(--s-4); border-inline-start: 1px solid var(--c-text); }
+.cc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); }
+.cc-row__text { display: grid; gap: var(--s-1); min-width: 0; }
+.cc-title { font-size: var(--t-16); font-weight: var(--w-semibold); overflow-wrap: anywhere; }
+.cc-block--primary .cc-title { font-size: var(--t-20); }
+.cc-meta { font-size: var(--t-14); color: var(--c-text-secondary); }
+.cc-done { display: inline-flex; gap: var(--s-2); align-items: center; }
+.cc-done .icon { color: var(--c-success); }
+.cc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+
+@media (max-width: 480px) {
+  .cc { padding: var(--s-4) 0 0; }
+  .cc-row { grid-template-columns: minmax(0, 1fr); }
+  .cc-row .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------------ FirstRunWalkthrough */
+
+.wt-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  background: var(--c-scrim);
+  animation: wt-in var(--d-feedback) var(--ease-out);
+}
+.wt {
+  display: grid;
+  gap: var(--s-4);
+  width: min(100%, 32rem);
+  padding: var(--s-6);
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+}
+.wt-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+.wt-kicker { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.wt-count { font-family: var(--f-mono); font-size: var(--t-12); color: var(--c-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wt-dots { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.wt-dots li { flex: 1; height: var(--s-1); border-radius: var(--r-sm); background: var(--c-surface-raised); }
+.wt-dots li[data-state='done'] { background: var(--c-text-muted); }
+.wt-dots li[data-state='current'] { background: var(--c-accent); }
+.wt-title { font-size: var(--t-26); letter-spacing: -0.015em; }
+/* The heading takes focus only so a screen reader reads each new step; it is not a control, so it draws no ring. */
+.wt-title:focus,
+.wt-title:focus-visible { outline: none; }
+.wt-body { max-width: var(--measure); color: var(--c-text); min-height: calc(var(--lh-prose) * 3em); }
+.wt-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+.wt-actions__nav { display: flex; gap: var(--s-2); }
+
+@keyframes wt-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .wt-scrim { place-items: end stretch; padding: 0; }
+  .wt { width: 100%; border-radius: var(--r-xl) var(--r-xl) 0 0; padding: var(--s-4) var(--s-4) var(--s-6); }
+}
+
+/* ------------------------------------------------------------------ pages: revision, timed, progress */
+
+/* The Revision page: the plain page of app/page.css, with what is its own. */
+.page-practice .pg__inner > .smsg { border: 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--c-text); gap: var(--s-3); }
+.page-practice .pg__inner > .smsg .smsg__heading { font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.page-practice .pg__inner > .smsg[data-kind='empty'] .smsg__next { margin: 0; font-size: var(--t-16); font-weight: var(--w-regular); color: var(--c-text-secondary); }
+.page-practice .pg__inner > .smsg .smsg__action { margin-top: var(--s-3); }
+.page-practice .pg__inner > .smsg .smsg__action .btn { min-height: var(--s-12); padding: 0 var(--s-6); font-size: var(--t-14); }
+.pp-studio { display: grid; gap: var(--s-3); }
+.pp-studio__name { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-16); }
+.pp-dot { display: inline-block; width: var(--s-2); height: var(--s-2); border-radius: 50%; background: var(--c-accent); margin-inline-end: var(--s-2); }
+.pp-studio__name .pp-dot { margin: 0; }
+
+.tp { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: var(--s-4); display: grid; align-content: start; }
+.tp-work { min-height: 0; display: flex; flex-direction: column; }
+
+/* The practice record: a ruled part of the Progress page. A table set as one on a wide screen;
+   on a phone each studio is a block of its own four figures, never six squeezed columns. */
+.pr {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-text);
+}
+.pr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); }
+.pr-title { font-size: var(--t-giant); font-weight: 700; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.pr-streak { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pr-streak .u-mono { color: var(--c-primary); }
+.pr-lede,
+.pr-empty { color: var(--c-text-secondary); max-width: var(--measure); font-size: var(--t-14); }
+.pr-empty { padding: var(--s-4) 0; border-block: 1px solid var(--c-hairline-top); max-width: none; font-size: var(--t-16); }
+.pr-scroll { overflow-x: auto; margin-top: var(--s-4); }
+.pr-table { width: 100%; border-collapse: collapse; }
+.pr-table th,
+.pr-table td { padding: var(--s-4) var(--s-6) var(--s-4) 0; border-bottom: 1px solid var(--c-hairline-top); text-align: start; white-space: nowrap; vertical-align: baseline; }
+.pr-table tr > :last-child { padding-inline-end: 0; }
+.pr-table thead th { padding-block: 0 var(--s-2); border-bottom-color: var(--c-text); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pr-table tbody th { width: 34%; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; letter-spacing: -0.015em; }
+/* A solid ink dot for a studio with attempts, a hollow one for a studio without. */
+.pr-table .pp-dot { background: var(--c-text); border: 1px solid var(--c-text); vertical-align: middle; }
+.pr-table tr[data-idle='true'] .pp-dot { background: none; border-color: var(--c-text-muted); }
+.pr-table .pr-num { text-align: end; }
+.pr-table td.pr-num { font-size: var(--t-20); font-weight: var(--w-medium); color: var(--c-text); }
+/* A nought is a reading too, but a quiet one: the figures that are not nought carry the row. */
+.pr-table td[data-zero='true'] { font-weight: var(--w-regular); color: var(--c-text-muted); }
+.pr-table .pr-when { width: 22%; padding-inline-start: var(--s-6); text-align: end; }
+.pr-table td.pr-when { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+.pr-table tr[data-idle='true'] th { color: var(--c-text-secondary); }
+
+.pr-sub { margin-top: var(--s-8); padding-bottom: var(--s-2); border-bottom: 1px solid var(--c-text); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pr-recent { list-style: none; margin: calc(var(--s-4) * -1) 0 0; padding: 0; }
+.pr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 15rem);
+  gap: var(--s-1) var(--s-6);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-hairline-top);
+  font-size: var(--t-14);
+}
+.pr-row__what { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s-1) var(--s-4); align-items: baseline; min-width: 0; }
+.pr-row__studio { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pr-row__title { font-size: var(--t-16); font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.pr-row__verdict { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: var(--w-medium); white-space: nowrap; }
+.pr-row__mark { flex: none; display: flex; align-items: center; justify-content: center; width: var(--s-4); height: var(--s-4); color: var(--c-success); }
+.pr-row__verdict:not([data-verdict='passed']) { color: var(--c-text-secondary); }
+.pr-row__verdict:not([data-verdict='passed']) .pr-row__mark::before { content: ''; width: var(--s-2); height: var(--s-2); border: 1px solid var(--c-text-muted); border-radius: 50%; }
+.pr-row__meta { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.02em; text-align: end; color: var(--c-text-secondary); }
+.pr-foot { margin-top: var(--s-2); }
+
+@media (max-width: 767px) {
+  /* Each studio is a block: its name, then its four figures side by side with their names under
+     them, then when it was last attempted. The header row is kept for a screen reader only. */
+  .pr-scroll { overflow-x: visible; }
+  .pr-table,
+  .pr-table tbody { display: block; }
+  .pr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pr-table tbody { border-top: 1px solid var(--c-text); }
+  .pr-table tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); padding: var(--s-4) 0; border-bottom: 1px solid var(--c-hairline-top); }
+  .pr-table tbody th,
+  .pr-table tbody td { display: block; width: auto; padding: 0; border: 0; white-space: normal; }
+  .pr-table tbody th { grid-column: 1 / -1; }
+  .pr-table td.pr-num { display: flex; flex-direction: column; gap: var(--s-1); text-align: start; font-size: var(--t-26); line-height: 1; }
+  .pr-table td[data-label]::after { content: attr(data-label); font-size: var(--t-12); font-weight: var(--w-regular); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+  .pr-table tbody td.pr-when { grid-column: 1 / -1; width: auto; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: var(--s-2); padding: 0; text-align: start; }
+  .pr-table td.pr-when::after { content: attr(data-label) ':'; }
+  .pr-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pr-row__what { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pr-row__meta { grid-column: 1 / -1; text-align: start; }
+}
+
+/* The Progress route: the dashboard and the practice record scroll together, on the dashboard's column. */
+.app-progress { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; }
+.app-progress > .dash { overflow: visible; }
+/* Same column and gutter as the dashboard above it: centred, its edges matched nothing. */
+.app-practice-record { max-width: 56rem; margin: calc(var(--s-8) * -1) 0 0; padding: 0 var(--s-6) var(--s-12); }
+@media (max-width: 767px) {
+  .app-practice-record { padding-inline: var(--s-4); }
+}
+
+/* ------------------------------------------------------------------ StudioHeader
+ * One page gutter and one page-title level for every studio home (§2, §3). The gutter matches
+ * the home page and Progress: var(--s-6) at desktop, var(--s-4) below 768 where the rail folds. */
+
+.shead {
+  padding: var(--s-8) var(--s-6) var(--s-4);
+  display: grid;
+  gap: var(--s-4);
+}
+.shead__title {
+  margin: 0;
+  font-size: var(--t-title);
+  line-height: 1.05;
+  font-weight: 700;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+.shead__lede {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-16);
+  line-height: 1.55;
+  color: var(--c-text-secondary);
+}
+
+/* Workspace variant: one line, so the editor and the lesson are not pushed down the window. */
+.shead[data-compact='true'] {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-6) var(--s-3);
+}
+.shead[data-compact='true'] .shead__title { font-size: var(--t-20); line-height: 1.1; letter-spacing: -0.02em; }
+.shead[data-compact='true'] .shead__lede {
+  /* One line as wide as the header allows: the reading measure cut it short with room to spare. */
+  max-width: none;
+  font-size: var(--t-14);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .shead { padding: var(--s-6) var(--s-4) var(--s-3); }
+  .shead__title { font-size: var(--t-34); }
+  .shead[data-compact='true'] { padding: var(--s-3) var(--s-4); }
+  .shead[data-compact='true'] .shead__title { font-size: var(--t-16); }
+  /* The purpose line is the first thing to go when there is no room for it. */
+  .shead[data-compact='true'] .shead__lede { display: none; }
+}
+
+/* Shell renders a hidden `h1` ("<studio> studio") for pages whose visible hierarchy starts at an
+ * h2. A studio home now shows its own visible h1, so the hidden one would be a second h1 on the
+ * same page: hide it wherever a StudioHeader is present. No change to Shell (A's file). */
+.shell__main:has(.shead) > h1.u-visually-hidden { display: none; }
+
+/* ================= timed practice in the system (ui1, 2026-12-14) ================= */
+/* The setup and the end summary are text on the page under one rule, not a card. */
+.ts-setup,
+.ts-summary { padding: var(--s-8) var(--s-6); background: none; border: 0; border-radius: 0; max-width: 44rem; gap: var(--s-6); }
+.ts-setup__title,
+.ts-summary__title { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: var(--lh-display); letter-spacing: -0.02em; }
+.ts-setup__title + .ts-setup__problem,
+.ts-summary__title + .ts-summary__problem { margin-top: calc(var(--s-4) * -1); }
+.ts-label { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; }
+/* The time limit is a segmented choice like the approach choice on a solution: separate pills,
+   the chosen one inked (border, ground and weight together, never colour alone). */
+.ts-durations__row { gap: var(--s-1); border: 0; border-radius: 0; overflow: visible; }
+.ts-duration { border: 1px solid var(--c-border-control); border-radius: var(--r-pill); }
+.ts-duration + .ts-duration { border-inline-start: 1px solid var(--c-border-control); }
+.ts-duration:hover { background: none; border-color: var(--c-text); }
+.ts-duration:has(input:checked) { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); box-shadow: none; }
+.ts-duration:has(input:focus-visible) { outline-offset: 2px; }
+/* The running clock is a band across the top of the work, closed by one hairline. */
+.ts { gap: 0; }
+.ts-bar { padding: var(--s-3) var(--s-6); background: var(--c-bg); border: 0; border-bottom: 1px solid var(--c-hairline-top); border-radius: 0; }
+.ts-digits { font-size: var(--t-26); font-variant-numeric: tabular-nums; }
+.ts-paused { border-radius: var(--r-pill); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 var(--s-3); }
+.ts-phase__step { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; }
+.ts-rail__seg[data-state='current'] { box-shadow: inset 0 0 0 1px var(--c-text); }
+/* The summary's facts and table: labels of the system, hairlines of the system. */
+.ts-facts { border-block-color: var(--c-hairline-top); }
+.ts-fact + .ts-fact { border-inline-start-color: var(--c-hairline); }
+.ts-fact dt,
+.ts-phase-table thead th { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.ts-fact__big { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.02em; }
+@media (max-width: 767.98px) {
+  .ts-setup,
+  .ts-summary { padding: var(--s-6) var(--s-4); }
+  .ts-bar { padding: var(--s-2) var(--s-4); }
+  .ts-durations__row { display: grid; grid-auto-columns: minmax(0, 1fr); }
+}
+/* The page has no gutter of its own: the setup, the clock band and the problem under it each keep
+   theirs, so the problem sits edge to edge as it does outside timed mode (its dock included). */
+.tp { padding: 0; }

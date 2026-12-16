@@ -1,0 +1,23 @@
+/* The one credit line at the foot of a problem page. Quiet by design: it is a pointer, not a label. */
+.psources {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  line-height: var(--lh-prose);
+}
+.psources__link {
+  /* inline-flex: a plain inline link ignores min-height, and "1" was a 7px target. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  color: var(--c-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: var(--s-1);
+}
+.psources__link:hover { color: var(--c-accent-text); }
+.psources__link:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.psources__note { color: var(--c-text-muted); }
+/* The numbered links keep their full target and stand close together, after the words. */
+.psources__note .psources__link { margin-inline: calc(var(--s-1) * -1); }

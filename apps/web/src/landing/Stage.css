@@ -1,0 +1,51 @@
+/* The running program on the yellow ground. The panel around it is data-theme="dark", so
+   --c-on-primary is the dark ink and --c-primary the yellow, in both themes. */
+.demo { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); width: 100%; max-width: 42rem; min-width: 0; color: var(--c-on-primary); }
+
+.demo__code { margin: 0; padding: 0; list-style: none; font-family: var(--f-mono); font-size: var(--t-16); line-height: var(--lh-prose); }
+.demo__line { padding: var(--s-1) var(--s-3); border-radius: var(--r-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.demo__line code { font: inherit; color: inherit; background: none; padding: 0; }
+.demo__line[data-on] { background: var(--c-on-primary); color: var(--c-primary); }
+
+.demo__show { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: end; flex: 1; min-height: 12rem; max-height: 20rem; }
+.demo__bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--s-2); height: 100%; }
+.demo__bar { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s-1); min-width: 0; padding: 0; background: none; border: 0; border-radius: var(--r-sm); color: inherit; cursor: pointer; }
+.demo__fill { display: block; background: color-mix(in srgb, var(--c-on-primary) 24%, var(--c-primary)); transform: scaleY(var(--h)); transform-origin: bottom; transition: transform var(--d-stage) var(--ease-out), background var(--d-feedback) var(--ease-out); }
+.demo__bar:hover .demo__fill { background: color-mix(in srgb, var(--c-on-primary) 40%, var(--c-primary)); }
+.demo__n { padding: var(--s-1) 0; border-bottom: 3px solid transparent; font-family: var(--f-mono); font-size: var(--t-16); font-weight: var(--w-medium); text-align: center; }
+/* The one it is looking at is underlined; the biggest so far is solid. */
+.demo__bar[data-at] .demo__n { border-bottom-color: currentColor; }
+.demo__bar[data-best] .demo__fill { background: var(--c-on-primary); }
+.demo__bar:focus-visible { outline: 2px solid var(--c-on-primary); outline-offset: 3px; }
+
+.demo__best { display: flex; flex-direction: column; align-items: flex-end; min-width: 6rem; margin: 0; font-size: var(--t-16); }
+.demo__best code { font-family: var(--f-mono); background: none; padding: 0; color: inherit; }
+.demo__best-n { font-family: var(--f-display); font-size: var(--t-giant); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.demo__say { min-height: calc(var(--t-20) * 2.7); margin: 0; font-size: var(--t-20); font-weight: var(--w-medium); line-height: var(--lh-display); }
+
+.demo__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4) var(--s-6); }
+.demo__keys { display: flex; gap: var(--s-2); }
+.demo__key { display: flex; align-items: center; justify-content: center; width: var(--tap-min); height: var(--tap-min); padding: 0; background: none; border: 1px solid var(--c-on-primary); border-radius: 50%; color: inherit; cursor: pointer; transition: background var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out); }
+.demo__key:hover:not(:disabled) { background: var(--c-on-primary); color: var(--c-primary); }
+.demo__key:disabled { opacity: 0.4; cursor: default; }
+.demo__key:focus-visible { outline: 2px solid var(--c-on-primary); outline-offset: 3px; }
+.demo__own { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-1) var(--s-3); flex: 1 1 20rem; max-width: 26rem; font-size: var(--t-14); font-weight: var(--w-medium); }
+.demo__own input { width: 100%; min-width: 0; min-height: var(--tap-min); padding: 0 var(--s-3); background: none; border: 1px solid var(--c-on-primary); border-radius: var(--r-control); font-family: var(--f-mono); font-size: var(--t-16); color: inherit; }
+.demo__own input:focus-visible { outline: 2px solid var(--c-on-primary); outline-offset: 2px; }
+.demo__hint { grid-column: 2; font-weight: 400; }
+
+
+@media (max-width: 767px) {
+  .demo__code { font-size: var(--t-14); }
+  .demo__line { padding-inline: var(--s-2); }
+  .demo__show { gap: var(--s-4); height: 13rem; flex: none; }
+  .demo__best { min-width: 4.5rem; }
+  .demo__best-n { font-size: var(--t-34); }
+  .demo__own { grid-template-columns: minmax(0, 1fr); flex-basis: 100%; max-width: none; }
+  .demo__hint { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo__fill,
+  .demo__key { transition: none; }
+}

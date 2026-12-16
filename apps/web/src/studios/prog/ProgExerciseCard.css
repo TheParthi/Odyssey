@@ -1,0 +1,56 @@
+/*
+ * An exercise in a lesson. A ruled part of the Task tab, not a card: its number as a mono label,
+ * the question in the display face, the choices as ruled rows, and what the check said under a
+ * rule in the colour of its state with the state in words. Fields keep the shared control shapes.
+ */
+.pex { display: flex; flex-direction: column; gap: var(--s-4); max-width: var(--measure); padding: var(--s-4) 0 0; border-top: 1px solid var(--c-hairline-top); }
+
+.pex__head { display: flex; align-items: baseline; gap: var(--s-3); }
+.pex__n { flex: none; min-width: var(--s-6); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; color: var(--c-text-secondary); }
+.pex__prompt { margin: 0; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: pretty; color: var(--c-text); }
+.pex__prompt code { font-size: 0.9em; font-weight: var(--w-medium); letter-spacing: 0; }
+
+.pex__field { display: flex; flex-direction: column; gap: 0; border: 0; margin: 0; padding: 0; }
+.pex__label { margin-bottom: var(--s-2); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+/* A choice is a ruled row the whole width of the column, tall enough for a thumb. */
+.pex__option { display: flex; align-items: flex-start; gap: var(--s-3); min-height: calc(var(--tap-min) + var(--s-1)); padding: var(--s-3) 0; font-size: var(--t-16); line-height: 1.45; border-top: 1px solid var(--c-hairline-top); cursor: pointer; transition: background var(--d-feedback) var(--ease-out); }
+.pex__option:last-of-type { border-bottom: 1px solid var(--c-hairline-top); }
+.pex__option:hover { background: var(--c-surface-hover); }
+.pex__option:has(input:checked) { font-weight: var(--w-semibold); }
+.pex__option:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.pex__option input { flex: none; margin-top: var(--s-1); accent-color: var(--c-accent); }
+
+.pex__number { max-width: 10rem; min-height: var(--tap-min); padding: var(--s-2) var(--s-4); font-size: var(--t-16); color: var(--c-text); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-pill); }
+.pex__ops,
+.pex__text { width: 100%; padding: var(--s-3) var(--s-4); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-lg); resize: vertical; }
+.pex__goal { margin: 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pex__locked { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+
+.pex__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.pex__hints { margin: 0; padding-left: var(--s-6); display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+
+/* What the check said. The rule over it takes the state's colour; the verdict says it in words. */
+.pex__outcome { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) 0 0; border-top: 1px solid var(--c-border-control); }
+.pex__outcome[data-status='correct'] { border-top-color: var(--c-success); }
+.pex__outcome[data-status='incorrect'] { border-top-color: var(--c-warning); }
+.pex__outcome[data-status='self-check'] { border-top-color: var(--c-info); }
+.pex__verdict { margin: 0; font-family: var(--f-display); font-size: var(--t-16); font-weight: 700; letter-spacing: -0.01em; color: var(--c-text); }
+.pex__outcome[data-status='correct'] .pex__verdict { color: var(--c-success); }
+.pex__why,
+.pex__model { margin: 0; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.pex__points { margin: 0; padding-left: var(--s-6); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+
+.pex__diff { margin: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+.pex__diff div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--s-2); align-items: baseline; }
+.pex__diff dt { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+.pex__diff dd { margin: 0; font-size: var(--t-12); color: var(--c-text); overflow-wrap: anywhere; }
+
+.pex__expected { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pex__option { transition: none; }
+}
+
+/* Programming-specific: the case count beside the editor inside an exercise. */
+.pex__cases { margin: 0; font-size: var(--t-12); color: var(--c-text-secondary); }

@@ -54,6 +54,35 @@
   padding-left: var(--s-3);
 }
 
+/* AC-MVP-24's documented limitation. Same quiet treatment as the two notes above it - this is
+   a disclosure, not a warning, and it should not shout over the learner's own results. The
+   lacuna border is deliberate: a known gap is exactly what the lacuna colour means here. */
+.results__a11y {
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+  max-width: var(--measure);
+  border-left: 2px solid var(--c-lacuna);
+  padding-left: var(--s-3);
+}
+.results__a11y code { font-family: var(--f-mono); }
+
+/* The engine's own error position, echoed with a caret under it (J1 step 7). Quiet: the raw
+   message above it is what the learner is being taught to read, and this only locates it. */
+.results__at { display: flex; flex-direction: column; gap: var(--s-1); }
+.results__at p { font-size: var(--t-14); color: var(--c-text-muted); margin: 0; }
+.results__at-line {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text);
+  background: var(--c-surface-raised);
+  border-left: 2px solid var(--c-danger);
+  overflow-x: auto;
+  white-space: pre;
+}
+
 .results__history { display: flex; flex-direction: column; gap: var(--s-3); }
 .results__history-none { font-size: var(--t-14); color: var(--c-text-muted); }
 .results__history-item {
@@ -63,7 +92,7 @@
   gap: var(--s-2);
   padding: var(--s-3);
   border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 .results__history-sql {
   font-size: var(--t-12);
@@ -90,3 +119,6 @@
   padding-bottom: var(--s-2);
   border-bottom: 1px solid var(--c-border);
 }
+.results__note { font-size: var(--t-14); color: var(--c-text-secondary); max-width: var(--measure); }
+.results__plan { margin-top: var(--s-4); }
+.results__plan-summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-size: var(--t-14); font-weight: var(--w-medium); }

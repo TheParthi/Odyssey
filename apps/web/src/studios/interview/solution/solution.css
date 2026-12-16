@@ -1,0 +1,21 @@
+/* The Solution tab of a design interview, and the part explained beside its simulation. */
+.isol { display: grid; gap: var(--s-6); }
+.isol > section > p { margin: var(--s-2) 0 0; }
+.isol .iprompt__note { margin: var(--s-2) 0 0; }
+.isol__runs,
+.isol__parts { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.isol__run { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--c-border); }
+.isol__run p { margin: var(--s-1) 0 0; color: var(--c-text-secondary); }
+.isol__name { margin: 0; font-size: var(--t-16); font-weight: var(--w-semibold); }
+.isol__part { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-4); border-bottom: 1px solid var(--c-border); }
+.isol__pic .sds-pic { height: 5rem; }
+.isol__facts { display: grid; gap: var(--s-2); max-width: 62ch; margin: var(--s-2) 0 0; }
+.isol__facts dt { font-size: var(--t-14); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
+.isol__facts dd { margin: 0; }
+.isol__now .isol__pic .sds-pic { height: 7rem; }
+.isol__now .isol__name { text-align: center; }
+.isol__bench { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+@media (max-width: 32rem) {
+  .isol__part { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s-3); }
+  .isol__pic .sds-pic { height: 3.5rem; }
+}

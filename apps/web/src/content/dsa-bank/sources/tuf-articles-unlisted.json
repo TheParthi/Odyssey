@@ -1,0 +1,502 @@
+{
+ "note": "TUF DSA articles (sitemap, opened 2026-12-07) that teach a concept or a beginner exercise and name no problem in the owner list and no LeetCode problem. Kept for learning links; not added as rows. Titles and URLs only.",
+ "count": 124,
+ "articles": [
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-words-in-a-string",
+   "title": "Word Count"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-introduction-vowels-consonants-search-frequency-reverse-and-case-conversion",
+   "title": "Introduction (covers string introduction, vowels/consonants, character search, character frequency, first non-repeating character, reverse string, remove spaces, toggle case)"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/mastering-number-basics-in-programming",
+   "title": "Mastering Number Basics in Programming"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-remainder",
+   "title": "Find Remainder"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-even-or-odd",
+   "title": "Check Even or Odd"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linear-search-algorithm",
+   "title": "Linear Search Algorithm"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-frequency-of-a-given-element-in-the-array",
+   "title": "Count frequency of a given element in the array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/array-basics",
+   "title": "Array Basics"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-the-largest-digit-in-a-number",
+   "title": "Find the Largest Digit in a Number"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sum-of-array",
+   "title": "Sum of Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/mean-of-an-array",
+   "title": "Mean of an Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/minimum-element-of-an-array",
+   "title": "Minimum Element of an Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/counting-even-numbers-in-an-array",
+   "title": "Counting Even Numbers in an Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/odd-elements-in-an-array",
+   "title": "odd elements in an array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/factorial-of-a-number",
+   "title": "Factorial of a Number"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/reversing-an-array-using-recursion",
+   "title": "Reversing an array using recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/power-of-a-number-using-recursion",
+   "title": "Power of a number using recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-if-array-is-sorted-using-recursion",
+   "title": "Check if array is sorted using recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-if-string-contains-a-given-substring",
+   "title": "Check if String Contains a Given Substring"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-if-a-number-is-palindrome-using-recursion",
+   "title": "Check if a number is palindrome using recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/matrix-traversal-one-shot",
+   "title": "Introduction to Matrix Traversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/gcd-and-lcm",
+   "title": "GCD and LCM"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-divisors",
+   "title": "Count Divisors"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/matrix-aggregation-one-shot-covers-sum-of-matrix-row-wise-sum-column-wise-sum-maxmin-element-evenodd-count-and-sum-of-both-diagonals",
+   "title": "Matrix Aggregation One Shot"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/row-wise-traversal",
+   "title": "Row wise traversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/column-wise-traversal",
+   "title": "column wise traversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/print-name-n-times-using-recursion",
+   "title": "Print Name N Times Using Recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/factorial-of-a-number-using-recursion",
+   "title": "Factorial of a Number Using Recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/multiplication-of-n-using-recursion",
+   "title": "Multiplication of N Using Recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-basics-and-operators",
+   "title": "BIT Basics and Operators"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/xor-basics",
+   "title": "XOR Basics"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-introduction",
+   "title": "Binary Search Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/contains-duplicate",
+   "title": "Check If an Array Contains Duplicate Elements"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-floor",
+   "title": "Find Floor"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-ceil-in-a-sorted-array",
+   "title": "Find Ceil in a Sorted Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/main-diagonal-print",
+   "title": "Main Diagonal Print"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/anti-diagonal-print",
+   "title": "anti diagonal print"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/pairs-with-difference-k",
+   "title": "Pairs with difference k"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sum-of-matrix",
+   "title": "sum of matrix"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/row-wise-matrix-sum",
+   "title": "row wise matrix sum"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/column-wise-matrix-sum",
+   "title": "column wise matrix sum"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/maxmin-element-in-matrix",
+   "title": "max/min element in matrix"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/evenodd-count-in-matrix",
+   "title": "even/odd count in matrix"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sum-of-both-diagonals-in-matrix",
+   "title": "sum of both diagonals in matrix"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/search-element-in-matrix",
+   "title": "Search Element in Matrix"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-counting-tricks",
+   "title": "Bit Counting Tricks"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/counting-sort",
+   "title": "Counting Sort"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sort-pairs-by-second-value",
+   "title": "Sort pairs by second value"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sort-strings-by-length",
+   "title": "Sort Strings by Length"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/bitwise-arithmetic",
+   "title": "Bitwise Arithmetic"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/first-last-occurrences-and-count-in-an-array",
+   "title": "First, Last Occurrences and Count in an Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/first-occurrence-in-a-sorted-array",
+   "title": "First Occurrence in a Sorted Array"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/check-if-matrix-is-square",
+   "title": "Check if Matrix is Square"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/add-two-matrices",
+   "title": "Add Two Matrices"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/two-pointer-introduction",
+   "title": "Two Pointer - Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/prefix-sum-introduction-range-sum-query",
+   "title": "Prefix Sum -Introduction (Range Sum Query)"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sort-students-by-marks-then-name",
+   "title": "Sort Students by Marks then Name"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sort-employees-by-salary-then-experience",
+   "title": "Sort employees by salary, then experience"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-minimum-in-a-rotated-sorted-array-2",
+   "title": "Find Minimum in a Rotated Sorted Array 2"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/minimum-number-of-coins",
+   "title": "Minimum Number of Coins"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/maximum-sum-subarray-of-size-k",
+   "title": "Maximum Sum Subarray of Size K"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-tree",
+   "title": "Binary Search Tree (BST): Introduction and Operations"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+   "title": "Singly Linked List: Structure and Basic Operations"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/doubly-linked-list",
+   "title": "Doubly Linked List: Structure and Basic Operations"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/insert-node-at-kth-position-in-linked-list",
+   "title": "Insert Node at Kth Position in Linked List"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/insert-node-before-value-x-in-linked-list",
+   "title": "Insert Node Before Value X in Linked List"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-distinct-elements",
+   "title": "Count Distinct Elements"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/highest-freq-element",
+   "title": "Highest Freq Element"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/first-repeating-element",
+   "title": "First Repeating Element"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/first-non-repeating-element",
+   "title": "First Non-Repeating Element"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/closest-points-to-origin",
+   "title": "Closest Points to Origin"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/common-elements-in-two-arrays",
+   "title": "Common elements in two arrays"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/character-frequency-in-a-string",
+   "title": "Character Frequency in a String"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/pascal-triangle-ii",
+   "title": "Pascal Triangle II"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/prims-algorithm",
+   "title": "Prim’s Algorithm"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/count-paths-using-combinatorics",
+   "title": "Count Paths Using Combinatorics"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/ncr-mod-prime",
+   "title": "nCr Mod Prime"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/compute-ncr",
+   "title": "Compute nCr"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming-memoization-tabulation",
+   "title": "Dynamic Programming: Memoization and Tabulation Explained"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-stack",
+   "title": "Introduction to Stack"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/extended-euclidean-algorithm",
+   "title": "Extended Euclidean Algorithm"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/modular-multiplicative-inverse",
+   "title": "Modular Multiplicative Inverse"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-pattern-matching-algorithm",
+   "title": "Introduction to Pattern Matching Algorithm"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/fast-power-one-shot-binary-exponentiation-modular-exponentiation-and-powx-n",
+   "title": "Fast Power One Shot: Binary Exponentiation, Modular Exponentiation, and Pow(x, n)"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-hashing-rolling-hash",
+   "title": "String Hashing: Rolling Hash and Pattern Matching"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-prefix-suffix-in-string",
+   "title": "Introduction to Prefix-Suffix in String"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+   "title": "Introduction to Heap"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-trie",
+   "title": "Introduction to Trie"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/print-root-to-leaf-path-in-binary-tree",
+   "title": "Print root to leaf path in Binary Tree"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/subtree-of-another-tree",
+   "title": "Check If a Binary Tree Is a Subtree of Another Tree"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/hashing-data-structures",
+   "title": "Hashing in Data Structures: Hash Maps and Collisions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/template-mental-model",
+   "title": "Template / Mental Model"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-tree-data-structure",
+   "title": "Binary Tree: Types, Structure and Basic Terminology"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-dfs-traversals",
+   "title": "Introduction to DFS Traversals"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/parent-and-distance-introduction",
+   "title": "Parent and Distance - Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/tree-modification-introduction",
+   "title": "Tree Modification - Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/complete-binary-tree-optimization-introduction",
+   "title": "Complete Binary Tree Optimization-Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/tree-construction-and-serialization-introduction",
+   "title": "Tree Construction and Serialization – Introduction"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/requirements-needed-to-construct-a-unique-binary-tree",
+   "title": "Requirements needed to construct a unique Binary Tree"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/convert-sorted-array-into-bst",
+   "title": "Convert Sorted Array into BST"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/sum-of-digits-of-a-number-using-recursion",
+   "title": "Sum of Digits of a Number Using Recursion"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-string-advanced",
+   "title": "Introduction to String Advanced"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-and-computers",
+   "title": "Programming and Computers"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-fundamentals-i-syntax-variables-input-output-and-data-types",
+   "title": "C++ Fundamentals I: Syntax, Variables, Input, Output and Data Types"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-fundamentals-ii-operators-expressions-type-conversion-swapping",
+   "title": "C++ Fundamentals II: Operators, Expressions, Type Conversion & Swapping"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-fundamentals-iii-conditional-statements-if-else-nested-if-switch-case",
+   "title": "C++ Fundamentals III: Conditional Statements, If-Else, Nested If & Switch Case"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-fundamentals-iv-loops-for-while-do-while-nested-loops",
+   "title": "C++ Fundamentals IV: Loops, For, While, Do-While & Nested Loops"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-functions-explained-parameters-return-values-pass-by-reference-and-overloading",
+   "title": "C++ Functions Explained: Parameters, Return Values, Pass by Reference and Overloading"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/one-dimensional-arrays-in-c-declaration-initialization-traversal-and-functions",
+   "title": "One-Dimensional Arrays in C++: Declaration, Initialization, Traversal and Functions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-one-dimensional-array-problems-sum-avg-max-min-sorting-reversal",
+   "title": "C++ One-Dimensional Array Problems: Sum, Avg, Max-Min, Sorting & Reversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/multi-dimensional-arrays-in-c-matrix-declaration-traversal-and-functions",
+   "title": "Multi-Dimensional Arrays in C++: Matrix Declaration, Traversal and Functions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-multi-dimensional-arrays-problems-sums-diagonals-transpose-and-search",
+   "title": "C++ Multi-Dimensional Arrays Problems: Sums, Diagonals, Transpose and Search"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-vectors-explained-dynamic-arrays-functions-capacity-operations",
+   "title": "C++ Vectors Explained: Dynamic Arrays, Functions, Capacity & Operations"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-strings-and-character-handling-ascii-string-functions-and-character-arrays",
+   "title": "C++ Strings and Character Handling: ASCII, String Functions and Character Arrays"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-pointers-explained-memory-addresses-pointer-arithmetic-and-functions",
+   "title": "C++ Pointers Explained: Memory Addresses, Pointer Arithmetic and Functions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-memory-allocation-in-c-new-delete-memory-leaks-and-vectors",
+   "title": "Dynamic Memory Allocation in C++: New, Delete, Memory Leaks and Vectors"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-structures-explained-structs-objects-vectors-pointers-and-functions",
+   "title": "C++ Structures Explained: Structs, Objects, Vectors, Pointers and Functions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/c-enums-explained-enum-class-scoped-enumerations-and-state-modelling",
+   "title": "C++ Enums Explained: Enum Class, Scoped Enumerations and State Modelling"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-in-c-explained-base-cases-call-stack-and-recursive-functions",
+   "title": "Recursion in C++ Explained: Base Cases, Call Stack and Recursive Functions"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-problem-solving-i-power-digit-sum-and-number-reversal",
+   "title": "Recursion Problem Solving I: Power, Digit Sum and Number Reversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-problem-solving-ii-array-traversal-sorting-check-and-reversal",
+   "title": "Recursion Problem Solving II: Array Traversal, Sorting Check and Reversal"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/stl-algorithms-sorting-lambdas-comparators-and-range-operations",
+   "title": "STL Algorithms: Sorting, Lambdas, Comparators and Range Operations"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/stl-foundations-containers-iterators-algorithms-and-time-complexity",
+   "title": "STL Foundations: Containers, Iterators, Algorithms and Time Complexity"
+  },
+  {
+   "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/best-dsa-courses",
+   "title": "8 Best Data Structures and Algorithms(DSA) Courses Online"
+  }
+ ]
+}

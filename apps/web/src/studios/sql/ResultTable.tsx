@@ -10,7 +10,7 @@ import './ResultTable.css';
  */
 const CAP = 200;
 
-export function ResultTable({ relation }: { relation: SqlRelation }) {
+export function ResultTable({ relation, name = 'Query results' }: { relation: SqlRelation; name?: string }) {
   if (relation.columns.length === 0) {
     return <p className="rtable__none">That statement returned no columns.</p>;
   }
@@ -19,7 +19,7 @@ export function ResultTable({ relation }: { relation: SqlRelation }) {
 
   return (
     <div className="rtable">
-      <div className="rtable__scroll" tabIndex={0} role="group" aria-label="Query results">
+      <div className="rtable__scroll" tabIndex={0} role="group" aria-label={name}>
         <table className="rtable__table">
           <thead>
             <tr>

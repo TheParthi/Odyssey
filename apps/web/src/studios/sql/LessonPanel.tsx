@@ -1,10 +1,12 @@
 import type { Lesson, WriteQueryExercise } from '@odyssey/contracts';
-import { label } from '@odyssey/provenance';
 import type { WriteQueryVerdict } from '@odyssey/engine-sql';
 import type { Progress } from '@odyssey/progress';
 import { Button } from '@odyssey/ui';
+import { ReviewNote } from '../../learning/ReviewNote.js';
+import { RichText } from '../../learning/RichText.js';
 import { ExerciseCard } from './ExerciseCard.js';
 import './LessonPanel.css';
+import '../../learning/reading.css';
 
 /**
  * Learning content presentation. Measure is capped by the token, and the authorship line is
@@ -25,7 +27,26 @@ export function LessonPanel({
   nextTitle,
   onVerify,
   verdicts,
+  part = 'all',
+  hintsLocked = false,
+  onShowTable,
+  tables = [],
+  editing = null,
+  onOpenInEditor,
 }: {
+  /** The query exercise the page's editor currently holds, with its text. */
+  editing?: { id: string; sql: string } | null;
+  onOpenInEditor: (exercise: WriteQueryExercise) => void;
+  /**
+   * Which half to draw. The studio's left tabs split the lesson: "task" is what to do now (the
+   * objective, the tables, the exercises); "lesson" is the reading. "all" is both, in order.
+   */
+  part?: 'task' | 'lesson' | 'all';
+  /** A timed session hides hints until it ends. */
+  hintsLocked?: boolean;
+  /** "Tables used" chips open the schema drawer at that table. */
+  onShowTable?: (table: string) => void;
+  tables?: ReadonlyArray<string>;
   lesson: Lesson;
   unitTitle: string;
   progress: Progress;
@@ -40,23 +61,33 @@ export function LessonPanel({
   onVerify: (exercise: WriteQueryExercise, sql: string) => void;
   verdicts: Readonly<Record<string, WriteQueryVerdict>>;
 }) {
-  const prov = label(lesson.provenance);
   const lessonProgress = progress.lessons[lesson.id];
 
-  return (
-    <article className="lesson">
-      <p className="lesson__unit">{unitTitle}</p>
-      <h2 className="lesson__title">{lesson.title}</h2>
-      <p className="lesson__objective u-measure">{lesson.objective}</p>
-
-      {lesson.blocks.map((b, i) => (
-        <p className="lesson__block u-measure" data-kind={b.kind} key={i}>
-          {b.body}
-        </p>
-      ))}
+  const task = (
+    <>
+      <section className="lesson__task" aria-labelledby={`task-${lesson.id}`}>
+        <h2 className="lesson__task-h" id={`task-${lesson.id}`}>
+          Your task
+        </h2>
+        <p className="lesson__task-goal u-measure">{lesson.objective}</p>
+        {tables.length > 0 && (
+          <div className="lesson__tables">
+            <span className="lesson__tables-label">Tables</span>
+            <ul className="lesson__chips">
+              {tables.map((t) => (
+                <li key={t}>
+                  <button type="button" className="lesson__chip u-mono" onClick={() => onShowTable?.(t)} aria-label={`Show the ${t} table`}>
+                    {t}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
 
       <section className="lesson__exercises" aria-label="Exercises">
-        <h3 className="lesson__ex-h">Practice</h3>
+        <h2 className="lesson__ex-h">Practice</h2>
         {lesson.exercises.map((e, i) => (
           <ExerciseCard
             key={e.id}
@@ -70,10 +101,16 @@ export function LessonPanel({
             engineHasRun={engineHasRun}
             onVerify={onVerify}
             verdict={verdicts[e.id]}
+            hintsLocked={hintsLocked}
+            editorText={editing?.id === e.id ? editing.sql : null}
+            onOpenInEditor={onOpenInEditor}
           />
         ))}
       </section>
 
+      {/* G-E: an unreviewed lesson admits it on the page the learner is on, so the authorship
+          line is on the Task tab as well as under the reading. */}
+      {part === 'task' && <ReviewNote of={lesson.provenance} className="lesson__prov" />}
       {nextTitle !== null && (
         <div className="lesson__next">
           <Button variant="primary" onClick={onNext}>
@@ -81,8 +118,35 @@ export function LessonPanel({
           </Button>
         </div>
       )}
+    </>
+  );
 
-      <p className="lesson__prov">{prov.attribution}</p>
+  const reading = (
+    <>
+      {lesson.blocks.map((b, i) => (
+        <p className="lesson__block u-measure" data-kind={b.kind} key={i}>
+          <RichText>{b.body}</RichText>
+        </p>
+      ))}
+      <ReviewNote of={lesson.provenance} className="lesson__prov" />
+    </>
+  );
+
+  return (
+    <article className="lesson" data-part={part}>
+      <p className="lesson__unit">{unitTitle}</p>
+      {part !== 'task' && <h2 className="lesson__title">{lesson.title}</h2>}
+      {part === 'all' && <p className="lesson__objective u-measure">{lesson.objective}</p>}
+      {part === 'all' ? (
+        <>
+          {reading}
+          {task}
+        </>
+      ) : part === 'task' ? (
+        task
+      ) : (
+        reading
+      )}
     </article>
   );
 }

@@ -1,0 +1,128 @@
+/* One moment, told once: embers, the catch, the number, the week. Every rule outside the motion block
+   below is the finished picture, so nothing depends on an animation having run. */
+.party { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden auto; background: var(--c-bg); border: 0; color: var(--c-text); }
+.party::backdrop { background: none; }
+.party:focus { outline: none; }
+.party__col { overflow: clip; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-6); min-height: 100%; padding: var(--s-8) var(--s-4); text-align: center; }
+
+.party__fire { position: relative; display: grid; grid-template: 100% / 100%; place-items: center; width: 13.75rem; height: 14.75rem; }
+.party__fire > * { grid-area: 1 / 1; }
+.party__cold,
+.party__hot { z-index: 1; transform-origin: 50% 96%; }
+.party[data-lit] .party__cold { opacity: 0; }
+.party__shade { align-self: end; width: 150px; height: 28px; background: color-mix(in srgb, var(--c-flame-cold) 45%, transparent); border-radius: 50%; }
+.party[data-lit] .party__shade { background: color-mix(in srgb, var(--c-flame) 32%, transparent); }
+.party__glow { width: 35rem; height: 35rem; margin: -10.625rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--c-flame) 46%, transparent), color-mix(in srgb, var(--c-flame) 14%, transparent) 55%, transparent); opacity: 0; }
+.party[data-lit] .party__glow { opacity: 1; }
+.party__ring { width: 260px; height: 260px; border: 10px solid var(--c-flame-in); border-radius: 50%; opacity: 0; }
+.party__spark { width: 10px; height: 10px; background: var(--c-flame-in); border-radius: 50%; opacity: 0; }
+.party__spark:nth-child(3n) { background: var(--c-flame); }
+
+.party__title { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); margin: 0; font-family: var(--f-display); font-weight: 700; color: var(--c-text-secondary); }
+.party[data-lit] .party__title { color: var(--c-flame-text); }
+.party__n { display: grid; font-size: var(--t-numeral-xl); line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.party__n > * { grid-area: 1 / 1; }
+.party__n-was { opacity: 0; color: var(--c-text-muted); }
+.party__word { font-size: var(--t-26); }
+
+.party__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: min(100%, 30rem); margin: 0; padding: 0; list-style: none; }
+.party__week li { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); font-size: var(--t-14); color: var(--c-text-secondary); }
+.party__week [data-today] { font-weight: 700; color: var(--c-text); }
+/* Days in a row join into one bar. */
+.party__day { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--s-12); }
+.party__week li:not([data-on]) .party__day { width: var(--s-8); height: var(--s-8); margin-block: var(--s-2); background: var(--c-surface-raised); border-radius: 50%; }
+.party__week li[data-today]:not([data-on]) .party__day { background: none; border: 2px dashed var(--c-border-control); }
+.party__week [data-on] .party__day { background: var(--c-flame-in); color: var(--c-on-primary); }
+.party__week [data-from] .party__day { border-start-start-radius: var(--r-pill); border-end-start-radius: var(--r-pill); }
+.party__week [data-to] .party__day { border-start-end-radius: var(--r-pill); border-end-end-radius: var(--r-pill); }
+.party__say { max-width: 28rem; margin: 0; font-size: var(--t-16); line-height: var(--lh-prose); }
+.party__go[data-wait] { visibility: hidden; }
+.party__go .btn { min-width: 14rem; }
+
+@media (max-height: 760px) {
+  .party__col { gap: var(--s-4); padding-block: var(--s-4); }
+  .party__fire { zoom: 0.72; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .party { animation: party-in calc(var(--d-beat) * 1.8) var(--ease-out) both; }
+  /* The page behind loses its colour first, then sinks into the dark. */
+  .party[data-play] { animation: party-grey calc(var(--d-beat) * 7) linear both; }
+  .party[data-lit] .party__glow { animation: party-breathe calc(var(--d-beat) * 24) ease-in-out infinite; }
+  .party:not([data-lit]) .party__cold { animation: party-wait calc(var(--d-beat) * 26) ease-in-out infinite; }
+
+  .party[data-play] .party__cold { animation: party-cold calc(var(--d-beat) * 7.2) linear both; }
+  .party[data-play] .party__hot { animation: party-catch calc(var(--d-beat) * 7.8) calc(var(--d-beat) * 7) both; }
+  .party[data-play] .party__glow { animation: party-glow calc(var(--d-beat) * 9) calc(var(--d-beat) * 7.2) var(--ease-out) both, party-breathe calc(var(--d-beat) * 24) calc(var(--d-beat) * 16.2) ease-in-out infinite; }
+  .party[data-play] .party__ring { animation: party-ring calc(var(--d-beat) * 7.6) calc(var(--d-beat) * 8.6) var(--ease-out); }
+  .party[data-play] .party__spark { animation: party-spark calc(var(--d-beat) * 8.2) calc(var(--d-beat) * 8.8) var(--ease-out); }
+  .party[data-play] .party__shade { animation: party-up calc(var(--d-beat) * 3) calc(var(--d-beat) * 7) var(--ease-out) both; }
+  /* Only the cold fire and the old number stand over the page while it is still seen. */
+  .party[data-play] .party__week,
+  .party[data-play] .party__say { animation: party-up calc(var(--d-beat) * 3.2) calc(var(--d-beat) * 12.5) var(--ease-out) both; }
+  /* Alive once it is lit: each layer leans at its own pace. */
+  .party[data-lit] .flame__inner { animation: party-lean calc(var(--d-beat) * 17) calc(var(--d-beat) * 15) ease-in-out infinite; }
+  .party[data-lit] .flame__core { animation: party-lean calc(var(--d-beat) * 12) calc(var(--d-beat) * 15) ease-in-out infinite reverse; }
+
+  .party[data-play] .party__n-was { animation: party-was calc(var(--d-beat) * 7.6) linear both; }
+  .party[data-play] .party__n-is { animation: party-is calc(var(--d-beat) * 6.2) calc(var(--d-beat) * 7.4) both; }
+  .party[data-play] .party__word { animation: party-up calc(var(--d-beat) * 3.2) calc(var(--d-beat) * 11.5) var(--ease-out) both; }
+  .party[data-play] [data-on] .party__day { animation: party-fill calc(var(--d-beat) * 2.2) calc(var(--d-beat) * (14 + var(--i) * 1.1)) var(--ease-out) both; transform-origin: 0 50%; }
+  .party[data-play] [data-on] .party__day svg { animation: party-tick calc(var(--d-beat) * 3.6) calc(var(--d-beat) * (15 + var(--i) * 1.1)) both; }
+}
+
+@keyframes party-in { from { opacity: 0; } }
+@keyframes party-grey {
+  0% { background: transparent; backdrop-filter: grayscale(0); }
+  40% { background: color-mix(in srgb, var(--c-bg) 45%, transparent); backdrop-filter: grayscale(1); }
+  100% { background: var(--c-bg); backdrop-filter: grayscale(1); }
+}
+@keyframes party-breathe { 50% { transform: scale(1.12); opacity: 0.75; } }
+@keyframes party-wait { 50% { transform: scale(1.02, 0.98); } }
+/* Draws itself down, as before a jump. */
+@keyframes party-cold {
+  0%, 45% { opacity: 1; transform: none; }
+  99% { opacity: 1; transform: scale(1.3, 0.36); }
+  100% { opacity: 0; transform: scale(1.3, 0.36); }
+}
+@keyframes party-catch {
+  0% { opacity: 0; transform: scale(1.3, 0.36); animation-timing-function: var(--ease-out); }
+  1% { opacity: 1; }
+  38% { transform: translateY(-9%) scale(0.86, 1.22); animation-timing-function: ease-in-out; }
+  62% { transform: scale(1.1, 0.9); animation-timing-function: ease-in-out; }
+  82% { transform: scale(0.97, 1.04); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes party-glow { from { opacity: 0; transform: scale(0.4); } }
+@keyframes party-ring {
+  0% { opacity: 0.9; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes party-spark {
+  0% { opacity: 1; transform: rotate(var(--turn)) translateX(40px) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--turn)) translateX(calc(170px * var(--far))) scale(0.4); }
+}
+@keyframes party-lean {
+  0%, 100% { transform: none; }
+  30% { transform: skewX(4deg) scaleY(1.05); }
+  70% { transform: skewX(-4deg) scaleY(0.96); }
+}
+@keyframes party-was {
+  0%, 60% { opacity: 1; transform: none; }
+  99% { opacity: 1; transform: translateY(12%) scale(1.06, 0.8); }
+  100% { opacity: 0; }
+}
+@keyframes party-is {
+  0% { opacity: 0; transform: translateY(30%) scale(0.7); animation-timing-function: var(--ease-out); }
+  45% { opacity: 1; transform: translateY(-14%) scale(1.14); animation-timing-function: ease-in-out; }
+  75% { transform: translateY(3%) scale(0.97); }
+  100% { transform: none; }
+}
+@keyframes party-up { from { opacity: 0; transform: translateY(var(--s-3)); } }
+@keyframes party-fill { from { opacity: 0; transform: scaleX(0); } }
+@keyframes party-tick {
+  0% { opacity: 0; transform: scale(0.2); }
+  60% { opacity: 1; transform: scale(1.35); }
+  100% { transform: none; }
+}

@@ -35,35 +35,45 @@ export const STUDIOS: ReadonlyArray<Studio> = [
     accent: 'dsa',
     title: 'Data Structures',
     summary: 'Watch a structure change as the algorithm touches it, step by step.',
-    status: 'planned',
+    /**
+     * Flipped from `planned` on 2026-12-06, and deliberately last:
+     * `09-dsa-transition-readiness.md` §5 required the provenance semantics to be settled
+     * before any code existed, so the order was ADR-0015, then the engine and its tests, then
+     * the curriculum and its re-measured figures, then the workspace, then this line.
+     */
+    status: 'available',
   },
   {
     id: 'programming',
     accent: 'programming',
     title: 'Programming',
     summary: 'Run a program and inspect the state it moved through, not just what it printed.',
-    status: 'planned',
+    /** Flipped 2026-12-06, after the Ody interpreter and its 41 tests existed. */
+    status: 'available',
   },
   {
     id: 'system-design',
     accent: 'system-design',
     title: 'System Design',
     summary: 'Build a system under load and find where it stops being able to answer.',
-    status: 'planned',
+    /** Flipped 2026-12-06. Every figure it shows is `modelled`, and it says so. */
+    status: 'available',
   },
   {
     id: 'lld',
     accent: 'lld',
     title: 'Low-Level Design',
     summary: 'Shape a design, then change a requirement and see what it costs you.',
-    status: 'planned',
+    /** Flipped 2026-12-06. Reports structural facts, never a score. */
+    status: 'available',
   },
   {
     id: 'engineering',
     accent: 'engineering',
-    title: 'Engineering Practice',
-    summary: 'Review, debug and reason about code someone else wrote.',
-    status: 'planned',
+    title: 'Git and Tools',
+    summary: 'Learn Git by typing commands and watching what they do. Then debugging, testing and web basics.',
+    /** Flipped 2026-12-06. M09 tranches 1 and 2 only; tranche 3 stays research-required. */
+    status: 'available',
   },
 ];
 

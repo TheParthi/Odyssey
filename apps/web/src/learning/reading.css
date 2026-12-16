@@ -1,0 +1,58 @@
+/*
+ * Reading in a lesson: one setting for every studio.
+ *
+ * Each studio marks its lesson up with its own prefix (lesson, dlesson, plesson, llesson, slesson,
+ * elesson) and the same four parts: __unit, __title, __block, __prov. This file sets those parts
+ * once, so a lesson reads the same in SQL as in Low-Level Design. It is scoped to the tab body
+ * and to the article, which puts it above the per-studio copies it replaces.
+ *
+ * The setting: a mono label for the unit, the title in the display face, a first paragraph a size
+ * up as the standfirst, body at 16 on a 1.6 line and a measure of about 66 characters. An example
+ * and a caution are indented under a hairline with their kind named in words; no fills.
+ */
+.lsn__tab,
+.pprob__tab { gap: var(--s-8); }
+/* The tab body already has the page gutter: a second one put lessons 48px in against 24px on problem pages. */
+.ptabs__panel > .lsn__tab,
+.plyt[data-bp='phone'] .ptabs__panel > .lsn__tab,
+.ptabs__panel > .pprob__tab,
+.plyt[data-bp='phone'] .ptabs__panel > .pprob__tab { padding: 0; }
+
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article[class$='lesson'] { display: flex; flex-direction: column; gap: var(--s-4); max-width: var(--measure); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__unit'] { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__title'] { margin: 0 0 var(--s-2); font-family: var(--f-display); font-size: var(--t-34); font-weight: 700; font-stretch: 92%; line-height: 1.1; letter-spacing: -0.02em; word-spacing: normal; text-transform: none; text-wrap: balance; color: var(--c-text); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'] { margin: 0; max-width: none; font-family: var(--f-sans); font-size: var(--t-16); line-height: var(--lh-prose); color: var(--c-text); text-wrap: pretty; }
+/* The standfirst: the first paragraph, a size up. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__title'] + [class*='lesson__block']:not([data-kind='example'], [data-kind='caution']) { font-size: var(--t-20); line-height: 1.45; letter-spacing: -0.01em; }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'] strong { font-weight: var(--w-semibold); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'] code { padding: 0 var(--s-1); border: 1px solid var(--c-hairline); border-radius: var(--r-sm); font-size: var(--t-14); }
+/* An example and a caution: set in under a hairline, each named in words so colour is not alone. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block']:is([data-kind='example'], [data-kind='caution']) { margin-block: var(--s-2); padding: 0 0 0 var(--s-4); border: 0; border-left: 1px solid var(--c-border-control); border-radius: 0; background: none; font-size: var(--t-16); color: var(--c-text-secondary); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block']:is([data-kind='example'], [data-kind='caution'])::before { display: block; margin-bottom: var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'][data-kind='example']::before { content: 'Example'; color: var(--c-text); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'][data-kind='caution'] { border-left-color: var(--c-warning); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) article [class*='lesson__block'][data-kind='caution']::before { content: 'Take care'; color: var(--c-warning); }
+/* Not scoped to the article: the Task tab ends with the same line, outside one. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) [class*='lesson__prov'] { margin: var(--s-6) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-prose); letter-spacing: 0.02em; color: var(--c-text-secondary); }
+
+/* "Your task": first and largest in the Task tab, under one strong rule; not a box. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__task, .lesson__task, .plesson__task) { display: flex; flex-direction: column; gap: var(--s-3); max-width: var(--measure); padding: var(--s-3) 0 0; border: 0; border-top: 1px solid var(--c-text); border-radius: 0; background: none; }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__task-h, .lesson__task-h, .plesson__task-h) { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__task-goal, .lesson__task-goal, .plesson__task-goal) { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; color: var(--c-text); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__task-how, .plesson__task-how) { font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+/* The name of the list of exercises: a label, and the rule the first exercise stands under. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__h, .lesson__ex-h, .plesson__ex-h) { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+
+/*
+ * One action in the signal colour in a view, and on a lesson page that is the instrument's own
+ * (Run, Submit) in the header. So nothing in the tab takes the signal colour. The way to the next lesson is the
+ * strongest thing here and is filled with the page's ink; a check, or "write it in the editor",
+ * is the action of its own exercise and is drawn in outline.
+ */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) .btn--primary { background: none; border-color: var(--c-text); color: var(--c-text); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) .btn--primary:hover:not(:disabled) { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__next, .plesson__next, .lesson__next) .btn--primary { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); }
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__next, .plesson__next, .lesson__next) .btn--primary:hover:not(:disabled) { background: var(--c-text-secondary); border-color: var(--c-text-secondary); color: var(--c-bg); }
+/* A long lesson name wraps inside the button, from the left; on a phone the way on is a full-width block. */
+:is(.lsn__tab, .pprob__tab, .sqlp__tab) :is(.lsn__next, .plesson__next, .lesson__next) .btn { height: auto; max-width: 100%; padding-block: var(--s-3); justify-content: flex-start; border-radius: var(--r-xl); white-space: normal; text-align: start; text-wrap: balance; line-height: var(--lh-display); }
+.plyt[data-bp='phone'] :is(.lsn__next, .plesson__next, .lesson__next) .btn { display: flex; width: 100%; }

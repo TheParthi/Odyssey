@@ -1,99 +1,66 @@
-.ex {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-4);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  background: var(--c-surface-raised);
-}
-.ex[data-settled='true'] { border-inline-start: 3px solid var(--c-accent); }
+/*
+ * An exercise in a SQL lesson. The same setting as the other studios' exercises (DsaExerciseCard.css):
+ * a ruled part of the Task tab, not a filled card; its number as a mono label, the question in the
+ * display face, the choices as ruled rows, and the outcome under a rule in the colour of its state
+ * with the state in words.
+ */
+.ex { display: flex; flex-direction: column; gap: var(--s-4); max-width: var(--measure); padding: var(--s-4) 0 0; border: 0; border-top: 1px solid var(--c-hairline-top); border-radius: 0; background: none; }
 
-.ex__head { display: flex; align-items: baseline; gap: var(--s-2); }
-.ex__n { font-size: var(--t-12); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
-.ex__done { font-size: var(--t-12); color: var(--c-accent-text); font-weight: var(--w-medium); }
-.ex__tries { font-size: var(--t-12); color: var(--c-text-muted); margin-left: auto; }
+.ex__head { display: flex; align-items: baseline; gap: var(--s-3); }
+.ex__n { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+/* Settled is the learner's own mark on the exercise, so it is in the signal colour. */
+.ex__done { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent-text); }
+.ex__tries { margin-left: auto; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; color: var(--c-text-secondary); }
 
-.ex__prompt { font-size: var(--t-16); font-weight: var(--w-medium); }
+.ex__prompt { font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: pretty; color: var(--c-text); }
+.ex__prompt code { font-size: 0.9em; font-weight: var(--w-medium); letter-spacing: 0; }
 
-.ex__choices { display: flex; flex-direction: column; gap: var(--s-1); border: 0; margin: 0; padding: 0; }
-.ex__choice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-2);
-  min-height: var(--tap-min);
-  padding: var(--s-2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  background: var(--c-surface);
-  font-size: var(--t-14);
-  cursor: pointer;
-}
-.ex__choice:hover { border-color: var(--c-border-control); }
-.ex__choice:has(input:checked) { border-color: var(--c-accent); background: var(--c-accent-subtle); }
-.ex__choice input { margin-top: var(--s-1); accent-color: var(--c-accent); min-width: var(--s-4); min-height: var(--s-4); }
+.ex__choices { display: flex; flex-direction: column; gap: 0; border: 0; margin: 0; padding: 0; }
+.ex__choice { display: flex; align-items: flex-start; gap: var(--s-3); min-height: calc(var(--tap-min) + var(--s-1)); padding: var(--s-3) 0; border: 0; border-top: 1px solid var(--c-hairline-top); border-radius: 0; background: none; font-size: var(--t-16); line-height: 1.45; cursor: pointer; transition: background var(--d-feedback) var(--ease-out); }
+.ex__choice:last-of-type { border-bottom: 1px solid var(--c-hairline-top); }
+.ex__choice:hover { background: var(--c-surface-hover); }
+.ex__choice:has(input:checked) { font-weight: var(--w-semibold); }
+.ex__choice:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.ex__choice input { flex: none; margin-top: var(--s-1); accent-color: var(--c-accent); min-width: var(--s-4); min-height: var(--s-4); }
 
-.ex__field { display: flex; flex-direction: column; gap: var(--s-1); }
-.ex__field-label { font-size: var(--t-12); color: var(--c-text-secondary); }
-.ex__input, .ex__area {
-  width: 100%;
-  min-height: var(--tap-min);
-  padding: var(--s-2);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border-control);
-  border-radius: var(--r-md);
-  font-size: var(--t-16);
-  color: var(--c-text);
-}
-.ex__area { resize: vertical; line-height: var(--lh-prose); }
-.ex__input:focus, .ex__area:focus { border-color: var(--c-accent); }
+.ex__field { display: flex; flex-direction: column; gap: var(--s-2); }
+.ex__field-label { font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-display); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+.ex__input,
+.ex__area { width: 100%; min-height: var(--tap-min); padding: var(--s-2) var(--s-4); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-lg); font-size: var(--t-16); color: var(--c-text); }
+.ex__input { max-width: 14rem; border-radius: var(--r-pill); }
+.ex__area { padding: var(--s-3) var(--s-4); resize: vertical; line-height: var(--lh-prose); }
+.ex__input:focus,
+.ex__area:focus { border-color: var(--c-accent); }
 
 .ex__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 .ex__hints { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
-.ex__hint {
-  padding: var(--s-2) var(--s-3);
-  border-inline-start: 2px solid var(--c-border-strong);
-  background: var(--c-surface);
-  font-size: var(--t-14);
-  color: var(--c-text-secondary);
-}
+.ex__hint { padding: 0 0 0 var(--s-4); border-inline-start: 1px solid var(--c-border-control); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
 
-.ex__outcome {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  padding: var(--s-3);
-  border-radius: var(--r-md);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-}
-.ex__outcome[data-status='correct'] { border-color: var(--c-success); }
+.ex__outcome { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) 0 0; border: 0; border-top: 1px solid var(--c-border-control); border-radius: 0; background: none; }
+.ex__outcome[data-status='correct'] { border-top-color: var(--c-success); }
 .ex__outcome[data-status='correct'] .ex__verdict { color: var(--c-success); }
-.ex__outcome[data-status='incorrect'] { border-color: var(--c-warning); }
+.ex__outcome[data-status='incorrect'] { border-top-color: var(--c-warning); }
 .ex__outcome[data-status='incorrect'] .ex__verdict { color: var(--c-warning); }
-.ex__verdict { font-size: var(--t-14); font-weight: var(--w-semibold); }
-.ex__explain, .ex__model { font-size: var(--t-14); color: var(--c-text-secondary); }
-.ex__model { padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--c-curated); }
-.ex__again { font-size: var(--t-12); color: var(--c-text-muted); }
-.ex__points-h { font-size: var(--t-12); font-weight: var(--w-semibold); color: var(--c-text-secondary); }
-.ex__points { margin: 0; padding-inline-start: var(--s-4); font-size: var(--t-14); color: var(--c-text-secondary); }
+.ex__verdict { font-family: var(--f-display); font-size: var(--t-16); font-weight: 700; letter-spacing: -0.01em; }
+.ex__explain,
+.ex__model { font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+/* A model answer was written by a person, and carries that mark. */
+.ex__model { padding-inline-start: var(--s-4); border-inline-start: 1px solid var(--c-curated); }
+.ex__again { font-size: var(--t-12); color: var(--c-text-secondary); }
+.ex__points-h { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.ex__points { margin: 0; padding-inline-start: var(--s-4); font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
 
 /* Q-G3 — locking a prediction. The locked state is a different thing on the page from the
    editable one, because it is a different thing in the product: it cannot be taken back. */
 .ex__predict { display: flex; flex-direction: column; gap: var(--s-2); }
-.ex__predict-note { font-size: var(--t-12); color: var(--c-text-secondary); margin: 0; }
+.ex__predict-note { font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-secondary); margin: 0; }
 
-.ex__locked {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  padding: var(--s-3);
-  border: 1px solid var(--c-border-control);
-  border-left: 3px solid var(--c-accent);
-  border-radius: var(--r-md);
-  background: var(--c-surface-raised);
-}
+.ex__locked { display: flex; flex-direction: column; gap: var(--s-2); padding: 0 0 0 var(--s-4); border: 0; border-left: 1px solid var(--c-text); }
 .ex__locked[data-after-execution='true'] { border-left-color: var(--c-warning); }
 .ex__locked-value { display: flex; flex-direction: column; gap: var(--s-1); margin: 0; }
-.ex__locked-value .u-mono { font-size: var(--t-18); color: var(--c-text-primary); }
+.ex__locked-value .u-mono { font-size: var(--t-20); color: var(--c-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ex__choice { transition: none; }
+}

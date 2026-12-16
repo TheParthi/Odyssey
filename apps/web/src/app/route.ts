@@ -28,7 +28,7 @@ export function formatRoute(route: Route): string {
   return route.lessonId === null ? `#/${route.studioId}` : `#/${route.studioId}/${route.lessonId}`;
 }
 
-export function useRoute(): [Route, (next: Route) => void] {
+export function useRoute(): [Route, (next: Route, opts?: { readonly replace?: boolean }) => void] {
   const [route, setRouteState] = useState<Route>(() =>
     parseRoute(typeof location === 'undefined' ? '' : location.hash),
   );
@@ -39,9 +39,14 @@ export function useRoute(): [Route, (next: Route) => void] {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  const setRoute = useCallback((next: Route) => {
+  // `replace` is for a route the learner did not choose — resolving a studio's entry to the place
+  // they left off. Pushing that would put a redirect in the history, so Back would bounce.
+  const setRoute = useCallback((next: Route, opts?: { readonly replace?: boolean }) => {
     const target = formatRoute(next);
-    if (location.hash !== target) location.hash = target;
+    if (location.hash !== target) {
+      if (opts?.replace === true) history.replaceState(null, '', target);
+      else location.hash = target;
+    }
     setRouteState(next);
   }, []);
 

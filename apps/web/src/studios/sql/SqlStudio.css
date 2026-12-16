@@ -41,7 +41,7 @@
   padding: 0 var(--s-2);
   background: none;
   border: 1px solid var(--c-border-control);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   font-size: var(--t-12);
   color: var(--c-text-secondary);
   cursor: pointer;
@@ -145,7 +145,7 @@
   padding: 0 var(--s-2);
   background: none;
   border: 1px solid var(--c-border-control);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   font-size: var(--t-12);
   color: var(--c-text-secondary);
   cursor: pointer;
@@ -182,3 +182,122 @@
 @media (min-width: 768px) {
   .studio__narrow-note { display: none; }
 }
+
+/* ======================================================================
+ * SQL Studio on the shared problem layout (art direction Part 3).
+ * Left: Task | Lesson | Solution | Submissions | Notes. Right: the bench —
+ * a header row, the editor, the results (Results | Expected | Plan | Console),
+ * and the schema as a drawer over the bench.
+ * ==================================================================== */
+.sqlp > .plyt { flex: 1; min-height: 0; }
+.sqlp__tab { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); }
+.sqlp__h3 { font-size: var(--t-20); }
+.sqlp__muted { color: var(--c-text-secondary); font-size: var(--t-14); }
+.sqlp__pre {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.sqlp__solution { display: flex; flex-direction: column; gap: var(--s-3); }
+.sqlp__actions,
+.sqlp__bar-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+/* Same three actions as the other problem pages: same height in the bar, an even row in the phone dock. */
+.plyt:not([data-bp='phone']) .pbar .sqlp__bar-actions { flex-wrap: nowrap; }
+.plyt__bar--header .sqlp__bar-actions .btn,
+.plyt:not([data-bp='phone']) .pbar .sqlp__bar-actions .btn { min-height: calc(var(--s-8) + var(--s-1)); padding: 0 var(--s-3); font-size: var(--t-14); white-space: nowrap; }
+.plyt__dock .sqlp__bar-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plyt__dock .sqlp__bar-actions .btn { padding-inline: var(--s-2); }
+
+.sqlp__bench { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sqlp__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.sqlp__file { font-size: var(--t-14); color: var(--c-text); }
+.sqlp__dataset { margin-inline-end: auto; font-size: var(--t-14); color: var(--c-text-secondary); }
+.sqlp__dataset strong { color: var(--c-text); font-weight: var(--w-medium); }
+
+/* Editor above, results below; each scrolls on its own. */
+.sqlp__work {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+/* A fixed, resizable editor box: its height never collapses under the footer text. */
+/* Mandate §4: the editor is the instrument, not a box ringed by chrome. It opens at 20rem on a
+   tall window, drops to 13rem on a short one, and the learner can still drag it. */
+.sqlp .editor__host { flex: none; height: 13rem; resize: vertical; }
+@media (min-height: 760px) {
+  .sqlp .editor__host { height: 20rem; }
+}
+.sqlp .editor { flex: none; }
+.sqlp__editor { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-2); }
+.sqlp__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+}
+/* The phone dock already carries Run, Simulate and Submit; one set is enough. */
+@media (max-width: 767px) {
+  .sqlp__foot { display: none; }
+}
+.sqlp__foot .studio__run { margin-top: 0; }
+.sqlp__results {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s-4);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sqlp__studio-count { font-size: var(--t-12); color: var(--c-text-secondary); }
+
+/* The schema drawer: over the bench, from the right, at 24rem. */
+.sqlp__schema {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 10;
+  width: min(24rem, 100%);
+  overflow-y: auto;
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  background: var(--c-surface);
+  border-inline-start: 1px solid var(--c-border);
+  box-shadow: var(--e-2);
+}
+.sqlp__schema-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+
+/* Phones: the page scrolls; the editor gets a fixed comfortable height; the schema is a sheet. */
+.plyt[data-bp='phone'] .sqlp__tab { padding: var(--s-4); }
+/* Inside the shared tab panel the panel already supplies the page margin. */
+.ptabs__panel > .sqlp__tab, .plyt[data-bp='phone'] .ptabs__panel > .sqlp__tab { padding: 0; }
+.plyt[data-bp='phone'] .sqlp__work { display: flex; flex-direction: column; }
+.plyt[data-bp='phone'] .sqlp__editor { min-height: 16rem; }
+.plyt[data-bp='phone'] .sqlp__schema { position: static; width: auto; box-shadow: none; border-inline-start: 0; border-top: 1px solid var(--c-border); }
+.plyt[data-bp='phone'] .sqlp__file { display: none; }
+.sqlp > .studio__narrow-note { padding: var(--s-2) var(--s-4) 0; margin: 0; }
+.sqlp__dataset, .sqlp__head .btn { white-space: nowrap; }
+@media (max-width: 1023px) { .sqlp__file { display: none; } }
+/* SQL bank problem pages reuse the bench; their results column is the whole right half. */
+/* It is the whole right half there, so it fills it: no band of page background underneath. */
+.sqlp__bench > .sbank-bench { flex: 1; border-top: 0; }
+.bprob__intro { display: flex; flex-direction: column; gap: var(--s-3); }

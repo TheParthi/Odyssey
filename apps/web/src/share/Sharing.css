@@ -1,0 +1,7 @@
+/* What is shared and what is not: two plain statements of equal weight. */
+.share__what { display: flex; flex-direction: column; gap: var(--s-4); max-width: 36rem; margin: 0; font-size: var(--t-16); line-height: var(--lh-prose); }
+.share__what dt { font-weight: var(--w-semibold); color: var(--c-text); }
+.share__what dd { margin: 0; color: var(--c-text-secondary); }
+.share__old { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); font-size: var(--t-16); line-height: var(--lh-prose); cursor: pointer; }
+.share__old input { flex: none; width: var(--s-6); height: var(--s-6); margin: 0; accent-color: var(--c-primary); }
+.share__old input:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }

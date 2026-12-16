@@ -1,0 +1,345 @@
+/* The Engineering Practice lesson page's own styles; the layout is the shared lesson page. */
+
+.elesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.erepo__h,
+.escope__h {
+  margin: 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0.04em;
+  color: var(--c-text-secondary);
+}
+
+/* ----------------------------------------------------------------- console */
+
+.econ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 0;
+}
+.econ__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.econ__entry {
+  padding: var(--s-2) var(--s-3);
+  border-left: 2px solid var(--c-border-strong);
+  background: var(--c-surface-raised);
+  border-radius: var(--r-sm);
+}
+.econ__entry[data-ok='false'] {
+  border-left-color: var(--c-danger);
+}
+.econ__cmd {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text);
+}
+.econ__prompt {
+  color: var(--c-accent-text);
+}
+.econ__out {
+  margin: var(--s-1) 0 0;
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.econ__remedy {
+  margin: var(--s-1) 0 0;
+  font-size: var(--t-12);
+  color: var(--c-danger);
+}
+
+/* -------------------------------------------------------------- repository */
+
+.erepo,
+.escope {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.erepo__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.erepo__empty,
+.erepo__note,
+.escope__note,
+.escope__intro {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--t-12);
+  line-height: var(--lh-prose);
+  color: var(--c-text-muted);
+}
+.erepo__branches,
+.erepo__log,
+.escope__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.erepo__branches li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: baseline;
+  font-size: var(--t-12);
+  color: var(--c-text);
+  padding: var(--s-1) 0;
+}
+.erepo__branches li[data-head='true'] {
+  font-weight: var(--w-medium);
+}
+.erepo__at {
+  color: var(--c-text-muted);
+}
+.erepo__head {
+  font-size: var(--t-12);
+  color: var(--c-accent-text);
+}
+.erepo__commit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'id msg' '.  parents';
+  column-gap: var(--s-2);
+  row-gap: var(--s-1);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.erepo__commit:last-child {
+  border-bottom: 0;
+}
+.erepo__commit[data-merge='true'] {
+  border-left: 2px solid var(--c-accent);
+  padding-left: var(--s-2);
+}
+.erepo__id {
+  grid-area: id;
+  font-size: var(--t-12);
+  color: var(--c-accent-text);
+}
+.erepo__msg {
+  grid-area: msg;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+.erepo__parents {
+  grid-area: parents;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.erepo__conflict,
+.erepo__files {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.erepo__conflict div,
+.erepo__files div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.erepo__conflict dt,
+.erepo__files dt {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+}
+.erepo__conflict dd,
+.erepo__files dd {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+.erepo__files pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.erepo__envelope {
+  margin: 0;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--t-12);
+  font-family: var(--f-mono);
+  color: var(--c-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------- scope */
+
+.escope__list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  justify-content: space-between;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.escope__list[data-absent='true'] li {
+  color: var(--c-text-muted);
+}
+.escope__why {
+  font-size: var(--t-12);
+  color: var(--c-warning);
+}
+
+/* ---- below 1280: stack the columns ---- */
+
+@media (max-width: 1279px) {
+  /*
+   * A flex column, not a grid with `auto` rows, and the grid itself is the only scroller.
+   *
+   * The grid version let its rows grow past the container: measured at 768 on 2026-12-06 three
+   * of the studios using it scrolled the document past the viewport at 768 (DSA by 704px). This
+   * one measured 0 and is changed anyway, because the same structure with more content would. A control below the fold then could not be clicked — it was
+   * visible, enabled and uncovered, and the click simply never landed. This is the pattern SQL
+   * Studio already used, and the comment there records the same class of defect found at the
+   * same breakpoint.
+   */
+  .estudio__grid {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .estudio__col {
+    flex: none;
+  }
+  /*
+   * `:first-child` / `:last-child` here, not a bare `> *`.
+   *
+   * The three-column layout sizes stacked panes by ratio with
+   * `.estudio__col--reference > *:first-child { flex: 3 1 0 }`. That selector is one class
+   * plus one pseudo-class; a bare `.estudio__col > *` is one class, so it **loses on
+   * specificity however late it appears** and the ratios kept applying at 768. Two panes
+   * then shared one column by ratio while their content was taller, and the second pane's
+   * empty-state message painted on top of the first pane's buttons — which were visible,
+   * enabled, uncovered by their own reckoning, and completely unclickable. Diagnosed with
+   * `elementsFromPoint` after a click hung for the full test budget.
+   */
+  .estudio__col > *,
+  .estudio__col > *:first-child,
+  .estudio__col > *:last-child,
+  .estudio__col--work > *:first-child,
+  .estudio__col--work > *:last-child,
+  .estudio__col--reference > *:first-child,
+  .estudio__col--reference > *:last-child,
+  .estudio__col > .panel,
+  .estudio__col > * > .panel {
+    flex: none;
+  }
+  /*
+   * The lesson gets a fixed height and scrolls inside itself, so the workspace below is
+   * always a short scroll away.
+   *
+   * Its panel must FILL that height rather than size to content: the blanket `flex: none`
+   * above was applied to it first, and a content-sized panel inside a fixed-height column
+   * overflows it visibly — which is what took the document 905px past the viewport at 768
+   * rather than fixing it.
+   */
+  .estudio__col--read {
+    height: 40vh;
+  }
+  .estudio__col--read > .panel {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* ---- below 768: one pane at a time ---- */
+
+@media (max-width: 767px) {
+  .estudio__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    padding: var(--s-3) var(--s-3) 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .estudio__tab {
+    min-height: var(--tap-min);
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--t-14);
+    color: var(--c-text-secondary);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .estudio__tab:hover {
+    color: var(--c-text);
+  }
+  .estudio__tab[aria-selected='true'] {
+    color: var(--c-accent-text);
+    border-bottom-color: var(--c-accent);
+    font-weight: var(--w-medium);
+  }
+  .estudio__narrow-note {
+    display: block;
+    margin: 0;
+    padding: var(--s-3);
+    max-width: var(--measure);
+    font-size: var(--t-12);
+    line-height: var(--lh-prose);
+    color: var(--c-text-muted);
+  }
+  .estudio__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: var(--s-3);
+    gap: 0;
+    overflow: hidden;
+  }
+  .estudio__col--read {
+    height: auto;
+  }
+  .estudio__col--work,
+  .estudio__col--reference {
+    display: contents;
+  }
+  .estudio [data-pane] {
+    display: none;
+  }
+  .estudio[data-active-pane='lesson'] [data-pane='lesson'],
+  .estudio[data-active-pane='console'] [data-pane='console'],
+  .estudio[data-active-pane='repo'] [data-pane='repo'],
+  .estudio[data-active-pane='scope'] [data-pane='scope'] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+}
+
+/*
+ * Scrolling pane bodies are containing blocks -- see the long note in
+ * studios/dsa/DsaStudio.css. `.u-visually-hidden` is `position: absolute`, so inside a static
+ * `overflow: auto` pane it is not clipped and its in-flow offset stretches the document's scroll
+ * height; this workspace leaked the same way the DSA one did (measured 2026-12-11). Verified
+ * `document.documentElement.scrollHeight === innerHeight` at 1822/1440/1280/1024/768/375.
+ */
+.estudio .panel__body--scroll {
+  position: relative;
+}

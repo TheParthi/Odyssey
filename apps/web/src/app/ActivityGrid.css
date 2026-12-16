@@ -1,0 +1,26 @@
+/* One square a day. The empty square is the next surface step; an active day is the signal
+   the signal colour, in three strengths. The words above the grid say the same thing, so colour is not alone. */
+.act { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.act__summary { font-size: var(--t-14); color: var(--c-text-secondary); }
+.act__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--s-3));
+  grid-auto-columns: var(--s-3);
+  gap: calc(var(--s-1) * 0.75);
+  justify-content: start;
+}
+.act__grid:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: var(--r-sm); }
+.act__day {
+  display: block;
+  width: var(--s-3);
+  height: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+}
+.act__day[data-level='1'] { background: color-mix(in oklab, var(--c-primary) 38%, var(--c-surface)); }
+.act__day[data-level='2'] { background: color-mix(in oklab, var(--c-primary) 68%, var(--c-surface)); }
+.act__day[data-level='3'] { background: var(--c-primary); }
+.act__key { display: flex; align-items: center; gap: calc(var(--s-1) * 0.75); font-size: var(--t-12); color: var(--c-text-muted); }
+.act__key span:first-child { margin-inline-end: var(--s-1); }
+.act__key span:last-child { margin-inline-start: var(--s-1); }

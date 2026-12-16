@@ -1,0 +1,297 @@
+/* The shared code editor (CodeEditor.tsx). Colours and sizes are tokens only. */
+
+.ide-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+/* The editor's frame is one hairline with the system's panel corner. */
+.ide-editor__host {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.ide-editor__host .cm-editor {
+  min-height: 14rem;
+  max-height: 32rem;
+}
+.ide-editor__host .cm-scroller {
+  overflow: auto;
+}
+/* The focus ring sits on the whole editor, as on every other control. */
+.ide-editor__host:focus-within {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.ide-editor__error {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-danger);
+}
+
+/* The shared IDE shell (IdeWorkspace.tsx). */
+.ide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.ide__lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-2) var(--s-4);
+}
+.ide__unavailable {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+.ide__files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.ide__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+.ide__tab {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.ide__tab:hover {
+  border-color: var(--c-text);
+  color: var(--c-text);
+}
+/* The open file: ink text in an ink outline. No fill, and not the signal colour. */
+.ide__tab[aria-selected='true'] {
+  color: var(--c-text);
+  border-color: var(--c-text);
+}
+.ide__tab:focus-visible,
+.ide__problem:focus-visible,
+.ide__input:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.ide__tab-errs {
+  color: var(--c-danger);
+}
+.ide__confirm {
+  display: inline-flex;
+  gap: var(--s-1);
+}
+.ide__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.ide__input {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-16);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+}
+.ide__input[aria-invalid='true'] {
+  border-color: var(--c-danger);
+}
+.ide__hint {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.ide__notes {
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.ide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.ide__h {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.ide__problems ul {
+  margin: var(--s-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ide__problem {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--s-1) var(--s-2);
+  text-align: left;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: none;
+  border: none;
+  border-left: 2px solid var(--c-danger);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ide__problems li[data-severity='warning'] .ide__problem,
+.ide__problems li[data-severity='note'] .ide__problem {
+  border-left-color: var(--c-border-strong);
+}
+.ide__problem:hover {
+  background: var(--c-surface-hover);
+}
+.ide__console {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+.ide__console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-1) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+.ide__console-out {
+  margin: 0;
+  max-height: 16rem;
+  overflow: auto;
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ide__line[data-kind='stderr'],
+.ide__line[data-kind='error'] {
+  color: var(--c-danger);
+}
+.ide__line[data-kind='info'] {
+  color: var(--c-text-muted);
+}
+
+/* Compact mode (the shared problem page): one header row, and the editor fills its pane. */
+.ide--compact { flex: 1; min-height: 0; gap: var(--s-2); }
+.ide--compact .ide__files { flex-wrap: nowrap; min-height: var(--tap-min); }
+.ide__head-end { display: flex; align-items: center; gap: var(--s-1); margin-left: auto; flex: none; }
+.ide--compact .ide__lang { flex-wrap: nowrap; }
+.ide--compact .ide__panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ide--compact .ide-editor { flex: 1; min-height: 0; }
+.ide--compact .ide-editor__host { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ide--compact .ide-editor__host .cm-editor { flex: 1; min-height: 12rem; max-height: none; }
+.ide--compact .ide__tabs { flex-wrap: nowrap; overflow-x: auto; min-width: 0; }
+.ide--compact .select__control { width: auto; max-width: 11rem; }
+.ide--compact .select__field { min-width: 0; }
+@container (max-width: 26rem) { .ide--compact .select__control { max-width: 8rem; } }
+.ide--compact .ide__files { flex-wrap: wrap; row-gap: var(--s-1); }
+.ide--compact .ide__tabs { flex: 1 1 8rem; }
+
+/* Compact header (2026-12-09): one slim row — file tabs, language, tools, "?", fullscreen. */
+.ide--compact .ide__files { flex-wrap: nowrap; gap: var(--s-1); min-height: var(--tap-min); }
+.ide--compact .ide__tabs { flex: 0 1 auto; }
+.ide--compact .ide__head-end { margin-left: auto; gap: var(--s-1); }
+.ide__tools { display: inline-flex; align-items: center; gap: 0; }
+.ide__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--tap-min); height: var(--tap-min); flex: none;
+  border: 0; border-radius: var(--r-control); background: transparent;
+  color: var(--c-text-secondary); font-weight: var(--w-semibold); font-size: var(--t-16); cursor: pointer;
+}
+.ide__icon:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.ide__icon[aria-expanded='true'] { background: var(--c-surface-hover); color: var(--c-text); }
+.ide__icon:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.ide__help { position: relative; display: inline-flex; }
+.ide__help-pop {
+  position: absolute; top: 100%; right: 0; z-index: 20; width: min(24rem, 80vw); max-height: 60vh; overflow: auto;
+  margin-top: var(--s-1); padding: var(--s-3) var(--s-4);
+  display: flex; flex-direction: column; gap: var(--s-2);
+  background: var(--c-bg); color: var(--c-text-secondary); font-size: var(--t-14); line-height: var(--lh-prose);
+  border: 1px solid var(--c-border-strong); border-radius: var(--r-xl); box-shadow: var(--e-3);
+}
+.ide__help-pop p { margin: 0; }
+.ide--compact .ide__tab { min-height: calc(var(--tap-min) - var(--s-2)); }
+/* Root cause of the one-line editor (2026-12-09): every box in the chain had min-height: 0 and
+   the host clips (overflow: hidden), so whatever stacked around the editor (notes, compiler
+   messages, the footer) squeezed it to a sliver. Now the bench gives the editor the whole pane
+   minus the test panel (problem.css), so the chain only needs a floor it cannot fall below.
+   `flex-basis: 0` keeps the siblings (compiler messages, footer) from eating the editor's share. */
+.ide--compact .ide__panel,
+.ide--compact .ide-editor,
+.ide--compact .ide-editor__host { flex: 1 1 0; min-height: 10rem; }
+.ide--compact .ide-editor__host .cm-scroller { overflow: auto; }
+/* A narrow pane with one fixed file: the file name gives way to the tools (it is also the editor's name). */
+@container (max-width: 30rem) {
+  .ide--compact[data-single] .ide__tabs { display: none; }
+  .ide--compact .ide__head-end { margin-left: 0; width: 100%; justify-content: space-between; }
+}
+@container (max-width: 30rem) {
+  .ide--compact .select__control { max-width: 7rem; }
+}
+@container (max-width: 30rem) {
+  .ide--compact .ide__files { flex-wrap: wrap; }
+  .ide--compact .ide__head-end { flex-wrap: nowrap; }
+}
+/* 320px: the language box and the five tool icons cannot share one 288px row — the tools drop to
+   their own line rather than running off the screen (the page must not scroll sideways). */
+@container (max-width: 21rem) {
+  .ide--compact .ide__head-end { flex-wrap: wrap; row-gap: var(--s-1); justify-content: flex-start; }
+  .ide--compact .select__control { max-width: 6rem; }
+  .ide--compact .ide__tools { flex: 0 0 auto; }
+}
+
+/* ui1, 2026-12-14: under a finger nothing in the header is smaller than the tap floor. The tools
+   keep their full 44px square in a narrow pane (the language select gives up the width), and a
+   file tab is the full height on a phone or a tablet. */
+@container (max-width: 30rem) {
+  .ide--compact .select__control { max-width: 6rem; }
+}
+@media (max-width: 1023.98px) {
+  .ide--compact .ide__tab { min-height: var(--tap-min); }
+}
+
+/* With a bar under the editor (2026-12-16): the header holds the files, the language and full
+   screen; everything pressed less often is in the bar, and the code gets the rest of the pane. */
+.ide--compact[data-foot] { gap: 0; }
+.ide--compact[data-foot] .ide__files { flex: none; padding: 0 var(--s-2); border-bottom: 1px solid var(--c-border); }
+.ide--compact[data-foot] .ide__tabs { scrollbar-width: none; gap: 0; }
+.ide--compact[data-foot] .ide__tab { flex: none; min-height: var(--tap-min); border: 0; border-radius: 0; }
+.ide--compact[data-foot] .ide__tab[aria-selected='true'] { box-shadow: inset 0 -2px 0 var(--c-primary); }
+.ide--compact[data-foot] .ide__tab:focus-visible { outline-offset: -2px; }
+.ide--compact[data-foot] .ide-editor__host,
+.ide--compact[data-foot] .ide-editor__host .cm-editor { border: 0; border-radius: 0; }
+.ide--compact[data-foot] .ide__add,
+.ide--compact[data-foot] .ide__problems { padding: var(--s-2) var(--s-4); }
+.ide__foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px solid var(--c-border); background: var(--c-surface); }
+.ide__foot-start { display: flex; min-width: 0; }
+.ide__foot-end { display: flex; align-items: center; margin-left: auto; padding-right: var(--s-2); }
+.ide__foot .ide__help-pop { top: auto; bottom: 100%; margin: 0 0 var(--s-1); }
+.ide--compact[data-foot] .ide-editor__host:focus-within { outline-offset: -2px; }
+/* The language reads as a word in the header row, not a button standing taller than it. */
+.ide--compact[data-foot] .select__field { border-color: transparent; background: none; height: var(--tap-min); padding-block: 0; }
+.ide--compact[data-foot] .select__field:hover { background: var(--c-surface-hover); }
+/* A narrow pane: the "?" box spans the row it opens from, so neither side can be cut off. */
+.ide--compact .ide__files, .ide__foot { position: relative; }
+@container (max-width: 30rem) {
+  .ide--compact .ide__help { position: static; }
+  .ide--compact .ide__help-pop { left: var(--s-2); right: var(--s-2); width: auto; }
+}

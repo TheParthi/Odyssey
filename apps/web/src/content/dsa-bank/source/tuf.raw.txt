@@ -1,0 +1,1653 @@
+TakeUForward DSA Practice Set — checklist Page 1
+TakeUForward — DSA Practice Set
+Problem checklist extracted from the supplied dsa.txt export
+Extracted entries 1476 Basic 299 Core 861 Pro 316
+Completed ____ Remaining ____ Progress ________ Source Uploaded export
+Difficulty labels are preserved as shown in the export: Basic, Core, and Pro. Topics are taken from the immediately following topic field where available. If the export omitted a field, it is marked “Not shown in export” rather than
+guessed.
+Arrays (146 problems)
+Done No. Problem Difficulty Source order
+s 2 1. Two Sum Basic 2
+s 12 12. Kadane's Algorithm Core 12
+s 21 21. 3 Sum Core 21
+s 34 34. Set Matrix Zeroes Core 34
+s 36 36. Sort an array of 0's 1's and 2's Core 36
+s 48 48. Maximum Product Subarray in an Array Core 48
+s 59 59. Find the Duplicate Number Core 59
+s 70 70. Rotate matrix by 90 degrees Core 70
+s 83 83. Majority Element-I Core 83
+s 94 94. Next Permutation Core 94
+s 107 107. Print the matrix in spiral manner Core 107
+s 116 116. Find missing number Basic 116
+s 119 119. Majority Element-II Core 119
+s 131 131. Count Inversions Pro 131
+s 138 138. Find the repeating and missing number Core 138
+s 146 146. Merge two sorted arrays without extra space Core 146
+s 152 152. Reverse Pairs Pro 152
+s 161 161. Pascal's Triangle I Core 161
+TakeUForward DSA Practice Set — checklist Page 2
+Done No. Problem Difficulty Source order
+s 169 169. 4 Sum Pro 169
+s 196 196. Remove duplicates from sorted array Basic 196
+s 213 213. Maximum Consecutive Ones Basic 213
+s 226 226. Distinct Numbers in Each Subarray Core 226
+s 237 237. Left Rotate Array by K Places Core 237
+s 248 248. Move Zeros to End Basic 248
+s 261 261. Max Consecutive Ones III Core 261
+s 283 283. Finding Equilibrium Index in an Array Basic 283
+s 285 285. Maximum Product of Three Numbers Basic 285
+s 292 292. Subarrays with K Different Integers Pro 292
+s 298 298. Design Tic-Tac-Toe Core 298
+s 305 305. Maximum Points You Can Obtain from Cards Core 305
+s 310 310. Candy Crush Core 310
+s 320 320. Dot Product of Two Sparse Vectors Core 320
+s 322 322. Sparse Matrix Multiplication Core 322
+s 329 329. Fruit Into Baskets Core 329
+s 342 342. Count number of Nice subarrays Pro 342
+s 355 355. Shortest Word Distance Basic 355
+s 360 360. 3Sum Smaller Core 360
+s 368 368. Brightest Position on Street Core 368
+s 375 375. Rearrange array elements by sign Core 375
+s 378 378. Pascal's Triangle II Core 378
+s 386 386. Merge Operations to Turn Array Into a Palindrome Core 386
+s 393 393. Binary Subarrays With Sum Core 393
+s 398 398. Flatten 2D Vector Core 398
+s 407 407. Sort Transformed Array Core 407
+s 415 415. Max Consecutive Ones II Core 415
+TakeUForward DSA Practice Set — checklist Page 3
+Done No. Problem Difficulty Source order
+s 419 419. Range Addition Core 419
+s 430 430. Minimum Swaps to Group All 1’s Together Core 430
+s 439 439. Read N Characters Given Read4 Basic 439
+s 446 446. Shortest Word Distance III Core 446
+s 451 451. Intersection of Three Sorted Arrays Basic 451
+s 460 460. Binary Searchable Numbers in an Unsorted Array Core 460
+s 463 463. Product of Two Run-Length Encoded Arrays Core 463
+s 476 476. Number of Spaces Cleaning Robot Cleaned Core 476
+s 484 484. Number of Unique Flavors After Sharing K Candies Core 484
+s 493 493. Pour Water Core 493
+s 508 508. Array Transformation Basic 508
+s 512 512. Leaders in an Array Core 512
+s 521 521. Count Positions on Street With Required Brightness Core 521
+s 536 536. Diet Plan Performance Core 536
+s 559 559. Maximum Frequency Score of a Subarray Pro 559
+s 569 569. Maximum Sum Score of Array Core 569
+s 592 592. Count Strictly Increasing Subarrays Core 592
+s 615 615. Two Sum Less Than K Core 615
+s 618 618. Valid Word Square Basic 618
+s 629 629. Average Height of Buildings in Each Segment Core 629
+s 637 637. Count Houses in a Circular Street Basic 637
+s 640 640. Faulty Sensor Basic 640
+s 646 646. Longest Common Subsequence Between Sorted Arrays Core 646
+s 655 655. Number Of Corner Rectangles Core 655
+s 666 666. Remove All Ones With Row and Column Flips Core 666
+s 691 691. Longest Semi-Repeating Subarray Core 691
+s 695 695. Second Largest Element Basic 695
+TakeUForward DSA Practice Set — checklist Page 4
+Done No. Problem Difficulty Source order
+s 702 702. Largest Element Basic 702
+s 706 706. Intersection of two sorted arrays Core 706
+s 713 713. Union of two sorted arrays Core 713
+s 720 720. Maximum Number of Intersections on the Chart Pro 720
+s 739 739. Elements in Array After Removing and Replacing Elements Core 739
+s 741 741. Reverse an array Basic 741
+s 743 743. Check if the Array is Sorted I Basic 743
+s 751 751. Furthest Empty Plot From Buildings Core 751
+s 772 772. Max Odd Numbers in K Window Core 772
+s 777 777. Maximum Good Subarray Length Core 777
+s 796 796. Maximum Total Area Occupied by Pistons Pro 796
+s 798 798. Number of Subarrays with Or less than K Core 798
+s 807 807. Count Collisons Core 807
+s 826 826. Maximum Consecutive Good Numbers Core 826
+s 832 832. Left Rotate Array by One Basic 832
+s 838 838. Linear Search Basic 838
+s 852 852. Average of All Elements in an Array Basic 852
+s 862 862. Count Houses in a Circular Street II Pro 862
+s 866 866. Design Array Modifier Core 866
+s 873 873. Count of odd numbers in Array Basic 873
+s 886 886. Sum of Array Elements Basic 886
+s 945 945. Pascal's Triangle III Core 945
+s 952 952. Find the Smallest Element in an Array Basic 952
+s 994 994. Minimum Total Operations Basic 994
+s 1029 1029. Search an Element in an Array Basic 1029
+s 1040 1040. Sum of first last element in array Basic 1040
+s 1045 1045. Maximum sum Core 1045
+TakeUForward DSA Practice Set — checklist Page 5
+Done No. Problem Difficulty Source order
+s 1067 1067. Student Replacements Core 1067
+s 1077 Library Late Fee Calculator Basic 1077
+s 1079 Maximum Distance Between Unequal Words in Array I Basic 1079
+s 1084 Maximum Distance Between Unequal Words in Array II Core 1084
+s 1099 Forest Queries Core 1099
+s 1104 Minimum Time To Visit Houses Core 1104
+s 1171 Maximum Total Reward from a Contiguous Task Block Pro 1171
+s 1181 Ski Resort Core 1181
+s 1187 Missing Numbers in the Range Basic 1187
+s 1194 Find the Repeated Numbers Core 1194
+s 1195 Smallest Missing Positive Number Pro 1195
+s 1224 Maximum Element in Array Basic 1224
+s 1225 2D Matrix Sum Basic 1225
+s 1286 Sum of Sortable Integers Pro 1286
+s 1292 Balanced Index Core 1292
+s 1330 Minimum Increments to Equalize Grid Pro 1330
+s 1331 Sum of Valid Block Sizes Pro 1331
+s 1340 Maximum Value in a Constrained Sequence Core 1340
+s 1364 Reverse an Array - I Basic 1364
+s 1402 Print Array Basic 1402
+s 1403 Sum and Average of an Array Basic 1403
+s 1404 Maximum and Minimum of an Array Basic 1404
+s 1405 Print 2D Matrix Basic 1405
+s 1406 Sum of Every Row in 2D Matrix Basic 1406
+s 1407 Sum of Every Column in 2D Matrix Basic 1407
+s 1408 Count Occurrences of a Target - I Basic 1408
+s 1409 Double Every Element Basic 1409
+TakeUForward DSA Practice Set — checklist Page 6
+Done No. Problem Difficulty Source order
+s 1410 Main Diagonal Sum Basic 1410
+s 1412 Secondary Diagonal Sum Basic 1412
+s 1414 Keep Only Even Numbers Basic 1414
+s 1416 Transpose of Matrix Basic 1416
+s 1419 Search in 2D Matrix Basic 1419
+s 1424 Print Array - II Basic 1424
+s 1425 Print Array in Reverse Basic 1425
+s 1426 Maximum and Minimum - II Basic 1426
+s 1427 Count Occurrences of a Target - II Basic 1427
+s 1428 Linear Search - II Basic 1428
+s 1429 Last Occurrence - II Basic 1429
+s 1430 Check whether array is sorted - II Basic 1430
+s 1431 Reverse an Array - III Basic 1431
+s 1433 Read and Print the List Basic 1433
+s 1441 Remove Last K Elements Basic 1441
+s 1448 Find a Product by ID Basic 1448
+s 1449 Find the Top Student Basic 1449
+s 1453 Count Tasks by Status Basic 1453
+s 1459 Nearby Duplicate Core 1459
+s 1467 Compare Polynomial Growth Core 1467
+Binary Search (72 problems)
+Done No. Problem Difficulty Source order
+s 3 2. Search X in sorted array Basic 3
+s 27 27. Median of 2 sorted arrays Pro 27
+s 46 46. Search in rotated sorted array-I Core 46
+s 62 62. Find minimum in Rotated Sorted Array Core 62
+s 77 77. Search in a 2D Matrix Core 77
+TakeUForward DSA Practice Set — checklist Page 7
+Done No. Problem Difficulty Source order
+s 91 91. Koko eating bananas Pro 91
+s 112 112. Search in rotated sorted array-II Core 112
+s 129 129. Find peak element Core 129
+s 139 139. Aggressive Cows Pro 139
+s 154 154. Book Allocation Problem Pro 154
+s 165 165. Minimize Max Distance to Gas Station Pro 165
+s 185 185. Find Nth root of a number Core 185
+s 202 202. Matrix Median Pro 202
+s 224 224. Single element in sorted array Core 224
+s 241 241. Kth element of 2 sorted arrays Pro 241
+s 255 255. Search insert position Basic 255
+s 279 279. First and last occurrence Core 279
+s 297 297. Capacity to Ship Packages Within D Days Pro 297
+s 309 309. Split array - largest sum Pro 309
+s 325 325. Search in 2D matrix - II Core 325
+s 340 340. Find the smallest divisor Core 340
+s 354 354. Minimum days to make M bouquets Pro 354
+s 367 367. Kth Missing Positive Number Pro 367
+s 382 382. Find Peak Element - II Core 382
+s 395 395. Missing Element in Sorted Array Core 395
+s 424 424. Count Pairs in Two Arrays Core 424
+s 428 428. Cutting Ribbons Core 428
+s 441 441. Missing Number In Arithmetic Progression Basic 441
+s 480 480. Divide Chocolate Pro 480
+s 540 540. Find the Index of the Large Integer Core 540
+s 542 542. Fixed Point Basic 542
+s 555 555. Maximum Average Subarray II Pro 555
+TakeUForward DSA Practice Set — checklist Page 8
+Done No. Problem Difficulty Source order
+s 557 557. Maximum Coins Heroes Can Collect Core 557
+s 566 566. Maximum Number of Upgradable Servers Core 566
+s 570 570. Median of a Row Wise Sorted Matrix Core 570
+s 577 577. Minimum Operations to Make Numbers Non-positive Pro 577
+s 598 598. Pour Water Between Buckets to Make Water Levels Equal Core 598
+s 604 604. Shortest Distance to Target Color Core 604
+s 610 610. Smallest Rectangle Enclosing Black Pixels Pro 610
+s 621 621. Search in a Sorted Array of Unknown Size Core 621
+s 644 644. Kth Smallest Subarray Sum Core 644
+s 657 657. Maximum Number of Integers to Choose From a Range II Core 657
+s 672 672. Maximum Font To Fit A Sentence In A Screen Core 672
+s 684 684. Minimum Time To Eat All Grains Pro 684
+s 699 699. Array Upper Bound Basic 699
+s 707 707. Find row with maximum 1's Core 707
+s 718 718. Cleaning Windows Core 718
+s 724 724. Neighbours within k distance Core 724
+s 729 729. Lower Bound Core 729
+s 750 750. Upper Bound Core 750
+s 765 765. Find out how many times the array is rotated Core 765
+s 786 786. Find square root of a number Core 786
+s 827 827. Check If a Number Is a Majority Element in a Sorted Array Core 827
+s 839 839. Count Occurrences in a Sorted Array Core 839
+s 853 853. Maximum Sized Array Core 853
+s 883 883. Minimum Relative Loss After Buying Chocolates Pro 883
+s 899 899. Floor and Ceil in Sorted Array Core 899
+s 977 977. Minimum Number of Increasing Subsequence to Be Removed Pro 977
+s 983 983. Number Of Equal Numbers Block Core 983
+TakeUForward DSA Practice Set — checklist Page 9
+Done No. Problem Difficulty Source order
+s 1016 1016. Minimum Time For K Virus Variants to Spread Pro 1016
+s 1049 1049. Painter's Partition Pro 1049
+s 1069 Allocate Minimum Number of Pages Pro 1069
+s 1098 Minimum Cost to Repair Edges to Traverse a Graph Core 1098
+s 1127 Tower Core 1127
+s 1130 Factory Machines Core 1130
+s 1281 Tree Cutting Pro 1281
+s 1294 Making a Binary Palindrome Core 1294
+s 1295 Dungeon Runs Core 1295
+s 1333 Smallest Base With All Ones Pro 1333
+s 1372 Snapshot array Core 1372
+s 1376 Time Based Key-Value Store Core 1376
+s 1468 Maximum Input Within an Operation Budget Core 1468
+Binary Search Trees (28 problems)
+Done No. Problem Difficulty Source order
+s 13 13. Search in BST Basic 13
+s 33 33. Kth Smallest and Largest element in BST Core 33
+s 55 55. LCA in BST Core 55
+s 75 75. Check if a tree is a BST or not Core 75
+s 103 103. Delete a node in BST Core 103
+s 122 122. Two sum in BST Core 122
+s 142 142. Largest BST in Binary Tree Pro 142
+s 173 173. Construct a BST from a preorder traversal Core 173
+s 177 177. Inorder successor and predecessor in BST Core 177
+s 206 206. Floor and Ceil in a BST Core 206
+s 230 230. BST iterator Core 230
+s 251 251. Inorder Successor in BST Core 251
+TakeUForward DSA Practice Set — checklist Page 10
+Done No. Problem Difficulty Source order
+s 315 315. Closest Binary Search Tree Value Core 315
+s 323 323. Correct BST with two nodes swapped Pro 323
+s 361 361. Insert a given node in BST Core 361
+s 405 405. Inorder Successor in BST II Core 405
+s 447 447. Verify Preorder Sequence in Binary Search Tree Core 447
+s 488 488. Convert Binary Search Tree to Sorted Doubly Linked List Core 488
+s 529 529. Closest Binary Search Tree Value II Pro 529
+s 619 619. Largest BST Subtree Core 619
+s 658 658. Split BST Core 658
+s 696 696. Two Sum BSTs Core 696
+s 747 747. Binary Search Tree Iterator II Core 747
+s 804 804. Median of a Binary Search Tree Level Core 804
+s 808 808. Depth of BST Given Insertion Order Core 808
+s 876 876. Great Tree Core 876
+s 992 992. Range Sum in BST Basic 992
+s 1384 Minimum and Maximum in BST Basic 1384
+Binary Trees (69 problems)
+Done No. Problem Difficulty Source order
+s 5 4. Level Order Traversal Core 5
+s 18 18. Maximum Depth in BT Core 18
+s 20 20. Maximum path sum Pro 20
+s 29 29. Diameter of Binary Tree Core 29
+s 32 32. Inorder Traversal Basic 32
+s 42 42. Preorder Traversal Basic 42
+s 45 45. Construct a BT from Preorder and Inorder Core 45
+s 53 53. Check for balanced binary tree Core 53
+s 56 56. Right/Left View of BT Core 56
+TakeUForward DSA Practice Set — checklist Page 11
+Done No. Problem Difficulty Source order
+s 69 69. Serialize and De-serialize BT Pro 69
+s 80 80. Check if two trees are identical or not Core 80
+s 88 88. Lowest Common Ancestor in BT Pro 88
+s 96 96. Maximum Width of BT Pro 96
+s 105 105. Check for symmetrical BTs Core 105
+s 113 113. Bottom view of BT Core 113
+s 123 123. Minimum time taken to burn the BT from a given Node Pro 123
+s 130 130. Morris Preorder Traversal Pro 130
+s 168 168. Postorder Traversal Basic 168
+s 171 171. Morris Inorder Traversal Pro 171
+s 180 180. Top View of BT Core 180
+s 182 182. Pre, Post, Inorder in one traversal Core 182
+s 193 193. Vertical Order Traversal Pro 193
+s 195 195. Print root to leaf path in BT Core 195
+s 204 204. Zig Zag or Spiral Traversal Core 204
+s 216 216. Boundary Traversal Core 216
+s 221 221. Construct a BT from Postorder and Inorder Core 221
+s 234 234. Flatten Binary Tree to Linked List Pro 234
+s 239 239. Children Sum Property in Binary Tree Core 239
+s 247 247. Populating Next Right Pointers in Each Node Core 247
+s 254 254. Binary Tree to Doubly Linked List Core 254
+s 263 263. Count total nodes in a complete BT Core 263
+s 288 288. Print all nodes at a distance of K in BT Pro 288
+s 301 301. Boundary of Binary Tree Core 301
+s 318 318. Lowest Common Ancestor of a Binary Tree III Core 318
+s 332 332. Binary Tree Vertical Order Traversal Core 332
+s 351 351. Find Leaves of Binary Tree Core 351
+TakeUForward DSA Practice Set — checklist Page 12
+Done No. Problem Difficulty Source order
+s 363 363. Count Univalue Subtrees Core 363
+s 383 383. Lowest Common Ancestor of a Binary Tree II Core 383
+s 399 399. Binary Tree Longest Consecutive Sequence Core 399
+s 417 417. Lowest Common Ancestor of a Binary Tree IV Core 417
+s 436 436. Binary Tree Longest Consecutive Sequence II Core 436
+s 453 453. Construct Binary Tree from String Core 453
+s 473 473. Binary Tree Upside Down Core 473
+s 492 492. Clone Binary Tree with Random Pointer Core 492
+s 507 507. Correct a Binary Tree Core 507
+s 523 523. Count Nodes Equal to Sum of Descendants Core 523
+s 541 541. Equal Tree Partition Core 541
+s 564 564. Extract Kth Character From The Rope Tree Basic 564
+s 575 575. Closest Leaf in a Binary Tree Core 575
+s 576 576. Find All The Lonely Nodes Basic 576
+s 595 595. Find Nearest Right Node in Binary Tree Core 595
+s 614 614. Find Distance In a Binary Tree Core 614
+s 638 638. Minimum Flips In Binary Tree to Get Result Pro 638
+s 654 654. Number of Nodes With Value One Core 654
+s 668 668. Path Sum IV Core 668
+s 680 680. Build Binary Expression Tree From Infix Expression Pro 680
+s 697 697. Change the Root of a Binary Tree Core 697
+s 709 709. Check If Two Expression Trees are Equivalent Core 709
+s 733 733. Design An Expression Tree With Evaluate Function Core 733
+s 755 755. Find the Level of Tree with Minimum Sum Core 755
+s 774 774. Maximum Average Subtree Core 774
+s 822 822. Count Nodes That Are Great Enough Pro 822
+s 840 840. Is Array a Preorder of Some Binary Tree Core 840
+TakeUForward DSA Practice Set — checklist Page 13
+Done No. Problem Difficulty Source order
+s 871 871. Tree Greatness Core 871
+s 885 885. Requirements needed to construct a unique BT Core 885
+s 906 906. Maximum subtree sum Pro 906
+s 912 912. Check If a String Is a Valid Sequence from Root to Leaves Path in a Binary Tree Core 912
+s 1036 1036. Height of Special Binary Tree Core 1036
+s 1466 Binary Tree Statistics Core 1466
+Bit Manipulation (47 problems)
+Done No. Problem Difficulty Source order
+s 14 14. Count the Number of Set Bits Basic 14
+s 63 63. Single Number - I Basic 63
+s 225 225. Single Number - II Core 225
+s 266 266. Power Set Bit Manipulation Core 266
+s 274 274. Minimum Unique Word Abbreviation Pro 274
+s 289 289. Check if a Number is Power of 2 or Not Basic 289
+s 314 314. Divide two numbers without multiplication and division Core 314
+s 335 335. Convert a Number to Hexadecimal Basic 335
+s 346 346. Single Number - III Pro 346
+s 377 377. Minimum Bit Flips to Convert Number Basic 377
+s 412 412. IP to CIDR Core 412
+s 494 494. Bitwise OR of Adjacent Elements Basic 494
+s 496 496. Bitwise OR of All Subsequence Sums Core 496
+s 515 515. Count Triplets with Even XOR Set Bits I Basic 515
+s 548 548. Count Triplets with Even XOR Set Bits II Core 548
+s 578 578. Maximum Number That Makes Result of Bitwise AND Zero Core 578
+s 636 636. Encode Number Core 636
+s 670 670. Smallest Greater Multiple Made of Two Digits Core 670
+s 701 701. Odd Subsets Core 701
+TakeUForward DSA Practice Set — checklist Page 14
+Done No. Problem Difficulty Source order
+s 710 710. XOR of numbers in a given range Core 710
+s 717 717. Check if a Number is Odd or Not Basic 717
+s 721 721. Combination XOR Core 721
+s 730 730. Check if the i-th bit is Set or Not Basic 730
+s 740 740. Count Set Cost Core 740
+s 785 785. Remove All Ones With Row and Column Flips II Core 785
+s 805 805. Swap Two Numbers Basic 805
+s 856 856. Twin Numbers Core 856
+s 966 966. Guess the Number Using Bitwise Questions I Core 966
+s 972 972. Maximum XOR Length Core 972
+s 991 991. Guess the Number Using Bitwise Questions II Core 991
+s 1076 Once Once, Once Twice Core 1076
+s 1100 Range Xor Queries Core 1100
+s 1178 Swap Using Bitwise XOR Basic 1178
+s 1206 Even Odd (Bitwise Operations) Basic 1206
+s 1232 Bitwise AND Across a Range Core 1232
+s 1233 Maximum Product of Lengths of Two Disjoint Words Core 1233
+s 1235 Count Distinct Bitwise OR Values of Subarrays Core 1235
+s 1239 Maximum XOR Answer After Each Removal Core 1239
+s 1271 Count Pairs With AND Greater Than or Equal to XOR Core 1271
+s 1273 Count Pairs That Can Be Rearranged Into a Palindrome Pro 1273
+s 1310 Count Good Subarrays Pro 1310
+s 1316 Minimum Bitwise OR Core 1316
+s 1318 Maximum Bitwise AND by Increment Pro 1318
+s 1334 Count Distinct Bulb Configurations After Exact Presses Core 1334
+s 1336 Count Triplets With Bitwise AND Zero Pro 1336
+s 1348 Prison Cells State After N Days Core 1348
+TakeUForward DSA Practice Set — checklist Page 15
+Done No. Problem Difficulty Source order
+s 1382 Set the Rightmost Unset Bit Basic 1382
+Dynamic Programming (168 problems)
+Done No. Problem Difficulty Source order
+s 8 7. Climbing stairs Core 8
+s 17 17. Grid unique paths Core 17
+s 25 25. Longest common subsequence Core 25
+s 35 35. Longest Increasing Subsequence Core 35
+s 41 41. Word Break Core 41
+s 50 50. Best time to buy and sell stock Core 50
+s 60 60. Maximum Profit in Job Scheduling Pro 60
+s 66 66. Edit distance Pro 66
+s 73 73. Burst balloons Pro 73
+s 84 84. Subset sum equals to target Core 84
+s 86 86. Partition equal subset sum Core 86
+s 95 95. Coin change II Pro 95
+s 99 99. House robber Core 99
+s 108 108. Longest Increasing Path in a Matrix Pro 108
+s 114 114. Maximum sum of non adjacent elements Core 114
+s 125 125. Ninja's training Core 125
+s 135 135. Rod cutting problem Pro 135
+s 148 148. Longest palindromic subsequence Core 148
+s 151 151. Best time to buy and sell stock II Core 151
+s 159 159. Best time to buy and sell stock III Pro 159
+s 162 162. Best time to buy and sell stock IV Pro 162
+s 170 170. Minimum insertions to make string palindrome Pro 170
+s 186 186. 0 and 1 Knapsack Core 186
+s 187 187. Minimum coins Core 187
+TakeUForward DSA Practice Set — checklist Page 16
+Done No. Problem Difficulty Source order
+s 188 188. Maximum Sum Increasing Subsequence Core 188
+s 197 197. Matrix chain multiplication Pro 197
+s 199 199. Super Egg Drop Pro 199
+s 208 208. Palindrome partitioning II Pro 208
+s 210 210. Best Time to Buy and Sell Stock with Cooldown Core 210
+s 219 219. Target sum Core 219
+s 227 227. Distinct subsequences Pro 227
+s 249 249. Triangle Core 249
+s 257 257. Unique paths II Pro 257
+s 264 264. Best time to buy and sell stock with transaction fees Core 264
+s 267 267. Number of Digit One Pro 267
+s 269 269. Maximum Vacation Days Pro 269
+s 271 271. Shortest Superstring II Pro 271
+s 273 273. Number of Ways to Build Sturdy Brick Wall Core 273
+s 275 275. Number of Beautiful Integers in the Range Pro 275
+s 277 277. Subtree Removal Game with Fibonacci Tree Pro 277
+s 286 286. Minimum Falling Path Sum Core 286
+s 293 293. Wildcard matching Pro 293
+s 306 306. Longest String Chain Core 306
+s 311 311. Count Palindromic Subsequences Pro 311
+s 321 321. Frog Jump Core 321
+s 330 330. Partition a set into two subsets with minimum absolute sum difference Pro 330
+s 334 334. Paint House Core 334
+s 343 343. Minimum cost to cut the stick Pro 343
+s 350 350. Different Ways to Evaluate a Boolean Expression Pro 350
+s 356 356. Cherry pickup II Pro 356
+s 362 362. Number of Longest Increasing Subsequences Core 362
+TakeUForward DSA Practice Set — checklist Page 17
+Done No. Problem Difficulty Source order
+s 369 369. Largest Divisible Subset Core 369
+s 387 387. Maximum Profit From Trading Stocks Core 387
+s 394 394. Partition Array for Maximum Sum Pro 394
+s 400 400. Shortest common supersequence Pro 400
+s 410 410. Paint Fence Core 410
+s 416 416. Minimum insertions or deletions to convert string A to B Core 416
+s 423 423. Valid Palindrome III Pro 423
+s 431 431. Paint House II Pro 431
+s 440 440. 4 Keys Keyboard Core 440
+s 449 449. Flip Game II Core 449
+s 456 456. Bomb Enemy Core 456
+s 465 465. Minimizing Array After Replacing Pairs With Their Product Core 465
+s 472 472. Count Ways to Distribute Candies Pro 472
+s 478 478. Find the Derangement of An Array Core 478
+s 486 486. Maximum Subarray Sum After One Operation Core 486
+s 499 499. Toss Strange Coins Core 499
+s 502 502. Maximum Coin Collection Core 502
+s 510 510. Minimum Primes Core 510
+s 514 514. Campus Bikes II Core 514
+s 524 524. Coin Path Pro 524
+s 533 533. Encode String With Shortest Length Pro 533
+s 538 538. Handshakes That Don't Cross Pro 538
+s 551 551. Minimum Cost to Separate Sentence Into Rows Core 551
+s 553 553. Maximum Array Hopping Score I Core 553
+s 554 554. Equalize Strings by Adding or Removing Characters at Ends Core 554
+s 562 562. Palindrome Removal Pro 562
+s 568 568. The Most Similar Path in a Graph Pro 568
+TakeUForward DSA Practice Set — checklist Page 18
+Done No. Problem Difficulty Source order
+s 573 573. Check if There is a Path With Equal Number of 0's And 1's Core 573
+s 581 581. Choose Numbers From Two Arrays in Range Pro 581
+s 587 587. Count Numbers with Unique Digits II Core 587
+s 605 605. Count the Number of K-free subsets Core 605
+s 612 612. Digit Count in Range Pro 612
+s 622 622. Longest Line of Consecutive One in Matrix Core 622
+s 630 630. Maximize Total Tastiness of Purchased Fruits Core 630
+s 641 641. Minimum Costs Using the Train Line Pro 641
+s 650 650. Minimum Time to Kill All Monsters Pro 650
+s 662 662. Number of Good Binary Strings Core 662
+s 667 667. Number of Ways to Reach Destination in the Grid Pro 667
+s 673 673. Sentence Screen Fitting Core 673
+s 678 678. Sum Of Special Evenly-Spaced Elements In Array Pro 678
+s 685 685. Longest Bitonic Subsequence Core 685
+s 689 689. Maximum Alternating Subarray Sum Core 689
+s 700 700. Minimum Number of Lines to Cover Points Core 700
+s 705 705. Number of Ways to Build House of Cards Core 705
+s 714 714. Frog jump with K distances Core 714
+s 722 722. Count partitions with given difference Core 722
+s 731 731. Count subsets with sum K Core 731
+s 738 738. MEXX Core 738
+s 744 744. Unbounded knapsack Core 744
+s 752 752. Longest Palindromic Subsequence II Core 752
+s 763 763. Maximum Nested Boxes Pro 763
+s 773 773. Ninja and his Friends Pro 773
+s 784 784. The Number of Ways to Make the Sum Core 784
+s 817 817. Construct String with Minimum Cost (Easy) Core 817
+TakeUForward DSA Practice Set — checklist Page 19
+Done No. Problem Difficulty Source order
+s 828 828. Constructing Two Increasing Arrays Pro 828
+s 830 830. Longest common substring Core 830
+s 842 842. Find the Number of K-Even Arrays Core 842
+s 844 844. Maximum Number of Removal Queries That Can Be Processed I Pro 844
+s 874 874. Minimum Split Into Subarrays With GCD Greater Than One Core 874
+s 877 877. Minimum Subarrays in a Valid Split Core 877
+s 887 887. Number of Subarrays Having Even Product Core 887
+s 890 890. Number of Subsequences with Odd Sum Core 890
+s 902 902. Maximum Value Of A Subarray Pro 902
+s 910 910. Sum of Consecutive Subarrays Core 910
+s 913 913. Sum of Consecutive Subsequences Pro 913
+s 982 982. Longest Factor Chain Core 982
+s 1026 1026. Maximum Cost of Trip With K Highways Pro 1026
+s 1059 1059. Print Longest Increasing Subsequence Pro 1059
+s 1083 Maximum Load Of Two Bags Core 1083
+s 1087 Minimum Operations to Make the Array Beautiful Core 1087
+s 1112 Frog Jump 2 Core 1112
+s 1113 Frog Jump with K distance 2 Core 1113
+s 1115 Controlling Happiness Core 1115
+s 1116 Dice Combinations Core 1116
+s 1117 Removing Digits Core 1117
+s 1118 Grid Paths Core 1118
+s 1119 The Book Seller Core 1119
+s 1121 Biggest Square Core 1121
+s 1128 Dynamic Array Description Pro 1128
+s 1129 Counting Towers Pro 1129
+s 1134 Square Formation Pro 1134
+TakeUForward DSA Practice Set — checklist Page 20
+Done No. Problem Difficulty Source order
+s 1136 Money Sums Core 1136
+s 1137 Maximal Array Game Core 1137
+s 1140 Sets of Equal sum Pro 1140
+s 1141 Mountain Gliding Pro 1141
+s 1144 Heavy Lifting Elevator Pro 1144
+s 1151 Counting Tilings Pro 1151
+s 1165 Adjacent Digits Pro 1165
+s 1170 Alien Artifact Synthesis Pro 1170
+s 1173 Maximum Item Profit Pro 1173
+s 1182 Token Game Core 1182
+s 1183 Optimal Item Selection Core 1183
+s 1191 Maximum Sequence Points Core 1191
+s 1196 Freelance Contracts Pro 1196
+s 1198 Valid Pairings Pro 1198
+s 1199 Optimal Array Game Core 1199
+s 1200 Minimum Rest Days Core 1200
+s 1240 The Chain Reaction Pro 1240
+s 1241 Consecutive Subsequence Core 1241
+s 1253 Block Sequence Core 1253
+s 1260 Physical Examination Core 1260
+s 1270 k-Tree Core 1270
+s 1321 Counting Fancy Numbers Pro 1321
+s 1323 Minimum XOR Path in a Grid Core 1323
+s 1329 Minimum Increments to Maximize Peak Indices Core 1329
+s 1337 Non Decreasing Arrays With Given Digit Sums Pro 1337
+s 1338 Achieving Target XOR Core 1338
+s 1346 Minimum Stickers to Form Target Pro 1346
+TakeUForward DSA Practice Set — checklist Page 21
+Done No. Problem Difficulty Source order
+s 1350 Largest Valid Plus Sign in a Grid Core 1350
+s 1353 K Pairs Multiplication Pro 1353
+s 1354 Colored Security Core 1354
+s 1355 Almost-Palindromic Substring Core 1355
+s 1359 Minimum Cost to Merge Pro 1359
+s 1360 Number of Alternating XOR's Core 1360
+s 1361 Routes to Climb a Rectangular Grid Pro 1361
+s 1366 Counting Sequences to K Pro 1366
+s 1380 Count Square Submatrices with All Ones Pro 1380
+Employee Register (1 problems)
+Done No. Problem Difficulty Source order
+s 1464 Editor with Undoable List Changes Core 1464
+General & N-ary Trees (32 problems)
+Done No. Problem Difficulty Source order
+s 316 316. Tree Diameter Core 316
+s 372 372. Kill Process Core 372
+s 397 397. Diameter of N-ary Tree Core 397
+s 438 438. Find Root of N-Ary Tree Core 438
+s 489 489. Smallest Common Region Core 489
+s 539 539. Maximum Subtree of the Same Color Core 539
+s 591 591. Choose Edges to Maximize Score in a Tree Pro 591
+s 652 652. Clone N-ary Tree Core 652
+s 687 687. Closest Node to Path In Tree Pro 687
+s 754 754. Delete Tree Nodes Core 754
+s 787 787. Minimum Travel Cost Core 787
+s 831 831. Find the Last Marked Nodes in Tree Pro 831
+TakeUForward DSA Practice Set — checklist Page 22
+Done No. Problem Difficulty Source order
+s 903 903. Move Sub-Tree of N-Ary Tree Pro 903
+s 1096 Find Diameter Endpoints of a Tree Core 1096
+s 1120 Valid Restaurant Paths Core 1120
+s 1125 Count Employees Under Each Manager Core 1125
+s 1132 Tree Distances I Core 1132
+s 1148 Tree Matching Core 1148
+s 1149 Tree Distances II Pro 1149
+s 1193 Apple Tree Core 1193
+s 1216 Independent Set Pro 1216
+s 1229 Queen's Kingdom Core 1229
+s 1261 Graphical Park Core 1261
+s 1267 Hierarchy Tree Core 1267
+s 1272 White-Black Balanced Subtrees Core 1272
+s 1279 Distance in a Tree Pro 1279
+s 1282 Maximize the Root Pro 1282
+s 1284 Cutting Edges of a Tree Core 1284
+s 1285 A Spruce Tree Core 1285
+s 1342 Maximum Subgraph Score in a Tree Pro 1342
+s 1343 Minimum Edge Toggles on a Tree Pro 1343
+s 1344 Sum of Perfect Square Ancestors Pro 1344
+Graphs (113 problems)
+Done No. Problem Difficulty Source order
+s 6 5. Number of islands Core 6
+s 19 19. Rotten Oranges Core 19
+s 28 28. Course Schedule I Pro 28
+s 37 37. Word ladder I Pro 37
+s 47 47. Clone Graph Core 47
+TakeUForward DSA Practice Set — checklist Page 23
+Done No. Problem Difficulty Source order
+s 58 58. Course Schedule II Pro 58
+s 64 64. Alien Dictionary Pro 64
+s 71 71. Cheapest flight within K stops Pro 71
+s 82 82. Accounts merge Core 82
+s 90 90. Graph Valid Tree Core 90
+s 100 100. Number of Connected Components in an Undirected Graph Core 100
+s 109 109. Dijkstra's algorithm Core 109
+s 118 118. Bellman ford algorithm Pro 118
+s 127 127. Floyd warshall algorithm Pro 127
+s 132 132. Find the MST weight Core 132
+s 143 143. Bridges in graph Pro 143
+s 179 179. Flood fill algorithm Core 179
+s 181 181. Traversal Techniques Core 181
+s 190 190. Detect a cycle in an undirected graph Core 190
+s 192 192. Detect a cycle in a directed graph Core 192
+s 201 201. Topological sort or Kahn's algorithm Core 201
+s 203 203. Bipartite graph Core 203
+s 212 212. Kosaraju's algorithm Pro 212
+s 214 214. Shortest Path to Get Food Core 214
+s 223 223. Walls and Gates Core 223
+s 232 232. Surrounded Regions Core 232
+s 238 238. Network Delay Time Core 238
+s 246 246. Swim in Rising Water Pro 246
+s 253 253. Minimum Knight Moves Core 253
+s 262 262. Number of provinces Core 262
+s 284 284. Making a large island Pro 284
+s 295 295. Word ladder II Pro 295
+TakeUForward DSA Practice Set — checklist Page 24
+Done No. Problem Difficulty Source order
+s 304 304. Shortest Distance in a Binary Maze Core 304
+s 317 317. Distance of nearest cell having one Core 317
+s 326 326. Shortest Distance from All Buildings Pro 326
+s 338 338. The Maze Core 338
+s 347 347. Number of distinct islands Core 347
+s 365 365. Most stones removed with same row or column Pro 365
+s 381 381. Number of islands II Pro 381
+s 391 391. Number of operations to make network connected Core 391
+s 401 401. Path with minimum effort Core 401
+s 414 414. Parallel Courses Core 414
+s 425 425. Find eventual safe states Pro 425
+s 433 433. The Maze II Core 433
+s 448 448. Find the city with the smallest number of neighbors Pro 448
+s 462 462. Number of ways to arrive at destination Pro 462
+s 471 471. Sentence Similarity II Core 471
+s 481 481. Number of enclaves Core 481
+s 498 498. Path With Maximum Minimum Value Core 498
+s 505 505. The Earliest Moment When Everyone Become Friends Core 505
+s 513 513. Number of Distinct Islands II Pro 513
+s 525 525. shortest-path-in-a-hidden-grid Core 525
+s 537 537. Check for Contradictions in Equations Pro 537
+s 552 552. Distance to a Cycle in Undirected Graph Pro 552
+s 565 565. Maximum Number of Accepted Invitations Core 565
+s 574 574. Minimum Cost to Buy Apples Core 574
+s 584 584. Optimize Water Distribution in a Village Pro 584
+s 588 588. Sequence Reconstruction Core 588
+s 611 611. Minimum Cost to Reach City With Discounts Core 611
+TakeUForward DSA Practice Set — checklist Page 25
+Done No. Problem Difficulty Source order
+s 620 620. Minimum Path Cost In a Hidden Grid Core 620
+s 631 631. Apply Substitutions Core 631
+s 648 648. Unit Conversion Core 648
+s 656 656. Connecting Cities With Minimum Cost Core 656
+s 664 664. Find Shortest Path with K Hops Pro 664
+s 675 675. Minimum Operations to Remove Adjacent Ones in Matrix Pro 675
+s 681 681. Minimum Time to Break Locks II Pro 681
+s 686 686. Paths in Maze That Lead to Same Room Core 686
+s 703 703. Sum of Remoteness of All Cells Core 703
+s 719 719. The Maze III Pro 719
+s 728 728. All Paths from Source Lead to Destination Core 728
+s 746 746. Minimum Runes to Add to Cast Spell Pro 746
+s 762 762. Minimum Time Takes to Reach Destination Without Drowning Pro 762
+s 771 771. Number Of Unique Categories Core 771
+s 810 810. Disjoint Set Core 810
+s 829 829. Maximum Hamming Distances Pro 829
+s 841 841. Determine Simple Graph Core 841
+s 857 857. Minimum multiplications to reach end Pro 857
+s 943 943. Find The Closest Marked Node Core 943
+s 947 947. Lovely Permutation Pro 947
+s 948 948. Articulation point in graph Pro 948
+s 955 955. Shortest path in DAG Core 955
+s 961 961. Shortest path in undirected graph with unit weights Core 961
+s 969 969. Print Shortest Path Core 969
+s 1032 1032. Connected Components Core 1032
+s 1055 1055. Find All Possible Tasks Core 1055
+s 1057 1057. Reachable Nodes Before Destruction Core 1057
+TakeUForward DSA Practice Set — checklist Page 26
+Done No. Problem Difficulty Source order
+s 1110 Labyrinth Core 1110
+s 1111 Shortest Routes II Pro 1111
+s 1114 Maximum Employees to Be Invited to a Meeting Pro 1114
+s 1146 Road Reparation Core 1146
+s 1147 Flight Discount Core 1147
+s 1153 High Score Pro 1153
+s 1161 Investigation Pro 1161
+s 1202 Connect Core 1202
+s 1204 Learning language Core 1204
+s 1208 Round Trip Core 1208
+s 1215 Longest Path in DAG Pro 1215
+s 1221 Labyrinth-II Pro 1221
+s 1230 Graph Deletion Pro 1230
+s 1231 Designing a Custom Alphabet Pro 1231
+s 1265 Minimum Trainer Battles Core 1265
+s 1266 Stargate Travel Pro 1266
+s 1268 Round Trip II Pro 1268
+s 1269 Longest Flight Route Core 1269
+s 1276 Design Team Experience System Pro 1276
+s 1277 Design Boss Hierarchy Tracker Core 1277
+s 1278 Critical and Pseudo-Critical Edges in MST Pro 1278
+s 1280 People Leaving Queries Core 1280
+s 1283 Sort Items by Groups Respecting Dependencies Pro 1283
+s 1313 Minimum Gates to Connect All Regions Pro 1313
+s 1345 Minimum Steps to Cut Trees in Height Order Pro 1345
+s 1462 Represent the Network Core 1462
+s 1463 Reachable cities Core 1463
+TakeUForward DSA Practice Set — checklist Page 27
+Greedy Algorithms (83 problems)
+Done No. Problem Difficulty Source order
+s 10 10. Merge Intervals Core 10
+s 24 24. Jump Game - I Core 24
+s 40 40. Insert Interval Core 40
+s 72 72. Meeting Rooms Basic 72
+s 74 74. Meeting Rooms II Core 74
+s 89 89. Non-overlapping Intervals Core 89
+s 104 104. Assign Cookies Core 104
+s 120 120. Merge Overlapping Subintervals Core 120
+s 133 133. N meetings in one room Core 133
+s 150 150. Minimum number of platforms required for a railway Core 150
+s 160 160. Job sequencing Problem Core 160
+s 174 174. Fractional Knapsack Core 174
+s 209 209. Jump Game II Pro 209
+s 243 243. Valid Parenthesis Checker Pro 243
+s 258 258. Candy Pro 258
+s 290 290. Meeting Scheduler Core 290
+s 328 328. Lemonade Change Core 328
+s 379 379. Wiggle Sort Core 379
+s 402 402. Missing Ranges Core 402
+s 404 404. Put Boxes into the Warehouse I Core 404
+s 413 413. Subsequence of Size K With the Largest Even Sum Core 413
+s 422 422. Campus Bikes Core 422
+s 435 435. Maximum Number of Potholes That Can Be Fixed Core 435
+s 445 445. Put Boxes into the Warehouse II Core 445
+s 477 477. Shortest Way to Form String Core 477
+s 479 479. Divide Array Into Increasing Sequences Pro 479
+TakeUForward DSA Practice Set — checklist Page 28
+Done No. Problem Difficulty Source order
+s 482 482. Find Permutation Core 482
+s 487 487. Minimum Factorization Core 487
+s 544 544. How Many Apples Can You Put into the Basket Core 544
+s 546 546. Largest Subarray Length K Core 546
+s 556 556. Make String Anti-palindrome Pro 556
+s 561 561. Maximum Array Hopping Score II Core 561
+s 567 567. Maximum Number of Ones Pro 567
+s 596 596. Maximum Price to Fill a Bag Core 596
+s 616 616. Minimize Connected Groups by Inserting Interval Core 616
+s 635 635. Minimize Rounding Error to Meet Target Core 635
+s 653 653. Minimum Adjacent Swaps to Make a Valid Array Core 653
+s 665 665. Minimum Health to Beat Game Core 665
+s 677 677. Smallest Number With Given Digit Product Core 677
+s 679 679. Squirrel Simulation Core 679
+s 692 692. Split Concatenated Strings Core 692
+s 708 708. Maximize Score After Pair Deletions Core 708
+s 735 735. Find Minimum Time to Finish All Jobs II Core 735
+s 758 758. Minimize Product Sum of Two Arrays Core 758
+s 775 775. Minimum Number of Keypresses Core 775
+s 806 806. The Wording Game Pro 806
+s 819 819. Remove Interval Core 819
+s 835 835. Positive Array Formation Core 835
+s 860 860. Buy Flowers Core 860
+s 884 884. Furthest Reachable Mountain Core 884
+s 959 959. Shortest Job First Core 959
+s 976 976. Maximum Number of People That Can Be Caught in Tag Core 976
+s 978 978. Minimize Maximum Value in Grid Pro 978
+TakeUForward DSA Practice Set — checklist Page 29
+Done No. Problem Difficulty Source order
+s 979 979. Minimum Moves to Get a Peaceful Board Core 979
+s 981 981. Minimum Unlocked Indices to Sort Nums Core 981
+s 1037 1037. Maximize Profit from Task Assignment Core 1037
+s 1063 1063. Un Palindromic Strings Pro 1063
+s 1088 Maximum Calories Burnt from Jumps Core 1088
+s 1094 Maximum Total Sum with Threshold Constraints Core 1094
+s 1101 Sweets Eating Core 1101
+s 1102 Maximum Sum after Reordering Core 1102
+s 1105 Magic Number Transformation Core 1105
+s 1106 Disturbed People Core 1106
+s 1107 Minimizing the String Core 1107
+s 1123 Maximum Product Core 1123
+s 1135 Lexicographical Paths Pro 1135
+s 1142 Tasks and Deadlines Core 1142
+s 1143 Apartments Core 1143
+s 1145 Hierarchy Core 1145
+s 1166 Final MEX to Zero Core 1166
+s 1167 Minimum Cost to Buy All Figures Core 1167
+s 1169 Rearrange Array to Keep Every Subarray Sum Bounded Pro 1169
+s 1186 Maximum Coins You Can Collect Core 1186
+s 1189 Even-Odd Game Core 1189
+s 1192 Transformation: from A to B Core 1192
+s 1234 Maximum Matrix Score After Flips Core 1234
+s 1236 Minimum Number of K Consecutive Bit Flips Pro 1236
+s 1288 Minimum Cost to Equalize Arrays Using Swaps Core 1288
+s 1300 Minimum Operations to Sort a String Core 1300
+s 1317 Maximum Bitwise XOR of a string Core 1317
+TakeUForward DSA Practice Set — checklist Page 30
+Done No. Problem Difficulty Source order
+s 1327 Maximize Points After Choosing K Tasks Core 1327
+s 1339 Making Two Binary Strings Equal Core 1339
+s 1358 Making Array Parity Alternating Core 1358
+Hashing (87 problems)
+Done No. Problem Difficulty Source order
+s 52 52. Valid Anagram Basic 52
+s 97 97. Longest Consecutive Sequence in an Array Core 97
+s 137 137. Group Words by Anagrams Core 137
+s 163 163. Count subarrays with given xor K Pro 163
+s 178 178. Longest subarray with sum K Core 178
+s 215 215. Maximum Points on a Line Pro 215
+s 233 233. Set difference of two arrays Core 233
+s 265 265. Count subarrays with given sum Core 265
+s 272 272. Number of Divisible Triplet Sums Core 272
+s 280 280. Logger Rate Limiter Core 280
+s 296 296. Highest Occurring Element in an Array Core 296
+s 307 307. Count of Subarrays with Sum Divisible by K Core 307
+s 339 339. Analyze User Website Visit Pattern Core 339
+s 348 348. Maximum Size Subarray Sum Equals k Core 348
+s 349 349. Palindrome Permutation Basic 349
+s 370 370. Group Shifted Strings Core 370
+s 389 389. Number of Divisible Substrings Core 389
+s 429 429. Find Smallest Common Element in All Rows Core 429
+s 434 434. Line Reflection Core 434
+s 450 450. Two Sum III – Data Structure Design Core 450
+s 452 452. Unique Word Abbreviation Core 452
+s 461 461. Match Alphanumerical Pattern in Matrix I Core 461
+TakeUForward DSA Practice Set — checklist Page 31
+Done No. Problem Difficulty Source order
+s 469 469. Shortest Word Distance II Core 469
+s 485 485. Lonely Pixel I Core 485
+s 491 491. Number of Same-End Substrings Core 491
+s 500 500. Split Array with Equal Sum Pro 500
+s 517 517. Count Pairs of Equal Substrings with Minimum Difference Core 517
+s 518 518. Counting Elements Basic 518
+s 531 531. Find Anagram Mappings Basic 531
+s 547 547. Largest Unique Number Basic 547
+s 549 549. Lonely Pixel II Core 549
+s 558 558. Maximize the Beauty of the Garden Pro 558
+s 560 560. Maximum Linear Stock Score Core 560
+s 590 590. Number of Substrings With Fixed Ratio Core 590
+s 603 603. Sentence Similarity Basic 603
+s 609 609. Sort Features by Popularity Core 609
+s 623 623. Design Order Management System Core 623
+s 626 626. Widest Pair of Indices With Equal Range Sum Core 626
+s 627 627. Before and After Puzzle Core 627
+s 669 669. Single-Row Keyboard Basic 669
+s 676 676. Design Video Sharing Platform Pro 676
+s 683 683. String Transforms Into Another String Pro 683
+s 694 694. Alt and Tab Simulation Core 694
+s 716 716. Check if an Array Is Consecutive Basic 716
+s 742 742. Second Highest Occurring Element Core 742
+s 749 749. Sum of Highest and Lowest Frequency Core 749
+s 753 753. Find All Non-Repeating Elements in Array Core 753
+s 760 760. Find All Repeating Elements in an Array Core 760
+s 764 764. Find Distinct Expressions Core 764
+TakeUForward DSA Practice Set — checklist Page 32
+Done No. Problem Difficulty Source order
+s 766 766. Largest Subarray with Sum 0 Core 766
+s 782 782. Maximum Occurring Character in a String Core 782
+s 783 783. Maximum Number of Matching Indices After Right Shifts Core 783
+s 794 794. Remove Characters from First String Present in the Second String Core 794
+s 795 795. Sort Elements of an Array by Frequency Core 795
+s 799 799. Substrings That Begin and End With the Same Letter Core 799
+s 802 802. Subsequences with a Unique Middle Mode II Pro 802
+s 815 815. Maximum Students on a Single Bench Basic 815
+s 833 833. Calculate Frequency of Characters in a String Basic 833
+s 851 851. Check if Array is Subset of Another Core 851
+s 863 863. Counting Frequencies of Array Elements Core 863
+s 928 928. Find All Symmetric Pairs Core 928
+s 935 935. Find Non-Repeating Characters in a String Core 935
+s 946 946. Find the Word with Highest Number of Repeated Letters in a String Core 946
+s 1000 1000. Remove Duplicates from Unsorted Array Basic 1000
+s 1023 1023. Remove All Duplicates from a String Core 1023
+s 1051 1051. Return All Duplicate Characters in a String Core 1051
+s 1074 Minimum Index Sum of Common Elements Core 1074
+s 1078 Remove Abundant Characters Basic 1078
+s 1080 Find Odd Characters Of Number Basic 1080
+s 1095 Maximum Number of Equal Length Runs Core 1095
+s 1133 Distinct Values Subarrays Core 1133
+s 1168 Check If Target Array Can Be Formed Pro 1168
+s 1176 Flowers Beauty Core 1176
+s 1238 Count Triplets With Equal XOR Subarrays Core 1238
+s 1259 Map Store Basic 1259
+s 1287 Minimum Operations to Reach Target Array Core 1287
+TakeUForward DSA Practice Set — checklist Page 33
+Done No. Problem Difficulty Source order
+s 1289 First Element with Unique Frequency Core 1289
+s 1290 Number of Centered Subarrays Core 1290
+s 1299 Maximum Substrings With Distinct Start Core 1299
+s 1309 Minimum Subarray Length With Distinct Sum At Least K Core 1309
+s 1311 Minimum Absolute Distance Between Mirror Pairs Core 1311
+s 1319 Sum of Mirror Frequency Differences Core 1319
+s 1326 Number of Prefix Connected Groups Core 1326
+s 1332 Count Special Point Triplets Core 1332
+s 1341 Count Caesar Cipher Pairs Core 1341
+s 1356 Remove Letter to Equalize Frequency Basic 1356
+s 1370 Underground System Design Core 1370
+Heaps (36 problems)
+Done No. Problem Difficulty Source order
+s 1 POTD Pro 1
+s 31 31. Find Median from Data Stream Pro 31
+s 54 54. Task Scheduler Core 54
+s 78 78. Merge K sorted Lists Pro 78
+s 98 98. Top K Frequent Elements Core 98
+s 121 121. Kth largest element in a stream of running integers Pro 121
+s 140 140. Implement Min Heap Core 140
+s 158 158. Implement Max Heap Core 158
+s 175 175. Maximum Sum Combination Core 175
+s 205 205. Merge K Sorted Arrays Pro 205
+s 228 228. Hand of Straights Core 228
+s 231 231. Find Median in a Stream Pro 231
+s 250 250. Design Twitter Core 250
+s 282 282. K Nearest Integers Core 282
+TakeUForward DSA Practice Set — checklist Page 34
+Done No. Problem Difficulty Source order
+s 352 352. Minimum Cost to Connect Sticks Core 352
+s 374 374. Rearrange String k Distance Apart Pro 374
+s 384 384. Heap Sort Pro 384
+s 421 421. Minimum Operations To Exceed Target Core 421
+s 475 475. Make Array Non decreasing or Non increasing Pro 475
+s 516 516. High Five Core 516
+s 526 526. Design a 3D Binary Matrix with Efficient Layer Tracking Core 526
+s 580 580. Minimum Time to Build Blocks Pro 580
+s 647 647. Make the Prefix Sum Non-negative Core 647
+s 757 757. Find Median of an Unsorted Array Core 757
+s 824 824. Convert Min Heap to Max Heap Core 824
+s 917 917. Implement PQ using Heaps Core 917
+s 960 960. Build heap from a given Array Core 960
+s 974 974. Check if an array represents a min heap Core 974
+s 1002 1002. Replace Elements by Their Rank Core 1002
+s 1021 1021. Heapify Algorithm Core 1021
+s 1085 Maximum Transactions Without Negative Balance Core 1085
+s 1103 Time To Eliminate Bacteria Pro 1103
+s 1197 Room Allocation Core 1197
+s 1375 Smallest Number in Infinite Set Core 1375
+s 1378 Kth Smallest Element in an Array Core 1378
+s 1381 Sort a K-Sorted Array Core 1381
+Identify the Data Structure (1 problems)
+Done No. Problem Difficulty Source order
+s 1473 Simulate Recursive Tree Traversal Core 1473
+Linked List (61 problems)
+TakeUForward DSA Practice Set — checklist Page 35
+Done No. Problem Difficulty Source order
+s 4 3. Reverse a LL Core 4
+s 22 22. Detect a loop in LL Core 22
+s 38 38. Reverse LL in group of given size K Pro 38
+s 65 65. Merge two Sorted Lists Basic 65
+s 81 81. Remove Nth node from the back of the LL Core 81
+s 93 93. Add two numbers in Linked List Core 93
+s 110 110. Segregate odd and even nodes in Linked List Core 110
+s 124 124. Sort LL Core 124
+s 134 134. Clone a LL with random and next pointer Pro 134
+s 149 149. Rotate a LL Core 149
+s 157 157. Find Middle of Linked List Basic 157
+s 167 167. Find the intersection point of Y LL Core 167
+s 183 183. Delete Node in a Linked List O(1) Core 183
+s 198 198. Check if LL is palindrome or not Core 198
+s 220 220. Find the starting point in LL Core 220
+s 235 235. Flattening of LL Pro 235
+s 260 260. Delete the middle node in LL Core 260
+s 385 385. Insert into a Sorted Circular Linked List Core 385
+s 464 464. Plus One Linked List Core 464
+s 466 466. Remove Duplicates From an Unsorted Linked List Core 466
+s 519 519. Delete N Nodes After M Nodes of a Linked List Basic 519
+s 601 601. Reverse a Doubly Linked List Core 601
+s 624 624. Add Two Polynomials Represented as Linked Lists Core 624
+s 688 688. Print Immutable Linked List in Reverse Core 688
+s 727 727. Convert Doubly Linked List to Array I Core 727
+s 767 767. Add one to a number represented by LL Core 767
+s 769 769. Length of loop in LL Core 769
+TakeUForward DSA Practice Set — checklist Page 36
+Done No. Problem Difficulty Source order
+s 778 778. Sort a Linked List of 0's 1's and 2's Core 778
+s 789 789. Special Linked List Core 789
+s 791 791. Remove bad elements in Linked List Core 791
+s 800 800. Sort Linked List Already Sorted Using Absolute Values Core 800
+s 811 811. Winner of the Linked List Game Basic 811
+s 820 820. Removing given node in Doubly Linked List Core 820
+s 849 849. Convert Doubly Linked List to Array II Core 849
+s 854 854. Count Nodes in Linked List Basic 854
+s 875 875. Convert Array to Doubly Linked List Core 875
+s 879 879. Delete head of Doubly Linked List Core 879
+s 888 888. Delete Kth Element of Doubly Linked List Core 888
+s 891 891. Delete the element with value X Core 891
+s 892 892. Delete Tail of Doubly Linked List Core 892
+s 901 901. Deletion of the head of LL Core 901
+s 905 905. Deletion of the Kth element of Linked List Core 905
+s 914 914. Deletion of the tail of Linked List Core 914
+s 916 916. Find Pairs with Given Sum in Doubly Linked List Core 916
+s 925 925. Linked List Frequency Core 925
+s 927 927. Insert before given node in Doubly Linked List Core 927
+s 938 938. Remove duplicates from sorted DLL Core 938
+s 941 941. Insertion at the head of Linked List Core 941
+s 954 954. Insertion at the Kth position of Linked List Core 954
+s 958 958. Insertion at the tail of Linked List Core 958
+s 967 967. Insertion before the value X in Linked List Core 967
+s 971 971. Insert node before (kth node) in Doubly Linked List Core 971
+s 980 980. Insert node before head in Doubly Linked List Core 980
+s 985 985. Insert node before tail in Doubly Linked List Core 985
+TakeUForward DSA Practice Set — checklist Page 37
+Done No. Problem Difficulty Source order
+s 998 998. Find the length of the Linked List Basic 998
+s 1011 1011. Delete all occurrences of a key in DLL Core 1011
+s 1014 1014. Traversal in Linked List Basic 1014
+s 1022 1022. Split a Circular Linked List Core 1022
+s 1039 1039. Search in Linked List Core 1039
+s 1061 1061. Segregate Nodes into 3 parts in LL Core 1061
+s 1465 Employee Register Core 1465
+Mathematics (134 problems)
+Done No. Problem Difficulty Source order
+s 101 101. Reverse a number Core 101
+s 211 211. Palindrome Number Basic 211
+s 268 268. Count primes in range L to R Pro 268
+s 308 308. Best Meeting Point Pro 308
+s 366 366. Count the Number of Good Subsequences Core 366
+s 427 427. Distribute Candies Among Children III Pro 427
+s 495 495. Armstrong Number Basic 495
+s 503 503. Confusing Number Basic 503
+s 528 528. Erect the Fence II Pro 528
+s 582 582. Most Expensive Item That Can Not Be Bought Core 582
+s 585 585. Number of Days in a Month Basic 585
+s 593 593. Number of Distinct Binary Strings After Applying Operations Core 593
+s 600 600. Remove-9 Pro 600
+s 606 606. Similar RGB Color Core 606
+s 632 632. Convex Polygon Core 632
+s 645 645. Guess the Majority in a Hidden Array Core 645
+s 682 682. Sum of Digits in the Minimum Number Basic 682
+s 690 690. Divisors of a Number Core 690
+TakeUForward DSA Practice Set — checklist Page 38
+Done No. Problem Difficulty Source order
+s 693 693. GCD of Two Numbers Core 693
+s 704 704. Beautiful Pairs Pro 704
+s 715 715. Z-Score Core 715
+s 726 726. Check if a Number is an Abundant Number Core 726
+s 734 734. Convert Binary to Decimal Core 734
+s 737 737. Convert Binary to Octal Core 737
+s 745 745. Check for Perfect Number Basic 745
+s 748 748. Convert Octal to Binary Core 748
+s 756 756. Check whether a Given Number is Even or Odd Core 756
+s 759 759. Convert Decimal to Binary Number Core 759
+s 761 761. Game of Nim Core 761
+s 768 768. Different Series Core 768
+s 770 770. Convert Decimal to Octal Number Core 770
+s 779 779. Check for Prime Number Core 779
+s 781 781. Count all Digits of a Number Basic 781
+s 790 790. Count of Prime Numbers till N Basic 790
+s 792 792. LCM of two numbers Core 792
+s 803 803. Factors of a Given Number Core 803
+s 812 812. Find All Palindrome Numbers in a Given Range Basic 812
+s 814 814. Find Sum of AP Series Basic 814
+s 823 823. Find the Kth Lucky Number Core 823
+s 825 825. Greatest of Two Numbers Basic 825
+s 834 834. Prime factorisation of a Number Core 834
+s 836 836. Print all primes till N Core 836
+s 845 845. Number of Single Divisor Triplets Core 845
+s 848 848. Sum of First N Natural Numbers Basic 848
+s 859 859. Sum of GP Series Basic 859
+TakeUForward DSA Practice Set — checklist Page 39
+Done No. Problem Difficulty Source order
+s 867 867. Sum of Numbers in a Given Range Basic 867
+s 881 881. Win or Lose Core 881
+s 889 889. Check if a Large Number is Divisible by 9 Basic 889
+s 893 893. Express Number as Sum of Two Primes Core 893
+s 900 900. Automorphic Number Basic 900
+s 904 904. Check if a Number is a Harshad (Niven) Number Basic 904
+s 908 908. Factorial of a given number Basic 908
+s 911 911. Check if a Number is a Strong Number Basic 911
+s 915 915. Check Whether a Floating-Point Number is Even or Odd Core 915
+s 922 922. Check Whether a Number is Positive or Negative Basic 922
+s 934 934. Add Two Fractions Core 934
+s 937 937. Check if the Number is Armstrong Basic 937
+s 950 950. Count number of odd digits in a number Basic 950
+s 957 957. Return the Largest Digit in a Number Basic 957
+s 970 970. Maximum and Minimum Digit in a Number Basic 970
+s 988 988. Calculate the Area of a Circle Basic 988
+s 1001 1001. Check if Given Year is a Leap Year Basic 1001
+s 1015 1015. Sum of Fibonacci Numbers Basic 1015
+s 1018 1018. Replace All Zeros With Ones Basic 1018
+s 1025 1025. Convert Octal to Decimal Core 1025
+s 1034 1034. Find Roots of a Quadratic Equation Basic 1034
+s 1041 1041. Greatest of Three Numbers Basic 1041
+s 1053 1053. Minimum Initial Red Triangles Pro 1053
+s 1065 1065. Permutations in which N people can occupy R seats Core 1065
+s 1081 Multiply Two Polynomials Pro 1081
+s 1091 Minimum Alternating Path Cost Core 1091
+s 1097 Sum of Increasing Product Blocks Core 1097
+TakeUForward DSA Practice Set — checklist Page 40
+Done No. Problem Difficulty Source order
+s 1124 Candy Store Pro 1124
+s 1126 Common Divisors Core 1126
+s 1139 Prime Sum With Adjacent Primes Core 1139
+s 1157 Greatest Common Divisor in a Range Core 1157
+s 1158 Single Input I Basic 1158
+s 1163 GCD of Pairwise LCMs Core 1163
+s 1164 Almost Prime Core 1164
+s 1174 01 Game Core 1174
+s 1179 Random Teams Core 1179
+s 1180 K-th Beautiful String Core 1180
+s 1185 Vowels Substring Game Core 1185
+s 1205 Even Odd - I Basic 1205
+s 1207 Largest of Two Numbers Basic 1207
+s 1209 Largest of Three Numbers Basic 1209
+s 1210 Digit Sum Basic 1210
+s 1211 Print Multiplication Table - I Basic 1211
+s 1275 Sequential Nim Winner Core 1275
+s 1296 Sum of K-Digit Numbers Pro 1296
+s 1301 Largest Prime from Consecutive Prime Sum Core 1301
+s 1306 Logical Operators Basic 1306
+s 1307 Day of the Week Basic 1307
+s 1315 Check if Any Permutation Forms a Factorion Core 1315
+s 1320 Sum of Two Cubes Core 1320
+s 1324 Sum of GCD of Formed Pairs Core 1324
+s 1335 Evaluate Fraction Expression Core 1335
+s 1351 Splitting into Ones Core 1351
+s 1352 Check if Points Lie on a Straight Line Basic 1352
+TakeUForward DSA Practice Set — checklist Page 41
+Done No. Problem Difficulty Source order
+s 1363 Nearest Palindromic Number Pro 1363
+s 1365 Fibonacci Number - I Basic 1365
+s 1373 Minimum Operations to Build n A's Core 1373
+s 1379 Reverse a Number - I Basic 1379
+s 1385 Simple Calculator Basic 1385
+s 1386 Positive, Negative, or Zero Basic 1386
+s 1387 Divisible by 3 and 5 Basic 1387
+s 1388 Simple Interest Calculator Basic 1388
+s 1389 Grade Calculator Basic 1389
+s 1390 Count Up Basic 1390
+s 1391 Count Down Basic 1391
+s 1392 Sum Till N - I Basic 1392
+s 1393 Digit Counter Basic 1393
+s 1394 Discounted Price Basic 1394
+s 1395 Rectangle Measurements Basic 1395
+s 1396 Swap Two Numbers - I Basic 1396
+s 1397 Sum Till N - II Basic 1397
+s 1398 Digit Counter - II Basic 1398
+s 1399 Digit Sum - II Basic 1399
+s 1400 Reverse Number - II Basic 1400
+s 1401 Fibonacci Number - II Basic 1401
+s 1415 Sum Till N - III Basic 1415
+s 1417 Factorial of N II Basic 1417
+s 1418 Power of a Number Basic 1418
+s 1420 Digit Counter - III Basic 1420
+s 1421 Product of Digits - II Basic 1421
+s 1422 Digit Sum - III Basic 1422
+TakeUForward DSA Practice Set — checklist Page 42
+Done No. Problem Difficulty Source order
+s 1423 Reverse Number - III Basic 1423
+s 1434 Fibonacci Number - III Basic 1434
+s 1444 Create A Point Basic 1444
+s 1447 Move a Point Basic 1447
+s 1452 Next Traffic Light Basic 1452
+s 1454 Can an Order be Cancelled Basic 1454
+s 1458 Rectangle Measurements - I Basic 1458
+s 1469 Count Loop Executions Core 1469
+Not shown in export (1 problems)
+Done No. Problem Difficulty Source order
+s 1476 Update a Key in a BST Pro 1476
+Ordered Sets & Maps (16 problems)
+Done No. Problem Difficulty Source order
+s 403 403. Design a Leaderboard Core 403
+s 527 527. Design Log Storage System Core 527
+s 659 659. Maximum Increasing Triplet Value Core 659
+s 712 712. Number of Jumps Pro 712
+s 990 990. Minimum Operations to Make Subarray Elements Equal Core 990
+s 1075 Sum of Weighted Modes in Subarrays Core 1075
+s 1108 Sliding Window Median Pro 1108
+s 1109 Sliding Window Cost Pro 1109
+s 1172 MEX of Every Sliding Window Core 1172
+s 1184 Mode of Every Sliding Window Pro 1184
+s 1325 Count Subarrays With K Distinct Integers Pro 1325
+s 1367 Calendar 2 Core 1367
+s 1368 Calendar 3 Pro 1368
+TakeUForward DSA Practice Set — checklist Page 43
+Done No. Problem Difficulty Source order
+s 1369 Examination Hall Core 1369
+s 1371 Tweet Counts Per Frequency Core 1371
+s 1374 Stock Price Fluctuation Core 1374
+Pattern Printing (22 problems)
+Done No. Problem Difficulty Source order
+s 896 896. Pattern 1 Basic 896
+s 898 898. Pattern 10 Basic 898
+s 907 907. Pattern 11 Basic 907
+s 909 909. Pattern 12 Basic 909
+s 918 918. Pattern 13 Basic 918
+s 920 920. Pattern 14 Basic 920
+s 929 929. Pattern 15 Basic 929
+s 931 931. Pattern 16 Basic 931
+s 940 940. Pattern 17 Basic 940
+s 942 942. Pattern 18 Basic 942
+s 951 951. Pattern 19 Basic 951
+s 953 953. Pattern 2 Basic 953
+s 962 962. Pattern 20 Core 962
+s 964 964. Pattern 21 Core 964
+s 973 973. Pattern 22 Core 973
+s 975 975. Pattern 3 Basic 975
+s 984 984. Pattern 4 Basic 984
+s 986 986. Pattern 5 Basic 986
+s 995 995. Pattern 6 Basic 995
+s 997 997. Pattern 7 Basic 997
+s 1006 1006. Pattern 8 Basic 1006
+s 1008 1008. Pattern 9 Basic 1008
+TakeUForward DSA Practice Set — checklist Page 44
+Programming Fundamentals (55 problems)
+Done No. Problem Difficulty Source order
+s 861 861. Curry Core 861
+s 869 869. Date Range Generator Core 869
+s 1017 1017. If Else Adult Teen Problem Basic 1017
+s 1019 1019. If ElseIf Basic 1019
+s 1028 1028. Input Output Basic 1028
+s 1038 1038. Print X N numbers of times Basic 1038
+s 1042 1042. Switch Case Basic 1042
+s 1044 1044. Factorial Generator Basic 1044
+s 1046 1046. Generate Circular Array values Core 1046
+s 1048 1048. Infinite Method Object Core 1048
+s 1052 1052. Next Day Basic 1052
+s 1054 1054. Traffic Light Controlled Intersection Core 1054
+s 1056 1056. Practice (Design Principles) Core 1056
+s 1058 1058. Practice (Exception Handling) Core 1058
+s 1060 1060. Practice (File Handling) Core 1060
+s 1062 1062. Practice (Generics) Core 1062
+s 1064 1064. Practice (Memory Allocation) Core 1064
+s 1066 1066. Practice (Object Lifecycle) Core 1066
+s 1068 1068. Practice (Run Time Polymorphism) Core 1068
+s 1152 Simple Hello World Basic 1152
+s 1154 Multi Line Output Basic 1154
+s 1155 Escape Sequence Basic 1155
+s 1156 Fixed Precision Output Basic 1156
+s 1160 Multi Input 2 Basic 1160
+s 1175 Swap Two Numbers using Temporary Variable Basic 1175
+TakeUForward DSA Practice Set — checklist Page 45
+Done No. Problem Difficulty Source order
+s 1177 Swap Two Numbers without Extra Space Basic 1177
+s 1212 Greeting without return Basic 1212
+s 1213 Sum using Return Value Basic 1213
+s 1214 Default Power Basic 1214
+s 1217 Swap Using Pointers Basic 1217
+s 1218 Swap Using Reference Basic 1218
+s 1219 Area Calculator Basic 1219
+s 1220 Smart Sum Basic 1220
+s 1222 For Loop Basic 1222
+s 1223 While Loop Basic 1223
+s 1226 Pass by Ref Basic 1226
+s 1227 Build a Dynamic Vector Basic 1227
+s 1228 Size vs Capacity Tracker Basic 1228
+s 1247 Declare and Dereference a Pointer Basic 1247
+s 1248 Pointer Traversal Basic 1248
+s 1249 Dynamic Array Basic 1249
+s 1250 Update Student Record Basic 1250
+s 1251 Print Student Record Basic 1251
+s 1252 Manage Students Basic 1252
+s 1254 Default Constructor Basic 1254
+s 1255 Parameterized Constructor Basic 1255
+s 1256 Initialization List Basic 1256
+s 1257 Destructor Core 1257
+s 1258 Pair Values Basic 1258
+s 1262 Runtime Display Resolution Core 1262
+s 1263 Safe Override Core 1263
+s 1264 Pure Virtuality Core 1264
+TakeUForward DSA Practice Set — checklist Page 46
+Done No. Problem Difficulty Source order
+s 1297 Arithmetic Operation Basic 1297
+s 1298 Relational Operators Basic 1298
+s 1308 Switch Case II Basic 1308
+Range Data Structures (15 problems)
+Done No. Problem Difficulty Source order
+s 406 406. Range Sum Query 2D - Mutable Core 406
+s 454 454. Amount of New Area Painted Each Day Pro 454
+s 457 457. Design Most Recently Used Queue Pro 457
+s 511 511. Count Subarrays With More Ones Than Zeros Core 511
+s 530 530. Count the Number of K Big Indices Pro 530
+s 597 597. Maximum Profitable Triplets With Increasing Prices I Core 597
+s 649 649. Maximum GCD-Sum of a Subarray Pro 649
+s 660 660. Maximum Profitable Triplets With Increasing Prices II Pro 660
+s 818 818. Minimum Integer For Inversion Pair Counts Core 818
+s 843 843. Range XOR Queries With Subarray Reversals Pro 843
+s 949 949. Find the Index of Permutation Core 949
+s 1150 Hotel Queries Pro 1150
+s 1274 Minimum Pizza Delivery Cost Pro 1274
+s 1349 Palindromic Path Queries in a Tree Pro 1349
+s 1377 Range Module Pro 1377
+Recursion & Backtracking (74 problems)
+Done No. Problem Difficulty Source order
+s 7 6. Subsets I Core 7
+s 15 15. Pow(x,n) Core 15
+s 26 26. Combination Sum Core 26
+s 43 43. Letter Combinations of a Phone Number Pro 43
+TakeUForward DSA Practice Set — checklist Page 47
+Done No. Problem Difficulty Source order
+s 61 61. Word Search Pro 61
+s 76 76. N Queen Pro 76
+s 92 92. Sudoku Solver Pro 92
+s 111 111. Combination Sum II Core 111
+s 128 128. Subsets II Core 128
+s 136 136. Palindrome partitioning Pro 136
+s 153 153. Generate Parentheses Core 153
+s 166 166. Power Set Core 166
+s 184 184. M Coloring Problem Pro 184
+s 200 200. Permutation Sequence Pro 200
+s 222 222. Permutations of a String Core 222
+s 240 240. Rat in a Maze Pro 240
+s 256 256. Combination Sum III Pro 256
+s 278 278. Check if String is Palindrome or Not Basic 278
+s 294 294. Reverse a String I Basic 294
+s 299 299. Fibonacci Number Core 299
+s 302 302. Optimal Account Balancing Pro 302
+s 319 319. Partition to K Equal Sum Subsets Core 319
+s 327 327. Count Good Numbers Core 327
+s 333 333. Check if the Array is Sorted II Basic 333
+s 337 337. Robot Room Cleaner Pro 337
+s 353 353. Expression Add Operators Pro 353
+s 371 371. Brace Expansion Core 371
+s 390 390. Word Pattern II Core 390
+s 409 409. Find Minimum Time to Finish All Jobs Pro 409
+s 426 426. Synonymous Sentences Core 426
+s 444 444. Factor Combinations Core 444
+TakeUForward DSA Practice Set — checklist Page 48
+Done No. Problem Difficulty Source order
+s 468 468. Strobogrammatic Number II Core 468
+s 470 470. Number of Ships in a Rectangle Pro 470
+s 483 483. Android Unlock Patterns Pro 483
+s 504 504. Confusing Number II Pro 504
+s 545 545. Generalized Abbreviation Core 545
+s 583 583. Next Closest Time Core 583
+s 589 589. Number of Self-Divisible Permutations Core 589
+s 594 594. Output Contest Matches Core 594
+s 602 602. Permutations III Core 602
+s 617 617. Stepping Numbers Core 617
+s 639 639. Word Squares Pro 639
+s 674 674. The Knight's Tour Core 674
+s 723 723. Closest Fair Integer Core 723
+s 788 788. Palindrome Permutation II Core 788
+s 797 797. Strobogrammatic Number III Pro 797
+s 801 801. Check if a Number is Prime or Not Core 801
+s 809 809. Undefined to Null Core 809
+s 821 821. Reverse an array 2 Core 821
+s 847 847. Array of Objects to Matrix Pro 847
+s 858 858. Convert Objects to JSON String Core 858
+s 870 870. Calculate the Power of a Number using Binary Exponentiation Core 870
+s 872 872. Deep Merge of Two Objects Core 872
+s 880 880. Differences Between Two Objects Core 880
+s 897 897. Sum of Array Elements II Basic 897
+s 921 921. Factorial of a Given Number Basic 921
+s 924 924. Generate Binary Strings Without Consecutive 1s Core 924
+s 932 932. Sum of First N Numbers Basic 932
+TakeUForward DSA Practice Set — checklist Page 49
+Done No. Problem Difficulty Source order
+s 965 965. Sum of Digits in a Given Number Basic 965
+s 993 993. Print 1 to N using Recursion Basic 993
+s 996 996. Check if there exists a subsequence with sum K Core 996
+s 1004 1004. Count all subsequences with sum K Core 1004
+s 1007 1007. Print N to 1 using Recursion Basic 1007
+s 1027 1027. Reverse a Stack Core 1027
+s 1047 1047. Understand Recursion by Printing Basic 1047
+s 1050 1050. JSON Deep Equal Core 1050
+s 1086 Sequential Path in Grid Core 1086
+s 1237 Maximum Length of a Unique Concatenation Core 1237
+s 1246 Reverse a String Basic 1246
+s 1293 Squared Words Core 1293
+s 1322 Minimum Cost to Partition a Binary String Pro 1322
+s 1411 Count Up II Basic 1411
+s 1413 Count Down II Basic 1413
+s 1460 Ackermann Queries Basic 1460
+Represent the Network (1 problems)
+Done No. Problem Difficulty Source order
+s 1461 Know Your Tree Core 1461
+Search comparison counter (1 problems)
+Done No. Problem Difficulty Source order
+s 1470 Count Recursive Merge Calls Basic 1470
+Selection Sort Operation Counter (1 problems)
+Done No. Problem Difficulty Source order
+s 1471 Search comparison counter Basic 1471
+TakeUForward DSA Practice Set — checklist Page 50
+Simulate Recursive Tree Traversal (1 problems)
+Done No. Problem Difficulty Source order
+s 1472 Selection Sort Operation Counter Core 1472
+Sorting (18 problems)
+Done No. Problem Difficulty Source order
+s 467 467. Bubble Sort Core 467
+s 506 506. Finding the Number of Visible Mountains Core 506
+s 532 532. Find Longest Self-Contained Substring Pro 532
+s 534 534. Find Maximal Uncovered Ranges Core 534
+s 608 608. Sort Array By Moving Items to Empty Space Pro 608
+s 793 793. Recursive Insertion Sort Core 793
+s 933 933. Rearrange Array in Increasing-Decreasing Order Core 933
+s 936 936. Recursive Bubble Sort Core 936
+s 1009 1009. Sort Characters in a String Core 1009
+s 1013 1013. Insertion Sorting Core 1013
+s 1020 1020. Merge Sorting Core 1020
+s 1024 1024. Quick Sorting Core 1024
+s 1031 1031. Selection Sort Core 1031
+s 1035 1035. Sort Threats Core 1035
+s 1082 Sort Array By Absolute Value Basic 1082
+s 1138 Nested Ranges Check Core 1138
+s 1314 Count Elements Having At Least K Greater Elements Core 1314
+s 1357 Possible Medians After K Deletions Core 1357
+Stack & Queues (67 problems)
+Done No. Problem Difficulty Source order
+s 9 8. Trapping Rainwater Pro 9
+s 23 23. Implement Min Stack Core 23
+TakeUForward DSA Practice Set — checklist Page 51
+Done No. Problem Difficulty Source order
+s 39 39. Largest rectangle in a histogram Pro 39
+s 51 51. LRU Cache Pro 51
+s 57 57. Sliding Window Maximum Pro 57
+s 68 68. Implement Queue using Stack Core 68
+s 85 85. Asteroid Collision Core 85
+s 102 102. Next Greater Element Core 102
+s 144 144. Implement Stack using Arrays Core 144
+s 147 147. Implement Queue using Arrays Core 147
+s 155 155. Implement Stack using Queue Core 155
+s 164 164. Balanced Paranthesis Core 164
+s 176 176. Sort a Stack Core 176
+s 194 194. Next Smaller Element Core 194
+s 217 217. Stock span problem Core 217
+s 229 229. Maximum of Minimums for Every Window Size Core 229
+s 244 244. Celebrity Problem Core 244
+s 245 245. LFU Cache Pro 245
+s 259 259. Design Hit Counter Core 259
+s 270 270. Basic Calculator III Pro 270
+s 276 276. Ternary Expression Parser Core 276
+s 281 281. Remove K Digits Core 281
+s 291 291. Max Stack Pro 291
+s 300 300. Next Greater Element - 2 Core 300
+s 312 312. Maximum Rectangles Pro 312
+s 331 331. Sum of Subarray Minimums Core 331
+s 344 344. Moving Average from Data Stream Core 344
+s 358 358. Find the Celebrity Core 358
+s 359 359. Sum of Subarray Ranges Core 359
+TakeUForward DSA Practice Set — checklist Page 52
+Done No. Problem Difficulty Source order
+s 373 373. Design Snake Game Core 373
+s 408 408. Buildings With an Ocean View Core 408
+s 442 442. Zigzag Iterator Core 442
+s 474 474. First Unique Number Core 474
+s 490 490. Time Taken to Cross the Door Pro 490
+s 520 520. K Empty Slots Pro 520
+s 572 572. Maximum Length of Semi Decreasing Subarrays Core 572
+s 586 586. Maximum Number of Books You Can Take Pro 586
+s 607 607. Maximum of Minimum Values in All Subarrays Core 607
+s 625 625. Number of Valid Subarrays Pro 625
+s 634 634. Design Phone Directory Core 634
+s 643 643. Jump Game VIII Core 643
+s 663 663. Number of People That Can Be Seen in a Grid Core 663
+s 780 780. Minimum Number of Coins for Fruits II Pro 780
+s 813 813. Smallest Sliding Subarray Core 813
+s 850 850. Convert JSON String to Object Pro 850
+s 864 864. Number of Greater Elements to the Right Core 864
+s 894 894. Implement queue using Linkedlist Core 894
+s 919 919. Implement stack using Linkedlist Core 919
+s 923 923. Find Sorted Submatrices With Maximum Element at Most K Pro 923
+s 930 930. Infix to Postfix Conversion Core 930
+s 963 963. Infix to Prefix Conversion Core 963
+s 968 968. Maximal Range That Each Element is Maximal in It Core 968
+s 987 987. Postfix to Infix Conversion Core 987
+s 989 989. Postfix to Prefix Conversion Core 989
+s 999 999. Prefix to Infix Conversion Core 999
+s 1003 1003. Prefix to Postfix Conversion Core 1003
+TakeUForward DSA Practice Set — checklist Page 53
+Done No. Problem Difficulty Source order
+s 1012 1012. Remove Brackets from an Algebraic Expression Core 1012
+s 1043 1043. Lexicographically Smallest String Pro 1043
+s 1092 Evaluate Valid Expressions Pro 1092
+s 1131 Maximum Subarray Sum II Pro 1131
+s 1302 Count Subarrays With Cost Less Than or Equal to K Core 1302
+s 1303 Maximum Washable Prefix Pro 1303
+s 1304 Find All Minimal Framed Intervals Pro 1304
+s 1305 Minimum Rounds to Recreate a 1D Painting Pro 1305
+s 1312 Merge Adjacent Equal Elements Core 1312
+s 1362 Detect 132 Pattern Core 1362
+s 1474 Identify the Data Structure Core 1474
+Strings (110 problems)
+Done No. Problem Difficulty Source order
+s 16 16. Longest Substring Without Repeating Characters Core 16
+s 30 30. Longest Palindromic Substring Core 30
+s 49 49. String to Integer (atoi) Core 49
+s 67 67. Minimum Window Substring Pro 67
+s 79 79. Longest Common Prefix Core 79
+s 87 87. Roman to Integer Basic 87
+s 106 106. Longest Repeating Character Replacement Pro 106
+s 117 117. Minimum number of bracket reversals to make an expression balanced Core 117
+s 126 126. Encode and Decode Strings Core 126
+s 141 141. Rabin Karp Algorithm Pro 141
+s 156 156. Z function Pro 156
+s 172 172. KMP Algorithm or LPS array Pro 172
+s 189 189. Reverse every word in a string Core 189
+s 218 218. Count and say Core 218
+TakeUForward DSA Practice Set — checklist Page 54
+Done No. Problem Difficulty Source order
+s 236 236. Compare version numbers Core 236
+s 252 252. Isomorphic Strings Basic 252
+s 287 287. Find the Position of a Substring within a String Core 287
+s 303 303. Sort Characters by Frequency Core 303
+s 313 313. Longest Substring With At Most K Distinct Characters Pro 313
+s 324 324. Rotate String Core 324
+s 336 336. Shortest Palindrome Pro 336
+s 341 341. Largest Odd Number in a String Core 341
+s 345 345. One Edit Distance Core 345
+s 357 357. Reverse a String II Basic 357
+s 364 364. Minimum Repetations Core 364
+s 376 376. Valid Word Abbreviation Basic 376
+s 388 388. Number of Substrings Containing All Three Characters Core 388
+s 392 392. Maximum Nesting Depth of the Parentheses Core 392
+s 396 396. Sum of Beauty of All Substrings Core 396
+s 411 411. Minimum Window Subsequence Pro 411
+s 418 418. Longest Substring with At Most Two Distinct Characters Core 418
+s 420 420. Remove Outermost Parentheses Core 420
+s 432 432. Longest happy prefix Pro 432
+s 443 443. Longest Repeating Substring Core 443
+s 455 455. Better Compression of String Core 455
+s 459 459. Reverse Words in a String II Core 459
+s 501 501. Strobogrammatic Number Basic 501
+s 509 509. Valid Palindrome IV Core 509
+s 522 522. Strings Differ by One Character Core 522
+s 535 535. Count Substrings with Only One Distinct Letter Basic 535
+s 543 543. Hexspeak Basic 543
+TakeUForward DSA Practice Set — checklist Page 55
+Done No. Problem Difficulty Source order
+s 550 550. Design Compressed String Iterator Core 550
+s 571 571. Find Pattern in Infinite Stream II Pro 571
+s 579 579. Find K-Length Substrings With No Repeated Characters Core 579
+s 599 599. Perform String Shifts Basic 599
+s 613 613. Remove Vowels from a String Basic 613
+s 628 628. Unique Substrings With Equal Digit Frequency Core 628
+s 642 642. Find Pattern in Infinite Stream I Core 642
+s 651 651. Flip Game Basic 651
+s 661 661. Next Palindrome Using Same Digits Pro 661
+s 671 671. Number of Equal Count Substrings Core 671
+s 711 711. Capitalize First and Last Character of Each Word Basic 711
+s 725 725. Check if String Is Decomposable Into Value-Equal Substrings Basic 725
+s 732 732. Count Substrings With K-Frequency Characters II Pro 732
+s 736 736. Count Substrings Without Repeating Characters Core 736
+s 816 816. Longest Common Prefix After at Most One Removal Core 816
+s 837 837. Change Case of Each Character in a String Basic 837
+s 846 846. Change Every Letter with the Next Lexicographic Basic 846
+s 855 855. Count Prefix Appearances Core 855
+s 865 865. Concatenate One String to Another Basic 865
+s 868 868. Count the Number of Words in a Given String Basic 868
+s 878 878. Good Indices in a Digit String Core 878
+s 882 882. Count Vowels, Consonants, and Spaces in a String Basic 882
+s 895 895. Palindrome Check Core 895
+s 926 926. Convert Digits/Numbers to Words Pro 926
+s 939 939. Find the ASCII Value of a Character Basic 939
+s 944 944. Find the Largest Word in a String Basic 944
+s 956 956. Find the Lexicographically Largest String From the Box II Pro 956
+TakeUForward DSA Practice Set — checklist Page 56
+Done No. Problem Difficulty Source order
+s 1005 1005. Remove Characters Except Alphabets Basic 1005
+s 1010 1010. Remove Spaces from a String Basic 1010
+s 1030 1030. Print last character of string Basic 1030
+s 1033 1033. Sum of the Numbers in a String Core 1033
+s 1070 Palindromic Substrings Core 1070
+s 1071 Longest Palindrome in a String Core 1071
+s 1072 Implement strStr() Core 1072
+s 1073 Reverse words in a given string Core 1073
+s 1089 Lexicographically Smallest String After Reverse II Pro 1089
+s 1090 Find Kth Character in Expanded String Core 1090
+s 1093 Convert Number Words to Digits Core 1093
+s 1122 Wonder Value Core 1122
+s 1159 Multiple Inputs Basic 1159
+s 1162 Input Validation Basic 1162
+s 1188 Yet Another Broken Keyboard Core 1188
+s 1190 Case Separation Core 1190
+s 1201 Coloured Substring Core 1201
+s 1203 Find Repeated 10-Letter DNA Sequences Core 1203
+s 1242 Convert lowercase to uppercase Basic 1242
+s 1243 Check if a Digit Basic 1243
+s 1244 String Concatenation Builder Basic 1244
+s 1245 Extract Substring Basic 1245
+s 1291 Merge Close Characters Core 1291
+s 1328 Earliest Mirror Match Index Basic 1328
+s 1347 Lexicographically Smallest Queue String Pro 1347
+s 1383 Count Number of Substrings Pro 1383
+s 1432 Palindrome String - II Basic 1432
+TakeUForward DSA Practice Set — checklist Page 57
+Done No. Problem Difficulty Source order
+s 1435 Print ASCII Value II Basic 1435
+s 1436 Digit Character to Integer Basic 1436
+s 1437 Integer to Digit Character Basic 1437
+s 1438 Toggle Character Case Basic 1438
+s 1439 Check for a Vowel Basic 1439
+s 1440 Identify Character Type Basic 1440
+s 1442 Toggle Cases in String Basic 1442
+s 1443 Remove All Spaces Basic 1443
+s 1445 Count Character Types Basic 1445
+s 1446 Palindrome String - I Basic 1446
+s 1450 Update an Employee’s Address Basic 1450
+s 1451 Traffic Light Basic 1451
+s 1455 Reverse a String Basic 1455
+s 1456 Read and Print a Complete Line Basic 1456
+s 1457 Count a Target Character Basic 1457
+Tries (15 problems)
+Done No. Problem Difficulty Source order
+s 11 11. Trie Implementation and Operations Core 11
+s 44 44. Trie Implementation and Advanced Operations Core 44
+s 115 115. Maximum Xor with an element from an array Pro 115
+s 145 145. Number of distinct substrings in a string Pro 145
+s 191 191. Longest Word with All Prefixes Core 191
+s 207 207. Maximum XOR of two numbers in an array Core 207
+s 242 242. Design In-Memory File System Pro 242
+s 380 380. Word Abbreviation Pro 380
+s 437 437. Maximum XOR of Two Non Overlapping Subtrees Pro 437
+s 458 458. Implement Trie II (Prefix Tree) Core 458
+TakeUForward DSA Practice Set — checklist Page 58
+Done No. Problem Difficulty Source order
+s 497 497. Bold Words in String Core 497
+s 563 563. Distinct Substrings Core 563
+s 633 633. Index Pairs of a String Core 633
+s 698 698. Phone Number Prefix Core 698
+s 776 776. Subarrays With XOR Atleast K Pro 776
+Update a Key in a BST (1 problems)
+Done No. Problem Difficulty Source order
+s 1475 Check Binary-Tree Shapes Core 1475

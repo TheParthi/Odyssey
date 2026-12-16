@@ -1,3 +1,5 @@
+import { useCallback, useEffect, useState } from 'react';
+
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
 export const THEME_KEY = 'odyssey:theme';
@@ -29,4 +31,25 @@ export function applyTheme(choice: ThemeChoice): void {
   } catch {
     /* Storage refused. The choice still applies for this session. */
   }
+}
+
+const CHOICE_EVENT = 'odyssey:theme-choice';
+
+/**
+ * The theme choice, shared by every control that offers it. The sidebar and Settings each have a
+ * picker; with a state each, changing one left the other naming a theme that was no longer on.
+ */
+export function useThemeChoice(): [ThemeChoice, (next: ThemeChoice) => void] {
+  // Lazy initialiser, NOT an effect: see the note in Shell about the saved choice being clobbered.
+  const [choice, setChoice] = useState<ThemeChoice>(readThemeChoice);
+  useEffect(() => {
+    const onChoice = (e: Event) => setChoice((e as CustomEvent<ThemeChoice>).detail);
+    addEventListener(CHOICE_EVENT, onChoice);
+    return () => removeEventListener(CHOICE_EVENT, onChoice);
+  }, []);
+  const choose = useCallback((next: ThemeChoice) => {
+    applyTheme(next);
+    dispatchEvent(new CustomEvent<ThemeChoice>(CHOICE_EVENT, { detail: next }));
+  }, []);
+  return [choice, choose];
 }

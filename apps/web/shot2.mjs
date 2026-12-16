@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1822, height: 1000 }, colorScheme: 'dark' })).newPage();
+await p.goto('http://127.0.0.1:4173/#/dsa', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1000);
+await p.getByRole('button', { name: 'Back to the lessons' }).click().catch(()=>p.getByText('Back to the lessons').click());
+await p.waitForTimeout(1500);
+console.log(p.url());
+await p.screenshot({ path: 'E:/odyssey-status/final-report/img/bug-dsa-lessons-1822-top.png' });
+const m = await p.evaluate(() => ({ docH: document.documentElement.scrollHeight, winH: innerHeight }));
+console.log(JSON.stringify(m));
+await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+await p.waitForTimeout(400);
+await p.screenshot({ path: 'E:/odyssey-status/final-report/img/bug-dsa-lessons-1822-scrolled.png' });
+await b.close();

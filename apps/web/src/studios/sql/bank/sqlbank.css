@@ -1,0 +1,636 @@
+/*
+ * SQL problem bank. Builds on the DSA bank's layout classes (bank.css), and adds what is SQL's
+ * own: schema tables, the line-by-line notes, the lab cards and the logical trace. Tokens only.
+ */
+
+.sbank-work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.sbank-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.sbank-panel > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sbank-h4 {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-20);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.sbank-statement {
+  font-weight: var(--w-medium);
+}
+.sbank-list {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.sbank-note {
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+}
+.sbank-label {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  font-family: var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.sbank-scroll {
+  overflow-x: auto;
+}
+.sbank-scroll:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.sbank-cols {
+  border-collapse: collapse;
+  font-size: var(--t-14);
+}
+.sbank-cols th,
+.sbank-cols td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-2) var(--s-4) var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.sbank-case,
+.sbank-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+}
+.sbank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+.sbank-controls > select {
+  min-width: 0;
+  max-width: 100%;
+}
+.sbank-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  font-family: var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.sbank-field select, .sbank-controls > select,
+.sbank-textarea {
+  min-height: var(--tap-min);
+  font: inherit;
+  font-weight: normal;
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+  padding: var(--s-2) var(--s-4);
+}
+.sbank-field--block {
+  align-self: stretch;
+}
+.sbank-textarea {
+  width: 100%;
+  font-family: var(--f-mono);
+  font-size: var(--t-16);
+  resize: vertical;
+  border-radius: var(--r-lg);
+}
+.sbank-field select:focus-visible, .sbank-controls > select:focus-visible,
+.sbank-textarea:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.sbank-verdict {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  font-weight: var(--w-semibold);
+  border: 0;
+  border-left: 2px solid var(--c-border-strong);
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  letter-spacing: -0.015em;
+}
+.sbank-verdict[data-verdict='pass'] {
+  border-left: 2px solid var(--c-success);
+}
+.sbank-verdict[data-verdict='fail'] {
+  border-left: 2px solid var(--c-danger);
+}
+.sbank-cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.sbank-cases li {
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-left: 2px solid var(--c-danger);
+}
+.sbank-cases li[data-verdict='pass'] {
+  border-left: 2px solid var(--c-success);
+}
+.sbank-error {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  border-left: 2px solid var(--c-danger);
+}
+.sbank-code {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sbank-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.sbank-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.sbank-note-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--t-14);
+  align-items: baseline;
+}
+.sbank-note-dl dt {
+  font-weight: var(--w-medium);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.sbank-note-dl dd {
+  margin: 0;
+}
+.sbank-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.sbank-tag {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.sbank-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sbank-trace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-text);
+}
+.sbank-trace > .bprob__h {
+  margin: 0;
+  font-size: var(--t-26); letter-spacing: -0.025em;
+}
+
+/* ---------------------------------------------------------------- logical trace */
+
+.strace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.strace__note,
+.strace__refused {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+}
+/* The transport sits on one line here: buttons, then the scrubber. */
+.strace .bplayer {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+.strace .bplayer__buttons {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.strace .bplayer__buttons button {
+  padding-inline: var(--s-3);
+}
+.strace .bplayer__seek {
+  flex: 1 1 22rem;
+  flex-wrap: nowrap;
+}
+.strace .bplayer__slider {
+  min-width: 4rem;
+}
+.strace .bplayer__count {
+  white-space: nowrap;
+}
+.strace__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.strace__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: var(--s-1) var(--s-3);
+  font: inherit;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-control);
+  cursor: pointer;
+  font-family: var(--f-mono);
+}
+.strace__chip:hover {
+  color: var(--c-text);
+  border-color: var(--c-text);
+}
+.strace__chip:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.strace__chip[aria-current='step'] {
+  color: var(--c-text);
+  font-weight: var(--w-semibold);
+  border-color: var(--c-text); background: var(--c-text); color: var(--c-bg);
+}
+.strace__chip-n {
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-muted);
+}
+.strace__chip[aria-current='step'] .strace__chip-n {
+  color: var(--c-accent-text);
+}
+.strace__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+.strace__h {
+  margin: 0;
+  font-size: var(--t-20);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.strace__clause {
+  margin: 0;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: var(--s-1) var(--s-3);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+  border-left: 1px solid var(--c-border-control);
+}
+.strace__summary {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+.strace__tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  align-items: flex-start;
+}
+.strace__grid {
+  flex: 1 1 auto;
+  max-width: 100%;
+  overflow-x: auto;
+  border-block: 1px solid var(--c-border);
+}
+.strace__grid:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.strace__grid table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-14);
+  font-variant-numeric: tabular-nums;
+}
+.strace__grid caption {
+  text-align: left;
+  font-weight: var(--w-medium);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.strace__grid th,
+.strace__grid td {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+.strace__grid thead th {
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  letter-spacing: 0.04em;
+}
+.strace__grid tbody th {
+  font-weight: var(--w-regular);
+  color: var(--c-text-muted);
+}
+.strace__grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.strace__grid td[data-null] {
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+.strace__grid tr[data-mark='kept'] {
+  background: var(--c-accent-subtle);
+}
+.strace__grid tr[data-mark='kept'] > :first-child {
+  border-left: 2px solid var(--c-success);
+}
+.strace__grid tr[data-mark='removed'] {
+  color: var(--c-text-muted);
+}
+.strace__grid tr[data-mark='removed'] > :first-child {
+  border-left: 2px solid var(--c-border-strong);
+}
+.strace__grid tr[data-mark='unknown'] {
+  color: var(--c-text-muted);
+}
+.strace__grid tr[data-mark='unknown'] > :first-child {
+  border-left: 2px dashed var(--c-warning);
+}
+.strace__grid tr[data-mark='padded'] > :first-child,
+.strace__grid tr[data-mark='duplicate'] > :first-child {
+  border-left: 1px solid var(--c-text);
+}
+.strace__matrix td {
+  text-align: center;
+}
+.strace__matrix td[data-verdict='true'] {
+  background: var(--c-accent-subtle);
+  font-weight: var(--w-semibold);
+}
+.strace__matrix td[data-verdict='false'] {
+  color: var(--c-text-muted);
+}
+.strace__matrix td[data-verdict='unknown'] {
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+.strace__empty {
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 40rem) {
+  .strace .bplayer__buttons button {
+    padding-inline: var(--s-2);
+  }
+  .strace .bplayer__seek {
+    flex-wrap: wrap;
+  }
+  .sbank-note-dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sbank-note-dl dd {
+    margin-bottom: var(--s-2);
+  }
+}
+
+/* Curriculum map on the bank page. */
+/* A disclosure line in the list's own voice: a mono label, no rules of its own (the band above
+   it and the index below it already carry the page's rules). */
+.sbank-map {
+  margin-block: calc(var(--s-3) * -1);
+  padding: 0;
+}
+.sbank-map__summary {
+  cursor: pointer;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.sbank-map__summary:hover { color: var(--c-text); }
+.sbank-map[open] { padding-bottom: var(--s-6); }
+.sbank-map[open] > .sbank-map__summary { color: var(--c-text); }
+.sbank-map__summary:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+/* A phone keeps the two words; the rest would push the first problem off the screen. */
+@media (max-width: 767px) {
+  .sbank-map { margin-block: 0; padding-block: 0; }
+  .sbank-map__what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Open, the map is fourteen areas with every lesson and problem under them: far longer than the
+   page. It is held in a window of its own that scrolls, and each area is set across two columns
+   (what the area teaches, then what is filed under it), so it reads as an index and not a wall. */
+.sbank-map__list {
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: min(38rem, 68vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--c-border);
+}
+.sbank-map__area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  column-gap: var(--s-8);
+  row-gap: var(--s-2);
+  align-content: start;
+  padding: var(--s-6) var(--s-4) var(--s-6) 0;
+}
+.sbank-map__area + .sbank-map__area { border-top: 1px solid var(--c-hairline); }
+.sbank-map__area > * { grid-column: 1; }
+.sbank-map__area > .sbank-h4 { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.sbank-map__links {
+  grid-column: 2;
+  grid-row: 1 / span 8;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+  font-size: var(--t-14);
+}
+.sbank-map__gap {
+  color: var(--c-text);
+}
+@media (max-width: 1023px) {
+  .sbank-map__area { grid-template-columns: minmax(0, 1fr); padding-inline-end: var(--s-2); }
+  .sbank-map__links { grid-column: 1; grid-row: auto; padding-top: var(--s-2); }
+  .sbank-map__area > .sbank-h4 { font-size: var(--t-20); }
+}
+
+/* ---------------------------------------------------------------- what differs */
+
+.sbank-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  scroll-margin: var(--s-4);
+}
+.sbank-diff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.sbank-diff__hint {
+  margin: 0;
+  font-size: var(--t-14);
+  overflow-wrap: anywhere;
+}
+.sbank-diff__cols {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-1) var(--s-4);
+  font-size: var(--t-14);
+}
+.sbank-diff__cols dt {
+  font-weight: var(--w-semibold);
+}
+.sbank-diff__cols dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sbank-cases__diff > summary {
+  cursor: pointer;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+.sbank-cases__diff > summary:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- the Problem tab */
+
+.sbank-problem p {
+  margin: 0;
+}
+.sbank-full {
+  align-items: stretch;
+}
+.sbank-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.sbank-chips li {
+  flex: initial;
+  min-height: 1.75rem;
+  overflow-wrap: anywhere;
+}
+/* The shared Input / Output rows (problem.css `.pio`), with a column wide enough for "Row order". */
+.sbank-io {
+  --pprob-label: 5.5rem;
+}
+.sbank-data {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.sbank-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  border-top: 1px solid var(--c-border);
+}
+.sbank-more > summary {
+  cursor: pointer;
+  min-height: var(--tap-min);
+  padding-block: var(--s-3);
+  font-weight: var(--w-semibold);
+}
+.sbank-more > summary:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.sbank-more > .sbank-case,
+.sbank-more > .bprob__intro {
+  margin-top: var(--s-3);
+}
+/* The solution and the tabs beside it are plain sections, with no stack gap of their own: give
+   their heads the page's rhythm. Inside a panel the stack's own gap already does it. */
+.sbank-cols thead th { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); border-bottom-color: var(--c-text); }
+section[aria-labelledby^='sp-'] > .bprob__h { margin-bottom: var(--s-3); }
+section[aria-labelledby^='sp-'] > .sbank-h4 { margin: var(--s-8) 0 var(--s-2); }
+section[aria-labelledby^='sp-'] > .sbank-lines { margin-top: var(--s-2); }
+.sbank-panel > section > .sbank-h4 { margin: var(--s-2) 0 0; }
+
+
+/* ui1, 2026-12-14: the dataset choice is a control of the bench, not a headline: the size and
+   weight of every other pill select, and no wider than its longest useful name needs. */
+.sbank-controls > select { font-size: var(--t-14); font-weight: var(--w-medium); max-width: min(100%, 24rem); }
+/* The rows of the chosen test, between the picker and the editor. */
+.sbank-controls + .sbank-note { margin-block: var(--s-2) var(--s-3); }
+.sbank-rows { margin-bottom: var(--s-4); }
+.sbank-rows:not([open]) { border-bottom: 1px solid var(--c-border); }

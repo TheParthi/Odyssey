@@ -1,0 +1,192 @@
+{
+  "checked": "2026-12-07",
+  "method": "WebSearch/WebFetch, automated; no page read by a person",
+  "listNote": "18 interview prompts from the owner's checklist (also listed on AlgoMaster). 'free' reflects what an automated fetch saw on 2026-12-07; Hello Interview lock status was read from its sidebar lock icons and may differ for logged-out visitors. Hello Interview URLs for whatsapp, google-docs, yelp, distributed-rate-limiter and fb-live-comments came from relative hrefs on the fetched Dropbox breakdown page.",
+  "blocked": [],
+  "rows": [
+    {
+      "id": "sdi-01",
+      "title": "Design URL Shortener",
+      "status": "verified",
+      "resources": [
+        { "site": "ByteByteGo", "url": "https://bytebytego.com/courses/system-design-interview/design-a-url-shortener", "kind": "course", "match": "exact", "free": true, "license": null, "covers": "Book chapter: data model, hash vs base-62 key generation, redirect flow" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Junior-level Bit.ly breakdown: requirements, API, redirects, caching" },
+        { "site": "karanpratapsingh/system-design (Mintlify)", "url": "https://www.mintlify.com/karanpratapsingh/system-design/interviews/url-shortener", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Course chapter on a URL shortener: estimates, data model, architecture" },
+        { "site": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md", "kind": "repo", "match": "related", "free": true, "license": "CC BY 4.0", "covers": "Solution titled 'Pastebin.com (or Bit.ly)'; key generation and storage reuse" }
+      ]
+    },
+    {
+      "id": "sdi-02",
+      "title": "Design Webhook",
+      "status": "verified",
+      "resources": [
+        { "site": "Educative blog", "url": "https://www.educative.io/blog/webhook-system-design", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Webhook system walkthrough: dispatcher, durable queue, retrying delivery workers" },
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233474427/system-design-design-webhook-delivery-system-reliable-delivery-retry-dead-letter-queue-fan-out-rate-limiting-monitoring/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Webhook delivery: retries, dead-letter queue, fan-out, rate limiting, monitoring" },
+        { "site": "Hookdeck blog", "url": "https://hookdeck.com/blog/webhooks-at-scale", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Vendor post on queue-first, idempotent, replayable webhook handling" }
+      ]
+    },
+    {
+      "id": "sdi-03",
+      "title": "Design Google Docs",
+      "status": "verified",
+      "resources": [
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233460077/design-google-docs-collaborative-editing-and-crdts/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Collaborative editor design: OT vs CRDT, operation log, sessions" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-docs", "kind": "article", "match": "exact", "free": false, "license": null, "covers": "Google Docs breakdown; sidebar shows it locked (premium)" },
+        { "site": "Neil Fraser", "url": "https://neil.fraser.name/writing/sync/", "kind": "paper", "match": "related", "free": true, "license": null, "covers": "Differential synchronization algorithm; linked by System Design Primer for Google Docs" }
+      ]
+    },
+    {
+      "id": "sdi-04",
+      "title": "Design Spotify Top K Songs",
+      "status": "verified",
+      "resources": [
+        { "site": "DEV Community", "url": "https://dev.to/zeeshanali0704/designing-the-spotify-top-k-ef6", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Spotify top-K most played songs design write-up" },
+        { "site": "Medium", "url": "https://medium.com/@ishwarya1011.hidkimath/system-design-top-k-songs-played-on-music-streaming-applications-12d7104834d2", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Top K songs on streaming apps; free status not checked" },
+        { "site": "Hello Interview", "url": "https://hellointerview.com/learn/system-design/answer-keys/top-k", "kind": "article", "match": "related", "free": true, "license": null, "covers": "YouTube Top-K videos: windows, counting, sketches; same heavy-hitters pattern" },
+        { "site": "OpenGenus IQ", "url": "https://iq.opengenus.org/system-design-of-top-k-heavy-hitters", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Generic top-K heavy hitters design: count-min sketch, fast/slow paths" }
+      ]
+    },
+    {
+      "id": "sdi-05",
+      "title": "Design Yelp",
+      "status": "verified",
+      "resources": [
+        { "site": "AlgoMaster blog", "url": "https://blog.algomaster.io/p/designing-proximity-service-like-yelp", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Proximity service like Yelp; free status not checked" },
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233460030/design-a-proximity-service-yelp-nearby-search/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Yelp nearby search: geohash, quadtree, caching for read-heavy traffic" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/yelp", "kind": "article", "match": "exact", "free": false, "license": null, "covers": "Yelp breakdown; sidebar shows it locked (premium)" }
+      ]
+    },
+    {
+      "id": "sdi-06",
+      "title": "Design Rate Limiter",
+      "status": "verified",
+      "resources": [
+        { "site": "ByteByteGo", "url": "https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter", "kind": "course", "match": "exact", "free": true, "license": null, "covers": "Book chapter: token bucket, sliding window, Redis counters, placement" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Distributed rate limiter breakdown; no lock icon in sidebar" },
+        { "site": "Stripe blog", "url": "https://stripe.com/blog/rate-limiters", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Stripe's four production limiter types and load shedders" }
+      ]
+    },
+    {
+      "id": "sdi-07",
+      "title": "Design Pastebin",
+      "status": "verified",
+      "resources": [
+        { "site": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md", "kind": "repo", "match": "exact", "free": true, "license": "CC BY 4.0", "covers": "Full Pastebin solution: use cases, estimates, design, scaling" }
+      ]
+    },
+    {
+      "id": "sdi-08",
+      "title": "Design Realtime Monitoring System",
+      "status": "verified",
+      "resources": [
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233460065/design-a-monitoring-and-alerting-system/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Monitoring and alerting system: collection, time-series storage, alert rules" },
+        { "site": "everoot notes (Alex Xu ch. 20)", "url": "https://everoot.github.io/Blog/System%20Design/System%20Design%20-%20Alex%20Xu/Chapter%2020%20Metrics%20Monitoring%20and%20Alerting%20System", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Study notes on metrics monitoring chapter: push vs pull, TSDB" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring", "kind": "article", "match": "exact", "free": false, "license": null, "covers": "Metrics monitoring breakdown; sidebar shows it locked (premium)" },
+        { "site": "Morning Paper (Gorilla summary)", "url": "https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/", "kind": "paper", "match": "related", "free": true, "license": null, "covers": "Summary of Facebook's Gorilla in-memory time-series database for monitoring" }
+      ]
+    },
+    {
+      "id": "sdi-09",
+      "title": "Design Typeahead System",
+      "status": "verified",
+      "resources": [
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233465933/system-design-typeahead/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Typeahead design: prefix trie with cached top-K, offline builds" },
+        { "site": "spawn08 system-design-interview", "url": "https://spawn08.github.io/system-design-interview/software_system_design/search_autocomplete", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Search autocomplete walkthrough" },
+        { "site": "torontostudygroup notes", "url": "https://torontostudygroup.github.io/study-notes/notes/system-design-interview/ch13", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Study notes on the search autocomplete book chapter" }
+      ]
+    },
+    {
+      "id": "sdi-10",
+      "title": "Design a Comment System",
+      "status": "verified",
+      "resources": [
+        { "site": "Medium", "url": "https://medium.com/@ankitviddya/design-a-nested-comments-system-189dc195f008", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Nested comments system design; free status not checked" },
+        { "site": "Substack (programmingappliedai)", "url": "https://programmingappliedai.substack.com/p/designing-a-comment-system-for-a", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Comment system for a large website; free status not checked" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-live-comments", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Facebook Live comments: real-time fan-out of comments to viewers" },
+        { "site": "DEV Community", "url": "https://dev.to/roni_das_b1b76c5ee6583027/how-reddit-stores-comment-trees-and-ranks-hot-posts-1n0a", "kind": "article", "match": "related", "free": true, "license": null, "covers": "How Reddit-style comment trees are stored and ranked" }
+      ]
+    },
+    {
+      "id": "sdi-11",
+      "title": "Design Twitter",
+      "status": "verified",
+      "resources": [
+        { "site": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md", "kind": "repo", "match": "exact", "free": true, "license": "CC BY 4.0", "covers": "Twitter timeline and search solution: fan-out, caches, scaling" },
+        { "site": "DEV Community (Karan Pratap Singh)", "url": "https://dev.to/karanpratapsingh/system-design-twitter-865", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Twitter case study from the free system-design course" },
+        { "site": "InfoQ", "url": "https://www.infoq.com/presentations/Twitter-Timeline-Scalability", "kind": "video", "match": "related", "free": true, "license": null, "covers": "Twitter engineer's 'Timelines at Scale' talk on home timeline fan-out" },
+        { "site": "Twitter blog", "url": "https://blog.twitter.com/2016/the-infrastructure-behind-twitter-efficiency-and-optimization", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Twitter's own infrastructure series entry on efficiency" }
+      ]
+    },
+    {
+      "id": "sdi-12",
+      "title": "Design WhatsApp",
+      "status": "verified",
+      "resources": [
+        { "site": "ByteByteGo", "url": "https://bytebytego.com/courses/system-design-interview/design-a-chat-system", "kind": "course", "match": "exact", "free": true, "license": null, "covers": "Chat system chapter: WebSockets, message sync, presence, storage" },
+        { "site": "DEV Community (Karan Pratap Singh)", "url": "https://dev.to/karanpratapsingh/system-design-whatsapp-fld", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "WhatsApp case study: estimates, data model, architecture" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "WhatsApp breakdown; no lock icon in sidebar" },
+        { "site": "Discord blog", "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Real message-storage migration from Cassandra to ScyllaDB at Discord" }
+      ]
+    },
+    {
+      "id": "sdi-13",
+      "title": "Design Dropbox",
+      "status": "verified",
+      "resources": [
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Dropbox breakdown: blob storage, presigned uploads, chunking, sync" },
+        { "site": "Dropbox tech blog", "url": "https://dropbox.tech/infrastructure/streaming-file-synchronization", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Dropbox's own post on streaming sync for large files" },
+        { "site": "Dropbox tech blog", "url": "https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Rewrite of the desktop sync engine (Nucleus)" },
+        { "site": "YouTube (linked by System Design Primer)", "url": "https://www.youtube.com/watch?v=PE4gwstWhmc", "kind": "video", "match": "related", "free": true, "license": null, "covers": "Talk the Primer lists for 'file sync service like Dropbox'" }
+      ]
+    },
+    {
+      "id": "sdi-14",
+      "title": "Design YouTube",
+      "status": "verified",
+      "resources": [
+        { "site": "ByteByteGo", "url": "https://bytebytego.com/courses/system-design-interview/design-youtube", "kind": "course", "match": "exact", "free": true, "license": null, "covers": "YouTube chapter: upload, transcoding DAG, CDN streaming, cost" },
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/answer-keys/youtube", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "YouTube breakdown: segmented video formats, uploads, streaming" }
+      ]
+    },
+    {
+      "id": "sdi-15",
+      "title": "Design Uber",
+      "status": "verified",
+      "resources": [
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Uber breakdown: location updates, matching, driver locking" },
+        { "site": "karanpratapsingh/system-design (Mintlify)", "url": "https://www.mintlify.com/karanpratapsingh/system-design/interviews/uber", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Uber case study from the free system-design course" },
+        { "site": "Uber engineering blog", "url": "https://www.uber.com/us/en/blog/h3/", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Uber's H3 hexagonal grid used for pricing and dispatch" }
+      ]
+    },
+    {
+      "id": "sdi-16",
+      "title": "Design Google Maps",
+      "status": "verified",
+      "resources": [
+        { "site": "techinterview.org", "url": "https://www.techinterview.org/post/3233463537/system-design-google-maps-navigation/", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Maps and navigation: tiles, routing graph, traffic, ETA" },
+        { "site": "nishchalnishant system-design gitbook", "url": "https://nishchalnishant.gitbook.io/system-design/system-design-hld+lld/hld/notes/interview-process/3-google-map", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Interview notes on designing Google Maps" },
+        { "site": "Educative", "url": "https://www.educative.io/interview-prep/system-design/design-of-google-maps", "kind": "course", "match": "exact", "free": false, "license": null, "covers": "Course lesson on Google Maps design; assumed paid, not checked" }
+      ]
+    },
+    {
+      "id": "sdi-17",
+      "title": "Design TicketMaster",
+      "status": "verified",
+      "resources": [
+        { "site": "Hello Interview", "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Ticketmaster breakdown: seat reservations with expiry, contention, search" },
+        { "site": "Educative blog", "url": "https://www.educative.io/blog/ticketmaster-system-design", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Ticketmaster design: requirements, estimates, API, architecture" },
+        { "site": "DEV Community", "url": "https://dev.to/sumedhbala/designing-a-large-scale-ticketing-system-2h1c", "kind": "article", "match": "related", "free": true, "license": null, "covers": "Large-scale ticketing system write-up" }
+      ]
+    },
+    {
+      "id": "sdi-18",
+      "title": "Design Netflix",
+      "status": "verified",
+      "resources": [
+        { "site": "DEV Community (Karan Pratap Singh)", "url": "https://dev.to/karanpratapsingh/system-design-netflix-3d9g", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Netflix-like streaming case study from the free course" },
+        { "site": "karanpratapsingh/system-design (Mintlify)", "url": "https://www.mintlify.com/karanpratapsingh/system-design/interviews/netflix", "kind": "article", "match": "exact", "free": true, "license": null, "covers": "Same Netflix chapter on the course docs site" },
+        { "site": "Netflix Open Connect", "url": "https://openconnect.netflix.com/Open-Connect-Overview.pdf", "kind": "paper", "match": "related", "free": true, "license": null, "covers": "Netflix's own overview of its Open Connect CDN" }
+      ]
+    }
+  ]
+}

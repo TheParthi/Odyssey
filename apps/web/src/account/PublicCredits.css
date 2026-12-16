@@ -1,0 +1,5 @@
+.pub { display: flex; flex-direction: column; height: 100%; background: var(--c-bg); color: var(--c-text); }
+.pub__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) var(--s-6); border-bottom: 1px solid var(--c-border); }
+.pub__brand { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; color: var(--c-text); text-decoration: none; border-radius: var(--r-sm); }
+.pub__brand:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.pub__main { display: flex; flex: 1; min-height: 0; }

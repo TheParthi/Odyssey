@@ -1,0 +1,205 @@
+import { oops, part, run, s, type Solution } from './types.js';
+
+/** Prompts 1 to 6, told as small stories. */
+export const FIRST: Readonly<Record<string, Solution>> = {
+  'sdi-01': {
+    goal: 'Turn a long web address into a short one, and send everyone who opens the short one to the right page, fast.',
+    idea: 'Links are made once and opened many times. So the design keeps popular links in fast memory, and goes to the slower store only when it has to.',
+    parts: {
+      client: part('Browser', 'It is the phone or computer of the person who makes or opens a short link.', 'Nobody would ask for anything.', { prop: 'asking' }),
+      lb: part('Load balancer', 'It takes every request first and hands it to a redirect server that has time.', 'All requests would land on one server. If that server stopped, every short link would stop.'),
+      app: part('Redirect server', 'It makes new codes, looks codes up, and tells the browser which page to open. It keeps no links itself, so any of the 16 copies can serve anyone.', 'Nobody would turn the code into the long address.'),
+      cache: part('Link cache', 'It keeps the popular links in memory. 95 of 100 lookups are answered here.', 'Every lookup would go to the store. That is 20 times more work for it, and it would be overloaded.'),
+      db: part('Link store', 'It keeps every link for good, with copies in more than one place.', 'Links would be lost when the cache forgets them or restarts.'),
+    },
+    runs: [
+      run('Make a short link', 'Ana wants a short link for a long address: news.com/2026/summer-games.', [
+        s('client>lb', 'shorten this page', 'Ana pastes the long address and presses Shorten.', 'The request first reaches the load balancer, the front door of the system.'),
+        s('lb>app', 'shorten this page', 'The load balancer picks a redirect server that has time.', 'Many servers share the work, so one busy server does not slow everyone down.'),
+        s('app', 'number 125 becomes cb', 'The server checks that the address is safe. Then it takes the next free number, 125, and writes it with letters: cb.', 'Each server has its own range of numbers. Two servers can never make the same code, and they do not need to ask each other.', { app: ['next number: 126'] }),
+        s('app>db', 'cb = news.com/2026…', 'The server saves the pair in the link store.', 'The link must be safe on disk before Ana is told it is ready.', { db: ['cb = news.com/2026…'] }),
+        s('app>client', 'sho.rt/cb', 'Ana gets her short link: sho.rt/cb.', 'She can share it at once, because it is already saved.', { client: ['sho.rt/cb'] }),
+      ]),
+      run('Open a short link', 'Ben taps sho.rt/cb. A moment later Carla taps the same link.', [
+        s('client>lb', 'open cb', 'Ben taps the short link.', 'His browser asks our system, because the short address belongs to us.'),
+        s('lb>app', 'open cb', 'The load balancer hands it to a redirect server.', 'Any of them can answer.'),
+        s('app>cache', 'where is cb?', 'The server asks the cache first.', 'Memory answers in under a millisecond. The store takes about 8.'),
+        s('cache>db', 'where is cb?', 'The cache has never seen cb, so the link store is asked.', 'This is called a miss. It happens for about 5 lookups in 100.'),
+        s('db>cache', 'cb = news.com/2026…', 'The store finds it, and the cache keeps a copy.', 'The next person will not need the store.', { cache: ['cb = news.com/2026…'] }),
+        s('cache>app', 'news.com/2026…', 'The server now knows the long address.', ''),
+        s('app>client', 'go to news.com/2026…', 'The server tells Ben’s browser to go to the long address, and the page opens.', 'This reply is called a redirect. The click is counted later, so Ben does not wait for it.', { client: ['opened news.com'] }),
+        s('client>app', 'open cb', 'Now Carla taps the same link. The load balancer passes it on as before.', '', { client: [] }),
+        s('app>cache', 'where is cb?', 'The server asks the cache again.', ''),
+        s('cache>app', 'news.com/2026…', 'This time the cache knows. The store is not touched.', 'This is called a hit, and it is why the design stays fast.'),
+        s('app>client', 'go to news.com/2026…', 'Carla is sent to the page.', 'One copy in memory can serve thousands of people.', { client: ['opened news.com'] }),
+      ], { db: ['cb = news.com/2026…'] }),
+    ],
+  },
+
+  'sdi-02': {
+    goal: 'When something happens, such as an order being shipped, tell every customer’s computer that asked to know. Never lose a message, and never let one broken customer slow down the others.',
+    idea: 'First write the message down in a safe line, then deliver it in the background. If a delivery fails, try again later. Each customer has their own line.',
+    parts: {
+      producer: part('Our shop system', 'It is our own software. It says “this happened”, for example “order 71 was shipped”.', 'There would be no news to send.', { prop: 'desk' }),
+      ingest: part('Event intake', 'It checks the event, finds which customers asked for this kind of news, and writes one delivery for each of them.', 'The shop system would have to know every customer and wait for each one.'),
+      queue: part('Delivery queue', 'It keeps the deliveries safe on disk, in a separate line for each customer, until they are done.', 'A message would be lost if a worker stopped. One slow customer would block all the others.'),
+      workers: part('Delivery workers', 'They take deliveries from the line, sign them, send them over the internet, and decide when to try again. 500 can be in progress at once.', 'The messages would stay in the line and nobody would hear the news.', { prop: 'worker' }),
+      log: part('Delivery log', 'It writes down every try: when, and what the customer’s computer answered. Customers can read it.', 'When a customer says “I never got it”, nobody could check.', { prop: 'book' }),
+      shoes: part('Shoe shop', 'It is the computer of a customer. It is outside our system: we can only send to it and wait for an answer.', 'It is the one we must reach. The whole system exists for it.', { prop: 'building', outsideAfter: 'workers' }),
+      toys: part('Toy shop', 'It is another customer’s computer. In the second story it is switched off for a while.', 'It shows what happens when a customer does not answer.', { prop: 'building', outsideAfter: 'workers' }),
+    },
+    runs: [
+      run('Deliver the news', 'Order 71 was shipped. The shoe shop and the toy shop both asked to hear about shipped orders.', [
+        s('producer>ingest', 'order 71 shipped', 'The shop system says: order 71 was shipped.', 'It says this once. It does not know who is listening.'),
+        s('ingest', 'who asked for this?', 'The intake looks up who wants news about shipped orders: the shoe shop and the toy shop.', 'One event becomes two deliveries, one for each customer.', { ingest: ['Shoe shop', 'Toy shop'] }),
+        s('ingest>queue', '2 deliveries', 'Both deliveries are written to the queue, each in its customer’s own line.', 'They are on disk now, so a power cut cannot lose them.', { ingest: [], queue: ['Shoe shop: order 71', 'Toy shop: order 71'] }),
+        s('ingest>producer', 'got it', 'Only now is the shop system told “got it”.', 'The promise is made after the message is safe, never before.'),
+        s('queue>workers', 'Shoe shop: order 71', 'A worker takes the shoe shop’s delivery.', 'The delivery stays in the queue until the worker says it is done.', { workers: ['Shoe shop: order 71'] }),
+        s('workers', 'sign it', 'The worker signs the message with a secret that only we and the shoe shop know.', 'The shoe shop can check that the message is really from us and was not changed.'),
+        s('workers>shoes', 'order 71 shipped', 'The worker sends it over the internet and waits at most 10 seconds.', 'Without a time limit, one slow shop could hold a worker for ever.'),
+        s('shoes>workers', '200: received', 'The shoe shop answers 200, which means “received”.', '', { shoes: ['order 71 shipped'] }),
+        s('workers>log', 'try 1: 200', 'The worker writes the try in the log, and the delivery leaves the queue.', 'Done. The toy shop’s delivery goes the same way, at the same time, with another worker.', { log: ['Shoe shop, try 1: 200'], queue: ['Toy shop: order 71'], workers: [] }),
+      ]),
+      run('A customer is switched off', 'The toy shop’s computer is off. The shoe shop must not notice.', [
+        s('queue>workers', 'Toy shop: order 71', 'A worker takes the toy shop’s delivery.', '', { workers: ['Toy shop: order 71'] }),
+        oops('workers>toys', 'order 71 shipped', 'The worker sends it. Nothing answers for 10 seconds.', 'The worker gives up, so it is free for other work.'),
+        s('workers>log', 'try 1: no answer', 'The failed try is written in the log.', 'The toy shop’s owner can see it later.', { log: ['Toy shop, try 1: no answer'], workers: [] }),
+        s('workers>queue', 'try again in 1 s', 'The delivery goes back in the toy shop’s line, to be tried in 1 second. Then 2, then 4, and so on up to 1 hour.', 'Waiting longer each time gives the shop room to recover. This is called backoff.', { queue: ['Toy shop: 71, in 1 s', 'Shoe shop: order 72'] }),
+        s('queue>workers', 'Shoe shop: order 72', 'Meanwhile the shoe shop’s next delivery is taken at once.', 'It waits in its own line, so the toy shop’s trouble does not touch it.', { queue: ['Toy shop: 71, in 1 s'], workers: ['Shoe shop: order 72'] }),
+        s('workers>shoes', 'order 72 shipped', 'The shoe shop gets its news on time.', 'This is the most important idea in this design: one broken customer never slows the others.', { shoes: ['order 72 shipped'], workers: [] }),
+        s('queue>workers', 'Toy shop: order 71', 'Later the toy shop’s delivery is due again.', '', { workers: ['Toy shop: order 71'], queue: [] }),
+        s('workers>toys', 'order 71 shipped', 'The toy shop is on again, and this time it receives the message.', 'If it had stayed off for 3 days, the delivery would be put aside, and the owner could send it again with a button.', { toys: ['order 71 shipped'] }),
+        s('workers>log', 'try 2: 200', 'The log now tells the whole story.', 'A shop can get the same message twice, for example when its “received” is lost on the way. So each message has a number, and the shop ignores one it has seen.', { log: ['Toy shop, try 1: no answer', 'Toy shop, try 2: 200'], workers: [] }),
+      ], { queue: ['Toy shop: order 71', 'Shoe shop: order 72'] }),
+    ],
+  },
+
+  'sdi-03': {
+    goal: 'Let many people type in the same document at the same time, and make sure everyone ends with the same text.',
+    idea: 'One server is in charge of each open document. Every change goes to it. It puts the changes in one order, adjusts them to fit, and sends them to everyone.',
+    parts: {
+      client: part('Ana’s browser', 'It shows Ana’s typing at once, sends each small change, and fits in the changes of others.', 'There would be nobody typing.', { prop: 'asking' }),
+      ben: part('Ben’s browser', 'It is the second person in the same document. It works the same way as Ana’s.', 'Two people typing at once is the hard part of this problem.', { prop: 'asking', outsideAfter: 'client' }),
+      gw: part('Connection gateway', 'It keeps a line open to every browser and passes changes to the server in charge of that document.', 'Browsers would have to ask “anything new?” again and again, and typing would feel slow.'),
+      collab: part('Document server', 'It is in charge of this document. It numbers the changes and adjusts them so that they fit together.', 'Two people’s changes would mix in a different order on each screen, and the texts would differ.'),
+      oplog: part('Change log', 'It saves every change in order before anyone is told it is accepted.', 'If the document server stopped, the last words people typed would be gone.', { prop: 'book' }),
+      snap: part('Snapshot store', 'From time to time it saves the whole text.', 'Opening an old document would mean replaying every key press since it was made.'),
+    },
+    runs: [
+      run('Two people type at once', 'The text is “cat”. At the same moment Ana puts “my ” at the front and Ben puts “s” at the end.', [
+        s('client', 'types “my ”', 'Ana types, and her own screen shows “my cat” at once.', 'She does not wait for the server. That is why it feels quick.', { client: ['my cat'] }),
+        s('ben', 'types “s” at place 3', 'At the same moment Ben puts an s at place 3. His screen shows “cats”.', 'For a moment the two screens differ. The system must bring them together.', { ben: ['cats'] }),
+        s('client>gw', 'put “my ” at 0', 'Ana’s browser sends only the change, not the whole text.', 'A change is a few bytes. A document can be large.'),
+        s('gw>collab', 'put “my ” at 0', 'The gateway passes it to the one server in charge of this document.', 'If two servers were in charge, there would be two different orders.'),
+        s('collab>oplog', '1: “my ” at 0', 'The server gives it number 1 and saves it in the log.', 'It is saved first and shared second, so an accepted change is never lost.', { collab: ['my cat'], oplog: ['1: “my ” at 0'] }),
+        s('collab>ben', '1: “my ” at 0', 'The change is sent to Ben. His screen now shows “my cats”.', 'It travels through the gateway. Here it is drawn as one line.', { ben: ['my cats'] }),
+        s('ben>collab', 'put “s” at 3', 'Ben’s change arrives. He made it before he saw Ana’s.', 'Place 3 was the end of “cat”. In “my cat”, place 3 is before the c.'),
+        s('collab', 'place 3 becomes 6', 'The server moves it: “my ” added 3 places in front, so place 3 becomes place 6.', 'This adjusting is called transforming. Without it the text would become “my scat”.', { collab: ['my cats'] }),
+        s('collab>oplog', '2: “s” at 6', 'It is saved as change number 2.', '', { oplog: ['1: “my ” at 0', '2: “s” at 6'] }),
+        s('collab>client', '2: “s” at 6', 'Ana gets the adjusted change. Both screens now show “my cats”.', 'Everyone ends with the same text. That is the whole goal.', { client: ['my cats'] }),
+      ], { client: ['cat'], ben: ['cat'], collab: ['cat'], snap: ['cat'] }),
+      run('Open a document', 'Ana closes her laptop and opens the document again later.', [
+        s('oplog>snap', 'changes 1 and 2', 'In the background the changes are gathered into a full copy of the text, called a snapshot.', 'This happens only now and then, about once in 200 changes.', { snap: ['my cats (up to 2)'] }),
+        s('ben>collab', 'put “!” at 7', 'Ben types one more sign.', '', { ben: ['my cats!'], collab: ['my cats!'] }),
+        s('collab>oplog', '3: “!” at 7', 'It is saved as change 3. The snapshot does not have it yet.', '', { oplog: ['3: “!” at 7'] }),
+        s('client>gw', 'open the document', 'Ana opens the document. The system checks that she is allowed to.', ''),
+        s('snap>client', 'my cats (up to 2)', 'Her browser gets the last snapshot.', 'One read gives almost all of the text.', { client: ['my cats'] }),
+        s('oplog>client', '3: “!” at 7', 'Then it gets the changes made after the snapshot: only number 3.', 'The snapshot and the last few changes together give the newest text.', { client: ['my cats!'] }),
+        s('collab>client', 'connected', 'Ana is connected to the document server and sees new typing as it happens.', ''),
+      ], { ben: ['my cats'], collab: ['my cats'], oplog: ['1: “my ” at 0', '2: “s” at 6'] }),
+    ],
+  },
+
+  'sdi-04': {
+    goal: 'Show the most played songs of the last hour or day, while 50,000 plays arrive every second.',
+    idea: 'Do not count when someone opens the chart. Count all the time, as plays arrive, and publish a finished chart every minute.',
+    parts: {
+      players: part('Music players', 'They are people’s phones. They report which songs were played, and they show the chart.', 'There would be nothing to count.', { prop: 'music' }),
+      ingest: part('Play intake', 'It checks that a report is real and passes the plays on.', 'Fake or broken reports would be counted.'),
+      stream: part('Play stream', 'It keeps the plays in order in several lines. All plays of one song go to the same line.', 'A sudden rush would drown the counters, and plays would be lost if one stopped.'),
+      agg: part('Counters', 'Each one counts the songs of its own lines, minute by minute, and remembers its own top songs.', 'To make a chart, someone would have to read billions of plays.', { prop: 'worker' }),
+      topk: part('Chart store', 'It keeps the finished chart, ready to show.', 'Every person who opens the chart would start the counting again.', { prop: 'board' }),
+    },
+    runs: [
+      run('From a play to the chart', 'We want the top 2 songs. People are playing Sun, Rain and Moon.', [
+        s('players>ingest', 'Sun, Sun, Rain', 'A phone reports three plays together: Sun, Sun and Rain.', 'Sending a few at once saves battery and network.'),
+        s('ingest>stream', 'Sun, Sun, Rain', 'The intake checks them and puts them in the stream.', 'Sun always goes to line 1 and Rain to line 2, so one counter sees every play of a song.', { stream: ['line 1: Sun, Sun', 'line 2: Rain'] }),
+        s('stream>agg', 'Sun, Sun, Rain', 'The counters take the plays when they are ready.', 'If plays arrive too fast, they wait in the stream and nothing is lost.', { stream: [], agg: ['Sun 42', 'Rain 31', 'Moon 12'] }),
+        s('agg', 'keep the best 2', 'Each counter keeps only its best songs in a short list. Moon falls out.', 'To find a top 2, we do not have to sort millions of songs.', { agg: ['Sun 42', 'Rain 31'] }),
+        s('agg>topk', 'top 2', 'Once a minute the best songs of all counters are joined and the chart is published.', 'A chart that is one minute old is good enough, and it is far cheaper.', { topk: ['1. Sun 42', '2. Rain 31'] }),
+      ], { agg: ['Sun 40', 'Rain 30', 'Moon 12'] }),
+      run('A counter stops', 'A million people look at the chart, and one counter stops working.', [
+        s('players>topk', 'show the chart', 'A phone asks for the chart.', 'It goes to the finished chart, not to the counters.'),
+        s('topk>players', '1. Sun, 2. Rain', 'The answer is ready at once.', 'A million readers cost almost nothing, because everyone gets the same small page.', { players: ['1. Sun', '2. Rain'] }),
+        oops('agg', 'stopped', 'Now a counter stops and forgets what it counted in this minute.', 'Machines do fail. The design must expect it.', { agg: [] }),
+        s('stream>agg', 'the plays again', 'A new counter starts and reads the same plays again from the stream.', 'The stream keeps plays for some days, so the counts can always be made again.', { agg: ['Sun 42', 'Rain 31'] }),
+        s('agg>topk', 'top 2', 'The chart is published as before.', 'It was a little late, and nobody saw a wrong number.'),
+      ], { topk: ['1. Sun 42', '2. Rain 31'], stream: ['this minute’s plays'], agg: ['Sun 42', 'Rain 31'] }),
+    ],
+  },
+
+  'sdi-05': {
+    goal: 'Show someone the good places near them, in a blink, out of millions of places.',
+    idea: 'Cut the map into small squares and give each a name. To search near a person, look only in their square and the squares around it.',
+    parts: {
+      client: part('Ana’s phone', 'It sends where Ana is and what she wants.', 'Nobody would be searching.', { prop: 'asking' }),
+      lb: part('Load balancer', 'It shares the searches between 60 search servers.', 'One server would get all the searches and be too slow.'),
+      search: part('Search server', 'It works out which map squares to look in, joins the answers, removes what is too far or closed, and sorts the rest.', 'Nobody would turn “near me” into squares and a sorted list.', { prop: 'search' }),
+      cache: part('Square cache', 'It keeps the list of places for busy squares, such as a city centre. 80 of 100 questions are answered here.', 'The index would get 5 times more questions and would be overloaded.'),
+      geo: part('Map index', 'It knows which places are in each square of the map.', 'We would have to measure the distance to every place in the country.', { prop: 'globe' }),
+      owner: part('Café owner', 'They change the opening hours of their own place.', 'It shows how a change reaches the people who search.', { prop: 'person', outsideAfter: 'geo' }),
+    },
+    runs: [
+      run('Find a café nearby', 'Ana stands in square B2 and wants a café within 500 metres.', [
+        s('client>lb', 'cafés near me', 'Ana taps “cafés near me”. Her phone sends its position.', ''),
+        s('lb>search', 'cafés near me', 'The load balancer picks a search server.', ''),
+        s('search', 'squares B2 and B3', 'The server works out the squares: Ana is in B2, close to the edge of B3. It will look in both.', 'A café just over the edge can be the nearest one. That is why the neighbours count.', { search: ['look in B2, B3'] }),
+        s('search>cache', 'who is in B2, B3?', 'It asks the cache for both squares.', ''),
+        s('cache>geo', 'who is in B3?', 'The cache knows B2 and not B3, so the map index is asked for B3.', 'Only the missing square costs a slow read.'),
+        s('geo>cache', 'B3: Bean, Milk Bar', 'The index answers, and the cache keeps the list.', '', { cache: ['B2: Mocha, Old Mill', 'B3: Bean, Milk Bar'] }),
+        s('cache>search', '4 places', 'The search server has four places.', '', { search: ['Mocha 200 m', 'Bean 120 m', 'Old Mill, closed', 'Milk Bar 900 m'] }),
+        s('search', 'too far, closed: out', 'It removes Old Mill, which is closed, and Milk Bar, which is too far. Then it sorts the rest.', 'A square is only a rough guess. The exact distance is checked here.', { search: ['1. Bean 120 m', '2. Mocha 200 m'] }),
+        s('search>client', 'Bean, Mocha', 'Ana sees Bean first, then Mocha.', 'Only four places were looked at, out of millions.', { client: ['1. Bean 120 m', '2. Mocha 200 m'] }),
+      ], { cache: ['B2: Mocha, Old Mill'], geo: ['B2: Mocha, Old Mill', 'B3: Bean, Milk Bar'] }),
+      run('An owner changes the hours', 'The owner of Bean, in square B3, closes early today.', [
+        s('owner>geo', 'Bean closes at 4', 'The owner saves the new hours. The map index is updated a few seconds later.', 'The change goes first to the main database, and the index follows it.', { geo: ['B3: Bean to 4, Milk Bar'] }),
+        s('geo>cache', 'forget B3', 'The cache is told to forget square B3.', 'An old copy would keep telling people that Bean is open.', { cache: ['B2: Mocha, Old Mill'] }),
+        s('search>cache', 'who is in B3?', 'The next search asks for B3.', ''),
+        s('cache>geo', 'who is in B3?', 'The cache does not know any more, so the index is asked.', ''),
+        s('geo>cache', 'B3: Bean to 4…', 'Now the cache has the new hours.', 'Being a few seconds late is fine here. Nobody is hurt by it, and the system stays fast.', { cache: ['B2: Mocha, Old Mill', 'B3: Bean to 4, Milk Bar'] }),
+      ], { cache: ['B2: Mocha, Old Mill', 'B3: Bean, Milk Bar'], geo: ['B3: Bean, Milk Bar'] }),
+    ],
+  },
+
+  'sdi-06': {
+    goal: 'Let each customer send only so many requests, for example 3 a minute, so that one greedy or broken program cannot spoil the service for everyone.',
+    idea: 'Give each customer a small pot of tokens. Each request costs one. When the pot is empty, say “wait”. The pot fills again with time.',
+    parts: {
+      clients: part('Ana’s program', 'It is a program that calls our service.', 'There would be nothing to limit.', { prop: 'asking' }),
+      edge: part('Front door', 'It opens the connection and finds out who is calling.', 'We would not know whose pot to take a token from.', { prop: 'gateway' }),
+      limiter: part('Limiter', 'It asks for a token. With one, the request goes on. Without one, it is turned away.', 'Anyone could send as much as they like, and the service would fall over.', { prop: 'light' }),
+      counters: part('Token store', 'It keeps the number of tokens each customer has left, in fast memory that all 40 limiters share.', 'Each limiter would count alone. A customer could get the full limit from every one of them.'),
+      api: part('Our service', 'It does the real work. It sees only the requests that were let through.', 'There would be nothing to protect.'),
+    },
+    runs: [
+      run('Let through', 'Ana may send 3 requests a minute. She has 1 token left.', [
+        s('clients>edge', 'give me my orders', 'Ana’s program sends a request.', ''),
+        s('edge>limiter', 'it is Ana', 'The front door checks her key and says who she is.', ''),
+        s('limiter>counters', 'a token for Ana', 'The limiter asks the store to take one token from Ana’s pot.', 'Looking and taking are one single action. Two requests at the same moment can never take the same token.'),
+        s('counters>limiter', 'yes, 0 left', 'There was one token. Now there are none.', '', { counters: ['Ana: 0 of 3', 'Ben: 3 of 3'] }),
+        s('limiter>api', 'give me my orders', 'The request may go on to the service.', 'The check took less than a millisecond.'),
+        s('api>clients', 'orders, 0 left', 'Ana gets her orders, and a note that she has 0 requests left.', 'A good program reads the note and slows down by itself.', { clients: ['her orders'] }),
+      ], { counters: ['Ana: 1 of 3', 'Ben: 3 of 3'] }),
+      run('Turned away', 'Ana’s program sends one more request at once.', [
+        s('clients>edge', 'my orders again', 'The program asks again.', ''),
+        s('edge>limiter', 'it is Ana', 'The front door says it is Ana.', ''),
+        s('limiter>counters', 'a token for Ana', 'The limiter asks for a token.', ''),
+        oops('counters>limiter', 'no, pot is empty', 'Ana’s pot is empty.', ''),
+        oops('limiter>clients', '429: wait 20 s', 'The limiter answers 429, which means “too many requests”, and says how long to wait.', 'The service behind it never saw this request. That is how it is protected.', { clients: ['wait 20 s'] }),
+        s('counters', '20 seconds pass', 'Time passes, and one token drops into Ana’s pot.', 'The pot fills slowly and never above 3.', { counters: ['Ana: 1 of 3', 'Ben: 3 of 3'] }),
+        s('clients>limiter', 'my orders again', 'Now her program asks again. There is a token, so the limiter takes it.', '', { counters: ['Ana: 0 of 3', 'Ben: 3 of 3'], clients: [] }),
+        s('limiter>api', 'my orders again', 'This time the request is let through.', 'All this time Ben’s pot was full. Ana’s rush never touched him.', { clients: ['her orders'] }),
+      ], { counters: ['Ana: 0 of 3', 'Ben: 3 of 3'] }),
+    ],
+  },
+};

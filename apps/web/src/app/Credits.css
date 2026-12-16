@@ -1,0 +1,62 @@
+/*
+ * Credits. The plain page of page.css, then an index, then every source as a ruled row: its name
+ * at the left in the display face, its facts at the right at a reading measure. No boxes; this
+ * is a reference page and the facts are the design.
+ *
+ * One mark in the signal colour: the section a problem page asked for carries a rule in it and
+ * says so in words.
+ */
+
+.credits__lede { max-width: 68ch; }
+.credits__note { margin: 0; max-width: 68ch; font-size: var(--t-14); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.credits__head > .credits__note { margin-top: calc(var(--s-3) * -1); }
+
+/* On this page: an index under one rule, in columns. */
+.credits__toc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3) var(--s-12); align-items: start; padding-top: var(--s-4); border-top: 1px solid var(--c-hairline-top); }
+.credits__tocLabel { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.credits__tocList { margin: 0; padding: 0; list-style: none; columns: 16rem 3; column-gap: var(--s-8); }
+.credits__tocList li { break-inside: avoid; }
+.credits__tocLink { display: inline-flex; align-items: center; min-height: var(--s-8); font-size: var(--t-14); color: var(--c-text-secondary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: var(--s-1); border-radius: var(--r-sm); }
+.credits__tocLink:hover { color: var(--c-text); text-decoration-color: var(--c-border-control); }
+.credits__tocLink[aria-current='true'] { color: var(--c-accent-text); text-decoration-color: currentColor; }
+.credits__tocLink:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+@media (pointer: coarse) { .credits__tocLink { min-height: var(--tap-min); } }
+
+.credits__group { display: grid; gap: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--c-text); }
+.credits__sec { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); }
+.credits__h2 { max-width: 20ch; text-wrap: balance; }
+.credits__count { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+
+.credits__items { display: grid; margin-top: var(--s-6); border-top: 1px solid var(--c-hairline-top); }
+.credits__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-12); align-items: start; padding: var(--s-6) 0; border-bottom: 1px solid var(--c-hairline-top); scroll-margin-top: var(--s-8); }
+/* The section that was asked for: a rule in the signal colour over it. */
+.credits__item[data-asked] { box-shadow: 0 calc(var(--s-1) * -0.5) 0 var(--c-accent); }
+.credits__item:focus-visible { outline: 2px solid var(--c-focus); outline-offset: var(--s-2); }
+.credits__name { display: grid; gap: var(--s-2); min-width: 0; }
+.credits__h3 { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; color: var(--c-text); }
+.credits__asked { display: block; margin-top: var(--s-2); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-display); letter-spacing: 0.04em; color: var(--c-accent-text); }
+.credits__version { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; color: var(--c-text-secondary); }
+
+/* The facts: the name of each stays narrow so the prose keeps a measure. */
+.credits__facts { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-6); align-items: baseline; }
+.credits__facts dt { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); line-height: var(--lh-prose); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.credits__facts dt:not(:first-child) { margin-top: var(--s-2); }
+.credits__facts dd { margin: 0; max-width: var(--measure); line-height: var(--lh-prose); color: var(--c-text); }
+.credits__facts dd.credits__evidence { font-size: var(--t-12); color: var(--c-text-secondary); overflow-wrap: anywhere; }
+
+.credits__links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+.credits__link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-size: var(--t-14); font-weight: var(--w-medium); color: var(--c-text); text-decoration: underline; text-decoration-color: var(--c-border-control); text-underline-offset: var(--s-1); border-radius: var(--r-sm); }
+.credits__link:hover { text-decoration-color: currentColor; }
+.credits__link:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+.credits__foot { padding-top: var(--s-4); border-top: 1px solid var(--c-hairline-top); }
+
+@media (min-width: 900px) {
+  .credits__toc { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  /* Name and links at the left, the facts at the right. */
+  .credits__item { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: 'name facts' 'links facts'; grid-template-rows: auto 1fr; }
+  .credits__name { grid-area: name; }
+  .credits__facts { grid-area: facts; grid-template-columns: 11rem minmax(0, 1fr); }
+  .credits__facts dt:not(:first-child) { margin-top: 0; }
+  .credits__links { grid-area: links; flex-direction: column; }
+}

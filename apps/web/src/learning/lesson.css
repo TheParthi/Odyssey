@@ -1,0 +1,52 @@
+/* The shared lesson page (LessonLayout.tsx). Tokens only. */
+.lsn { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.lsn > .plyt { flex: 1; min-height: 0; }
+
+.lsn__tab { display: flex; flex-direction: column; }
+
+/* "Your task", the practice heading and the reading are set once for every studio, in reading.css. */
+.lsn__task-how > p { margin: 0; }
+
+.lsn__practice { display: flex; flex-direction: column; gap: var(--s-3); }
+.lsn__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+
+/* The editor's header: which text is in it. */
+.lsn__target {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+}
+.lsn__target-name { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.lsn__target[data-exercise] .lsn__target-name { color: var(--c-accent-text); font-weight: var(--w-medium); }
+
+/* Editor column of the workbench: header, the shared code editor filling the rest, a hint. */
+.lsn__editor {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4) var(--s-3);
+}
+.lsn__editor > .ide-editor { flex: 1 1 0; min-height: 8rem; }
+.lsn__editor .ide-editor__host { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.lsn__editor .ide-editor__host .cm-editor { flex: 1 1 0; min-height: 0; max-height: none; }
+.plyt[data-bp='phone'] .lsn__editor { padding: var(--s-3); }
+.plyt[data-bp='phone'] .lsn__editor > .ide-editor { flex: none; height: 18rem; }
+.lsn__hint { flex: none; margin: 0; font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+
+/* A right half that is a design tool rather than an editor: it scrolls on its own. */
+.lsn__tool { flex: 1; min-height: 0; min-width: 0; overflow: auto; position: relative; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
+.plyt[data-bp='phone'] .lsn__tool { overflow: visible; padding: var(--s-3); }
+/* Screen-reader-only spans stay inside the pane that scrolls (no phantom document scroll). */
+.lsn .ptest__content { position: relative; }
+
+.lsn__narrow { margin: 0; padding: var(--s-2) var(--s-4); font-size: var(--t-12); color: var(--c-text-secondary); }
+@media (min-width: 768px) {
+  .lsn__narrow { display: none; }
+}

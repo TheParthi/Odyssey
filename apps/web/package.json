@@ -1,6 +1,7 @@
 {
   "name": "@odyssey/web",
   "version": "0.1.0-dev",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,16 +10,45 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@odyssey/contracts": "0.1.0-dev",
-    "@odyssey/engine-sql": "0.1.0-dev",
-    "@odyssey/persistence": "0.1.0-dev",
-    "@odyssey/provenance": "0.1.0-dev",
-    "@odyssey/ui": "0.1.0-dev",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-cpp": "6.0.3",
+    "@codemirror/lang-java": "6.0.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/lang-sql": "6.10.0",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
     "@fontsource-variable/ibm-plex-sans": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
+    "@lezer/highlight": "1.2.5",
+    "@odyssey/contracts": "0.1.0-dev",
     "@odyssey/curriculum": "0.1.0-dev",
-    "@odyssey/progress": "0.1.0-dev"
+    "@odyssey/engine-dsa": "0.1.0-dev",
+    "@odyssey/engine-git": "0.1.0-dev",
+    "@odyssey/engine-lld": "0.1.0-dev",
+    "@odyssey/engine-prog": "0.1.0-dev",
+    "@odyssey/engine-sql": "0.1.0-dev",
+    "@odyssey/engine-sysdesign": "0.1.0-dev",
+    "@odyssey/learner-js": "0.1.0-dev",
+    "@odyssey/persistence": "0.1.0-dev",
+    "@odyssey/progress": "0.1.0-dev",
+    "@odyssey/provenance": "0.1.0-dev",
+    "@odyssey/ui": "0.1.0-dev",
+    "@wasm-fmt/clang-format": "23.1.6",
+    "@yowasp/clang": "22.0.0-git20695-13",
+    "firebase": "13.5.1",
+    "prettier": "3.10.2",
+    "pyodide": "314.0.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
   }
 }

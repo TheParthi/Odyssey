@@ -1,0 +1,36 @@
+/* The Code it tab of a design interview. */
+.icode { display: grid; gap: var(--s-8); }
+.icode > section { display: grid; gap: var(--s-3); min-width: 0; }
+.icode p { max-width: 68ch; margin: 0; }
+.icode__part { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.icode__part > div:last-child { display: grid; gap: var(--s-2); }
+.icode__name { margin: 0; font-size: var(--t-16); font-weight: var(--w-semibold); }
+.icode__fields { display: grid; gap: var(--s-2); margin: 0; max-width: 68ch; }
+.icode__fields > div { display: grid; grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr); gap: var(--s-3); }
+.icode__fields dd { margin: 0; }
+.icode__fields dd .icode__fields { margin-top: var(--s-2); }
+.icode__kind { color: var(--c-text-secondary); }
+.icode__case { display: grid; gap: var(--s-2); min-width: 0; }
+.icode__case + .icode__case { margin-top: var(--s-4); }
+.icode__given { margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.icode__more > summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: var(--w-semibold); }
+.icode__more > summary::before { content: '+'; width: 1.25em; }
+.icode__more[open] > summary::before { content: '\2212'; }
+.icode__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); }
+.icode__bar label { display: grid; gap: var(--s-1); font-size: var(--t-14); color: var(--c-text-secondary); }
+.icode__bar select { min-height: var(--tap-min); padding: var(--s-1) var(--s-3); font: inherit; color: var(--c-text); background: var(--c-surface); border: 1px solid var(--c-border-control); border-radius: var(--r-control); }
+.icode__bar select:focus-visible,
+.icode__code:focus-visible,
+.icode__more > summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.icode__code { max-width: 100%; margin: 0; padding: var(--s-4); overflow: auto; font-family: var(--f-mono); font-size: var(--t-14); line-height: 1.55; border: 1px solid var(--c-border); border-radius: var(--r-lg); tab-size: 2; }
+@media (max-width: 32rem) {
+  .icode__part { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s-3); }
+  .icode__part .sds-pic { height: 3.5rem; }
+}
+.iprompt__bench[hidden] { display: none; }
+.icode__code [data-tok='keyword'] { color: var(--c-code-keyword); }
+.icode__code [data-tok='type'] { color: var(--c-code-type); }
+.icode__code [data-tok='number'] { color: var(--c-code-number); }
+.icode__code [data-tok='string'] { color: var(--c-code-string); }
+.icode__code [data-tok='comment'] { color: var(--c-code-comment); }
+.icode__code [data-tok='function'] { color: var(--c-code-function); }

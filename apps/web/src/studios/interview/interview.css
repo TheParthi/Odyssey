@@ -1,0 +1,484 @@
+/*
+ * System Design interview prompts: the list and one prompt's page. Tokens only (lint:tokens).
+ *
+ * Same reading surface as the DSA problem bank (bank.css): a page that scrolls, rows with a
+ * hairline between them, the credit in a raised box with an accent edge. Wide tables scroll
+ * inside their own box, so the page never scrolls sideways on a 375px screen.
+ */
+
+.ilist,
+.iprompt {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s-6) var(--s-6) var(--s-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- the list */
+
+.ilist__head,
+.iprompt__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.ilist__title,
+.iprompt__title {
+  font-size: var(--t-26);
+  line-height: var(--lh-display);
+  font-weight: 800;
+  margin: 0;
+  font-stretch: 92%;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ilist__lede {
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+.ilist__actions,
+.iprompt__actions,
+.iprompt__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+.iprompt__crumbs {
+  font-size: var(--t-14);
+}
+
+.ilist__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-3);
+  align-items: end;
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--c-border);
+}
+.ilist__search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.ilist__search label {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ilist__search input {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  font: inherit;
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+}
+.ilist__search input:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.ilist__count {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ilist__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-border);
+}
+.ilist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+.ilist__open {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-2);
+  text-align: left;
+  font: inherit;
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ilist__open:hover {
+  background: var(--c-surface-hover);
+}
+.ilist__name {
+  font-weight: 700;
+  color: var(--c-text);
+  font-family: var(--f-display);
+  font-size: var(--t-20);
+  letter-spacing: -0.015em;
+}
+.ilist__num,
+.iprompt__num {
+  color: var(--c-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.ilist__sub {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------- the list, set as an index
+ * The same page as a problem bank (app/lists/lists.css): the name as a headline with its last
+ * word in the serif, the description beside it, one strong rule over the rows, a hairline between
+ * them, and no fill anywhere. These rules come after the shared ones above and touch only .ilist.
+ */
+.ilist { gap: var(--s-6); padding-top: var(--s-4); }
+.ilist > * { width: 100%; max-width: var(--layout-list-max); }
+.ilist__head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: var(--s-4) 0; }
+.ilist__title { grid-column: 1; grid-row: 1 / span 2; padding-inline-end: var(--s-8); font-size: var(--t-title); line-height: 1; text-wrap: balance; }
+.ilist__accent { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-stretch: normal; font-size: 1.12em; line-height: 1; letter-spacing: -0.01em; word-spacing: 0; text-transform: lowercase; color: var(--c-accent-text); }
+.ilist__lede,
+.ilist__actions { grid-column: 2; padding-inline-start: var(--s-8); }
+.ilist__actions .btn { font-size: var(--t-14); padding-block: 0; }
+
+/* The search and the count share one line; the field is the only bounded thing on it. */
+.ilist__filters { display: block; padding: 0; border: 0; }
+.ilist__search { position: relative; max-width: 28rem; }
+.ilist__search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ilist__search input { width: 100%; padding: 0 var(--s-6); font-size: var(--t-16); border-radius: var(--r-pill); }
+.ilist__search input::placeholder { color: var(--c-text-muted); }
+.ilist__search input:hover { border-color: var(--c-text); }
+.ilist__count { margin-top: calc(var(--s-3) * -1); }
+
+.ilist__list { border-top: 1px solid var(--c-text); }
+.ilist__row { position: relative; border-bottom: 1px solid var(--c-hairline); }
+.ilist__row::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 2px solid var(--c-accent);
+  opacity: 0;
+  transition: opacity var(--d-feedback) var(--ease-out);
+  pointer-events: none;
+}
+.ilist__row:hover::before { opacity: 1; }
+.ilist__open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-6);
+  min-height: calc(var(--tap-min) + var(--s-6));
+  padding: var(--s-4) var(--s-2) var(--s-4) 0;
+}
+.ilist__open:hover { background: none; }
+.ilist__name { display: flex; align-items: baseline; font-size: var(--t-26); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; transition: transform var(--d-stage) var(--ease-reveal); }
+.ilist__open:hover .ilist__name { transform: translateX(var(--s-3)); }
+.ilist__num { flex: none; min-width: 4rem; font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-regular); letter-spacing: 0; }
+.ilist__sub { font-size: var(--t-12); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-text-secondary); white-space: nowrap; }
+
+/* Nothing matches: the same block a problem bank shows (lists.css .lempty). */
+.ilist__empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-8) 0 var(--s-12); border-top: 1px solid var(--c-text); border-bottom: 1px solid var(--c-border); }
+.ilist__empty-reading { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); overflow-wrap: anywhere; }
+.ilist__empty-head { margin: 0; max-width: 18ch; font-family: var(--f-display); font-size: var(--t-giant); font-weight: 800; font-stretch: 92%; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance; }
+.ilist__empty-next { margin: 0; color: var(--c-text-secondary); }
+.ilist__empty-action { padding-top: var(--s-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ilist__name,
+  .ilist__row::before { transition: none; }
+  .ilist__open:hover .ilist__name { transform: none; }
+}
+@media (max-width: 1023px) {
+  .ilist__head { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .ilist__title { grid-row: auto; padding-inline-end: 0; }
+  .ilist__lede,
+  .ilist__actions { grid-column: 1; padding-inline-start: 0; }
+  .ilist__open { grid-template-columns: minmax(0, 1fr); }
+  .ilist__sub { padding-inline-start: 4rem; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .ilist__title { font-size: var(--t-26); line-height: 1; }
+  .ilist__name { font-size: var(--t-20); letter-spacing: -0.015em; }
+  .ilist__num { min-width: 2.75rem; }
+  .ilist__sub { padding-inline-start: 2.75rem; }
+  .ilist__search { max-width: none; }
+}
+
+/* ---------------------------------------------------------- one prompt page */
+
+/* The credit is shown in full, at body size, never folded away. */
+.iprompt__credit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-left: 1px solid var(--c-text);
+}
+.iprompt__credit p {
+  margin: 0;
+}
+.iprompt__links {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.iprompt__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-1);
+  color: var(--c-accent-text);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.iprompt__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.iprompt__section > p {
+  margin: 0;
+}
+.iprompt__h3 {
+  font-size: var(--t-26);
+  font-weight: 700;
+  margin: var(--s-4) 0 0;
+  letter-spacing: -0.025em;
+}
+.iprompt__h4 {
+  font-size: var(--t-20);
+  font-weight: 700;
+  margin: var(--s-2) 0 0;
+  letter-spacing: -0.015em;
+}
+.iprompt__list {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.iprompt__item p {
+  margin: var(--s-1) 0 0;
+}
+.iprompt__note {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+.iprompt__label {
+  margin: 0;
+  font-weight: var(--w-medium);
+}
+.iprompt__mono {
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  overflow-wrap: anywhere;
+}
+
+/* Wide content scrolls in its own box; the page itself never scrolls sideways. */
+.iprompt__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+.iprompt__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+}
+.iprompt__table th,
+.iprompt__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  min-width: 8rem;
+}
+.iprompt__table thead th {
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  background: var(--c-bg);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.iprompt__table tbody th {
+  font-weight: var(--w-medium);
+}
+.iprompt__table tbody tr:last-child th,
+.iprompt__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.iprompt__fields {
+  margin: 0;
+  padding-left: var(--s-4);
+}
+
+.iprompt__dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--t-14);
+}
+.iprompt__dl dt {
+  font-weight: var(--w-medium);
+}
+.iprompt__dl dd {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Experiments: the model's figures are modelled, and the banner says so before any of them. */
+.iprompt__banner {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-14);
+  line-height: var(--lh-prose);
+  border-left: 2px solid var(--c-modelled);
+}
+.iprompt__exp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.iprompt__exp p {
+  margin: 0;
+}
+.iprompt__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.iprompt__verdict {
+  padding: var(--s-2) var(--s-3);
+  font-weight: var(--w-semibold);
+  border: 0;
+  border-left: 2px solid var(--c-success);
+}
+.iprompt__verdict[data-agrees='false'] {
+  border-left: 2px solid var(--c-warning);
+}
+.iprompt__util[data-saturated='true'] {
+  font-weight: var(--w-semibold);
+  color: var(--c-danger);
+}
+
+.iprompt__exercises {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.iprompt__exercise p {
+  margin: 0 0 var(--s-2);
+}
+
+/* Custom controls get the same focus ring as the shared components. */
+.ilist__open:focus-visible,
+.iprompt__link:focus-visible,
+.iprompt__scroll:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 40rem) {
+  .ilist,
+  .iprompt {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+  }
+  .iprompt__exp {
+    padding: var(--s-3);
+  }
+  .iprompt__dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iprompt__dl dd {
+    margin-bottom: var(--s-2);
+  }
+}
+
+/* ---- a prompt on the shared problem layout: the six interview steps on the left, the design
+   canvas (the bench) on the right. ---- */
+.iprompt-host { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.iprompt-host > .plyt { flex: 1; min-height: 0; }
+.iprompt__tab,
+.iprompt__bench { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); }
+.iprompt__bench { flex: 1; min-height: 0; overflow-y: auto; }
+.plyt[data-bp='phone'] .iprompt__tab,
+.plyt[data-bp='phone'] .iprompt__bench { padding: var(--s-4); }
+.iprompt__muted { color: var(--c-text-secondary); }
+
+/* ---------------------------------------------------------------- the prompt page, in the
+ * banks' system (app/lists/lists.css). Nothing is boxed: a section opens under a rule, a table is
+ * a set of ruled lines under one ink rule, small names are mono labels, and colour is kept for
+ * state. These rules come last and override the ones above; no class is renamed.
+ */
+.iprompt__tab,
+.iprompt__bench { gap: var(--s-8); }
+.iprompt__section { gap: var(--s-4); }
+.iprompt__section + .iprompt__section { padding-top: var(--s-6); border-top: 1px solid var(--c-border); }
+.iprompt__h3 { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 800; font-stretch: 92%; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.iprompt__h4 { margin: var(--s-3) 0 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.iprompt__label { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.iprompt__note { color: var(--c-text-secondary); }
+
+.iprompt__scroll { border: 0; border-top: 1px solid var(--c-text); border-bottom: 1px solid var(--c-border); border-radius: 0; }
+.iprompt__table th,
+.iprompt__table td { padding: var(--s-3) var(--s-6) var(--s-3) 0; border-bottom: 1px solid var(--c-hairline); }
+.iprompt__table th:last-child,
+.iprompt__table td:last-child { padding-inline-end: 0; }
+.iprompt__table thead th { background: transparent; letter-spacing: 0.06em; border-bottom: 1px solid var(--c-border); }
+
+.iprompt__banner { padding: 0 0 0 var(--s-4); border-left: 1px solid var(--c-border-control); color: var(--c-text-secondary); }
+.iprompt__banner strong { color: var(--c-text); font-weight: var(--w-medium); }
+.iprompt__exp { padding: var(--s-6) 0 0; }
+.iprompt__dl dt { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); align-self: baseline; }
+.iprompt__verdict { padding: 0 0 0 var(--s-4); }
+.iprompt__exercises { gap: var(--s-6); }
+@media (max-width: 40rem) {
+  .iprompt__exp { padding: var(--s-4) 0 0; }
+  .iprompt__table th,
+  .iprompt__table td { padding-inline-end: var(--s-4); }
+}
+
+/* ---- the prompt page at working size: the tab panel already has its padding, so the text stands
+   under the tabs; the headings are the size of a step in a page, not of a page. ---- */
+.ptabs__panel > .iprompt__tab { padding: 0 0 0 var(--s-1); gap: var(--s-6); }
+.plyt[data-bp='phone'] .ptabs__panel > .iprompt__tab { padding: 0; }
+.iprompt__bench { gap: var(--s-4); padding: var(--s-4) var(--s-6) var(--s-6); }
+.iprompt__section { gap: var(--s-3); }
+.iprompt__h3 { font-size: var(--t-20); line-height: 1.2; letter-spacing: -0.02em; }
+.iprompt__bench .isol__bench .btn { font-size: var(--t-14); padding-inline: var(--s-3); }
+.iprompt__bench :is(.isol__bench, .sds-bar) .btn--quiet { padding-inline: var(--s-2); }
+.iprompt__bench .iprompt__actions { gap: var(--s-2) var(--s-1); margin-inline-start: calc(var(--s-2) * -1); }

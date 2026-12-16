@@ -1,0 +1,196 @@
+import { edge, example, num, rows, txt, txts, type CodeTask, type Row } from './types.js';
+
+const file = (name: string, content: string): Row => ({ file: name, content });
+const net = (speed: number): Row => ({ speed });
+const cab = (action: string, who: string, x: number, y: number): Row => ({ action, who, x, y });
+const trip = (start: string, finish: string): Row => ({ start, finish });
+const road = (a: string, b: string, minutes: number) => ({ a, b, minutes });
+const seat = (action: string, minute: number, who: string, s: string): Row => ({ action, minute, who, seat: s });
+const tv = (action: string, who: string, film = ''): Row => ({ action, who, film });
+const SIZES = [{ name: '240p', needs: 1 }, { name: '480p', needs: 3 }, { name: '720p', needs: 6 }, { name: '1080p', needs: 10 }];
+
+/** Prompts 13 to 18. */
+export const THIRD: ReadonlyArray<CodeTask> = [
+  {
+    id: 'sdi-13',
+    part: 'client',
+    title: 'Send only the blocks that are new',
+    story: 'You write the part of the program on Ana’s laptop that saves her files. It cuts every file into blocks. A block that was sent before does not have to be sent again, even if it was in another file.',
+    rules: [
+      'Cut the content into blocks of `size` letters, from the beginning. The last block may be shorter.',
+      'A block is new if exactly the same letters were never sent before, in this file or in any other.',
+      'Answer with the new blocks, in the order in which they stand in the file. The same new block twice in one file is sent once.',
+      'An empty file has no blocks.',
+    ],
+    settings: [num('size', 'how many letters are in one block')],
+    request: [txt('file', 'the name of the file that was saved'), txt('content', 'everything that is in it now')],
+    answer: 'list of texts',
+    answerWhat: 'The blocks that must be sent.',
+    say: (r) => `${String(r['file'])}: ${r['content'] === '' ? 'empty' : String(r['content'])}`,
+    hints: [
+      'All you must remember is which blocks were sent. A set is made for that.',
+      'Move through the content in steps of `size`, and take that many letters each time.',
+      'Put a block into the set at the moment you decide to send it. Then a second one in the same file is found.',
+    ],
+    steps: ['Keep the set of blocks that were sent.', 'Cut the content into blocks.', 'For each block that is not in the set: add it to the set and to the answer.'],
+    real: 'Real blocks are about 4 million letters long. They are not compared letter by letter: a short fingerprint is worked out for each one, and the fingerprints are compared.',
+    cases: [
+      example('The last page changes', { size: 4, requests: [file('report', 'AAAABBBB'), file('report', 'AAAACCCC'), file('copy', 'AAAACCCC')] }, [['AAAA', 'BBBB'], ['CCCC'], []], 'Only the changed block goes out. The copy needs nothing at all.'),
+      example('A short end', { size: 3, requests: [file('a', 'abcde'), file('b', 'deabc')] }, [['abc', 'de'], ['dea', 'bc']], 'Cut from the beginning, the second file has other blocks.'),
+      edge('The same block twice', { size: 2, requests: [file('a', 'xyxyxy'), file('a', 'xyxyxyx')] }, [['xy'], ['x']], 'xy is sent once, although it stands there three times.'),
+      edge('An empty file', { size: 5, requests: [file('a', ''), file('a', 'hi')] }, [[], ['hi']], 'A file shorter than one block is one short block.'),
+    ],
+  },
+  {
+    id: 'sdi-14',
+    part: 'client',
+    title: 'Choose the size of the next piece',
+    story: 'You write the part of the player on Ben’s phone that chooses the picture size. Ben is on a bus and his network changes all the time. A picture that is too big would stop the film, and a picture that jumps up and down is not nice to watch.',
+    rules: [
+      '`sizes` goes from the smallest picture to the largest. `needs` is the speed a size needs. It fits when `needs` is not more than the speed.',
+      'Before the first piece, the player is at the smallest size.',
+      'For each piece, find the largest size that fits the speed. If none fits, that is the smallest size.',
+      'If it is smaller than the size you are at, go down to it at once.',
+      'If it is larger, go up by one size only.',
+    ],
+    settings: [rows('sizes', 'entry', [txt('name', 'its name'), num('needs', 'the speed it needs')], 'the picture sizes, the smallest first')],
+    request: [num('speed', 'how fast the network is now')],
+    answer: 'text',
+    answerWhat: 'The name of the size for this piece.',
+    say: (r) => `network speed ${String(r['speed'])}`,
+    hints: [
+      'Remember the place of your size in the list, not its name. Then “one up” is easy.',
+      'First find the place of the largest size that fits. Start from 0 and move it up while the next size still fits.',
+      'Now there are only three cases: smaller, larger, or the same as where you are.',
+    ],
+    steps: ['Keep the place of the size you are at. It starts at 0.', 'Find the place of the largest size that fits the speed.', 'If that is lower, go there at once. If it is higher, go up one place.', 'Answer with the name at your place.'],
+    real: 'A real player also looks at how many seconds of film are already loaded. With plenty in store, it can stay at a good picture for a while.',
+    cases: [
+      example('On the bus', { sizes: SIZES, requests: [net(12), net(12), net(12), net(4), net(7)] }, ['480p', '720p', '1080p', '480p', '720p'], 'Up step by step, and down at once when the network is weak.'),
+      example('Hardly any network', { sizes: SIZES, requests: [net(0), net(1), net(3)] }, ['240p', '240p', '480p'], 'Nothing fits speed 0, so the smallest size is used.'),
+      edge('Just enough', { sizes: SIZES, requests: [net(6), net(6), net(5)] }, ['480p', '720p', '480p'], 'A speed of 6 is enough for a size that needs 6.'),
+      edge('Only one size', { sizes: [{ name: 'small', needs: 2 }], requests: [net(9), net(1)] }, ['small', 'small'], 'There is nowhere to go.'),
+    ],
+  },
+  {
+    id: 'sdi-15',
+    part: 'match',
+    title: 'Find the nearest free driver',
+    story: 'You write the inside of the matching server. Drivers tell it where they are. When Ana asks for a ride, she gets the nearest driver who is free, and that driver is then busy until the trip ends.',
+    rules: [
+      '`here`: a driver says where they are. A driver you have not seen before is free. A busy driver stays busy. Answer `noted`.',
+      '`ride`: a person at `x`, `y` wants a ride. Choose the nearest free driver. That driver is busy from now on. Answer with the driver’s name, or `nobody` if no driver is free.',
+      'The way is counted along the streets: the steps left or right plus the steps up or down.',
+      'If two drivers are equally near, take the one whose name comes first in the alphabet.',
+      '`done`: the driver `who` ends a trip at `x`, `y` and is free again, at that place. Answer `noted`.',
+    ],
+    settings: [],
+    request: [txt('action', '`here`, `ride` or `done`'), txt('who', 'the driver, or for `ride` the person who asks'), num('x', 'where they are'), num('y', 'where they are')],
+    answer: 'text',
+    answerWhat: 'For `ride`, the driver’s name or `nobody`. Otherwise `noted`.',
+    say: (r) => `${String(r['who'])}: ${String(r['action'])} at ${String(r['x'])}, ${String(r['y'])}`,
+    hints: [
+      'For every driver, keep the place and whether they are free.',
+      'Go through all drivers, skip the busy ones, and remember the best one so far.',
+      'A driver is better if the way is shorter, or if the way is the same and the name comes first.',
+    ],
+    steps: ['Keep every driver’s place and whether they are free.', 'Here and done: save the new place. Done also makes the driver free.', 'Ride: look at each free driver and keep the nearest.', 'Mark that driver as busy, and answer with the name.'],
+    real: 'A city has thousands of drivers, so a real server looks only in the map squares near Ana, and it asks the driver before it promises the ride.',
+    cases: [
+      example('Dan is nearer', { requests: [cab('here', 'Dan', 1, 2), cab('here', 'Eva', 5, 5), cab('ride', 'Ana', 2, 2), cab('ride', 'Ben', 2, 2), cab('ride', 'Carla', 2, 2)] }, ['noted', 'noted', 'Dan', 'Eva', 'nobody'], 'Dan is one step away and goes first. After Eva, nobody is free.'),
+      example('Free again', { requests: [cab('here', 'Dan', 0, 0), cab('ride', 'Ana', 1, 0), cab('done', 'Dan', 9, 9), cab('ride', 'Ben', 0, 0)] }, ['noted', 'Dan', 'noted', 'Dan'], 'Dan is far away now, but he is the only one.'),
+      edge('Equally near', { requests: [cab('here', 'Eva', 3, 0), cab('here', 'Dan', 0, 3), cab('ride', 'Ana', 0, 0)] }, ['noted', 'noted', 'Dan'], 'Both are 3 steps away. D comes before E.'),
+      edge('Busy drivers also move', { requests: [cab('here', 'Dan', 0, 0), cab('ride', 'Ana', 0, 0), cab('here', 'Dan', 4, 4), cab('ride', 'Ben', 4, 4)] }, ['noted', 'Dan', 'noted', 'nobody'], 'Saying “I am here” does not make a busy driver free.'),
+      edge('Nobody yet', { requests: [cab('ride', 'Ana', 0, 0)] }, ['nobody'], 'There is no driver at all.'),
+    ],
+  },
+  {
+    id: 'sdi-16',
+    part: 'route',
+    title: 'Find the quickest way',
+    story: 'You write the inside of the route server. It knows every road and how many minutes it takes. The way with the fewest roads is not always the quickest, so the server must compare the minutes.',
+    rules: [
+      'A road joins two places and can be used both ways. It takes the same time each way.',
+      'Add up the minutes of all roads on the way. Answer with the smallest sum that is possible.',
+      'From a place to itself it takes 0 minutes.',
+      'If there is no way at all, answer -1.',
+    ],
+    settings: [rows('roads', 'road', [txt('a', 'the place at one end'), txt('b', 'the place at the other end'), num('minutes', 'how long it takes, 1 or more')], 'all roads')],
+    request: [txt('start', 'where the trip begins'), txt('finish', 'where it ends')],
+    answer: 'number',
+    answerWhat: 'The minutes of the quickest way, or -1.',
+    say: (r) => `${String(r['start'])} to ${String(r['finish'])}`,
+    hints: [
+      'Make a map from each place to the roads that leave it. Every road goes into the list of both its ends.',
+      'Keep the best time you know for each place. At the beginning only the start is known, with 0.',
+      'Always go on from the place with the smallest time that you have not finished yet. No later way can make that time smaller. Then try all its roads.',
+    ],
+    steps: ['Once, at the beginning: list the roads that leave each place.', 'For a request, the start has time 0 and nothing else is known.', 'Take the unfinished place with the smallest time. It is finished now.', 'For each road from there, see if it gives the next place a better time.', 'Stop at the goal, or when nothing is left.'],
+    real: 'The whole world has many millions of roads. Real servers work out long roads between towns ahead of time, and change the minutes when there is a traffic jam.',
+    cases: [
+      example('Main Street or Ring Road', { roads: [road('Home', 'Main', 5), road('Main', 'Station', 10), road('Home', 'Ring', 8), road('Ring', 'Station', 4)], requests: [trip('Home', 'Station'), trip('Main', 'Ring')] }, [12, 13], 'By the Ring Road it is 8 + 4. From Main to Ring the way goes through Home.'),
+      example('More roads, less time', { roads: [road('A', 'C', 10), road('A', 'B', 2), road('B', 'C', 3)], requests: [trip('A', 'C'), trip('C', 'A')] }, [5, 5], 'Two short roads are quicker than one long road, both ways.'),
+      edge('No way there', { roads: [road('A', 'B', 1), road('C', 'D', 1)], requests: [trip('A', 'D'), trip('A', 'A')] }, [-1, 0], 'No road joins the two parts. A trip to the same place takes no time.'),
+      edge('A better way found late', { roads: [road('A', 'B', 1), road('B', 'C', 1), road('C', 'D', 1), road('A', 'D', 9), road('D', 'E', 1)], requests: [trip('A', 'E')] }, [4], 'D is first seen with 9 minutes, and later with 3.'),
+    ],
+  },
+  {
+    id: 'sdi-17',
+    part: 'booking',
+    title: 'Hold a seat so two people cannot get it',
+    story: 'You write the inside of the booking server. When Ana taps a seat, it is held for her for some minutes while she pays. In that time nobody else can take it. If she does not pay in time, the seat is free again.',
+    rules: [
+      '`hold`: if the seat is free, the person gets it for `keep` minutes. Answer `held`. If it is sold, or someone holds it right now, answer `taken`. That is also the answer for the person who already holds it.',
+      'A hold made at minute 3 with `keep` = 10 works up to minute 12. At minute 13 it is over, and the seat is free.',
+      '`pay`: if this person holds this seat and the hold is not over, the seat is sold for good. Answer `sold`. In every other case answer `too late`.',
+    ],
+    settings: [num('keep', 'how many minutes a hold lasts')],
+    request: [txt('action', '`hold` or `pay`'), num('minute', 'when; never earlier than the one before'), txt('who', 'the person'), txt('seat', 'the seat')],
+    answer: 'text',
+    answerWhat: '`held`, `taken`, `sold` or `too late`.',
+    say: (r) => `${String(r['minute'])}: ${String(r['who'])}, ${String(r['action'])} ${String(r['seat'])}`,
+    hints: [
+      'For each held seat, keep who holds it and the minute at which the hold is over. Keep the sold seats apart.',
+      'You do not need to remove old holds. When someone asks, compare the minute now with the minute the hold ends.',
+      'For `pay`, three things must be true: there is a hold, it belongs to this person, and it is not over.',
+    ],
+    steps: ['Keep the sold seats in a set, and the holds in a map from seat to person and end.', 'A hold counts only while the minute now is before its end.', 'Hold: if the seat is sold or a hold counts, it is taken. Otherwise write down the new hold.', 'Pay: if a hold counts and it is this person’s, the seat moves to the sold seats.'],
+    real: 'On a real site many servers ask in the same moment. Looking and writing down must be one single step in the shared store, or two people can both be told “held”.',
+    cases: [
+      example('Ana and Ben want A1', { keep: 10, requests: [seat('hold', 0, 'Ana', 'A1'), seat('hold', 0, 'Ben', 'A1'), seat('hold', 1, 'Ben', 'A2'), seat('pay', 5, 'Ana', 'A1'), seat('hold', 20, 'Ben', 'A1')] }, ['held', 'taken', 'held', 'sold', 'taken'], 'A sold seat stays sold, also after the ten minutes.'),
+      example('Ana waits too long', { keep: 10, requests: [seat('hold', 3, 'Ana', 'A1'), seat('hold', 12, 'Ben', 'A1'), seat('hold', 13, 'Ben', 'A1'), seat('pay', 14, 'Ana', 'A1'), seat('pay', 14, 'Ben', 'A1')] }, ['held', 'taken', 'held', 'too late', 'sold'], 'At minute 13 the hold is over, and Ben is quicker.'),
+      edge('Paying without a hold', { keep: 5, requests: [seat('pay', 0, 'Ana', 'A1'), seat('hold', 1, 'Ana', 'A1'), seat('pay', 2, 'Ben', 'A1'), seat('pay', 2, 'Ana', 'A1'), seat('pay', 3, 'Ana', 'A1')] }, ['too late', 'held', 'too late', 'sold', 'too late'], 'Ben cannot pay for Ana’s seat, and nobody pays twice.'),
+      edge('The last minute', { keep: 5, requests: [seat('hold', 0, 'Ana', 'A1'), seat('hold', 2, 'Ana', 'A1'), seat('pay', 5, 'Ana', 'A1')] }, ['held', 'taken', 'too late'], 'Asking again does not make the hold longer. At minute 5 it is over.'),
+    ],
+  },
+  {
+    id: 'sdi-18',
+    part: 'playback',
+    title: 'Pick the closest box that has the film',
+    story: 'You write the inside of the play server. Boxes full of films stand in many cities. When someone presses Play, the server picks the closest box that has the film and still has room for one more viewer.',
+    rules: [
+      'Choose the box with the smallest `far` that has the film and serves fewer than `room` people right now. No two boxes are equally far.',
+      'If there is no such box, answer `main store`. It has every film and always has room.',
+      '`stop`: this person stops watching, so their place in the box is free again. Answer with the name of the box, or `main store`, they were watching from.',
+      'Nobody plays a second film before they have stopped the first one. `stop` comes only from someone who is watching.',
+    ],
+    settings: [rows('boxes', 'box', [txt('name', 'its name'), num('far', 'how far away it is'), num('room', 'how many people it can serve at once'), txts('films', 'the films in it')], 'the film boxes, in any order')],
+    request: [txt('action', '`play` or `stop`'), txt('who', 'the person'), txt('film', 'the film; empty for `stop`')],
+    answer: 'text',
+    answerWhat: 'The name of a box, or `main store`.',
+    say: (r) => (r['action'] === 'play' ? `${String(r['who'])} plays ${String(r['film'])}` : `${String(r['who'])} stops`),
+    hints: [
+      'If you put the boxes in order once, the closest first, then the first box that fits is the right one.',
+      'Keep how many places are free in each box. Playing takes one, stopping gives one back.',
+      'When someone stops, you must know which box they used. Keep a map from person to box.',
+    ],
+    steps: ['Once, at the beginning: sort the boxes, the closest first, and write down their free places.', 'Play: take the first box that has the film and a free place. If there is none, it is the main store.', 'Take one place, and remember who watches from where.', 'Stop: find the person’s box and give the place back.'],
+    real: 'A real play server sends the TV a list of three or four boxes, so that the TV can move to the next one by itself if a box breaks.',
+    cases: [
+      example('The near box is full', { boxes: [{ name: 'Rome', far: 2, room: 1, films: ['Deep Sea', 'Sky'] }, { name: 'Milan', far: 9, room: 5, films: ['Deep Sea'] }], requests: [tv('play', 'Ana', 'Deep Sea'), tv('play', 'Ben', 'Deep Sea'), tv('stop', 'Ana'), tv('play', 'Carla', 'Sky')] }, ['Rome', 'Milan', 'Rome', 'Rome'], 'Rome has one place. Ana gives it back before Carla comes.'),
+      example('Nobody near has it', { boxes: [{ name: 'Rome', far: 2, room: 3, films: ['Sky'] }], requests: [tv('play', 'Ana', 'Old Film'), tv('stop', 'Ana')] }, ['main store', 'main store'], 'The main store has every film.'),
+      edge('The closest box is last in the list', { boxes: [{ name: 'Paris', far: 30, room: 2, films: ['Sky'] }, { name: 'Milan', far: 9, room: 2, films: ['Sky'] }, { name: 'Rome', far: 2, room: 2, films: ['Sea'] }], requests: [tv('play', 'Ana', 'Sky')] }, ['Milan'], 'Rome is closer, but it does not have the film.'),
+      edge('A box with no room', { boxes: [{ name: 'Rome', far: 2, room: 0, films: ['Sky'] }], requests: [tv('play', 'Ana', 'Sky'), tv('stop', 'Ana'), tv('play', 'Ana', 'Sky')] }, ['main store', 'main store', 'main store'], 'Stopping at the main store gives Rome no place.'),
+    ],
+  },
+];

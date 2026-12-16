@@ -1,0 +1,8 @@
+.flame { flex: none; display: block; overflow: visible; }
+.flame path { transform-box: fill-box; transform-origin: 50% 100%; }
+.flame__outer { fill: var(--c-flame-cold); }
+.flame__inner { fill: var(--c-flame-cold-in); }
+.flame__core { fill: var(--c-flame-cold-in); }
+.flame[data-lit] .flame__outer { fill: var(--c-flame); }
+.flame[data-lit] .flame__inner { fill: var(--c-flame-in); }
+.flame[data-lit] .flame__core { fill: var(--c-flame-core); }

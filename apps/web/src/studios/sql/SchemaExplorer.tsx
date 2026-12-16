@@ -1,6 +1,7 @@
 import type { DatasetDescriptor } from '@odyssey/contracts';
 import type { DatasetIntegrity } from '@odyssey/engine-sql';
 import { TaggedValue } from '@odyssey/ui';
+import { useEffect, useId, useRef, useState } from 'react';
 import './SchemaExplorer.css';
 
 /**
@@ -13,26 +14,61 @@ import './SchemaExplorer.css';
 export function SchemaExplorer({
   dataset,
   integrity,
+  schema = null,
+  writable = false,
+  focus = null,
 }: {
+  /** A table to scroll to and mark when the drawer opens from a "Tables" chip. */
+  focus?: string | null;
   dataset: DatasetDescriptor;
   /** What the engine counted after seeding. Empty until an engine has run. */
   integrity: ReadonlyArray<DatasetIntegrity>;
+  /** The PostgreSQL schema the tables live in, when it is not `public`. */
+  schema?: string | null;
+  /**
+   * True for the workspace the learner changes. Every count here was taken when the workspace
+   * was built, and after the learner's first INSERT that is no longer the present — so the
+   * explorer says so rather than letting a seed-time count pass for a current one.
+   */
+  writable?: boolean;
 }) {
+  const qualified = (name: string): string => (schema === null ? name : `${schema}.${name}`);
+  const [query, setQuery] = useState('');
+  const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (focus === null) return;
+    root.current?.querySelector(`[data-table="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: 'start' });
+  }, [focus]);
+  const q = query.trim().toLowerCase();
+  const tables = q === '' ? dataset.tables : dataset.tables.filter((t) => t.name.includes(q) || t.columns.some((c) => c.name.includes(q)));
   return (
-    <div className="schema">
-      {dataset.tables.map((t) => (
-        <section className="schema__table" key={t.name}>
+    <div className="schema" ref={root}>
+      <label className="u-visually-hidden" htmlFor={`${id}-q`}>
+        Find a table or column
+      </label>
+      <input id={`${id}-q`} className="schema__find" type="search" placeholder="Find a table or column" value={query} onChange={(e) => setQuery(e.target.value)} />
+      {tables.length === 0 && <p className="schema__none">No table or column matches.</p>}
+      {writable && (
+        <p className="schema__writable">
+          This workspace is yours to change, and the counts below are from when it was built.
+          After your own statements, <code>select count(*) from signups</code> is the count that
+          describes it now. Checking an exercise rebuilds it from the starting rows.
+        </p>
+      )}
+      {tables.map((t) => (
+        <section className="schema__table" key={t.name} data-table={t.name} data-focus={focus === t.name || undefined}>
           <header className="schema__thead">
-            <h3 className="schema__tname u-mono">{t.name}</h3>
+            <h4 className="schema__tname u-mono">{t.name}</h4>
             <TaggedValue tagged={t.rowCount} compact format={(v) => `${v.toLocaleString()} rows`} />
           </header>
-          <EngineCount counted={integrity.find((i) => i.table === t.name)} />
+          <EngineCount counted={integrity.find((i) => i.table === qualified(t.name))} />
           <ul className="schema__cols">
             {t.columns.map((c) => (
               <li className="schema__col" key={c.name}>
                 <span className="schema__cname u-mono">{c.name}</span>
                 <span className="schema__ctype u-mono">{c.type}</span>
-                {!c.nullable && <span className="schema__cflag">not null</span>}
+                <span className="schema__cflag">{c.nullable ? 'can be null' : 'not null'}</span>
               </li>
             ))}
           </ul>

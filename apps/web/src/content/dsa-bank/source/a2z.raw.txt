@@ -1,0 +1,596 @@
+Striver’s A2Z DSA • User-provided page export Page 1
+STRIVER’S A2Z DSA SHEET
+Complete Master Checklist • Original page order retained
+Checklist: Tick each entry after completing it. Basic / Core / Pro labels are copied from the page export. Unlabelled entries are retained as
+shown.
+Source note: Compiled from your uploaded TakeUForward page text export. The export reports 495 total learning items; this document
+preserves all identifiable entries in that export and does not invent missing titles.
+Beginner Problems
+Fundamentals of Programming
+s Breaking The Myth [Unlabelled in export]
+s Programming and What Are Computers? [Unlabelled in export]
+s How to Think Like a Programmer [Unlabelled in export]
+s Flowcharts and Pseudocode [Unlabelled in export]
+s Flowchart Problem-Solving [Unlabelled in export]
+s Dry Runs, Edge Cases and Debugging [Unlabelled in export]
+s Programming Languages and Choosing a Path [Unlabelled in export]
+Language Basics
+s Learn C++ [Basic]
+s Learn Java [Basic]
+s Learn Python [Basic]
+Logic Building (Patterns)
+s Easy and Medium [Core]
+s Hard [Pro]
+Patterns
+Time Complexity
+Standard Libraries & Collections
+s STL [Core]
+s Java Collections [Core]
+s Python Libraries Part 1 [Basic]
+s Python Libraries Part 2 [Core]
+Concept Basics
+s Basic Maths [Basic]
+s Basic Arrays [Basic]
+s Basic Hashing [Basic]
+s Basic String [Basic]
+Basic Maths
+s Count all Digits of a Number [Basic]
+s Count number of odd digits in a number [Basic]
+s Reverse a number [Core]
+s Palindrome Number [Basic]
+Striver’s A2Z DSA • User-provided page export Page 2
+s Return the Largest Digit in a Number [Basic]
+s Factorial of a given number [Basic]
+s Check if the Number is Armstrong [Basic]
+s Check for Perfect Number [Basic]
+s Check for Prime Number [Core]
+s Count of Prime Numbers till N [Basic]
+s GCD of Two Numbers [Core]
+s LCM of two numbers [Core]
+s Divisors of a Number [Core]
+Basic Arrays
+s Sum of Array Elements [Basic]
+s Count of odd numbers in Array [Basic]
+s Check if the Array is Sorted I [Basic]
+s Reverse an array [Basic]
+Basic Hashing
+s Highest Occurring Element in an Array [Core]
+s Second Highest Occurring Element [Core]
+s Sum of Highest and Lowest Frequency [Core]
+Basic Strings
+s Reverse a String II [Basic]
+s Palindrome Check [Core]
+s Largest Odd Number in a String [Core]
+s Longest Common Prefix [Core]
+s Isomorphic Strings [Basic]
+s Rotate String [Core]
+s Valid Anagram [Basic]
+s Sort Characters by Frequency [Core]
+Basic Recursion
+s Recursion Theory [Core]
+s Recursion Concepts with Parameters [Core]
+s Sum of First N Numbers [Basic]
+s Factorial of a Given Number [Basic]
+s Sum of Array Elements II [Basic]
+s Reverse a String I [Basic]
+s Check if String is Palindrome or Not [Basic]
+s Check if a Number is Prime or Not [Core]
+s Reverse an array 2 [Core]
+s Check if the Array is Sorted II [Basic]
+s Sum of Digits in a Given Number [Basic]
+s Fibonacci Number [Core]
+Sorting
+Algorithms
+s Selection Sort [Core]
+Striver’s A2Z DSA • User-provided page export Page 3
+s Bubble Sort [Core]
+s Insertion Sorting [Core]
+s Merge Sorting [Core]
+s Quick Sorting [Core]
+s Recursive Bubble Sort [Core]
+s Recursive Insertion Sort [Core]
+Arrays
+Fundamentals
+s Linear Search [Basic]
+s Largest Element [Basic]
+s Second Largest Element [Basic]
+s Maximum Consecutive Ones [Basic]
+s Left Rotate Array by One [Basic]
+s Left Rotate Array by K Places [Core]
+Logic Building
+s Move Zeros to End [Basic]
+s Remove duplicates from sorted array [Basic]
+s Find missing number [Basic]
+s Union of two sorted arrays [Core]
+s Intersection of two sorted arrays [Core]
+FAQs(Medium)
+s Majority Element-I [Core]
+s Leaders in an Array [Core]
+s Rearrange array elements by sign [Core]
+s Print the matrix in spiral manner [Core]
+s Pascal's Triangle I [Core]
+s Pascal's Triangle II [Core]
+s Pascal's Triangle III [Core]
+s Rotate matrix by 90 degrees [Core]
+s Set Matrix Zeroes [Core]
+s Two Sum [Basic]
+s 3 Sum [Core]
+s 4 Sum [Pro]
+s Sort an array of 0's 1's and 2's [Core]
+s Kadane's Algorithm [Core]
+s Next Permutation [Core]
+FAQs(Hard)
+s Majority Element-II [Core]
+s Find the repeating and missing number [Core]
+s Count Inversions [Pro]
+s Reverse Pairs [Pro]
+s Maximum Product Subarray in an Array [Core]
+s Merge two sorted arrays without extra space [Core]
+Striver’s A2Z DSA • User-provided page export Page 4
+Hashing
+Theory
+s Basic Hashing [Basic]
+FAQs
+s Longest Consecutive Sequence in an Array [Core]
+s Longest subarray with sum K [Core]
+s Largest Subarray with Sum 0 [Core]
+s Count subarrays with given sum [Core]
+s Count subarrays with given xor K [Pro]
+Binary Search
+Fundamentals
+s Search X in sorted array [Basic]
+s Lower Bound [Core]
+s Upper Bound [Core]
+Logic Building
+s Search insert position [Basic]
+s Floor and Ceil in Sorted Array [Core]
+s First and last occurrence [Core]
+s Search in rotated sorted array-I [Core]
+s Search in rotated sorted array-II [Core]
+s Find minimum in Rotated Sorted Array [Core]
+s Find out how many times the array is rotated [Core]
+s Single element in sorted array [Core]
+s Count Occurrences in a Sorted Array [Core]
+On answers
+s Find square root of a number [Core]
+s Find Nth root of a number [Core]
+s Find the smallest divisor [Core]
+s Koko eating bananas [Pro]
+s Minimum days to make M bouquets [Pro]
+s Capacity to Ship Packages Within D Days [Pro]
+s Kth Missing Positive Number [Pro]
+s Painter's Partition [Pro]
+FAQs
+s Aggressive Cows [Pro]
+s Book Allocation Problem [Pro]
+s Find peak element [Core]
+s Median of 2 sorted arrays [Pro]
+s Kth element of 2 sorted arrays [Pro]
+s Minimize Max Distance to Gas Station [Pro]
+s Split array - largest sum [Pro]
+Striver’s A2Z DSA • User-provided page export Page 5
+2D Arrays
+s Find row with maximum 1's [Core]
+s Search in a 2D Matrix [Core]
+s Search in 2D matrix - II [Core]
+s Find Peak Element - II [Core]
+s Matrix Median [Pro]
+Strings (Basic and Medium)
+Parentheses
+s Remove Outermost Parentheses [Core]
+s Maximum Nesting Depth of the Parentheses [Core]
+String Conversions
+s Roman to Integer [Basic]
+s String to Integer (atoi) [Core]
+Substring Problems
+s Count Number of Substrings [Pro]
+s Longest Palindromic Substring [Core]
+s Sum of Beauty of All Substrings [Core]
+Recursion
+Implementation Problems
+s Pow(x,n) [Core]
+s Generate Parentheses [Core]
+s Power Set [Core]
+s Count Good Numbers [Core]
+s Reverse a Stack [Core]
+Subsequence Pattern Problems
+s Learn All Patterns of Subsequences (Theory) [Unlabelled in export]
+s Check if there exists a subsequence with sum K [Core]
+s Count all subsequences with sum K [Core]
+s Generate Binary Strings Without Consecutive 1s [Core]
+FAQs (Medium)
+s Combination Sum [Core]
+s Combination Sum II [Core]
+s Subsets I [Core]
+s Subsets II [Core]
+s Combination Sum III [Pro]
+Hard
+s Letter Combinations of a Phone Number [Pro]
+FAQs (Hard)
+s Palindrome partitioning [Pro]
+s Word Search [Pro]
+s N Queen [Pro]
+s Rat in a Maze [Pro]
+Striver’s A2Z DSA • User-provided page export Page 6
+s M Coloring Problem [Pro]
+s Sudoku Solver [Pro]
+s Expression Add Operators [Pro]
+Linked-List
+Fundamentals (Single LL)
+s Introduction to Singly LinkedList [Basic]
+s Traversal in Linked List [Basic]
+s Deletion in Linked List [Core]
+s Insertion in Linked List [Core]
+s Deletion of the head of LL [Core]
+s Deletion of the tail of Linked List [Core]
+s Deletion of the Kth element of Linked List [Core]
+s Delete the element with value X [Core]
+s Insertion at the head of Linked List [Core]
+s Insertion at the tail of Linked List [Core]
+s Insertion at the Kth position of Linked List [Core]
+s Insertion before the value X in Linked List [Core]
+s Find the length of the Linked List [Basic]
+s Search in Linked List [Core]
+Fundamentals (Doubly LL)
+s Introduction to Doubly LL [Basic]
+s Deletion in Doubly LL [Core]
+s Insertion in DLL [Core]
+s Convert Array to Doubly Linked List [Core]
+s Delete Tail of Doubly Linked List [Core]
+s Delete Kth Element of Doubly Linked List [Core]
+s Removing given node in Doubly Linked List [Core]
+s Insert node before head in Doubly Linked List [Core]
+s Insert node before tail in Doubly Linked List [Core]
+s Insert node before (kth node) in Doubly Linked List [Core]
+s Insert before given node in Doubly Linked List [Core]
+s Delete head of Doubly Linked List [Core]
+s Reverse a Doubly Linked List [Core]
+Logic Building
+s Add two numbers in Linked List [Core]
+s Segregate odd and even nodes in Linked List [Core]
+s Sort a Linked List of 0's 1's and 2's [Core]
+s Remove Nth node from the back of the LL [Core]
+s Reverse a LL [Core]
+FAQs (Medium)
+s Add one to a number represented by LL [Core]
+s Find Middle of Linked List [Basic]
+s Delete the middle node in LL [Core]
+s Check if LL is palindrome or not [Core]
+Striver’s A2Z DSA • User-provided page export Page 7
+s Find the intersection point of Y LL [Core]
+s Detect a loop in LL [Core]
+s Find the starting point in LL [Core]
+s Length of loop in LL [Core]
+FAQs (Hard)
+s Reverse LL in group of given size K [Pro]
+s Rotate a LL [Core]
+s Merge two Sorted Lists [Basic]
+s Flattening of LL [Pro]
+s Sort LL [Core]
+s Clone a LL with random and next pointer [Pro]
+s FAQS (DLL) [Unlabelled in export]
+s Delete all occurrences of a key in DLL [Core]
+s Remove duplicates from sorted DLL [Core]
+s Find Pairs with Given Sum in Doubly Linked List [Core]
+Bit Manipulation
+Theory
+s Introduction to Bits and Tricks [Basic]
+Bit Fundamentals
+s Check if the i-th bit is Set or Not [Basic]
+s Check if a Number is Odd or Not [Basic]
+s Check if a Number is Power of 2 or Not [Basic]
+s Count the Number of Set Bits [Basic]
+s Set the Rightmost Unset Bit [Basic]
+s Swap Two Numbers [Basic]
+Problems
+s Minimum Bit Flips to Convert Number [Basic]
+s Single Number - I [Basic]
+s Single Number - II [Core]
+s Single Number - III [Pro]
+s Divide two numbers without multiplication and division [Core]
+s Power Set Bit Manipulation [Core]
+s XOR of numbers in a given range [Core]
+Greedy Algorithms
+Easy
+s Assign Cookies [Core]
+s Lemonade Change [Core]
+s Fractional Knapsack [Core]
+s Jump Game - I [Core]
+Scheduling and Interval Problems
+s Shortest Job First [Core]
+s Job sequencing Problem [Core]
+s N meetings in one room [Core]
+Striver’s A2Z DSA • User-provided page export Page 8
+s Non-overlapping Intervals [Core]
+s Insert Interval [Core]
+s Merge Intervals [Core]
+s Minimum number of platforms required for a railway [Core]
+Hard
+s Valid Parenthesis Checker [Pro]
+s Candy [Pro]
+s Jump Game II [Pro]
+Sliding Window / 2 Pointer
+Pattern and Template
+s Theory [Core]
+Constant Window
+s Maximum Points You Can Obtain from Cards [Core]
+Longest and Smallest Window Problems
+s Longest Substring Without Repeating Characters [Core]
+s Max Consecutive Ones III [Core]
+s Fruit Into Baskets [Core]
+s Longest Substring With At Most K Distinct Characters [Pro]
+s Longest Repeating Character Replacement [Pro]
+s Minimum Window Substring [Pro]
+s Minimum Window Subsequence [Pro]
+Counting Subarrays / Substrings Problems
+s Number of Substrings Containing All Three Characters [Core]
+s Binary Subarrays With Sum [Core]
+s Count number of Nice subarrays [Pro]
+s Subarrays with K Different Integers [Pro]
+Stack / Queues
+Implementation
+s Implementation using different DS [Core]
+s Implement Stack using Arrays [Core]
+s Implement Queue using Arrays [Core]
+s Implement Stack using Queue [Core]
+s Implement Queue using Stack [Core]
+s Implement stack using Linkedlist [Core]
+s Implement queue using Linkedlist [Core]
+s Balanced Paranthesis [Core]
+Prefix, Infix and Postfix Conversions
+s Infix to Postfix Conversion [Core]
+s Infix to Prefix Conversion [Core]
+s Prefix to Infix Conversion [Core]
+s Prefix to Postfix Conversion [Core]
+s Postfix to Infix Conversion [Core]
+Striver’s A2Z DSA • User-provided page export Page 9
+s Postfix to Prefix Conversion [Core]
+Monotonic Stack
+s Next Greater Element [Core]
+s Next Greater Element - 2 [Core]
+s Asteroid Collision [Core]
+s Sum of Subarray Minimums [Core]
+s Sum of Subarray Ranges [Core]
+s Remove K Digits [Core]
+s Next Smaller Element [Core]
+FAQs
+s Implement Min Stack [Core]
+s Sliding Window Maximum [Pro]
+s Trapping Rainwater [Pro]
+s Largest rectangle in a histogram [Pro]
+s Maximum Rectangles [Pro]
+s Stock span problem [Core]
+s Celebrity Problem [Core]
+s LRU Cache [Pro]
+s LFU Cache [Pro]
+s Number of Greater Elements to the Right [Core]
+Binary Trees
+Theory/Traversals
+s Introduction [Basic]
+s Inorder Traversal [Basic]
+s Preorder Traversal [Basic]
+s Postorder Traversal [Basic]
+s Level Order Traversal [Core]
+s Pre, Post, Inorder in one traversal [Core]
+Medium Problems
+s Maximum Depth in BT [Core]
+s Check if two trees are identical or not [Core]
+s Check for balanced binary tree [Core]
+s Diameter of Binary Tree [Core]
+s Maximum path sum [Pro]
+s Check for symmetrical BTs [Core]
+s Children Sum Property in Binary Tree [Core]
+FAQs
+s Zig Zag or Spiral Traversal [Core]
+s Boundary Traversal [Core]
+s Vertical Order Traversal [Pro]
+s Top View of BT [Core]
+s Bottom view of BT [Core]
+s Right/Left View of BT [Core]
+Striver’s A2Z DSA • User-provided page export Page 10
+s Print root to leaf path in BT [Core]
+s Lowest Common Ancestor in BT [Pro]
+s Maximum Width of BT [Pro]
+s Print all nodes at a distance of K in BT [Pro]
+s Minimum time taken to burn the BT from a given Node [Pro]
+s Count total nodes in a complete BT [Core]
+s Flatten Binary Tree to Linked List [Pro]
+Construction Problems
+s Requirements needed to construct a unique BT [Core]
+s Construct a BT from Preorder and Inorder [Core]
+s Construct a BT from Postorder and Inorder [Core]
+s Serialize and De-serialize BT [Pro]
+Traversal in Constant Space
+s Morris Inorder Traversal [Pro]
+s Morris Preorder Traversal [Pro]
+Binary Search Trees
+Theory and Basics
+s Introduction to BST [Basic]
+s Search in BST [Basic]
+s Floor and Ceil in a BST [Core]
+s Minimum and Maximum in BST [Basic]
+Medium
+s Insert a given node in BST [Core]
+s Delete a node in BST [Core]
+s Kth Smallest and Largest element in BST [Core]
+s Check if a tree is a BST or not [Core]
+s LCA in BST [Core]
+s Construct a BST from a preorder traversal [Core]
+s Inorder successor and predecessor in BST [Core]
+FAQs
+s BST iterator [Core]
+s Two sum in BST [Core]
+s Correct BST with two nodes swapped [Pro]
+s Largest BST in Binary Tree [Pro]
+Heaps
+Theory and Implementation
+s Heaps (Theory Video) [Core]
+s Heapify Algorithm [Core]
+s Build heap from a given Array [Core]
+s Implement Min Heap [Core]
+s Implement Max Heap [Core]
+s Check if an array represents a min heap [Core]
+s Convert Min Heap to Max Heap [Core]
+Striver’s A2Z DSA • User-provided page export Page 11
+s Heap Sort [Pro]
+s K-th Largest element in an array [Pro]
+FAQs
+s Kth largest element in a stream of running integers [Pro]
+s Sort a K-Sorted Array [Core]
+s Merge K sorted Lists [Pro]
+s Replace Elements by Their Rank [Core]
+s Task Scheduler [Core]
+s Hand of Straights [Core]
+s Design Twitter [Core]
+s Minimum Cost to Connect Sticks [Core]
+s Maximum Sum Combination [Core]
+s Find Median from Data Stream [Pro]
+s Top K Frequent Elements [Core]
+Graphs
+Theory and traversals
+s Introduction to Graph [Basic]
+s Traversal Techniques [Core]
+s Connected Components [Core]
+Traversal Problems
+s Number of provinces [Core]
+s Number of islands [Core]
+s Flood fill algorithm [Core]
+s Number of enclaves [Core]
+s Rotten Oranges [Core]
+s Distance of nearest cell having one [Core]
+s Surrounded Regions [Core]
+s Number of distinct islands [Core]
+Cycles
+s Detect a cycle in an undirected graph [Core]
+s Bipartite graph [Core]
+s Topological sort or Kahn's algorithm [Core]
+s Detect a cycle in a directed graph [Core]
+Hard Problems
+s Find eventual safe states [Pro]
+s Course Schedule I [Pro]
+s Course Schedule II [Pro]
+s Alien Dictionary [Pro]
+s Shortest path in DAG [Core]
+s Shortest path in undirected graph with unit weights [Core]
+s Word ladder I [Pro]
+s Word ladder II [Pro]
+Striver’s A2Z DSA • User-provided page export Page 12
+Shortest Path Algorithms
+s Dijkstra's algorithm [Core]
+s Print Shortest Path [Core]
+s Shortest Distance in a Binary Maze [Core]
+s Path with minimum effort [Core]
+s Cheapest flight within K stops [Pro]
+s Minimum multiplications to reach end [Pro]
+s Number of ways to arrive at destination [Pro]
+s Bellman ford algorithm [Pro]
+s Floyd warshall algorithm [Pro]
+s Find the city with the smallest number of neighbors [Pro]
+s Network Delay Time [Core]
+s Swim in Rising Water [Pro]
+Minimum Spanning Tree
+s MST theory [Core]
+s Disjoint Set [Core]
+s Find the MST weight [Core]
+Hard Problems II
+s Number of operations to make network connected [Core]
+s Accounts merge [Core]
+s Number of islands II [Pro]
+s Making a large island [Pro]
+s Most stones removed with same row or column [Pro]
+Additional Algorithms
+s Kosaraju's algorithm [Pro]
+s Bridges in graph [Pro]
+s Articulation point in graph [Pro]
+Dynamic Programming
+Introduction
+s Introduction to DP [Basic]
+1D DP
+s Climbing stairs [Core]
+s Frog Jump [Core]
+s Frog jump with K distances [Core]
+s Maximum sum of non adjacent elements [Core]
+s House robber [Core]
+2D DP
+s Ninja's training [Core]
+DP on grids
+s Grid unique paths [Core]
+s Unique paths II [Pro]
+s Minimum Falling Path Sum [Core]
+Striver’s A2Z DSA • User-provided page export Page 13
+s Triangle [Core]
+s Cherry pickup II [Pro]
+s Count Square Submatrices with All Ones [Pro]
+DP on stocks
+s Best time to buy and sell stock [Core]
+s Best time to buy and sell stock II [Core]
+s Best time to buy and sell stock III [Pro]
+s Best time to buy and sell stock IV [Pro]
+s Best time to buy and sell stock with transaction fees [Core]
+s Best Time to Buy and Sell Stock with Cooldown [Core]
+DP on subsequences
+s Subset sum equals to target [Core]
+s Partition equal subset sum [Core]
+s Partition a set into two subsets with minimum absolute sum difference [Pro]
+s Count subsets with sum K [Core]
+s Count partitions with given difference [Core]
+s 0 and 1 Knapsack [Core]
+s Minimum coins [Core]
+s Target sum [Core]
+s Coin change II [Pro]
+s Unbounded knapsack [Core]
+s Rod cutting problem [Pro]
+LIS
+s Longest Increasing Subsequence [Core]
+s Print Longest Increasing Subsequence [Pro]
+s Largest Divisible Subset [Core]
+s Longest String Chain [Core]
+s Longest Bitonic Subsequence [Core]
+s Number of Longest Increasing Subsequences [Core]
+DP on strings
+s Longest common subsequence [Core]
+s Longest common substring [Core]
+s Longest palindromic subsequence [Core]
+s Minimum insertions to make string palindrome [Pro]
+s Minimum insertions or deletions to convert string A to B [Core]
+s Shortest common supersequence [Pro]
+s Distinct subsequences [Pro]
+s Edit distance [Pro]
+s Wildcard matching [Pro]
+s Word Break [Core]
+s Count Palindromic Subsequences [Pro]
+MCM DP
+s Matrix chain multiplication [Pro]
+s Burst balloons [Pro]
+Striver’s A2Z DSA • User-provided page export Page 14
+s Palindrome partitioning II [Pro]
+s Partition Array for Maximum Sum [Pro]
+s Minimum cost to cut the stick [Pro]
+s Different Ways to Evaluate a Boolean Expression [Pro]
+Tries
+Theory
+s Bit PreRequisites for TRIE Problems [Unlabelled in export]
+s Trie Implementation and Operations [Core]
+s Trie Implementation and Advanced Operations [Core]
+Problems
+s Longest Word with All Prefixes [Core]
+s Number of distinct substrings in a string [Pro]
+s Maximum XOR of two numbers in an array [Core]
+s Maximum Xor with an element from an array [Pro]
+s Strings (Advanced Algo) [Unlabelled in export]
+Medium Problems
+s Reverse every word in a string [Core]
+s Minimum number of bracket reversals to make an expression balanced [Core]
+s Count and say [Core]
+Advanced Problems (Less asked)
+s Hashing In Strings | Theory [Unlabelled in export]
+s Rabin Karp Algorithm [Pro]
+s Z function [Pro]
+s KMP Algorithm or LPS array [Pro]
+s Shortest Palindrome [Pro]
+s Longest happy prefix [Pro]
+Maths
+Sieve of Eratosthenes
+s Print all primes till N [Core]
+s Prime factorisation of a Number [Core]
+s Count primes in range L to R [Pro]

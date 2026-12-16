@@ -1,0 +1,1001 @@
+/*
+ * The problem bank and one problem's page. Tokens only (lint:tokens).
+ *
+ * The bank is a reading surface, not a five-pane workspace: it scrolls as a page. A problem page
+ * puts the problem's text beside the workspace on wide screens and stacks them on narrow ones,
+ * because the learner reads the statement once and then lives in the run.
+ */
+
+.bbank,
+.bprob {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s-6) var(--s-6) var(--s-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- bank list */
+
+.bbank__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bbank__title,
+.bprob__title {
+  font-size: var(--t-26);
+  line-height: var(--lh-display);
+  font-weight: var(--w-semibold);
+  margin: 0;
+}
+.bbank__lede {
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+.bbank__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.bbank__actions,
+.bprob__marks,
+.bplay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.bbank__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--s-3);
+  align-items: end;
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--c-border);
+}
+.bbank__search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+/* Matches the shared Select beside it, so the filter row reads as one set of controls. */
+.bbank__search label {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  font-family: var(--f-mono);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bbank__search input {
+  font-size: var(--t-14);
+  border-radius: var(--r-control);
+  background: transparent;
+}
+.bbank__search input,
+.bplayer__speed select {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  font: inherit;
+  color: var(--c-text);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+}
+.bbank__count {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.bbank__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-border);
+}
+.bbank__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+.bbank__open {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-2);
+  text-align: left;
+  font: inherit;
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bbank__open:hover {
+  background: var(--c-surface-hover);
+}
+.bbank__name {
+  font-weight: var(--w-medium);
+}
+.bbank__row[data-built] .bbank__name {
+  color: var(--c-accent-text);
+}
+.bbank__sub {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.bbank__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  justify-content: flex-end;
+}
+.bbank__tag {
+  font-size: var(--t-12);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+}
+.bbank__tag[data-tone='built'] {
+  color: var(--c-accent-text);
+  border-color: var(--c-accent);
+}
+.bbank__pager {
+  display: flex;
+  gap: var(--s-2);
+}
+
+/* ---------------------------------------------------------- one problem page */
+
+.bprob__crumbs {
+  font-size: var(--t-14);
+}
+.bprob__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bprob__meta {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+.bprob__sources {
+  margin: 0;
+  padding-left: var(--s-6);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.bprob__flags,
+.bprob__evidence,
+.bprob__due {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.bprob__link,
+.bcode__unpin {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-1);
+  font: inherit;
+  color: var(--c-accent-text);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bprob__related,
+ul.bprob__flags {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.bprob__h3 {
+  font-size: var(--t-20);
+  font-weight: var(--w-semibold);
+  margin: var(--s-4) 0 var(--s-2);
+}
+.bwork__h4 {
+  font-size: var(--t-16);
+  font-weight: var(--w-semibold);
+  margin: var(--s-4) 0 var(--s-1);
+}
+.bprob__ladder {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bprob__ladder li {
+  display: flex;
+  flex-direction: column;
+}
+.bprob__state {
+  font-weight: var(--w-medium);
+}
+.bprob__ladder li[data-holds='false'] .bprob__state {
+  color: var(--c-text-secondary);
+}
+.bprob__basis {
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+
+.bwork__answer {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-left: 2px solid var(--c-success);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+}
+.bwork__answer[data-agrees='false'] {
+  border-left: 2px solid var(--c-warning);
+}
+.bwork__answer p {
+  margin: 0;
+}
+.bwork__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-border);
+}
+.bwork__explain {
+  margin: 0;
+  min-height: calc(var(--t-16) * 3);
+}
+.bwork__op {
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  padding: 0 var(--s-1);
+  border-radius: var(--r-sm);
+  background: var(--c-accent-subtle);
+  color: var(--c-accent-text);
+}
+.bwork__vars {
+  border-collapse: collapse;
+  font-size: var(--t-14);
+}
+.bwork__vars caption {
+  text-align: left;
+  color: var(--c-text-muted);
+  font-size: var(--t-12);
+  padding-bottom: var(--s-1);
+}
+.bwork__vars th,
+.bwork__vars td {
+  text-align: left;
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  font-family: var(--f-mono);
+  border-bottom: 1px solid var(--c-border);
+}
+.bwork__vars th {
+  font-weight: var(--w-medium);
+}
+.bwork__vars td {
+  overflow-wrap: anywhere;
+}
+.bwork__derived {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+
+/* ---------------------------------------------------------------- the player */
+
+.bplayer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bplayer__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.bplayer__seek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.bplayer__count {
+  font-size: var(--t-14);
+  font-variant-numeric: tabular-nums;
+}
+.bplayer__slider {
+  flex: 1;
+  min-width: 10rem;
+  min-height: var(--tap-min);
+  accent-color: var(--c-accent);
+}
+.bplayer__speed {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary);
+}
+
+/* ---------------------------------------------------------------- code panel */
+
+.bcode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bcode__lines {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+}
+.bcode__line {
+  display: flex;
+  align-items: stretch;
+  border-left: 2px solid transparent;
+}
+.bcode__line[data-active] {
+  background: var(--c-accent-subtle);
+  border-left-color: var(--c-accent);
+}
+.bcode__line[data-pinned] .bcode__text {
+  text-decoration: underline;
+}
+.bcode__no {
+  flex: none;
+  width: 3ch;
+  padding-right: var(--s-2);
+  text-align: right;
+  color: var(--c-text-muted);
+  user-select: none;
+}
+.bcode__text {
+  flex: 1;
+  padding: 0 var(--s-2);
+  text-align: left;
+  font: inherit;
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  white-space: pre;
+}
+button.bcode__text {
+  cursor: pointer;
+}
+button.bcode__text:hover {
+  background: var(--c-surface-hover);
+}
+.bcode__text--syntax {
+  color: var(--c-text-muted);
+}
+.bcode__text code {
+  font: inherit;
+}
+.bcode__note {
+  padding: var(--s-1) var(--s-4);
+  border: 0;
+  border-left: 1px solid var(--c-border-control);
+}
+.bcode__note-h {
+  margin: 0 0 var(--s-2);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-20);
+  letter-spacing: -0.015em;
+}
+.bcode__hint {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+.bcode__dl {
+  margin: 0;
+}
+.bcode__dl dt {
+  font-weight: var(--w-medium);
+  font-size: var(--t-12);
+  margin-top: var(--s-4);
+  font-family: var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.bcode__dl dd {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- playground */
+
+.bplay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bplay__langs {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-14);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+.bplay__label {
+  font-weight: var(--w-medium);
+}
+.bplay__editor {
+  width: 100%;
+  padding: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-sm);
+  tab-size: 2;
+  resize: vertical;
+}
+.bplay__hint {
+  margin: 0;
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.bplay__cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bplay__case {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-left: 2px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+}
+.bplay__case[data-kind='pass'] {
+  border-left: 2px solid var(--c-success);
+}
+.bplay__case[data-kind='fail'],
+.bplay__case[data-kind='error'] {
+  border-left: 2px solid var(--c-danger);
+}
+.bplay__case-h {
+  margin: 0;
+}
+.bplay__verdict {
+  font-weight: var(--w-semibold);
+}
+.bplay__detail {
+  margin: var(--s-1) 0 0;
+}
+.bplay__dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-14);
+}
+.bplay__dl dd {
+  margin: 0;
+  font-family: var(--f-mono);
+  overflow-wrap: anywhere;
+}
+.bplay__err,
+.bplay__logs {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------ Odyssey Sheet */
+
+/* The credit is the sheet's licence to exist: full text, body size, never folded away. */
+.bsheet__credit {
+  margin: 0;
+  padding: 0 0 0 var(--s-4);
+  border-left: 1px solid var(--c-border-control);
+  color: var(--c-text-secondary);
+}
+.bsheet__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bsheet__step {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+/* The summary stays a list item so the browser's open/closed marker remains visible. */
+.bsheet__summary {
+  min-height: var(--tap-min);
+  padding: var(--s-2) var(--s-4);
+  cursor: pointer;
+}
+.bsheet__summary-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  width: calc(100% - var(--s-6));
+  vertical-align: middle;
+}
+.bsheet__summary:hover {
+  background: var(--c-surface-hover);
+}
+.bsheet__step-name {
+  font-size: var(--t-20);
+  font-weight: var(--w-semibold);
+}
+.bsheet__step-count {
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+}
+.bsheet__section {
+  padding: 0 var(--s-4) var(--s-4);
+}
+.bsheet__section-name {
+  font-size: var(--t-16);
+  font-weight: var(--w-semibold);
+  margin: var(--s-3) 0 var(--s-2);
+}
+.bsheet__pos {
+  color: var(--c-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+a.bbank__open {
+  text-decoration: none;
+}
+.bsheet__tuf {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--t-14);
+  white-space: nowrap;
+}
+.bsheet__empty {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+
+/* ------------------------------------------------------------ lesson page */
+
+.blesson__example {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--c-surface-raised);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+/* Custom controls get the same focus ring as the shared components. */
+.bbank__open:focus-visible,
+.bsheet__summary:focus-visible,
+.bprob__link:focus-visible,
+.bcode__unpin:focus-visible,
+.bcode__text:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 40rem) {
+  .bbank,
+  .bprob {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+  }
+  .bbank__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .bbank__tags {
+    justify-content: flex-start;
+    padding: 0 var(--s-2) var(--s-2);
+  }
+  .bsheet__section {
+    padding: 0 var(--s-2) var(--s-3);
+  }
+  .bsheet__summary {
+    padding: var(--s-2) var(--s-3);
+  }
+}
+
+/* ------------------------------------------------------- judge: hidden tests */
+
+.bjudge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--c-border);
+}
+.bjudge__h {
+  margin: 0;
+  font-size: var(--t-20);
+}
+.bjudge__lead,
+.bjudge__note {
+  margin: 0;
+}
+.bjudge__note {
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+.bjudge__out {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.bjudge__report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-left: 2px solid var(--c-danger);
+  border-radius: var(--r-sm);
+}
+.bjudge__report[data-passed='true'] {
+  border-left-color: var(--c-success);
+}
+.bjudge__summary {
+  margin: 0;
+}
+.bjudge__fail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bjudge__fail-h,
+.bjudge__sub {
+  margin: 0;
+}
+.bjudge__sub {
+  font-size: var(--t-14);
+  font-weight: var(--w-semibold);
+}
+.bjudge__raw {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.bjudge__raw dt {
+  font-size: var(--t-12);
+  color: var(--c-text-muted);
+}
+.bjudge__raw dd {
+  margin: 0;
+}
+.bjudge__raw pre {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-14);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--c-surface-raised);
+  border-radius: var(--r-sm);
+}
+.bjudge__growth,
+.bjudge__trace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bjudge__fits,
+.bjudge__caveats {
+  margin: 0;
+  padding-left: var(--s-6);
+}
+.bjudge__caveats {
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+
+/* growth chart: one y axis (steps), fixed series identities, shapes + labels + table */
+.bgrowth {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bgrowth__title {
+  font-weight: var(--w-medium);
+}
+.bgrowth__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-14);
+}
+.bgrowth__box {
+  width: 100%;
+  max-width: 44rem;
+}
+.bgrowth__svg {
+  display: block;
+  overflow: visible;
+}
+.bgrowth__grid line {
+  stroke: var(--c-border);
+  stroke-width: 1;
+}
+.bgrowth__grid text,
+.bgrowth__tick,
+.bgrowth__axis {
+  fill: var(--c-text-muted);
+  font-size: var(--t-12);
+}
+.bgrowth__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.bgrowth__line[data-series='brute'],
+.bgrowth__line[data-series='optimal'] {
+  stroke-dasharray: 6 4;
+}
+.bgrowth__marks {
+  stroke: var(--c-surface);
+  stroke-width: 2;
+}
+.bgrowth__label {
+  fill: var(--c-text);
+  stroke: none;
+  font-size: var(--t-12);
+}
+.bgrowth__cross {
+  stroke: var(--c-border-strong);
+  stroke-width: 1;
+}
+.bgrowth__hit {
+  fill: transparent;
+  stroke: none;
+}
+.bgrowth__readout {
+  margin: 0;
+  font-size: var(--t-14);
+  color: var(--c-text-muted);
+}
+.bgrowth__table {
+  border-collapse: collapse;
+  font-size: var(--t-14);
+  font-variant-numeric: tabular-nums;
+}
+.bgrowth__table caption {
+  text-align: left;
+  font-weight: var(--w-medium);
+  padding-bottom: var(--s-1);
+}
+.bgrowth__table th,
+.bgrowth__table td {
+  padding: var(--s-1) var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  text-align: right;
+}
+.bgrowth__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.bgrowth__table {
+  width: auto;
+}
+.bplay__limits {
+  font-size: var(--t-14);
+}
+.bplay__limits summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.bplay__limits ul {
+  margin: var(--s-1) 0 0;
+  padding-left: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- inside the shared problem frame */
+.bprob__about { border-top: 1px solid var(--c-border); padding-top: var(--s-6); display: flex; flex-direction: column; gap: var(--s-3); }
+.bprob__about .bprob__sources, .bprob__about .bprob__flags { font-size: var(--t-14); color: var(--c-text-secondary); }
+.plyt .bprob__none { padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); overflow: auto; }
+.plyt .bprob__evidence { margin: 0; }
+.bplay__growth { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+.plyt .bplay__out { display: flex; flex-direction: column; gap: var(--s-3); }
+/* "What <language> can and cannot do here" under the editor: the same quiet disclosure as LLD's. */
+.plyt .bplay__limits { border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--c-surface); font-size: var(--t-14); color: var(--c-text-secondary); }
+.plyt .bplay__limits > summary { display: flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--s-3); font-weight: var(--w-medium); cursor: pointer; border-radius: var(--r-md); }
+.plyt .bplay__limits > summary:hover { color: var(--c-text); background: var(--c-surface-hover); }
+.plyt .bplay__limits > ul { margin: 0; padding: 0 var(--s-3) var(--s-3) var(--s-8); line-height: var(--lh-prose); }
+.plyt .bprob__related { text-align: left; }
+.plyt .bprob__related .bprob__link { text-align: left; }
+.plyt .bprob__related .bprob__link { display: inline; padding: 0; }
+.plyt .bprob__related { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: var(--s-1); }
+
+/* ---------------------------------------------------- The simulation of the learner's own run.
+   One grid so the code, the picture and the variables are read together; the controls sit above
+   both columns, where they stay reachable however far the code scrolls. */
+.btrace { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.btrace__code { min-width: 0; overflow: auto; }
+.btrace__stage { min-width: 0; }
+@container (min-width: 48rem) {
+  .btrace {
+    grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+    grid-template-areas: 'answer answer' 'player player' 'code stage' 'foot foot';
+  }
+  .btrace__answer { grid-area: answer; }
+  .btrace__player { grid-area: player; }
+  .btrace__code { grid-area: code; position: sticky; top: 0; }
+  .btrace__stage { grid-area: stage; }
+  .btrace__foot { grid-area: foot; }
+}
+
+/* ---------------------------------------------------------------- the Solution tab
+   One reading, top to bottom: choose an approach, read its idea and cost, open its simulation,
+   then its code line by line. The chosen approach is the one raised panel on the page, and the
+   one primary action sits inside it; everything else is text on the pane. */
+.bsol { --pprob-label: 6.5rem; display: flex; flex-direction: column; gap: var(--s-8); }
+.bsol__pick { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bsol__legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-12); font-weight: var(--w-medium); color: var(--c-text-secondary); font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+/* A segmented choice: equal parts, one row. Chosen = border, ground and weight together (the
+   same three cues as the phone's Problem | Code switch), never colour alone. */
+.bsol__options { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-1); }
+.bsol__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-weight: var(--w-medium);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--d-feedback) var(--ease-out), border-color var(--d-feedback) var(--ease-out), color var(--d-feedback) var(--ease-out);
+}
+.bsol__option:hover { border-color: var(--c-text); color: var(--c-text); }
+.bsol__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bsol__option:has(.bsol__radio:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.bsol__option[data-selected] { border-color: var(--c-text); background: var(--c-text); color: var(--c-bg); font-weight: var(--w-semibold); }
+.bsol__pick + .bsol__chosen { margin-top: calc(var(--s-2) * -1); }
+
+.bsol__chosen { margin-top: calc(var(--s-2) * -1); }
+
+.bsol__chosen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  /* The chosen approach is a ruled part of the page, not a raised card. */
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-text);
+}
+.bsol__name { font-size: var(--t-26); letter-spacing: -0.025em; }
+.bsol__idea { line-height: var(--lh-prose); }
+/* Inside the raised panel the cost is ruled, not boxed: a box in a box would be one frame too many. */
+.bsol .bsol__cost { border: 0; border-block: 1px solid var(--c-border); border-radius: 0; }
+.bsol .bsol__cost .pio__row { padding-inline: 0; }
+.bsol .bsol__cost .pio__row + .pio__row { border-top-color: var(--c-border); }
+.bsol__cost dd.u-mono { font-size: var(--t-16); font-weight: var(--w-semibold); }
+.bsol__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+.bsol__go .btn { flex: none; white-space: nowrap; }
+.bsol__go-note { flex: 1; min-width: 14rem; font-size: var(--t-14); color: var(--c-text-secondary); }
+
+.bsol__section { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.bsol__h { font-size: var(--t-26); letter-spacing: -0.025em; }
+.bsol__note { font-size: var(--t-14); color: var(--c-text-secondary); }
+.bsol__lang { display: flex; align-items: center; gap: var(--s-3); }
+.bsol__lang-label { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.bsol__lang-select { min-height: var(--tap-min); padding: var(--s-2) var(--s-4); font: inherit; color: var(--c-text); background: transparent; border: 1px solid var(--c-border-control); border-radius: var(--r-control); }
+.bsol__lang-select:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.bsol__listing { list-style: none; margin: 0; padding: var(--s-2) 0; overflow-x: auto; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); font-family: var(--f-mono); font-size: var(--t-14); line-height: var(--lh-prose); }
+.bsol__listing [data-tok='keyword'] { color: var(--c-code-keyword); }
+.bsol__listing [data-tok='type'] { color: var(--c-code-type); }
+.bsol__listing [data-tok='number'] { color: var(--c-code-number); }
+.bsol__listing [data-tok='string'] { color: var(--c-code-string); }
+.bsol__listing [data-tok='comment'] { color: var(--c-code-comment); }
+.bsol__listing [data-tok='function'] { color: var(--c-code-function); }
+.bsol__listing-line { display: flex; gap: var(--s-3); padding: 0 var(--s-3); white-space: pre; }
+.bsol__listing-no { flex: none; min-width: 2ch; text-align: right; color: var(--c-text-muted); user-select: none; }
+
+/* The thinking is a real sequence (idea, first attempt, how to say it), so it is drawn as one:
+   a rule down the side with a mark at each stop. Neutral on purpose; the accent stays on the action. */
+.bsol__path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bsol__stop { position: relative; display: flex; flex-direction: column; gap: var(--s-1); padding: 0 0 var(--s-6) var(--s-6); }
+.bsol__stop:last-child { padding-bottom: 0; }
+.bsol__stop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--s-2);
+  width: var(--s-2);
+  height: var(--s-2);
+  border: 1px solid var(--c-text-secondary);
+  border-radius: 50%;
+  background: var(--c-surface);
+}
+.bsol__stop::after {
+  content: '';
+  position: absolute;
+  left: var(--s-1);
+  transform: translateX(-50%);
+  top: calc(var(--s-4) + var(--s-1));
+  bottom: calc(var(--s-1) * -1);
+  border-left: 1px solid var(--c-border-strong);
+}
+.bsol__stop:last-child::after { display: none; }
+.bsol__stop-h { font-size: var(--t-20); letter-spacing: -0.015em; }
+
+@container (max-width: 24rem) {
+  .bsol__chosen { padding: var(--s-4) 0 0; }
+  .bsol__go .btn { flex: 1 1 100%; }
+}
+
+/* ui1, 2026-12-14: a result case is text under its verdict's rule on the leading edge, the same as
+   the case results on the DSA page: no box round it. */
+.bplay__case { border-block: 0; border-inline-end: 0; border-radius: 0; }
+
+/* ------------------------------------------------- lesson page, in the problem frame
+ * A lesson stands in the same frame as a problem. Left: the text at reading measure. Right: the
+ * problems of the same topic that open a workspace, the learner's marks, and the sources line.
+ * Unboxed, like the rest of the problem system: hairlines and mono labels, no cards. */
+.blesson__page { display: flex; flex-direction: column; gap: var(--s-8); }
+.blesson__read { display: flex; flex-direction: column; gap: var(--s-4); max-width: 68ch; }
+.blesson__read .bprob__head { gap: var(--s-2); padding-bottom: var(--s-4); border-bottom: 1px solid var(--c-hairline); }
+.blesson__read .blesson { display: flex; flex-direction: column; gap: var(--s-3); }
+.blesson__read .blesson > p,
+.blesson__read .blesson > ul { margin: 0; font-size: var(--t-16); line-height: var(--lh-prose); }
+.blesson__read .blesson > ul { padding-left: var(--s-6); display: flex; flex-direction: column; gap: var(--s-2); }
+.blesson__read .bprob__h3 { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.blesson__read .bwork__h4 { margin: var(--s-4) 0 0; font-family: var(--f-display); font-size: var(--t-20); font-weight: 700; letter-spacing: -0.01em; }
+.blesson__read .blesson__example { padding: var(--s-4) 0 var(--s-4) var(--s-4); border: 0; border-left: 1px solid var(--c-text); border-radius: 0; background: none; line-height: var(--lh-prose); }
+.blesson__read .bprob__related { list-style: none; padding-left: 0; display: flex; flex-direction: column; }
+.blesson__read .bprob__related .bprob__link { padding: 0; text-align: left; }
+
+.blesson__side { display: flex; flex-direction: column; min-width: 0; overflow-y: auto; }
+.plyt:not([data-bp='phone']) .blesson__side { padding: var(--s-6); }
+.blesson__block { display: flex; flex-direction: column; gap: var(--s-3); padding-block: var(--s-6); border-top: 1px solid var(--c-hairline); }
+.blesson__block:first-child { padding-top: 0; border-top: 0; }
+.blesson__label { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.blesson__topic { margin: 0; font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: var(--lh-display); letter-spacing: -0.015em; }
+.blesson__next { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--c-hairline); }
+.blesson__next > li { border-top: 1px solid var(--c-hairline); }
+.blesson__go { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: calc(var(--tap-min) + var(--s-1)); padding: var(--s-2) 0; border: 0; background: none; font: inherit; font-size: var(--t-16); color: var(--c-text); text-align: left; cursor: pointer; }
+.blesson__go-title { min-width: 0; overflow-wrap: anywhere; transition: transform var(--d-feedback) var(--ease-out); }
+.blesson__go:hover .blesson__go-title { transform: translateX(var(--s-2)); }
+.blesson__go:hover { color: var(--c-accent-text); }
+.blesson__go:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.blesson__go .pchip { flex: none; }
+.blesson__side .bprob__flags { padding-left: var(--s-4); }
+@media (prefers-reduced-motion: reduce) {
+  .blesson__go-title { transition: none; }
+  .blesson__go:hover .blesson__go-title { transform: none; }
+}

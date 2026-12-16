@@ -1,0 +1,773 @@
+/*
+ * Categorised lists (docs/design/categorised-lists-art-direction.md Part 1). Tokens only.
+ *
+ * THE ALIGNMENT RULE: every row (step, section, problem) is a grid on the same five tracks,
+ * defined once below. The lead track never moves, so every chevron and every checkbox sits in
+ * one column; indentation lives on the title track only. Every meta slot has a fixed width, so
+ * chips, icons and language marks line up down the whole page.
+ */
+
+.lpage {
+  position: relative; /* keeps screen-reader-only text inside the scrolling page */
+  --list-lead: 2.75rem;
+  /* A problem row's meta subgrid (diff 7.5 + workspace 2.75 + star 2.75 + langs 6.25 + source
+     2.75 + 4 gaps of 0.25 = 23rem) spans the meta, bar and count tracks, which problem rows do
+     not otherwise use. So meta = 23 - bar - count. */
+  --list-meta: 10.5rem;
+  --list-bar: 8rem;
+  --list-count: 4.5rem;
+  --list-cols: [lead] var(--list-lead) [title] minmax(0, 1fr) [meta] var(--list-meta) [bar] var(--list-bar) [count] var(--list-count);
+  --list-indent: var(--s-6);
+  /* The header's two columns: the title and the next problem on the left, the description and
+     the progress reading on the right. One split, used twice, so the page has one armature. */
+  --list-split: minmax(0, 1.35fr) minmax(0, 1fr);
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s-4) var(--s-6) var(--s-12);
+}
+.lpage__inner {
+  max-width: var(--layout-list-max);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------------- header */
+.lpage__head {
+  display: grid;
+  grid-template-columns: var(--list-split);
+  grid-template-areas: 'intro intro' 'cont card';
+  row-gap: var(--s-6);
+}
+.lpage__intro {
+  grid-area: intro;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--s-4);
+  min-width: 0;
+}
+/* The page's name is set as a headline: the display face, heavy, in capitals, with its last word
+   in the serif. It holds the left column from the top of the description to the foot of the actions. */
+.lpage__title { grid-column: 1; grid-row: 1 / span 2; align-self: end; padding-inline-end: var(--s-8); font-size: var(--t-title); font-weight: 800; font-stretch: 92%; line-height: 1; letter-spacing: -0.02em; word-spacing: 0.06em; text-transform: uppercase; text-wrap: balance; margin: 0; }
+.lpage__accent { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-stretch: normal; font-size: 1.12em; line-height: 1; letter-spacing: -0.01em; word-spacing: 0; text-transform: lowercase; color: var(--c-accent-text); }
+.lpage__desc { grid-column: 2; display: flex; flex-direction: column; gap: var(--s-2); padding-inline-start: var(--s-8); color: var(--c-text-secondary); }
+.lpage__desc strong { color: var(--c-text); font-weight: var(--w-medium); }
+.lpage__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--s-2); padding-inline-start: var(--s-8); }
+/* The way to a neighbouring screen is a quiet pill beside the description, never a second action. */
+.lpage__actions .btn { font-size: var(--t-14); padding-block: 0; }
+.lpage__about { display: flex; flex-direction: column; gap: var(--s-3); }
+/* A list with no next-problem band (the sheet): the reading sits beside the title instead. */
+.lpage__head:not(:has(> .lcont)) { grid-template-areas: 'intro card'; align-items: end; }
+.lpage__head:not(:has(> .lcont)) .lpage__intro { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-4); padding-inline-end: var(--s-8); }
+.lpage__head:not(:has(> .lcont)) :is(.lpage__title, .lpage__desc, .lpage__actions) { padding-inline: 0; }
+.lpage__head:not(:has(> .lcont)) .lpage__title { align-self: flex-start; }
+.lpage__head:not(:has(> .lcont)) .lcard { align-self: end; padding-block-end: 0; }
+
+/* ---------------------------------------------------------------- progress card */
+.lcard {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  /* A reading under one rule, not a card: no fill, no box. In the band it is the second cell. */
+  padding: var(--s-4) 0 var(--s-6) var(--s-8);
+  border-top: 1px solid var(--c-text);
+  border-bottom: 1px solid var(--c-border);
+  min-width: 0;
+}
+.lcont + .lcard { border-inline-start: 1px solid var(--c-border); }
+.lcard__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.lcard__label { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.lcard__count { display: flex; align-items: baseline; gap: var(--s-1); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lcard__done { font-family: var(--f-display); font-size: var(--t-title); font-weight: 800; font-stretch: 92%; line-height: 1; letter-spacing: -0.02em; }
+.lcard__total { font-family: var(--f-mono); font-size: var(--t-16); color: var(--c-text-secondary); }
+.lcard__pct { margin-inline-start: auto; font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-medium); color: var(--c-text-secondary); }
+.lcard__cover { display: flex; flex-direction: column; gap: var(--s-2); }
+.lcard__legend { font-size: var(--t-12); color: var(--c-text-secondary); }
+.lcard__tiers { list-style: none; margin: 0; padding: var(--s-2) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+/* A grade is a small reading of its own: the word and the count on a line, its bar under them. */
+.lcard__tier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name count' 'bar bar';
+  align-items: center;
+  gap: var(--s-2) var(--s-2);
+  font-size: var(--t-14);
+}
+.lcard__tier > .gauge { grid-area: bar; }
+.lcard__tier-name { grid-area: name; display: inline-flex; align-items: center; gap: var(--s-2); min-width: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; }
+.lcard__notes { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.lcard__tier-count { grid-area: count; text-align: end; font-size: var(--t-12); font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: var(--w-medium); }
+.lcard__mapped { display: inline-flex; color: var(--c-derived); cursor: help; }
+.lcard__what .lbtn { min-height: var(--tap-min); font-size: var(--t-14); color: var(--c-text-secondary); }
+.lcard__what .lpop__panel { inset-inline-end: 0; inset-inline-start: auto; width: min(22rem, 80vw); font-size: var(--t-14); }
+
+/* ---------------------------------------------------------------- tier glyph and chips */
+.tier { flex: none; display: block; }
+/* The grade is the number of filled bars, drawn in ink: it carries no colour of its own, so the
+   only colour on a list is the signal one. */
+.tier rect { fill: none; stroke: var(--c-border-control); stroke-width: 0.75; }
+.tier rect[data-on] { fill: var(--c-text); stroke: var(--c-text); }
+
+.lchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  max-width: 100%;
+  min-height: var(--s-6);
+  gap: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text);
+  white-space: nowrap;
+}
+.lchip--none,
+.lchip--kind { color: var(--c-text-secondary); font-weight: var(--w-regular); }
+
+.llangs { display: inline-flex; gap: var(--s-1); color: var(--c-text-secondary); }
+.llangs__slot { display: inline-flex; justify-content: center; width: 2rem; }
+/* The language marks are read as a line of mono words here, not three outlined tags. */
+.llangs .icon-word { min-width: 0; height: auto; padding: 0; border: 0; border-radius: 0; font-family: var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------- toolbar */
+.ltool {
+  position: sticky;
+  top: calc(var(--s-4) * -1);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-block: calc(var(--s-2) * -1);
+  padding-block: var(--s-2);
+  background: var(--c-bg);
+}
+.ltool__search { position: relative; display: flex; align-items: center; min-width: 0; }
+.ltool__search-icon { position: absolute; inset-inline-start: var(--s-4); display: flex; color: var(--c-text-muted); pointer-events: none; }
+.ltool__search input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--tap-min) 0 calc(var(--s-4) + var(--s-6));
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+  font-size: var(--t-16);
+  color: var(--c-text);
+}
+.ltool__search input::placeholder { color: var(--c-text-muted); }
+.ltool__search input:hover { border-color: var(--c-text); }
+.ltool__search input::-webkit-search-cancel-button { appearance: none; }
+.ltool__search input:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.ltool__clear {
+  position: absolute;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  background: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.ltool__clear:hover { color: var(--c-text); }
+.ltool__buttons { display: flex; align-items: center; gap: var(--s-1); }
+/* In the toolbar only the search field is drawn with an edge. The rest are text controls that
+   take a ground when pointed at, so five equal pills do not compete with the list under them. */
+.ltool .lbtn { border-color: transparent; padding: 0 var(--s-3); color: var(--c-text-secondary); }
+.ltool .lbtn:hover:not(:disabled) { border-color: transparent; background: var(--c-surface-hover); color: var(--c-text); }
+.ltool .lbtn[aria-expanded='true'] { border-color: var(--c-text); background: transparent; color: var(--c-text); }
+.ltool .lbtn--icon { padding: 0; }
+.ltool__tip { display: inline-flex; }
+.ltool__count { font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; font-size: var(--t-12); color: var(--c-text-secondary); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+
+.lbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+  color: var(--c-text);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--d-feedback) var(--ease-out), background var(--d-feedback) var(--ease-out);
+}
+.lbtn:hover:not(:disabled) { border-color: var(--c-text); }
+.lbtn:active:not(:disabled) { background: var(--c-surface-hover); }
+.lbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.lbtn[aria-expanded='true'] { border-color: var(--c-text); background: var(--c-surface-hover); }
+.lbtn--icon { width: var(--tap-min); padding: 0; justify-content: center; }
+.lbtn__badge {
+  min-width: var(--s-6);
+  padding: 0 var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--c-accent-solid, var(--c-primary));
+  color: var(--c-on-accent);
+  font-size: var(--t-12);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lcard__what .lbtn { background: none; border-color: transparent; padding: 0 var(--s-2); }
+.lcard__what .lbtn:hover { border-color: transparent; color: var(--c-text); text-decoration: underline; text-underline-offset: var(--r-sm); }
+
+/* Popovers and menus: the only raised things on the page. */
+.lpop { position: relative; }
+.lpop__panel {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  inset-inline-start: 0;
+  z-index: 20;
+  width: min(22rem, 90vw);
+  max-height: min(32rem, 70vh);
+  overflow-y: auto;
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--e-3);
+}
+.lmenu { list-style: none; margin: 0; padding: var(--s-2); gap: 0; inset-inline-start: auto; inset-inline-end: 0; width: max-content; max-width: 90vw; }
+.lmenu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  background: none;
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--c-text);
+  font-size: var(--t-14);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lmenu__item:hover,
+.lmenu__item:focus-visible { background: var(--c-surface-hover); }
+.lmenu__item[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.lmenu li[data-narrow] { display: none; }
+
+.lfilter { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.lfilter legend { padding: 0 0 var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.lfilter__find {
+  min-height: var(--tap-min);
+  margin-bottom: var(--s-1);
+  padding: 0 var(--s-4);
+  background: transparent;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-pill);
+  font-size: var(--t-16);
+}
+.lfilter__scroll { max-height: 12rem; overflow-y: auto; }
+.lfilter__foot { display: flex; justify-content: flex-end; padding-top: var(--s-2); border-top: 1px solid var(--c-border); }
+.lcheck { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-size: var(--t-14); cursor: pointer; }
+.lcheck input { width: var(--s-4); height: var(--s-4); margin: 0; accent-color: var(--c-accent-solid, var(--c-primary)); }
+.lcheck[data-disabled] { color: var(--c-text-secondary); cursor: not-allowed; }
+.lcheck__why { margin-inline-start: auto; font-size: var(--t-12); color: var(--c-text-secondary); }
+
+.lchips { list-style: none; margin: calc(var(--s-2) * -1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.lchips__chip,
+.lchips__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  font-size: var(--t-14);
+  cursor: pointer;
+}
+.lchips__chip { background: transparent; border: 1px solid var(--c-text); color: var(--c-text); }
+.lchips__chip:hover { background: var(--c-surface-hover); }
+.lchips__clear { background: none; border: 0; color: var(--c-text-secondary); text-decoration: underline; text-underline-offset: var(--r-sm); }
+
+/* ---------------------------------------------------------------- accordion */
+/* An index set in type: one strong rule over it, a hairline between entries, no box and no fill. */
+.lacc {
+  border-top: 1px solid var(--c-text);
+  border-bottom: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.lgroup + .lgroup { border-top: 1px solid var(--c-border); }
+.lgroup__h { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: normal; }
+.lgroup__body { position: relative; }
+.lsection { position: relative; }
+.lgroup__body[data-animate='true'],
+.lrows[data-animate='true'] { animation: lists-disclose var(--d-disclose) var(--ease-out); }
+.lgroup__body[data-animate='close'],
+.lrows[data-animate='close'] { animation: lists-close var(--d-disclose) var(--ease-in-out) forwards; pointer-events: none; }
+@keyframes lists-close {
+  from { opacity: 1; clip-path: inset(0 0 0 0); }
+  to { opacity: 0; clip-path: inset(0 0 100% 0); }
+}
+@keyframes lists-disclose {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.lrows { list-style: none; margin: 0; padding: 0; }
+
+.lrow {
+  display: grid;
+  grid-template-columns: var(--list-cols);
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--s-1) 0;
+  background: none;
+  border: 0;
+  color: var(--c-text);
+  text-align: start;
+  font: inherit;
+}
+.lrow__lead { grid-column: lead; display: flex; align-items: center; justify-content: center; }
+.lrow__title { grid-column: title; min-width: 0; display: flex; align-items: center; }
+.lrow__meta { grid-column: meta; display: flex; align-items: center; min-width: 0; }
+.lrow__bar { grid-column: bar; padding-inline-end: var(--s-3); }
+.lrow__count { grid-column: count; text-align: end; padding-inline-end: var(--s-2); font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; color: var(--c-text-secondary); white-space: nowrap; }
+
+/* Group rows: whole row is the hit target. */
+.lrow--group { min-height: calc(var(--tap-min) + var(--s-2)); cursor: pointer; }
+/* A step or a topic is a line of the index, set like a headline; a section under it is a mono
+   label. Pointing at one moves its name a step to the right: no fill is laid under it. */
+.lrow--group[data-level='1'] { min-height: calc(var(--tap-min) + var(--s-8)); }
+.lrow--group[data-level='1'] .lrow__title { font-family: var(--f-display); font-size: var(--t-26); font-weight: 700; line-height: var(--lh-display); letter-spacing: -0.015em; text-transform: uppercase; }
+/* A topic's name is never cut short: a long one takes a second line. */
+.lrow--group[data-level='1'] .lrow__text { white-space: normal; text-wrap: balance; padding-block: var(--s-2); }
+.lrow--group[data-level='2'] .lrow__title { font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; gap: var(--s-2); }
+.lrow--group[data-level='2'] .lrow__chev { width: var(--s-4); }
+.lrow--group .lrow__text { transition: transform var(--d-stage) var(--ease-reveal); }
+.lrow--group:hover .lrow__text { transform: translateX(var(--s-2)); }
+.lrow--group:hover .lrow__chev,
+.lrow--group:hover .lrow__count { color: var(--c-text); }
+.lrow--group:active { background: var(--c-surface-hover); }
+.lrow--group:focus-visible { outline-offset: -2px; border-radius: var(--r-sm); }
+.lrow--group[data-level='2'] { border-top: 1px solid var(--c-hairline); }
+.lrow__chev { display: flex; color: var(--c-text-secondary); transition: transform var(--d-feedback) var(--ease-out); }
+.lrow--group[aria-expanded='true'] .lrow__chev { transform: rotate(90deg); }
+.lrow__match { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-regular); letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-text-secondary); }
+/* "Step 3:" before a step's name: the number as a mono reading, the name as the headline. */
+.lrow__step { display: inline-block; min-width: 5.5rem; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); font-stretch: normal; letter-spacing: 0.06em; color: var(--c-text-secondary); vertical-align: middle; }
+
+/* Problem rows: lines of an index. A hairline between them, the name at reading size, and a
+   signal mark at the row's start under the pointer. */
+.lrow--item { position: relative; min-height: calc(var(--tap-min) + var(--s-3)); border-top: 1px solid var(--c-hairline); }
+.lrow--item[data-depth='2'] .lrow__title { padding-inline-start: var(--list-indent); }
+.lrow--item::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 2px solid var(--c-accent);
+  opacity: 0;
+  transition: opacity var(--d-feedback) var(--ease-out);
+}
+.lrow--item:hover::before { opacity: 1; }
+.lrow--item:focus-within { background: var(--c-row-selected); }
+.lrow--item[data-done] .lrow__text { color: var(--c-text-secondary); }
+
+.lrow__open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2) 0 0;
+  background: none;
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--c-text);
+  font-size: var(--t-20);
+  font-weight: var(--w-medium);
+  letter-spacing: -0.015em;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--d-stage) var(--ease-reveal);
+}
+.lrow--item:hover .lrow__open { transform: translateX(var(--s-2)); }
+.lrow__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lrow--group .lrow__title { gap: var(--s-2); grid-column: title / meta; padding-inline-end: var(--s-3); }
+.lrow__match { flex: none; }
+.lrow__no { flex: none; min-width: 2.25rem; font-family: var(--f-mono); font-size: var(--t-14); font-weight: var(--w-regular); letter-spacing: 0; color: var(--c-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* The checkbox: drawn 20px inside a 44px target. */
+.lbox {
+  appearance: none;
+  position: relative;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  margin: 0;
+  border-radius: var(--r-control);
+  cursor: pointer;
+}
+.lbox::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--tap-min) - 1.25rem) / 2);
+  border: 1px solid var(--c-border-control);
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--d-feedback) var(--ease-out);
+}
+.lrow--item:hover .lbox:not(:checked)::before { border-color: var(--c-text); }
+.lbox:checked::before { background: var(--c-text); border-color: var(--c-text); }
+.lbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0.375rem;
+  height: 0.625rem;
+  border: solid var(--c-bg);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Meta subgrid: fixed widths so every chip lines up down the page. */
+.lrow--item .lrow__meta {
+  grid-column: meta / -1;
+  display: grid;
+  grid-template-columns: 7.5rem var(--list-lead) var(--list-lead) 6.25rem var(--list-lead);
+  column-gap: var(--s-1);
+}
+.lmeta__diff { min-width: 0; display: flex; }
+.lmeta__ws,
+.lmeta__star,
+.lmeta__src { display: flex; align-items: center; justify-content: center; }
+.lmeta__ws { color: var(--c-text-secondary); }
+/* Not built: the lacuna hatch. The only place the gap shows in a row. */
+.lmeta__gap {
+  display: block;
+  width: var(--s-3);
+  height: var(--s-3);
+  border-radius: var(--r-sm);
+  background: repeating-linear-gradient(135deg, transparent 0 calc(var(--s-1) - 1px), var(--c-lacuna) calc(var(--s-1) - 1px) var(--s-1));
+}
+.lstar,
+.lsrc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.lstar:hover,
+.lsrc:hover { color: var(--c-text); }
+.lstar[aria-pressed='true'] { color: var(--c-text); }
+.lstar[aria-pressed='true'] svg { fill: currentColor; }
+
+/* ---------------------------------------------------------------- nothing matches
+ * Set like the page's other headlines, with the learner's own search above it as the reading. */
+.lempty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-8) 0 var(--s-12); border-top: 1px solid var(--c-text); border-bottom: 1px solid var(--c-border); }
+.lempty__reading { margin: 0; font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); overflow-wrap: anywhere; }
+.lempty__head { margin: 0; max-width: 18ch; font-family: var(--f-display); font-size: var(--t-giant); font-weight: 800; font-stretch: 92%; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance; }
+.lempty__next { margin: 0; color: var(--c-text-secondary); }
+.lempty__action { padding-top: var(--s-2); }
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lgroup__body[data-animate='true'],
+  .lrows[data-animate='true'],
+  .lgroup__body[data-animate='close'],
+  .lrows[data-animate='close'] { animation: none; }
+  .lrow__chev,
+  .lrow__open,
+  .lrow--group .lrow__text,
+  .lrow--item::before { transition: none; }
+  .lrow--item:hover .lrow__open,
+  .lrow--group:hover .lrow__text { transform: none; }
+}
+
+/* Large lists: off-screen rows skip layout and paint. */
+.lrow--item { content-visibility: auto; contain-intrinsic-size: auto calc(var(--tap-min) + var(--s-3)); }
+
+/* ---------------------------------------------------------------- 1024-1279: card below */
+@media (max-width: 1279px) {
+  .lpage { --list-split: minmax(0, 1fr) minmax(0, 1fr); }
+  .lrow--group[data-level='1'] .lrow__title { font-size: var(--t-26); }
+  .lrow__step { min-width: 0; padding-inline-end: var(--s-2); }
+}
+
+/* ---------------------------------------------------------------- 768-1023: compress */
+@media (max-width: 1023px) {
+  .lpage {
+    --list-meta: 9.5rem; /* subgrid 20rem without the source link, minus bar and count */
+    --list-bar: 6rem;
+  }
+  .lrow--item .lrow__meta { grid-template-columns: 7.5rem var(--list-lead) var(--list-lead) 6.25rem; }
+  .lmeta__src { display: none; }
+  .ltool { grid-template-columns: minmax(0, 1fr) auto; }
+  .ltool__search { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------- below 768: two-line rows */
+@media (max-width: 767px) {
+  .lpage { padding: var(--s-4) var(--s-4) var(--s-12); }
+  .lcard__tiers { gap: var(--s-3); }
+  .ltool { grid-template-columns: minmax(0, 1fr) auto; top: calc(var(--s-4) * -1); }
+  .ltool__search { grid-column: 1 / -1; }
+  .ltool__count { grid-column: 1 / -1; padding-inline-end: 0; text-align: start; }
+  .ltool__buttons { flex-wrap: wrap; }
+  .ltool__expand { display: none; }
+  .lmenu li[data-narrow] { display: block; }
+
+  .lrow {
+    grid-template-columns: [lead] var(--list-lead) [title] minmax(0, 1fr) [end] auto;
+    grid-template-areas: 'lead title end' '. sub sub';
+    row-gap: 0;
+  }
+  .lrow__lead { grid-area: lead; }
+  .lrow__title { grid-area: title; }
+  .lrow--group .lrow__title { grid-area: title; padding-inline-end: 0; }
+  .lrow--group .lrow__count { grid-area: end; }
+  /* Two rows on a phone: the header line, then its bar with the difficulty counts beside it. */
+  .lrow--group { grid-template-areas: 'lead title end' '. sub diffs'; }
+  .lrow--group .lrow__bar { grid-area: sub; padding: 0 var(--s-4) var(--s-2) 0; }
+  .lrow--group .lrow__meta { display: none; }
+  .lrow--group[data-level='2'] .lrow__bar { padding-inline-start: var(--list-indent); }
+  .lrow--group .lrow__count { padding-inline-end: var(--s-3); }
+  /* A phone keeps the rows at their old height, so the first problem stays on the first screen. */
+  .lrow--group[data-level='1'] { min-height: calc(var(--tap-min) + var(--s-2)); }
+  .lrow--group[data-level='1'] .lrow__title { font-size: var(--t-20); letter-spacing: -0.02em; }
+  .lrow--item { min-height: var(--tap-min); }
+  .lrow__open { font-size: var(--t-16); letter-spacing: 0; }
+  .lrow__step { min-width: 0; }
+  .lempty { padding: var(--s-6) 0 var(--s-8); }
+  .lrow--group[data-level='2'] .lrow__title { font-size: var(--t-12); letter-spacing: 0.04em; }
+  /* Three buttons and More share one line at 375, as they did with square corners. */
+  .ltool .lbtn { padding-inline: var(--s-3); }
+  .ltool .lbtn--icon { padding-inline: 0; }
+
+  .lrow--item { align-items: start; }
+  .lrow--item .lrow__lead { grid-row: 1 / span 2; }
+  .lrow--item .lrow__meta {
+    grid-area: sub;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1);
+    padding-bottom: var(--s-1);
+  }
+  .lrow--item[data-depth='2'] .lrow__meta { padding-inline-start: var(--list-indent); }
+  .lrow--item .lmeta__star { grid-area: end; }
+  /* Star sits on line one, at the end. */
+  .lrow--item { grid-template-areas: 'lead title star' '. sub sub'; }
+  .lrow--item .lmeta__star { position: absolute; }
+  .lrow--item { position: relative; }
+  .lrow--item .lmeta__star { inset-inline-end: 0; top: 0; }
+  .lrow--item .lrow__title { padding-inline-end: var(--tap-min); }
+  .lmeta__ws { width: var(--s-8); height: var(--s-8); }
+  .lrow__text { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .lmeta__src { display: flex; }
+}
+
+/* ---------------------------------------------------------------- continue learning
+ * Mandate §14: one prominent card above the bank, the only resume-and-next surface on the page.
+ * It is the page's single bold element — the accent edge and the 26px title are spent here and
+ * nowhere else in the list.
+ */
+.lcont {
+  grid-area: cont;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-8) var(--s-6) 0;
+  border-top: 1px solid var(--c-text);
+  border-bottom: 1px solid var(--c-border);
+  min-width: 0;
+}
+/* One group at the top of the cell: the label, the problem's name, where it sits, the action. */
+.lcont__main { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; max-width: 100%; }
+.lcont__kicker {
+  margin: 0;
+  padding-bottom: var(--s-1);
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+.lcont__title { margin: 0; font-family: var(--f-display); font-size: var(--t-giant); font-weight: 700; font-stretch: 96%; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-block-end: var(--s-1); }
+.lcont__step { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); font-size: var(--t-14); }
+.lcont__where { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text); }
+.lcont__meta { color: var(--c-text-secondary); }
+.lcont__note { font-size: var(--t-14); color: var(--c-text-secondary); }
+.lcont__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); max-width: 100%; }
+/* The page's one action: taller than the controls around it. */
+.lcont__go .btn--primary { min-height: var(--s-12); padding-inline: var(--s-6); font-size: var(--t-16); }
+.lcont__next {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--s-2) var(--s-3);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-inline-start: 1px solid var(--c-border-control);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  max-width: 16rem;
+  transition: background var(--d-feedback) var(--ease-out), border-color var(--d-feedback) var(--ease-out);
+}
+.lcont__next:hover { border-color: var(--c-text); }
+.lcont__next:hover .lcont__next-t { text-decoration: underline; text-underline-offset: var(--r-sm); }
+.lcont__next:active { background: var(--c-surface-hover); }
+.lcont__next-k { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.lcont__next-t { font-size: var(--t-14); font-weight: var(--w-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- per-section difficulty counts */
+.lrow__diffs {
+  grid-column: meta;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  min-width: 0;
+  padding-inline-end: var(--s-3);
+}
+.lrow__diff { display: inline-flex; align-items: center; gap: var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); font-variant-numeric: tabular-nums; color: var(--c-text-secondary); }
+.lrow__diff-n { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lcont__next { transition: none; }
+}
+
+@media (max-width: 1023px) {
+  /* One column: the name, then the next problem, then the reading. */
+  .lpage__head,
+  .lpage__head:not(:has(> .lcont)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'cont' 'card'; row-gap: 0; }
+  .lpage__intro,
+  .lpage__head:not(:has(> .lcont)) .lpage__intro { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: 0 0 var(--s-6); }
+  .lpage__title,
+  .lpage__desc,
+  .lpage__actions { padding-inline: 0; }
+  .lpage__title { align-self: flex-start; }
+  .lcont { padding: var(--s-4) 0; }
+  .lcard,
+  .lpage__head:not(:has(> .lcont)) .lcard { padding: var(--s-4) 0; }
+  .lcont + .lcard { border-inline-start: 0; border-top: 0; }
+}
+
+@media (max-width: 767px) {
+  .lcont__next { max-width: none; }
+  .lrow__diffs { grid-area: diffs; justify-content: flex-end; gap: var(--s-1); padding: 0 var(--s-3) var(--s-2) 0; }
+}
+
+/* ---------------------------------------------------------------- phones: the search and the
+ * first row on the first screen (375x667). Nothing is removed: a bank's description moves into
+ * "About this list", the progress breakdown opens on request, and Continue learning and progress
+ * stay above the list (§14). */
+.lcard__more,
+.lcard__unit,
+.lpage__about--desc { display: none; }
+
+@media (max-width: 767px) {
+  .lpage { padding-top: var(--s-3); }
+  .lpage__inner { gap: var(--s-2); }
+  .lpage__intro,
+  .lpage__head:not(:has(> .lcont)) .lpage__intro { gap: var(--s-2); padding-bottom: var(--s-2); }
+  .lpage__title { font-size: var(--t-26); line-height: 1; }
+  .lpage[data-bank] .lpage__desc { display: none; }
+  .lpage__about--desc { display: flex; margin-bottom: var(--s-3); }
+  .lpage__actions { padding-top: 0; }
+  /* Title and its way back share a line where they fit; a long title wraps beside the button. */
+  .lpage__intro,
+  .lpage__head:not(:has(> .lcont)) .lpage__intro { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .lpage__intro > * { flex: 1 1 100%; min-width: 0; }
+  .lpage__intro > .lpage__title { flex: 1 1 9rem; }
+  .lpage__intro > .lpage__actions { flex: 0 1 auto; }
+  .lpage__actions .btn { font-size: var(--t-14); padding-inline: var(--s-2); }
+  /* The sheet keeps its credit text on screen, so there the title stays on its own line. */
+  .lpage:not([data-bank]) .lpage__intro > * { flex-basis: 100%; }
+  /* The sheet's credit stays whole and on screen, a size down; the count sentence after it is in
+     "About this list" and in the count line under the search, so the first row fits the screen. */
+  .lpage:not([data-bank]) .lpage__desc { font-size: var(--t-14); }
+  .lpage:not([data-bank]) .lpage__desc > :not(:first-child) { display: none; }
+
+  .lcont { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); padding: var(--s-2) 0; border-top-color: var(--c-border); }
+  .lcont--quiet { grid-template-columns: minmax(0, 1fr); }
+  .lcont__main { gap: 0; }
+  .lcont__go .btn--primary { min-height: var(--tap-min); padding-inline: var(--s-4); }
+  .lcont__title { font-weight: 700; letter-spacing: -0.015em; -webkit-line-clamp: 1; padding: 0; }
+  .lcont__where { font-family: inherit; font-size: var(--t-14); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; color: var(--c-text-secondary); }
+  /* The button beside it says "Continue" or "Start learning" already. */
+  .lcont__kicker,
+  .lcont__meta--first { display: none; }
+  .lcont__title { font-size: var(--t-16); }
+  .lcont__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lcont__go { display: contents; }
+  .lcont__next { grid-column: 1 / -1; max-width: none; flex-direction: row; align-items: center; gap: var(--s-2); min-height: var(--tap-min); min-width: 0; }
+  .lcont__next-k { flex: none; }
+  .lcont__next-t { min-width: 0; }
+
+  .lcard,
+  .lpage__head:not(:has(> .lcont)) .lcard { padding: var(--s-2) 0; gap: var(--s-1); border-top: 0; border-bottom: 1px solid var(--c-border); }
+  .lpage__head:not(:has(> .lcont)) .lcard { border-top: 1px solid var(--c-border); }
+  .lcard:not([data-open]) > :is(.lcard__top, .lcard__cover, .lcard__tiers, .lcard__legend, .lcard__notes) { display: none; }
+  .lcard__count { align-items: center; }
+  .lcard__done,
+  .lcard__total { font-size: var(--t-20); line-height: 1.1; }
+  .lcard__unit { display: inline; font-size: var(--t-14); color: var(--c-text-secondary); }
+  .lcard__pct { display: none; }
+  .lcard__more { display: inline-flex; margin-inline-start: auto; }
+
+  /* Search and Filters share a line; Timed practice, Random and More take the next one. */
+  .ltool { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .ltool__search { flex: 1 1 calc(100% - var(--tap-min) - var(--s-2)); }
+  .ltool__buttons { display: contents; }
+  .ltool__filters > .lbtn { min-width: var(--tap-min); justify-content: center; }
+  .ltool__filters > .lbtn > span:not(.lbtn__badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The toolbar sits mid-screen now, so a panel hung under its button ran off the bottom:
+     Filters and More open as a sheet at the foot of the screen instead. */
+  .ltool .lpop__panel { position: fixed; top: auto; inset-inline: var(--s-2); bottom: var(--s-2); width: auto; max-width: none; max-height: 70vh; }
+  .ltool > .lpop:last-of-type,
+  .ltool__buttons > .lpop:last-child { margin-inline-start: auto; }
+  .ltool__count { flex-basis: 100%; }
+}
+/* 320px: three buttons on one line need slightly narrower sides. */
+@media (max-width: 360px) {
+  .ltool { column-gap: var(--s-1); }
+  .ltool__search { flex-basis: calc(100% - var(--tap-min) - var(--s-1)); }
+  .ltool .lbtn { padding-inline: var(--s-2); gap: var(--s-1); }
+  .ltool .lbtn--icon { padding-inline: 0; }
+}
+
+/* Phone: a top group's name wraps at its words and has the line to itself up to the count. The
+   difficulty counts used to share the count's column and widen it, which left a long name
+   ("Implementation problems") a column too narrow for one word; they now stand under the bar. */
+@media (max-width: 767.98px) {
+  .lrow--group[data-level='1'] { grid-template-areas: 'lead title end' '. sub sub' '. diffs diffs'; }
+  .lrow--group[data-level='1'] .lrow__diffs { justify-content: flex-start; }
+  .lrow--group[data-level='1'] .lrow__text { display: block; overflow: visible; overflow-wrap: break-word; text-wrap: wrap; }
+}
+/* The narrowest phones: a size down, so a fourteen-letter word still fits the line. */
+@media (max-width: 359.98px) {
+  .lrow--group[data-level='1'] .lrow__title { font-size: var(--t-16); }
+}

@@ -1,0 +1,193 @@
+# System Design Practice Checklist — transcribed 2026-12-07 from the owner's PDF
+# (TakeUForward_System_Design_Practice_Checklist.pdf, 7 pages), which reached Odyssey as page text and
+# images inside the conversation, not as a file on disk. Transcribed row by row; nothing added or fixed.
+# Header as printed: Implementation problems 150 · Interview prompts 18 · Easy 18 · Medium 105 · Hard 27 · Premium-marked 61.
+# Numbering is the source's own and is not sequential across sections (e.g. Caching holds 13–16, 26–34, 44–45).
+# Format: ## <section> (<declared count>)  then  <#>|<problem>|<topics>|<difficulty>|<access>
+## Core Concepts (9)
+1|Calculate System Availability|Availability, Reliability, Probability|Easy|—
+2|Solve Little's Law|Latency, Throughput, Queueing|Easy|—
+3|Plan Reliability Recovery Targets|Reliability, MTBF, MTTR|Easy|—
+4|Calculate Amdahl's Law Speedup|Scalability, Parallelism, Math|Easy|—
+5|Find Keys Reassigned After Node Removal|Consistent Hashing, Hashing, Distributed Systems|Medium|—
+6|Analyze Capacity Bottlenecks|Scalability, Capacity Planning, Bottlenecks|Medium|—
+7|Simulate Partition Quorums|CAP Theorem, Quorums, Network Partitions|Medium|—
+8|Audit Failure Domains|Single Point of Failure, Failure Domains, Reliability|Medium|—
+9|Validate Session Consistency|Consistency Models, Distributed Systems, Hash Map|Medium|—
+## Networking (3)
+10|Resolve DNS CNAME Chains|DNS, Networking, Hash Map|Easy|—
+11|Compute the Internet Checksum|Checksums, Networking, Bit Manipulation|Medium|—
+12|Implement a DNS TTL Cache|DNS, Caching, Hash Map|Medium|—
+## Caching (15)
+13|Evaluate Shared HTTP Cache Policy|HTTP Caching, CDN, Reverse Proxy|Medium|—
+14|Perform Longest-Prefix Route Lookup|IP Addressing, Routing, Bit Manipulation|Medium|—
+15|Match Reverse-Proxy Routes|Reverse Proxy, Routing, String Matching|Medium|Premium
+16|Reassemble TCP Segments|TCP, Networking, Sorting, Intervals|Medium|Premium
+26|Analyze GraphQL Query Cost|GraphQL, API Design, Trees|Medium|—
+27|Propagate a gRPC Deadline|gRPC, Deadlines, Cancellation|Medium|—
+28|Encode a Protobuf Varint|gRPC, Protobuf, Bit Manipulation|Medium|—
+29|Design a Sliding Window Log Rate Limiter|Rate Limiting, API Design, Queue|Medium|—
+30|Design a Token Bucket Rate Limiter|Rate Limiting, API Design, Simulation|Medium|—
+31|Implement Stable Cursor Pagination|REST API, Pagination, Sorting|Medium|Premium
+32|Validate Protobuf Schema Evolution|gRPC, Protobuf, Schema Evolution|Hard|Premium
+33|Enforce Hierarchical API Quotas|Rate Limiting, API Gateway, Quotas|Hard|Premium
+34|Detect Refresh Token Reuse|OAuth 2.0, JWT, Security, State Machine|Hard|Premium
+44|Apply Versioned Invalidation Events|Cache Invalidation, Event Ordering, Idempotency, Versioning|Medium|—
+45|Coalesce Concurrent Cache Misses|Caching, Cache Stampede, Request Coalescing, State Machine|Medium|—
+## Load Balancing (5)
+17|Drain Backends Without Dropping Work|Load Balancing, Deployment, State Machine|Medium|—
+18|Balance by Smoothed Latency|Load Balancing, Latency, Moving Average|Medium|—
+19|Design a Least Requests Load Balancer|Load Balancing, Scheduling, State Management|Medium|—
+20|Implement Power of Two Choices|Load Balancing, Randomized Algorithms, State Management|Medium|Premium
+21|Design a Smooth Weighted Round Robin Scheduler|Load Balancing, Scheduling, Simulation|Medium|Premium
+## API Fundamentals (4)
+22|Deduplicate Idempotent Requests|Idempotency, API Design, Hash Map|Easy|—
+23|Validate JWT Time Claims|JWT, Authentication, Boundary Conditions|Easy|—
+24|Route API Gateway Method Templates|API Gateway, Routing, String Matching|Medium|—
+25|Batch GraphQL DataLoader Keys|GraphQL, Batching, Caching|Medium|—
+## Communication Patterns (9)
+35|Classify Retry Outcomes|Dead Letter Queue, Messaging, Simulation|Easy|—
+36|Build an Idempotent Consumer|Delivery Semantics, Idempotency, Hash Set|Easy|—
+37|Apply Ordered CDC Changes|Change Data Capture, Versioning, Tombstones|Medium|—
+38|Resume Long Polling with a Cursor|Long Polling, Event Cursors, Binary Search|Medium|—
+39|Design a Delayed Priority Queue|Message Queues, Priority Queue, Scheduling|Medium|—
+40|Simulate a Queue Visibility Timeout|Message Queues, Visibility Timeout, Simulation|Medium|—
+41|Commit Contiguous Consumer Offsets|Pub/Sub, Consumer Groups, Offsets|Medium|Premium
+42|Match Pub/Sub Topic Subscriptions|Pub/Sub, Topic Routing, String|Medium|Premium
+43|Schedule Webhook Retries|Webhooks, Exponential Backoff, Retry Policy|Medium|Premium
+## Databases (24)
+46|Promote a Key During a B-Tree Split|B-Trees, Indexing, Binary Search|Medium|—
+47|Find Nearest Vectors by Cosine Similarity|Vector Databases, Cosine Similarity, Ranking|Medium|—
+48|Encode Time-Series Timestamps|Time Series, Compression, Arrays|Medium|—
+49|Rank Documents with an Inverted Index|Full Text Search, Inverted Index, Ranking|Medium|—
+50|Execute a Positional Phrase Query|Full Text Search, Positional Index, Phrase Queries|Medium|Premium
+51|Find WAL Transactions to Undo|Write-Ahead Log, Durability, Crash Recovery|Medium|Premium
+52|Build a Versioned TTL Key-Value Store|Key Value Stores, TTL, Compare-and-Set, Optimistic Concurrency|Hard|Premium
+53|Determine MVCC Row Visibility|MVCC, Transactions, Snapshot Isolation|Hard|Premium
+54|Compact Multiple SSTables|LSM Trees, SSTables, Hash Map|Hard|Premium
+55|Compact Two SSTables|LSM Trees, SSTables, Two Pointers|Hard|Premium
+56|Analyze Transaction Serializability|ACID, Isolation, Conflict Serializability, Graphs|Hard|Premium
+57|Replay WAL to a Point in Time|Write-Ahead Log, Point-in-Time Recovery, Checkpoints, Transactions|Hard|Premium
+60|Design a Connection Pool Queue|Connection Pooling, Databases, Simulation|Medium|—
+61|Merge Cross-Shard Top-K Results|Sharding, Scatter-Gather, Priority Queue, K-Way Merge|Medium|—
+62|Design a Dictionary Encoder|Data Compression, Dictionary Encoding, Hash Map, Design|Medium|—
+63|Calculate Hash Shard Load|Sharding, Partitioning, Hashing|Medium|—
+64|Page with a Compound Keyset Cursor|Query Optimization, Pagination, Binary Search, Databases|Medium|—
+65|Maintain an Incremental Materialized View|Materialized Views, Incremental Refresh, Checkpoints, Stream Processing|Medium|Premium
+66|Count Keys Moved by Resharding|Sharding, Partitioning, Migration|Medium|Premium
+67|Schedule Connection Pool Waiters|Connection Pooling, Scheduling, Priority Queue, Timeouts|Hard|Premium
+68|Classify a Composite Index Plan|Indexing, Query Optimization, Covering Indexes, Databases|Hard|Premium
+69|Optimize a Left-Deep Join Order|Query Optimization, Databases, Backtracking|Hard|Premium
+70|Balance Contiguous Range Shards|Sharding, Range Partitioning, Binary Search, Greedy|Hard|Premium
+71|Route Session-Consistent Replica Reads|Read Replicas, Replication Lag, Consistency, Routing|Hard|Premium
+## Database Scaling Techniques (2)
+58|Run-Length Encode Data|Data Compression, Encoding, Arrays|Easy|—
+59|Match a Composite Index Prefix|Indexing, Databases, Hash Set|Medium|—
+## Storage Systems (5)
+72|Place Rack-Aware Replicas|Distributed File Systems, Replication, Queue|Medium|—
+73|Recover a Missing XOR Block|Erasure Coding, Storage, Bit Manipulation|Medium|—
+74|Analyze Erasure-Coded Stripe Health|Erasure Coding, Reliability, Capacity|Medium|—
+75|Coordinate a Multipart Upload|Object Storage, Multipart Upload, Idempotency|Medium|Premium
+76|Implement Object Versioning|Object Storage, Versioning, State Design|Hard|Premium
+## Distributed System Concepts (16)
+77|Detect Missed Heartbeats|Heartbeats, Failure Detection, Distributed Systems|Easy|—
+78|Elect a Leader with the Bully Rule|Leader Election, Bully Algorithm, Distributed Systems|Medium|—
+79|Validate Fencing Tokens|Distributed Locks, Fencing Tokens, Failure Safety|Medium|—
+80|Merge Two G-Counters|CRDT, G-Counter, Eventual Consistency|Medium|—
+81|Simulate Gossip Rumor Spread|Gossip Protocol, Simulation, Distributed Systems|Medium|—
+82|Advance a Lamport Logical Clock|Lamport Timestamps, Logical Clocks, Distributed Systems|Medium|—
+83|Elect a Leader on the Majority Side|Network Partitions, Leader Election, Graph Traversal|Medium|—
+84|Resolve a Quorum Read|Quorums, Consensus, Distributed Systems|Medium|—
+85|Calculate the Raft Commit Index|Raft, Consensus, Replicated Logs|Medium|—
+86|Check a Raft Joint-Consensus Quorum|Raft, Joint Consensus, Quorums|Medium|Premium
+87|Compare Two Vector Clocks|Vector Clocks, Causality, Distributed Systems|Medium|Premium
+88|Update a Vector Clock on Receive|Vector Clocks, Message Ordering, Distributed Systems|Medium|Premium
+89|Advance a Hybrid Logical Clock|Logical Clocks, Hybrid Logical Clocks, Distributed Systems|Hard|Premium
+90|Implement a Lease Lock with Fencing Tokens|Distributed Locks, Leases, Fencing Tokens|Hard|Premium
+91|Transform an Edit Position|Operational Transformation, Collaborative Editing, Distributed Systems|Hard|Premium
+92|Implement a Paxos Acceptor|Paxos, Consensus, State Machine|Hard|Premium
+## Distributed Transactions (11)
+93|Decide a Two-Phase Commit Outcome|Two-Phase Commit, Distributed Transactions, Simulation|Easy|—
+94|Select Events for an Outbox Relay|Transactional Outbox, Distributed Transactions, Sorting, Filtering|Easy|—
+95|Simulate a Three-Phase Commit Participant|Three-Phase Commit, Distributed Transactions, State Machine, Simulation|Medium|—
+96|Detect a Three-Phase Commit Split Decision|Three-Phase Commit, Distributed Transactions, Network Partitions, Simulation|Medium|—
+97|Audit Distributed Transaction Outcomes|Distributed Transactions, Reconciliation, Hash Map, Sorting|Medium|—
+98|Advance a Safe Outbox Checkpoint|Transactional Outbox, Checkpoints, Set, Stream Processing|Medium|—
+99|Retry and Dead-Letter Outbox Events|Transactional Outbox, Retry Policy, Dead Letter Queue, Exponential Backoff|Medium|Premium
+100|Build a Saga Compensation Order|Saga Pattern, Distributed Transactions, Simulation, Reverse Traversal|Medium|Premium
+101|Plan Saga Retries and Compensation|Saga Pattern, Distributed Transactions, Retries, Simulation|Medium|Premium
+102|Consume Outbox Events Idempotently and in Order|Transactional Outbox, Idempotency, Event Ordering, State Machine|Hard|Premium
+103|Build an Idempotent Saga Reservation Service|Saga Pattern, Distributed Transactions, Idempotency, State Machine|Hard|Premium
+## Distributed Data Structures (8)
+104|Estimate Frequencies with Count-Min Sketch|Count Min Sketch, Probabilistic Data Structures, Hashing, Streaming|Medium|—
+105|Encode a Geohash|Geohash, Spatial Indexing, Binary Search, Encoding|Medium|—
+106|Merge HyperLogLog Sketches|HyperLogLog, Probabilistic Data Structures, Distributed Systems, Arrays|Medium|—
+107|Count Quad-Tree Quadrants|Quadtree, Spatial Indexing, Arrays|Medium|—
+108|Query R-Tree Bounding Boxes|R-Tree, Spatial Indexing, Geometry, Arrays|Medium|—
+109|Find Count-Min Sketch Heavy Hitters|Count Min Sketch, Streaming, Heavy Hitters, Hashing|Hard|—
+110|Find Adjacent Geohash Cells|Geohash, Spatial Indexing, Bit Manipulation, Grids|Hard|Premium
+111|Find MinHash LSH Candidates|MinHash, Locality-Sensitive Hashing, Hash Table, Similarity Search|Hard|Premium
+## Microservices (6)
+112|Compose a Partial BFF Response|Backend for Frontend, Microservices, Parallelism, Fallback|Medium|—
+113|Enforce Bulkhead Pool Admission|Bulkhead Pattern, Microservices, Simulation|Medium|—
+114|Simulate a Circuit Breaker|Circuit Breaker Pattern, Microservices, State Machine|Medium|—
+115|Build a Lease-Based Service Registry|Service Discovery, Microservices, Leases|Medium|Premium
+116|Checkpoint Sidecar Log Delivery|Sidecar Pattern, Microservices, Batching, At-Least-Once Delivery|Medium|Premium
+117|Route a Sticky Strangler Rollout|Strangler Fig Pattern, Microservices, Hashing, Routing|Medium|Premium
+## Big Data Processing (9)
+118|Execute an ETL Transform Pipeline|ETL, Data Pipelines, Simulation|Easy|—
+119|Find the Most Frequent Word with MapReduce|MapReduce, Hash Map, String|Easy|—
+120|Replay CDC into a Materialized View|ETL, Change Data Capture, Idempotency|Medium|—
+121|Analyze MapReduce Reducer Skew|MapReduce, Partitioning, Data Skew|Medium|Premium
+122|Assign Events to Session Windows|Stream Processing, Session Windows, Hash Map|Medium|Premium
+123|Compact Adjacent Small Files|Data Lakes, Compaction, Greedy|Medium|Premium
+124|Deduplicate Stream Events with TTL|Stream Processing, Deduplication, State|Medium|Premium
+125|Aggregate Tumbling Windows|Stream Processing, Tumbling Windows, Arrays|Medium|Premium
+126|Coordinate Optimistic Lakehouse Commits|Data Lakehouse, Optimistic Concurrency, Transactions|Hard|Premium
+## Deployment Patterns (6)
+127|Evaluate a Canary Release|Canary Releases, Deployment, Math|Easy|—
+128|Build Sticky Feature-Flag Buckets|Feature Flags, Deployment, Hashing|Easy|—
+129|Audit a Blue-Green Cutover|Blue-Green Deployment, State Machine, Traffic Switching|Medium|—
+130|Analyze Canary Health Windows|Canary Releases, Monitoring, State Machine|Medium|—
+131|Evaluate Ordered Feature-Flag Rules|Feature Flags, Rule Engine, Hashing|Medium|Premium
+132|Audit a Rolling Deployment Trace|Rolling Deployments, Deployment, Simulation|Medium|Premium
+## Observability (13)
+133|Audit Correlation ID Propagation|Correlation IDs, Observability, Context Propagation, Arrays|Easy|—
+134|Deduplicate Alert Notifications|Alerting, Deduplication, State Machine, Hash Map|Medium|—
+135|Evaluate Duration-Based Alerts|Alerting, Observability, State Tracking|Medium|—
+136|Aggregate Histogram Buckets|Metrics, Histograms, Prometheus, Aggregation|Medium|—
+137|Calculate Nearest-Rank Latency Percentiles|Observability, Metrics, Percentiles, Sorting|Medium|—
+138|Simulate Log Pipeline Backpressure|Logging, Backpressure, Buffers, Simulation|Medium|—
+139|Detect Structured Log Schema Drift|Logging, Schemas, Data Quality, Observability|Medium|—
+140|Control Metric Label Cardinality|Metrics, Cardinality, Capacity Planning, Greedy|Medium|Premium
+141|Calculate Counter Rates Across Resets|Prometheus, Metrics, Counters, Observability|Medium|Premium
+142|Build a Service Dependency Map|Distributed Tracing, Service Maps, Aggregation, Observability|Medium|Premium
+143|Redact Sensitive Structured Log Fields|Logging, Security, Data Privacy, Structured Logs|Medium|Premium
+145|Find a Trace Critical Path|Distributed Tracing, Observability, Trees, Depth First Search|Hard|Premium
+146|Calculate Trace Span Exclusive Time|Distributed Tracing, Observability, Intervals, Sorting|Hard|Premium
+## Security (5)
+144|Apply a Tail-Based Trace Sampling Policy|Distributed Tracing, Sampling, Observability, Sorting|Medium|Premium
+147|Analyze Encryption-Key Blast Radius|Encryption at Rest, Envelope Encryption, Graphs, Security|Medium|—
+148|Check Effective RBAC Permissions|RBAC, Security, Bit Manipulation|Medium|—
+149|Enforce RBAC Separation of Duty|RBAC, Authorization, Hash Map, State Machine|Medium|—
+150|Rotate Credentials Without Downtime|Secrets Management, Credential Rotation, State Machine|Medium|Premium
+## System Design Interview Questions (18)
+# The source lists these separately and gives no difficulty or topic for them.
+I1|Design URL Shortener
+I2|Design Webhook
+I3|Design Google Docs
+I4|Design Spotify Top K Songs
+I5|Design Yelp
+I6|Design Rate Limiter
+I7|Design Pastebin
+I8|Design Realtime Monitoring System
+I9|Design Typeahead System
+I10|Design a Comment System
+I11|Design Twitter
+I12|Design WhatsApp
+I13|Design Dropbox
+I14|Design YouTube
+I15|Design Uber
+I16|Design Google Maps
+I17|Design TicketMaster
+I18|Design Netflix

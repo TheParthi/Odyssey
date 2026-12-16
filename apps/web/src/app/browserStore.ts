@@ -1,6 +1,11 @@
 import {
   BREADCRUMB_PREFIX,
+  accept,
+  isRecord,
+  readLocal,
+  reject,
   type Breadcrumb,
+  type Decoder,
   type WorkspaceSnapshot,
   type WorkspaceStore,
 } from '@odyssey/persistence';
@@ -16,14 +21,43 @@ import {
  */
 const KEY = (lessonId: string) => `odyssey:workspace:${lessonId}`;
 
+/**
+ * Stored text is not trusted, because `localStorage` is a place the learner, anything else on
+ * this origin, a browser extension and an older build of Odyssey can all write to. Casting
+ * `JSON.parse` output to `WorkspaceSnapshot` was the one read path left doing that, and it was
+ * recorded as a finding in `docs/validation/15-security-and-production-readiness.md` §8 item 4.
+ *
+ * A snapshot that does not decode is reported as absent rather than repaired or deleted. With
+ * the breadcrumb still present that makes `load()` say **lost**, which is the honest answer:
+ * there was work here and this build cannot give it back.
+ */
+const MAX_SQL_CHARS = 20_000;
+
+const decodeSnapshot: Decoder<WorkspaceSnapshot> = (raw) => {
+  if (!isRecord(raw)) return reject('The stored workspace is not an object.');
+  const { lessonId, sql, savedAt } = raw;
+  if (typeof lessonId !== 'string' || typeof sql !== 'string' || typeof savedAt !== 'string') {
+    return reject('The stored workspace needs lessonId, sql and savedAt, all as text.');
+  }
+  if (sql.length > MAX_SQL_CHARS) {
+    return reject(`The stored query is ${String(sql.length)} characters, over the ${String(MAX_SQL_CHARS)} this build keeps.`);
+  }
+  return accept({ lessonId, sql, savedAt });
+};
+
+const decodeBreadcrumb: Decoder<Breadcrumb> = (raw) => {
+  if (!isRecord(raw)) return reject('The stored breadcrumb is not an object.');
+  const { lessonId, lastSeenAt } = raw;
+  if (typeof lessonId !== 'string' || typeof lastSeenAt !== 'string') {
+    return reject('The stored breadcrumb needs lessonId and lastSeenAt, both as text.');
+  }
+  return accept({ lessonId, lastSeenAt });
+};
+
 export class BrowserStore implements WorkspaceStore {
   async read(lessonId: string): Promise<WorkspaceSnapshot | null> {
-    try {
-      const raw = localStorage.getItem(KEY(lessonId));
-      return raw === null ? null : (JSON.parse(raw) as WorkspaceSnapshot);
-    } catch {
-      return null;
-    }
+    const decoded = readLocal(KEY(lessonId), decodeSnapshot);
+    return decoded.kind === 'ok' ? decoded.value : null;
   }
   async write(snapshot: WorkspaceSnapshot): Promise<void> {
     try {
@@ -50,11 +84,7 @@ export class BrowserStore implements WorkspaceStore {
     }
   }
   async readBreadcrumb(lessonId: string): Promise<Breadcrumb | null> {
-    try {
-      const raw = localStorage.getItem(`odyssey:${BREADCRUMB_PREFIX}${lessonId}`);
-      return raw === null ? null : (JSON.parse(raw) as Breadcrumb);
-    } catch {
-      return null;
-    }
+    const decoded = readLocal(`odyssey:${BREADCRUMB_PREFIX}${lessonId}`, decodeBreadcrumb);
+    return decoded.kind === 'ok' ? decoded.value : null;
   }
 }

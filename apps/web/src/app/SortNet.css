@@ -1,0 +1,21 @@
+/* The sorting network (SortNet.tsx): hairlines and small mono labels, in the band's own ink. */
+.net { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.net__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.net__wire { stroke: var(--c-border-strong); stroke-width: 1; }
+.net__cmp line { stroke: var(--c-text-secondary); stroke-width: 1; }
+.net__cmp circle { fill: var(--c-bg); stroke: var(--c-text-secondary); stroke-width: 1; }
+/* A link that swapped its two wires for this input. */
+.net__cmp[data-swap] line { stroke: var(--c-primary); stroke-width: 1.5; }
+.net__cmp[data-swap] circle { fill: var(--c-primary); stroke: var(--c-primary); }
+.net__num { fill: var(--c-text); font-family: var(--f-mono); font-size: var(--t-14); font-variant-numeric: tabular-nums; }
+.net__num--out { fill: var(--c-primary); font-weight: var(--w-semibold); }
+.net__idx { fill: var(--c-text-muted); font-family: var(--f-mono); font-size: 0.625rem; letter-spacing: 0.04em; }
+.net__cap { max-width: 74ch; font-family: var(--f-mono); font-size: var(--t-12); line-height: var(--lh-prose); color: var(--c-text-secondary); }
+.net__cap span { margin-right: var(--s-2); text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-text); }
+@media (max-width: 767px) {
+  /* On a phone the drawing keeps its proportions and is read by sliding it; SortNet.tsx makes the
+     figure a tab stop while it slides, so the keyboard can move it too. */
+  .net { overflow-x: auto; }
+  .net:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+  .net__svg { width: 44rem; max-width: none; }
+}

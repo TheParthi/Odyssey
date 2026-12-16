@@ -1,0 +1,1030 @@
+/* The shared problem page (art direction Part 2, UI standard §13). Tokens only.
+ * Heights used here, as token arithmetic:
+ *   problem bar 52px  = --tap-min + --s-2
+ *   test head  40px   = --s-8 + --s-2
+ *   footer row 36px   = --s-8 + --s-1 (its buttons keep the 44px tap target and overhang inward) */
+
+/* ------------------------------------------------------------------ frame */
+.plyt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.plyt__bar {
+  flex: none;
+  min-height: calc(var(--tap-min) + var(--s-2));
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.plyt__steps {
+  flex: none;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+.plyt__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.plyt__left {
+  flex: none;
+  width: var(--plyt-split);
+  min-width: 22rem;
+  overflow: auto;
+  background: var(--c-surface);
+}
+.plyt__right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+.plyt__left[hidden],
+.plyt__right[hidden] { display: none; }
+.plyt[data-fullscreen] .plyt__right { width: 100%; }
+
+/* Phones: one column, the document scrolls, actions dock at the bottom. */
+.plyt[data-bp='phone'] { height: auto; min-height: 100%; }
+.plyt[data-bp='phone'] .plyt__body { display: block; }
+.plyt[data-bp='phone'] .plyt__left { width: auto; min-width: 0; overflow: visible; }
+.plyt[data-bp='phone'] .plyt__right { overflow: visible; }
+/* A studio may give .plyt `flex: 1; min-height: 0`. On a phone that held it at one screen while its
+   content ran on past it, which left the sticky dock lying across the middle of the page. */
+.plyt.plyt[data-bp='phone'] { flex: 1 0 auto; }
+.plyt.plyt[data-bp='phone'] .plyt__body { flex: 1 0 auto; }
+.plyt__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+}
+.plyt__switch-btn {
+  min-height: var(--tap-min);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-weight: var(--w-medium);
+  cursor: pointer;
+  border-radius: var(--r-pill);
+}
+.plyt__switch-btn[aria-selected='true'] {
+  /* The half in view: an ink pill. Not the signal colour, which is kept for Run and Submit. */
+  background: var(--c-text);
+  border-color: var(--c-text);
+  color: var(--c-bg);
+  font-weight: var(--w-semibold);
+}
+.plyt__dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+}
+
+/* ------------------------------------------------------------------ separators */
+.psep {
+  position: relative;
+  flex: none;
+  background: var(--c-border);
+  touch-action: none;
+}
+.psep[data-orientation='vertical'] { width: 1px; cursor: col-resize; }
+.psep[data-orientation='horizontal'] { height: 1px; cursor: row-resize; }
+/* The visible line is 1px; the hit zone is 8px. */
+.psep::before { content: ''; position: absolute; }
+.psep[data-orientation='vertical']::before { inset: 0 calc(var(--s-1) * -1); }
+.psep[data-orientation='horizontal']::before { inset: calc(var(--s-1) * -1) 0; }
+.psep:hover,
+.psep:focus-visible { background: var(--c-focus); outline: none; }
+.psep[data-orientation='vertical']:hover,
+.psep[data-orientation='vertical']:focus-visible { box-shadow: 1px 0 0 var(--c-focus); }
+.psep[data-orientation='horizontal']:hover,
+.psep[data-orientation='horizontal']:focus-visible { box-shadow: 0 1px 0 var(--c-focus); }
+body[data-resizing='vertical'] { cursor: col-resize; user-select: none; }
+body[data-resizing='horizontal'] { cursor: row-resize; user-select: none; }
+
+/* ------------------------------------------------------------------ problem bar */
+.pbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  min-height: calc(var(--tap-min) + var(--s-2));
+  padding: 0 var(--s-4);
+}
+.pbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2) 0 0;
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+  text-decoration: none;
+  border-radius: var(--r-control);
+  white-space: nowrap;
+}
+.pbar__back:hover { color: var(--c-text); }
+.pbar__back-icon { display: inline-flex; transform: rotate(180deg); }
+.pbar__id {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  flex: 1;
+  font-family: var(--f-mono);
+}
+.pbar__title {
+  font-size: var(--t-16);
+  font-weight: var(--w-semibold);
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pbar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  flex: none;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-text-secondary);
+  cursor: pointer;
+}
+.pbar__icon:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.pbar__star[aria-pressed='true'] { color: var(--c-text); }
+.pbar__prev { transform: rotate(180deg); }
+.pbar__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  font-size: var(--t-14);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pbar__nav { display: flex; flex: none; }
+/* A long title takes a second line rather than being cut. */
+.plyt__bar--header .pbar__title,
+.plyt:not([data-bp='phone']) .pbar__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  line-height: 1.25;
+}
+.pbar__actions { flex: none; margin-left: auto; }
+.plyt[data-bp='phone'] .pbar { flex-wrap: wrap; padding: var(--s-1) var(--s-4); }
+.plyt[data-bp='phone'] .pbar__actions { display: none; }
+.plyt[data-bp='phone'] .pbar__back-word,
+.plyt[data-bp='tablet'] .pbar__back-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plyt[data-bp='phone'] .pbar__id { flex-wrap: wrap; row-gap: 0; }
+.plyt[data-bp='phone'] .pbar__title { flex-basis: 100%; order: -1; white-space: normal; }
+
+/* difficulty chip: glyph + the source's own word */
+.pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.02em;
+  font-weight: var(--w-medium);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-hairline-top);
+  border-radius: var(--r-pill);
+}
+/* In the top bar the grade is a bare label beside the title, not a chip. */
+.pbar .pchip { padding: 0; border: 0; letter-spacing: 0.06em; text-transform: uppercase; }
+.ptier rect { fill: none; stroke: var(--c-border-control); stroke-width: 1; }
+.ptier rect[data-on] { stroke: none; }
+/* The grade is the number of filled bars, in ink: it has no colour of its own. */
+.ptier rect[data-on] { fill: var(--c-text); }
+
+/* actions */
+.pactions { display: flex; align-items: center; gap: var(--s-2); }
+.pactions[data-compact] { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.pactions[data-compact] .tooltip { display: grid; }
+.pactions .btn { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ steps (§13) */
+.psteps { padding: 0 var(--s-4); overflow-x: auto; }
+.psteps__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.psteps__item { display: flex; align-items: center; flex: none; }
+/* The connector: a rule between steps, solid once the earlier step is done. */
+.psteps__item + .psteps__item::before {
+  content: '';
+  width: var(--s-6);
+  height: 1px;
+  background: var(--c-border-strong);
+}
+.psteps__item[data-state='done'] + .psteps__item::before,
+.psteps__item[data-state='done'] + .psteps__item[data-state='current']::before { background: var(--c-accent); }
+.psteps__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.psteps__btn:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.psteps__mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--s-6);
+  height: var(--s-6);
+  border-radius: 50%;
+  border: 1px solid var(--c-border-control);
+  font-size: var(--t-12);
+  font-weight: var(--w-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-secondary);
+  flex: none;
+  font-family: var(--f-mono);
+}
+.psteps__item[data-state='done'] .psteps__mark {
+  border-color: var(--c-text);
+  background: transparent;
+  color: var(--c-text);
+}
+.psteps__item[data-state='current'] .psteps__btn { color: var(--c-text); font-weight: var(--w-semibold); }
+.psteps__item[data-state='current'] .psteps__mark {
+  border-color: var(--c-accent-solid);
+  background: var(--c-accent-solid);
+  color: var(--c-on-accent);
+}
+/* Narrow: only the current step keeps its word; the others keep number + accessible name. */
+.plyt[data-bp='phone'] .psteps__item:not([data-state='current']) .psteps__label,
+.plyt[data-bp='tablet'] .psteps__item:not([data-state='current']) .psteps__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.plyt[data-bp='phone'] .psteps__item + .psteps__item::before { width: var(--s-2); }
+.plyt[data-bp='phone'] .psteps__btn { padding: 0 var(--s-1); min-width: var(--tap-min); justify-content: center; }
+
+/* ------------------------------------------------------------------ tabs */
+.ptabs { display: flex; flex-direction: column; min-height: 100%; }
+.ptabs__list {
+  display: flex;
+  gap: var(--s-1);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: none;
+}
+.ptabs__tab,
+.ptest__tab {
+  position: relative;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: var(--t-14);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+.ptabs__tab:hover,
+.ptest__tab:hover { color: var(--c-text); }
+.ptabs__tab[aria-selected='true'],
+.ptest__tab[aria-selected='true'] { color: var(--c-text); font-weight: var(--w-semibold); }
+/* Selected = a 2px bar under the word, plus weight: not colour alone. */
+.ptabs__tab[aria-selected='true']::after,
+.ptest__tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: 0;
+  height: 0;
+  border-top: 2px solid var(--c-accent);
+}
+.ptabs__tab:focus-visible,
+.ptest__tab:focus-visible { outline-offset: -2px; }
+.ptabs__panel { padding: var(--s-6) var(--s-6) var(--s-12); outline-offset: -2px; }
+.plyt[data-bp='phone'] .ptabs__panel { padding: var(--s-4) var(--s-4) var(--s-8); }
+/* Nested tabs (approaches) sit flush, without the pane padding twice. */
+.ptabs .ptabs .ptabs__list { padding: 0; }
+.ptabs .ptabs .ptabs__panel { padding: var(--s-4) 0 0; }
+
+/* ------------------------------------------------------------------ Problem tab */
+/* Three levels, each a visible jump on the type ramp: the title (26), a part of the question (20),
+   and the reading text (16). Parts are a full step apart (--s-8); what belongs to one part sits
+   closer (--s-4, --s-3), so the eye finds the statement first and then each part in turn.
+   --pprob-label is the one label column every Input / Output row on this page shares. */
+.pprob { --pprob-label: 4.5rem; display: flex; flex-direction: column; gap: var(--s-8); }
+.pprob__head { display: flex; flex-direction: column; gap: var(--s-3); }
+.pprob__lead { display: flex; flex-direction: column; gap: var(--s-4); }
+.pprob__head + .pprob__lead { margin-top: calc(var(--s-4) * -1); }
+.pprob__statement { display: flex; flex-direction: column; gap: var(--s-3); line-height: var(--lh-prose); }
+.pprob__section { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+.pprob__h { font-size: var(--t-16); font-weight: var(--w-semibold); }
+.pprob > .pprob__section > .pprob__h { font-size: var(--t-20); letter-spacing: -0.005em; font-size: var(--t-20); font-weight: 700; letter-spacing: -0.02em; }
+.pprob__title { margin: 0; font-size: var(--t-26); line-height: var(--lh-display); font-weight: var(--w-semibold); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.pprob__examples { display: flex; flex-direction: column; gap: var(--s-6); margin: 0; padding: 0; list-style: none; align-self: stretch; }
+.pprob__computed { display: flex; align-items: center; gap: var(--s-2); }
+.pprob__computed .pmark { flex: none; }
+.pprob__list, .pprob__hints { margin: 0; padding-left: var(--s-6); display: flex; flex-direction: column; gap: var(--s-2); }
+.pprob__note { font-size: var(--t-14); color: var(--c-text-secondary); }
+
+/* Topic and concept chips: the question's own tags, quiet and in sentence case. */
+.pconc { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.pconc__chip {
+  font-size: var(--t-12);
+  color: var(--c-text-secondary);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: var(--s-1) var(--s-2);
+  white-space: nowrap;
+  padding: var(--s-1) var(--s-3);
+  border-color: var(--c-hairline-top);
+  border-radius: var(--r-pill);
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
+}
+
+/* The step panel: the only part of the question column that changes with the step. The accent
+   rule on its leading edge is the page's one piece of colour outside the controls. */
+.pstep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--c-text);
+}
+.pstep__h { font-size: var(--t-14); font-weight: var(--w-semibold); color: var(--c-text-secondary); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; }
+.pstep__say { line-height: var(--lh-prose); }
+.pstep .pprob__section { gap: var(--s-2); }
+
+/* Provenance: kept in full, out of the learner's way until asked for. */
+.pprov { border-top: 1px solid var(--c-border); padding-top: var(--s-4); }
+.pprov__sum { font-size: var(--t-14); color: var(--c-text-secondary); cursor: pointer; padding: var(--s-3) 0; }
+.pprov__sum:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.pprov__body { display: flex; flex-direction: column; gap: var(--s-4); padding-top: var(--s-3); }
+
+/* What goes in and what comes out, as rows that share one label column. `.pio` holds the
+   question's own words about its input and output; `.pex__io` holds one example's real values,
+   set in the machine's voice on a recessed ground, with the answer on the raised half. */
+.pio,
+.pex__io { margin: 0; align-self: stretch; border-block: 1px solid var(--c-border); overflow: hidden; }
+.pio__row,
+.pex__row {
+  display: grid;
+  grid-template-columns: var(--pprob-label, 4.5rem) minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: baseline;
+  padding: var(--s-3) var(--s-4);
+}
+.pio__row + .pio__row,
+.pex__row + .pex__row { border-top: 1px solid var(--c-border); }
+.pio__row dt,
+.pex__row dt { font-size: var(--t-12); font-weight: var(--w-medium); color: var(--c-text-secondary); font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pio__row dd,
+.pex__row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.pex { display: flex; flex-direction: column; gap: var(--s-2); }
+.pex__name { margin: 0; font-weight: var(--w-semibold); font-family: var(--f-display); font-weight: 700; letter-spacing: -0.015em; }
+.pex__io { background: var(--c-bg); }
+.pex__row dd { font-size: var(--t-16); white-space: pre-wrap; }
+.pex__row[data-out] { background: none; }
+.pex__row[data-out] dd { font-weight: var(--w-semibold); }
+/* name = value, with the names and the equals signs in columns of their own. */
+.pex__fields { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: var(--s-1) 1ch; }
+.pex__field { display: contents; }
+.pex__key { color: var(--c-text-secondary); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pex__dl {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+}
+.pex__dl dt { text-align: right; font-size: var(--t-14); color: var(--c-text-secondary); }
+.pex__dl dd { margin: 0; overflow-wrap: anywhere; }
+.pex__dl dd.u-mono { font-size: var(--t-14); }
+.pex__why { font-size: var(--t-14); color: var(--c-text-secondary); }
+@container (max-width: 24rem) {
+  .pex__dl { grid-template-columns: 1fr; }
+  .pex__dl dt { text-align: left; }
+  /* A phone has no width for a label column: the label sits over its value, and the title steps down. */
+  .pio__row,
+  .pex__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
+  .pio__row dt,
+  .pex__row dt { font-size: var(--t-12); }
+  .pprob__title { font-size: var(--t-20); }
+}
+.plyt__left, .pbench__panel, .psheet { container-type: inline-size; }
+
+/* quiz */
+.pquiz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-self: stretch;
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-bg);
+}
+.pquiz__h { font-size: var(--t-16); font-weight: var(--w-semibold); font-family: var(--f-display); font-weight: 700; letter-spacing: -0.015em; }
+.pquiz__q { color: var(--c-text-secondary); }
+.pquiz__input { font-family: var(--f-mono); font-size: var(--t-14); overflow-wrap: anywhere; }
+.pquiz__form { display: flex; flex-direction: column; gap: var(--s-1); }
+.pquiz__label, .pfield__label { font-size: var(--t-12); font-weight: var(--w-medium); font-family: var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pquiz__row { display: flex; gap: var(--s-2); }
+.pquiz__row .pfield__input { flex: 1; min-width: 0; }
+.pquiz__result { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; padding-top: var(--s-2); border-top: 1px solid var(--c-border); }
+.pquiz__verdict { font-weight: var(--w-semibold); }
+.pquiz__result[data-right='true'] .pquiz__verdict { color: var(--c-success); }
+.pquiz__result[data-right='false'] .pquiz__verdict { color: var(--c-danger); }
+.pquiz__answer { font-size: var(--t-14); }
+.pquiz__source { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-14); color: var(--c-text-secondary); }
+
+.pfield { display: flex; flex-direction: column; gap: var(--s-1); }
+.pfield__input {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  background: transparent;
+  font-size: var(--t-16);
+}
+.pfield__input[aria-invalid='true'] { border-color: var(--c-danger); }
+.pfield__err { font-size: var(--t-14); color: var(--c-danger); }
+
+/* reveal gate */
+.preveal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-6);
+  border: 1px dashed var(--c-border-control);
+  border-radius: var(--r-lg);
+}
+.preveal__h { font-size: var(--t-20); font-weight: var(--w-semibold); font-family: var(--f-display); font-weight: 700; letter-spacing: -0.015em; }
+.preveal__p { color: var(--c-text-secondary); }
+
+/* ------------------------------------------------------------------ simulation (THE ONE THING) */
+.psol__approach { display: flex; flex-direction: column; gap: var(--s-6); }
+.psim {
+  container-type: inline-size;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+.psim__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface-raised);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.psim__title { font-size: var(--t-14); font-weight: var(--w-semibold); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.psim__picker { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-14); color: var(--c-text-secondary); }
+.psim__select {
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-control);
+  background: transparent;
+}
+.psim__body { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
+.psim__state { min-height: 12rem; display: flex; flex-direction: column; justify-content: center; }
+.psim__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+@container (min-width: 34rem) {
+  .psim__stage { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); align-items: start; }
+}
+/* In the bottom panel the trace is ordered by what the learner cannot get elsewhere: what just
+   happened, then the picture and the variables side by side, and only then the listing — their own
+   code is already in the editor directly above, so the duplicate is kept to a few lines that scroll
+   around the lit one. The panel's default height is spent on the state, not on a second editor.
+   (Visual order differs from source order here; the reading order in the markup is unchanged.) */
+.pbench__panel .ptest__body .psim__side { display: contents; }
+.pbench__panel .ptest__body .psim__stage {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, auto);
+  grid-template-areas:
+    'explain explain'
+    'picture vars'
+    'code code'
+    'banner banner';
+  justify-content: start;
+  align-items: start;
+  gap: var(--s-2) var(--s-6);
+}
+.pbench__panel .ptest__body .psim__explain { grid-area: explain; }
+.pbench__panel .ptest__body .psim__picture { grid-area: picture; }
+.pbench__panel .ptest__body .psim__vars { grid-area: vars; }
+.pbench__panel .ptest__body .psim__banner { grid-area: banner; }
+/* Denser variable rows: in a bottom panel every row of state should fit beside the picture. */
+.pbench__panel .ptest__body .psim__vars th { padding-top: 0; padding-bottom: 0; }
+.pbench__panel .ptest__body .psim__vars td { padding-top: 0; padding-bottom: 0; }
+/* Three lines of the listing, scrolled to the lit one: enough to see where the run is. */
+.pbench__panel .ptest__body .psim__code { grid-area: code; min-height: 0; max-height: 4.75rem; overflow: auto; }
+/* The answer and the reference read as one line here: the panel's height belongs to the trace. */
+.pbench__panel .ptest__body .bwork__answer { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-6); padding: var(--s-2) var(--s-3); }
+/* Only in the phone sheet, where there is no width for two columns, do the picture and the
+   variables stack; a tablet's panel keeps them on one row so both stay above the player. */
+@container (max-width: 19.99rem) {
+  .pbench__panel .ptest__body .psim__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'explain'
+      'picture'
+      'vars'
+      'code'
+      'banner';
+  }
+}
+/* In the bottom panel the player is compact: on a tablet its five buttons and the seek row
+   otherwise wrap onto three rows and leave the trace itself no height. Hit targets are unchanged
+   (only the horizontal padding and the gaps shrink). */
+.pbench__panel .ptest__body .bplayer__buttons,
+.psheet .bplayer__buttons { gap: var(--s-1); }
+.pbench__panel .ptest__body .bplayer__buttons > *,
+.psheet .bplayer__buttons > * { padding-left: var(--s-2); padding-right: var(--s-2); }
+.pbench__panel .ptest__body .bplayer__seek,
+.psheet .bplayer__seek { gap: var(--s-2); }
+.pbench__panel .ptest__body .bplayer__slider,
+.psheet .bplayer__slider { min-width: 6rem; }
+/* The player stays on screen however far the trace is scrolled: the controls are the point. */
+.pbench__panel .ptest__body .psim__body .bplayer {
+  position: sticky;
+  bottom: 0;
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--s-2);
+}
+.pbench__panel .ptest__body .psim__body { padding: var(--s-3); gap: var(--s-2); }
+/* The frame's own title row is a label, not content: it gives its height to the picture here. */
+.pbench__panel .ptest__body .psim__head { padding: var(--s-1) var(--s-3); }
+.psim__side { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.psim__picture { min-width: 0; overflow-x: auto; }
+/* The listing never collapses: it is the half of the simulation that says where the run is. */
+.psim__code { min-height: 8rem; min-width: 0; }
+.psheet .psim__code { max-height: 12rem; overflow: auto; }
+.psim__vars { border-collapse: collapse; font-size: var(--t-14); align-self: start; }
+.psim__vars th {
+  text-align: right;
+  font-weight: var(--w-regular);
+  color: var(--c-text-secondary);
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  font-family: var(--f-mono);
+}
+.psim__vars td { padding: var(--s-1) var(--s-2); border-radius: var(--r-sm); overflow-wrap: anywhere; }
+.psim__vars tr[data-changed] td { animation: ppulse var(--d-feedback) var(--ease-out); font-weight: var(--w-semibold); }
+@keyframes ppulse {
+  from { background: var(--c-accent-subtle); }
+  to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .psim__vars tr[data-changed] td { background: var(--c-accent-subtle); }
+}
+.psim__explain { max-width: var(--measure); }
+.psim__banner {
+  padding: var(--s-2) var(--s-3);
+  border-left: 2px solid var(--c-warning);
+  background: var(--c-surface-raised);
+  font-size: var(--t-14);
+}
+.psim__foot { padding: var(--s-2) var(--s-4); border-top: 1px solid var(--c-border); font-size: var(--t-14); color: var(--c-text-secondary); }
+
+/* ------------------------------------------------------------------ right pane: bench + test panel */
+.pbench { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.pbench__editor { flex: 1; min-height: 0; overflow: auto; padding: var(--s-3) var(--s-4) 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.pbench[data-resizable] .pbench__panel { flex: none; height: var(--pbench-panel); min-height: 0; display: flex; flex-direction: column; }
+.pbench:not([data-resizable]) .pbench__panel { flex: none; }
+.plyt[data-bp='phone'] .pbench__editor { overflow: visible; padding: var(--s-3) var(--s-4); }
+
+.ptest { display: flex; flex-direction: column; min-height: 0; flex: 1; border-top: 1px solid var(--c-border); background: var(--c-surface); }
+.pbench[data-resizable] .ptest { border-top: 0; }
+.ptest__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: calc(var(--s-8) + var(--s-2));
+  padding: 0 var(--s-2);
+  background: var(--c-surface-raised);
+  border-bottom: 1px solid var(--c-border);
+  flex: none;
+  border-color: var(--c-hairline-top);
+}
+.ptest[data-open='false'] .ptest__head { border-bottom: 0; }
+.ptest__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: var(--w-semibold);
+  font-size: var(--t-14);
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: var(--t-12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ptest__toggle:hover { background: var(--c-surface-hover); }
+.ptest__chev { display: inline-flex; transition: transform var(--d-feedback) var(--ease-out); }
+.ptest__chev[data-open='true'] { transform: rotate(90deg); }
+.ptest__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ptest__body[hidden] { display: none; }
+.ptest__tabs { display: flex; gap: var(--s-1); padding: 0 var(--s-2); border-bottom: 1px solid var(--c-border); overflow-x: auto; flex: none; border-color: var(--c-hairline-top); }
+.ptest__content { flex: 1; min-height: 0; overflow: auto; padding: var(--s-3) var(--s-4) var(--s-4); outline-offset: -2px; }
+
+.pverdict { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-14); min-width: 0; }
+.pverdict[data-verdict='none'] { color: var(--c-text-secondary); }
+.pverdict[data-verdict='accepted'] strong, .pverdict[data-verdict='accepted'] svg { color: var(--c-success); }
+.pverdict[data-verdict='wrong'] strong, .pverdict[data-verdict='wrong'] svg,
+.pverdict[data-verdict='error'] strong, .pverdict[data-verdict='error'] svg,
+.pverdict[data-verdict='timeout'] strong, .pverdict[data-verdict='timeout'] svg { color: var(--c-danger); }
+.pverdict__meta { color: var(--c-text-secondary); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* phone summary + sheet */
+.ptest[data-sheet] { border-top: 1px solid var(--c-border); }
+.ptest__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: var(--c-surface-raised);
+  text-align: left;
+  cursor: pointer;
+}
+.ptest__summary > svg { margin-left: auto; transform: rotate(-90deg); flex: none; }
+.ptest__summary-label { font-weight: var(--w-semibold); font-size: var(--t-14); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.psheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  height: 70vh;
+  max-height: 70vh;
+  margin: 0;
+  padding: 0 0 var(--s-4);
+  border: 1px solid var(--c-border);
+  border-bottom: 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--e-2);
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.psheet[open] { display: flex; }
+.psheet::backdrop { background: var(--c-scrim); }
+.psheet__handle { width: var(--s-12); height: var(--s-1); margin: var(--s-2) auto 0; border-radius: var(--r-sm); background: var(--c-border-strong); flex: none; }
+.psheet__head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-2) 0 var(--s-4); flex: none; }
+.psheet__title { font-size: var(--t-16); }
+.psheet > .pverdict { padding: 0 var(--s-4); }
+
+/* test content */
+.pcase { display: flex; flex-direction: column; gap: var(--s-3); max-width: 40rem; }
+.psamples { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.psample { display: flex; flex-direction: column; gap: var(--s-2); padding-bottom: var(--s-3); border-bottom: 1px solid var(--c-border); }
+.psample:last-child { border-bottom: 0; }
+.psample__head { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-14); }
+.psample[data-pass='true'] .psample__head strong, .psample[data-pass='true'] .psample__head svg { color: var(--c-success); }
+.psample[data-pass='false'] .psample__head strong, .psample[data-pass='false'] .psample__head svg { color: var(--c-danger); }
+.pdiff__bad {
+  background: transparent;
+  color: var(--c-danger);
+  text-decoration: underline 2px;
+  text-underline-offset: var(--s-1);
+}
+.phidden { display: flex; flex-direction: column; gap: var(--s-3); }
+.phidden__count { font-variant-numeric: tabular-nums; }
+.pconsole { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; }
+.pconsole__out { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; align-self: stretch; }
+.pconsole__line[data-kind='stderr'], .pconsole__line[data-kind='error'] { color: var(--c-danger); }
+.pconsole__stream { display: inline-block; min-width: 4.5rem; color: var(--c-text-muted); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; }
+.pconsole__empty { font-size: var(--t-12); color: var(--c-text-secondary); font-family: var(--f-mono); letter-spacing: 0.04em; }
+
+/* footer tools */
+.pfoot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  min-height: calc(var(--s-8) + var(--s-1));
+}
+.pfoot__tools { display: flex; align-items: center; gap: var(--s-1); flex-wrap: wrap; }
+.pfoot__confirm { display: inline-flex; gap: var(--s-1); flex-wrap: wrap; }
+.pfoot__status { margin-left: auto; font-size: var(--t-14); color: var(--c-text-secondary); }
+.pfoot__status[data-saved='false'] { color: var(--c-danger); }
+.pfoot__say { font-size: var(--t-14); color: var(--c-text); flex-basis: 100%; }
+@container (max-width: 34rem) {
+  .pfoot__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.plyt__right { container-type: inline-size; }
+
+/* submissions */
+.psubs { display: flex; flex-direction: column; gap: var(--s-4); }
+.psubs__notice { padding: 0 0 0 var(--s-4); border-left: 2px solid var(--c-warning); font-size: var(--t-14); }
+.psubs__table { border-collapse: collapse; width: 100%; font-size: var(--t-14); table-layout: fixed; }
+.psubs__table col, .psubs__table th { text-align: left; }
+.psubs__table th { font-weight: var(--w-medium); color: var(--c-text-secondary); padding: var(--s-2); border-bottom: 1px solid var(--c-border); border-bottom-color: var(--c-hairline-top); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.psubs__table th:nth-child(1) { width: 6rem; }
+.psubs__table th:nth-child(2) { width: 6rem; }
+.psubs__table th:nth-child(4) { width: 6rem; }
+.psubs__table th:nth-child(5) { width: 9.5rem; }
+.psubs__table td { padding: 0 var(--s-2); border-bottom: 1px solid var(--c-border); height: var(--tap-min); border-bottom-color: var(--c-hairline-top); white-space: nowrap; }
+.psubs__num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); }
+.psubs__table th.psubs__num { text-align: right; }
+.psubs__verdict { font-weight: var(--w-medium); overflow: hidden; text-overflow: ellipsis; }
+.psubs__verdict[data-verdict='accepted'] { color: var(--c-success); }
+.psubs__verdict:not([data-verdict='accepted']) { color: var(--c-danger); }
+@container (max-width: 30rem) {
+  .psubs__table th:nth-child(2), .psubs__table td:nth-child(2) { display: none; }
+  .psubs__table th:nth-child(1) { width: 6.5rem; }
+  .psubs__table th:nth-child(4) { width: 4.5rem; }
+  .psubs__table th:nth-child(5) { width: 7.5rem; }
+}
+
+/* notes */
+.pnotes { display: flex; flex-direction: column; gap: var(--s-2); }
+.pnotes__label { font-weight: var(--w-semibold); font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.pnotes__text {
+  min-height: 10rem;
+  padding: var(--s-3);
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--r-lg);
+  background: transparent;
+  font-size: var(--t-16);
+  line-height: var(--lh-prose);
+  resize: vertical;
+}
+.pnotes__status { font-size: var(--t-14); color: var(--c-text-secondary); }
+.pnotes__status[data-state='refused'] { color: var(--c-danger); }
+.pnotes__row { display: flex; flex-wrap: wrap; gap: var(--s-2); padding-top: var(--s-4); }
+.pnotes__star { display: inline-flex; }
+.pnotes__star[data-on='true'] { color: var(--c-text); }
+
+/* ------------------------------------------------------------------ refinements after the first render */
+/* Phones: the doc's 375 bar has no prev/next; back + title + star/done only. */
+.plyt[data-bp='phone'] .pbar__nav { display: none; }
+.plyt[data-bp='phone'] .pbar { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-2); }
+.plyt[data-bp='phone'] .pbar__back { padding: 0; width: var(--tap-min); justify-content: center; }
+.pactions[data-compact] .btn { padding-inline: var(--s-2); }
+.plyt[data-bp='phone'] .psteps { padding: 0 var(--s-2); }
+.plyt[data-bp='phone'] .psteps__item + .psteps__item::before { width: var(--s-1); }
+@media (max-width: 359.98px) {
+  .plyt[data-bp='phone'] .psteps__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* A control that belongs in the IDE's header row (fullscreen) floats at its right end instead of taking a row. */
+.pbench__editor { position: relative; }
+.pbench__corner { position: absolute; top: var(--s-3); right: var(--s-4); z-index: 1; }
+/* 768–1023: the actions keep their words; prev/next step aside so the title stays readable. */
+.plyt[data-bp='tablet'] .pbar__nav { display: none; }
+.pverdict strong { white-space: nowrap; }
+
+/* Folded tabs (768): "More" opens a menu of the rest. */
+.ptabs__more { position: relative; display: inline-flex; flex: none; }
+.ptabs__more-chev { display: inline-flex; margin-left: var(--s-1); transform: rotate(90deg); }
+.ptabs__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  min-width: 12rem;
+  margin: var(--s-1) 0 0;
+  padding: var(--s-1);
+  list-style: none;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e-2);
+}
+.ptabs__item {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.ptabs__item:hover { background: var(--c-surface-hover); }
+.ptabs__list { position: relative; overflow: visible; border-color: var(--c-hairline-top); }
+/* 320px: the tab row scrolls sideways inside the pane instead of widening the page. The list is
+   a flex box, so the scrolling child needs `min-width: 0` or it keeps its content width. */
+.plyt[data-bp='phone'] .ptabs__list { overflow-x: auto; max-width: 100%; }
+.plyt[data-bp='phone'] .ptabs__list > .ptabs__tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.plyt[data-bp='phone'] .ptabs__list > .ptabs__tabs::-webkit-scrollbar { display: none; }
+/* A scrolling tab row says so: the right edge fades while anything is still off to the side. */
+.plyt[data-bp='phone'] .ptabs__list > .ptabs__tabs {
+  /* A mask uses only the alpha channel, so the opaque stop may be any token colour. */
+  mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--s-6)), transparent 100%);
+  scroll-snap-type: x proximity;
+}
+.plyt[data-bp='phone'] .ptabs__tab { scroll-snap-align: start; }
+.plyt[data-bp='phone'] .ptabs__tab { flex: none; }
+.pfield__area { padding: var(--s-2) var(--s-3); resize: vertical; }
+.pfield__hint { font-size: var(--t-14); color: var(--c-text-secondary); }
+.pbar__back { border: 0; background: transparent; cursor: pointer; font: inherit; font-size: var(--t-14); font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.05em; text-transform: uppercase; }
+.pbench__editor > .ide--compact { flex: 1; }
+/* Inside the app shell's flex main: take the whole width. */
+.plyt { flex: 1; min-width: 0; width: 100%; }
+/* 768–1023: the title keeps its room. Done stays reachable as "Mark done" in Notes & revision. */
+.plyt[data-bp='tablet'] .pbar__done { display: none; }
+.plyt[data-bp='tablet'] .pactions .btn { padding-inline: var(--s-3); }
+.pnotsaved:empty { display: none; }
+.pnotsaved { margin: 0; padding: var(--s-2) var(--s-4); font-size: var(--t-14); color: var(--c-danger); border-bottom: 1px solid var(--c-border); }
+/* Done: the whole 44px label is the checkbox's hit area; the drawn box is 16px. */
+.pbar__done { position: relative; padding: 0 var(--s-2); border-radius: var(--r-control); }
+.pbar__done:hover { background: var(--c-surface-hover); color: var(--c-text); }
+.pbar__done-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pbar__done:has(.pbar__done-input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.pbar__box {
+  display: inline-grid;
+  place-items: center;
+  width: var(--s-4);
+  height: var(--s-4);
+  border: 1px solid var(--c-border-control);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-on-accent);
+}
+.pbar__done:has(.pbar__done-input:checked) .pbar__box { background: var(--c-text); border-color: var(--c-text); color: var(--c-bg); }
+/* Clips rather than overlaps "More" while LeftTabs measures how many tabs fit. */
+.ptabs__tabs { display: flex; gap: var(--s-1); min-width: 0; overflow: hidden; }
+
+/* Footer: tools left, draft status right, one row. A narrow pane shortens the status instead of wrapping it. */
+.pfoot { flex-wrap: nowrap; min-width: 0; }
+.pfoot__tools { flex-wrap: nowrap; min-width: 0; }
+.pfoot__status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.pfoot__status[data-saved='false'] { white-space: normal; }
+.pfoot__short { display: none; }
+@container (max-width: 34rem) {
+  .pfoot__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pfoot__short { display: inline; }
+}
+.pfoot__say { flex-basis: auto; }
+/* Compact IDE: the keyboard hint sits tight under the editor, so the footer follows the code. */
+.ide--compact .ide__hint { margin-top: calc(var(--s-1) * -1); }
+/* Footer, revised: buttons never break their words; when the tools and the status cannot share a
+   row, the status moves to its own row, right-aligned, rather than being squeezed. */
+.pfoot { flex-wrap: wrap; }
+.pfoot .btn { white-space: nowrap; }
+.pfoot__status { margin-left: auto; text-overflow: clip; }
+.pfix { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding: var(--s-1) var(--s-4); font-size: var(--t-14); color: var(--c-text-secondary); border-top: 1px solid var(--c-border); }
+.pfix strong { color: var(--c-danger); font-weight: var(--w-semibold); }
+.pfix__go { min-height: var(--tap-min); padding: 0 var(--s-2); border: 0; background: none; color: var(--c-accent-text); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* §3.3: the left tabs stay at the top of the left pane while it scrolls. */
+.plyt__left > .ptabs > .ptabs__list { position: sticky; top: 0; z-index: 3; background: var(--c-surface); }
+
+.ptools { display: inline-flex; align-items: center; gap: 0; position: relative; }
+.ptools__confirm { display: inline-flex; gap: var(--s-1); }
+.ptools__warn { font-size: var(--t-14); color: var(--c-danger); padding: 0 var(--s-2); white-space: nowrap; }
+.ptools__say {
+  position: absolute; top: 100%; right: 0; z-index: 20; margin-top: var(--s-1); padding: var(--s-1) var(--s-2);
+  font-size: var(--t-14); white-space: nowrap; background: var(--c-surface-raised); color: var(--c-text);
+  border: 1px solid var(--c-border); border-radius: var(--r-md);
+}
+
+/* §3.1 (the worst bug): the editor fills the right pane and never collapses.
+   The pane is the only box with a height: the bench fills it, the editor takes what the test
+   panel does not (65% of the pane at the panel's default, 100% while it is collapsed), and the
+   code itself scrolls inside CodeMirror — so the toolbar and the results header never scroll
+   away, and the editor's height no longer follows the length of the starter file. */
+.plyt__right { overflow: hidden; }
+.pbench { height: 100%; min-height: 0; }
+/* `overflow: auto`, not `hidden`: a studio may put a row of its own under the editor (Programming's
+   Run row), and the editor host's 10rem floor can push it past the pane. Hidden clipped it away
+   with no way to reach it; auto adds a scrollbar only in that squeeze and none in the normal case. */
+.pbench__editor { flex: 1 1 auto; min-height: 0; overflow: auto; padding-bottom: var(--s-2); }
+.pbench[data-resizable] .pbench__panel { min-height: 8rem; }
+/* Phones keep the document scroll: there the editor is given a real height instead. */
+.plyt[data-bp='phone'] .pbench { height: auto; min-height: 0; }
+.plyt[data-bp='phone'] .pbench__editor { flex: 1 0 auto; min-height: max(70vh, 24rem); overflow: visible; }
+.pbench__more { padding-top: var(--s-2); border-top: 1px solid var(--c-border); }
+.ptools__say { white-space: normal; max-width: 20rem; width: max-content; }
+
+/* §3.5: one header. In the shell's slot the problem row has no border or height of its own. */
+.plyt__bar--header { flex: 1; min-width: 0; min-height: 0; border: 0; background: none; }
+/* The skip link lands on this row. */
+.plyt__bar--header:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; border-radius: var(--r-sm); }
+.plyt__bar--header .pbar { min-height: 0; padding: 0 0 0 var(--s-2); }
+/* Below a wide desktop the back link keeps its arrow and name, and gives the title its width. */
+@media (max-width: 1279.98px) {
+  .plyt__bar--header .pbar__back-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Compact step row and smaller actions on one baseline (desktop and tablet). */
+/* The step row stays compact through its padding, never by shrinking the hit target: 44px is the
+   floor at every width (C's measurement, 2026-12-09 — it had been 36px on desktop and tablet). */
+.plyt:not([data-bp='phone']) .psteps__btn { min-height: var(--tap-min); padding-block: 0; }
+.plyt:not([data-bp='phone']) .psteps__list { padding-block: 0; }
+.plyt__bar--header .pactions .btn,
+.plyt:not([data-bp='phone']) .pbar .pactions .btn { min-height: calc(var(--s-8) + var(--s-1)); padding: 0 var(--s-3); font-size: var(--t-14); }
+.plyt__bar--header[data-bp='tablet'] .pbar__nav,
+.plyt__bar--header[data-bp='tablet'] .pbar__done { display: none; }
+.plyt__bar--header[data-bp='tablet'] .pbar__back-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plyt__bar--header[data-bp='tablet'] .pactions .btn { padding-inline: var(--s-2); }
+
+/* 320px: the three dock actions share one row without their labels touching. */
+@media (max-width: 22.5rem) {
+  .plyt__dock .pactions[data-compact] { gap: var(--s-1); }
+  .plyt__dock .pactions[data-compact] .btn { padding-inline: var(--s-1); font-size: var(--t-14); gap: var(--s-1); }
+}
+
+/* Every pane that scrolls must be a containing block: `.u-visually-hidden` is position:absolute, and
+   in a static pane it escapes the clipping and stretches the document (blank space under the app). */
+.plyt__left, .plyt__right, .pbench__panel { position: relative; }
+
+/* ================= the system, on the problem page (2026-12-14) ================= */
+/* What is left here could not be merged without changing which rule wins. */
+.pprob__title { font-size: var(--t-26); font-weight: 800; line-height: var(--lh-display); letter-spacing: -0.02em; text-transform: uppercase; }
+.plyt[data-bp='phone'] .pprob__title { font-size: var(--t-20); }
+.pcases__input dt { font-family: var(--f-mono); font-size: var(--t-12); font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-text-secondary); }
+.ptabs__tab,
+.ptest__tab { font-size: var(--t-14); letter-spacing: 0.005em; }
+/* A verdict's mark sits on the text line; the cell stays a table cell so its rule lines up with the row. */
+.psubs__verdict .icon { display: inline-block; vertical-align: middle; margin-inline-end: var(--s-1); }
+.psubs__table .btn { white-space: nowrap; padding-inline: var(--s-3); }
+/* A single-line field is a pill; a text area keeps the panel corner. */
+.pfield__input:not(.pfield__area) { border-radius: var(--r-pill); padding-inline: var(--s-4); }
+
+/* ---- ui1, 2026-12-14: phones, and the last boxes ---- */
+/* While the simulator is open it covers the main area and scrolls inside itself: the page under
+   it must not add a second scroll to the document. */
+.shell__main:has(.simws) { overflow: clip; }
+/* The fading right edge of the phone tab row lay over the last tab even when every tab fitted.
+   The row now ends in the width of the fade, so the last word is always clear of it. */
+.plyt[data-bp='phone'] .ptabs__list > .ptabs__tabs { padding-inline-end: var(--s-6); }
+/* The reveal gate and the predict quiz: text on the pane, not a card (the quiz keeps one rule over it). */
+.preveal { padding: 0; border: 0; border-radius: 0; }
+.pquiz { padding: var(--s-4) 0 0; border: 0; border-top: 1px solid var(--c-text); border-radius: 0; background: none; }
+/* The same tab row outside the problem layout (a lesson page uses it too): on a narrow screen it
+   scrolls sideways inside itself and says so with the fading edge, instead of cutting its last tab. */
+@media (max-width: 767.98px) {
+  .ptabs__list { max-width: 100%; }
+  .ptabs__list > .ptabs__tabs {
+    display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    padding-inline-end: var(--s-6);
+    mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--s-6)), transparent 100%);
+  }
+  .ptabs__list > .ptabs__tabs::-webkit-scrollbar { display: none; }
+  .ptabs__list > .ptabs__tabs > .ptabs__tab { flex: none; }
+}
+
+/* The editor with its own bar underneath fills the pane edge to edge. */
+.pbench__editor:has(> .ide--compact[data-foot]),
+.plyt[data-bp='phone'] .pbench__editor:has(> .ide--compact[data-foot]) { padding: 0; }
+.ide__foot .ptools__say { top: auto; bottom: 100%; margin: 0 0 var(--s-1); }
+.pbench__panel:empty { display: none; }
+/* Slim: the open panel has one row on top, its tabs with the closing arrow at the right. */
+.ptest[data-slim] { position: relative; }
+.ptest[data-slim][data-open='true'] .ptest__head { position: absolute; top: 0; right: 0; z-index: 1; min-height: 0; border: 0; background: none; }
+.ptest[data-slim][data-open='true'] .ptest__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ptest[data-slim][data-open='true'] .ptest__toggle { justify-content: center; min-width: var(--tap-min); }
