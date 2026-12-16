@@ -20,6 +20,27 @@
       "path": "./packages/engine-sql"
     },
     {
+      "path": "./packages/engine-dsa"
+    },
+    {
+      "path": "./packages/engine-prog"
+    },
+    {
+      "path": "./packages/engine-http"
+    },
+    {
+      "path": "./packages/engine-git"
+    },
+    {
+      "path": "./packages/engine-sysdesign"
+    },
+    {
+      "path": "./packages/engine-lld"
+    },
+    {
+      "path": "./packages/learner-js"
+    },
+    {
       "path": "./packages/persistence"
     },
     {

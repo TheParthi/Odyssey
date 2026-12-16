@@ -1,0 +1,236 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [desktop-1280] › e2e\tmp-kbd-problem.spec.ts:29:1 › keyboard pass DSA 1280
+[desktop-1280] › e2e\tmp-kbd-problem.spec.ts:29:1 › keyboard pass DSA 1280
+### TAB ORDER DSA 1280
+
+ 1 ring=Y outline="2px solid" - a.shell__skip "Skip to the workspace"
+
+ 2 ring=Y outline="2px solid" - button.rail__brand "Odyssey"
+
+ 3 ring=Y outline="2px solid" - button.rail__toggle "Collapse the sidebar"
+
+ 4 ring=Y outline="2px solid" - button.rail__item "SQL"
+
+ 5 ring=Y outline="2px solid" - button.rail__item "Data Structures"
+
+ 6 ring=Y outline="2px solid" - button.rail__item "Programming"
+
+ 7 ring=Y outline="2px solid" - button.rail__item "System Design"
+
+ 8 ring=Y outline="2px solid" - button.rail__item "Low-Level Design"
+
+ 9 ring=Y outline="2px solid" - button.rail__item "Engineering Practice"
+
+10 ring=Y outline="2px solid" - button.rail__item "Odyssey Sheet"
+
+11 ring=Y outline="2px solid" - button.rail__item "Problem banks"
+
+12 ring=Y outline="2px solid" - button.rail__item "DSA problems"
+
+13 ring=Y outline="2px solid" - button.rail__item "SQL problems"
+
+14 ring=Y outline="2px solid" - button.rail__item "System Design problems"
+
+15 ring=Y outline="2px solid" - button.rail__item "LLD problems"
+
+16 ring=Y outline="2px solid" - button.rail__item "Interview prompts"
+
+17 ring=Y outline="2px solid" - button.rail__item "Progress"
+
+18 ring=Y outline="2px solid" - button.rail__item "Revision"
+
+19 ring=Y outline="2px solid" - button.rail__item "Settings"
+
+20 ring=Y outline="2px solid" - button.rail__item "Project Lab"
+
+21 ring=N outline="3px none" - select.select__control "System (light)LightDark"
+
+22 ring=Y outline="2px solid" - button.pbar__back "Back to All problems"
+
+23 ring=Y outline="2px solid" - button.pbar__icon "Star for revision"
+
+24 ring=Y outline="2px solid" - input.pbar__done-input ""
+
+25 ring=Y outline="2px solid" - button.pbar__icon "Next: Kadane's Algorithm"
+
+26 ring=Y outline="2px solid" - button.btn "Run"
+
+27 ring=Y outline="2px solid" - button.btn "Simulate"
+
+28 ring=Y outline="2px solid" shadow button.btn "Submit"
+
+29 ring=Y outline="2px solid" - button.shell__key "How we know"
+
+30 ring=Y outline="2px solid" - button.psteps__btn "Step 1: Understand"
+
+31 ring=Y outline="2px solid" - button.psteps__btn "Step 2: Plan"
+
+32 ring=Y outline="2px solid" - button.psteps__btn "Step 3: Code"
+
+33 ring=Y outline="2px solid" - button.psteps__btn "Step 4: Run or simulate"
+
+34 ring=Y outline="2px solid" - button.psteps__btn "Step 5: Submit"
+
+35 ring=Y outline="2px solid" - button.psteps__btn "Step 6: Review"
+
+36 ring=Y outline="2px solid" - button[tab].ptabs__tab "Problem"
+
+37 ring=Y outline="2px solid" - button.ptabs__tab "More"
+
+38 ring=Y outline="2px solid" - div[tabpanel].ptabs__panel "Given a list of whole numbers and a targ"
+
+39 ring=Y outline="2px solid" - button.btn "Show hint 1 of 3"
+
+40 ring=Y outline="2px solid" - input.pfield__input ""
+
+41 ring=Y outline="2px solid" - a.bprob__link "Striver's A2Z DSA sheet on TakeUForward "
+
+42 ring=Y outline="2px solid" - a.bprob__link "TakeUForward practice page: "Two Sum""
+
+43 ring=Y outline="3px none" shadow div[separator].psep "Resize the problem and code panes"
+
+44 ring=Y outline="2px solid" - button[tab].ide__tab "Solution.java"
+
+45 ring=N outline="3px none" - select.select__control "JavaScriptJavaC++Python"
+
+46 ring=Y outline="2px solid" - button.ide__icon "Reset"
+
+47 ring=Y outline="2px solid" - button.ide__icon "Copy code"
+
+48 ring=Y outline="2px solid" - button.ide__icon "Format code"
+
+49 ring=Y outline="2px solid" - button.ide__icon "Editor notes and shortcuts"
+
+50 ring=Y outline="2px solid" - button.btn "Full screen editor"
+
+51 ring=Y outline="3px none" - div[textbox].cm-content "Your solution"
+
+   >> editor escape: next focus = button.ptest__toggle "Tests" ring=Y
+
+52 ring=N outline="3px none" - body. "// Applied before first paint so there i"
+
+53 ring=Y outline="2px solid" - a.shell__skip "Skip to the workspace"
+
+   (repeat seen at 53: a.shell__skip "Skip to the workspace")
+
+54 ring=Y outline="2px solid" - button.rail__brand "Odyssey"
+
+   (repeat seen at 54: button.rail__brand "Odyssey")
+
+55 ring=Y outline="2px solid" - button.rail__toggle "Collapse the sidebar"
+
+   (repeat seen at 55: button.rail__toggle "Collapse the sidebar")
+
+56 ring=Y outline="2px solid" - button.rail__item "SQL"
+
+   (repeat seen at 56: button.rail__item "SQL")
+
+57 ring=Y outline="2px solid" - button.rail__item "Data Structures"
+
+   (repeat seen at 57: button.rail__item "Data Structures")
+
+58 ring=Y outline="2px solid" - button.rail__item "Programming"
+
+   (repeat seen at 58: button.rail__item "Programming")
+
+59 ring=Y outline="2px solid" - button.rail__item "System Design"
+
+   (repeat seen at 59: button.rail__item "System Design")
+
+60 ring=Y outline="2px solid" - button.rail__item "Low-Level Design"
+
+   (repeat seen at 60: button.rail__item "Low-Level Design")
+
+61 ring=Y outline="2px solid" - button.rail__item "Engineering Practice"
+
+   (repeat seen at 61: button.rail__item "Engineering Practice")
+
+62 ring=Y outline="2px solid" - button.rail__item "Odyssey Sheet"
+
+   (repeat seen at 62: button.rail__item "Odyssey Sheet")
+
+63 ring=Y outline="2px solid" - button.rail__item "Problem banks"
+
+   (repeat seen at 63: button.rail__item "Problem banks")
+
+64 ring=Y outline="2px solid" - button.rail__item "DSA problems"
+
+   (repeat seen at 64: button.rail__item "DSA problems")
+
+65 ring=Y outline="2px solid" - button.rail__item "SQL problems"
+
+   (repeat seen at 65: button.rail__item "SQL problems")
+
+66 ring=Y outline="2px solid" - button.rail__item "System Design problems"
+
+   (repeat seen at 66: button.rail__item "System Design problems")
+
+67 ring=Y outline="2px solid" - button.rail__item "LLD problems"
+
+   (repeat seen at 67: button.rail__item "LLD problems")
+
+68 ring=Y outline="2px solid" - button.rail__item "Interview prompts"
+
+   (repeat seen at 68: button.rail__item "Interview prompts")
+
+69 ring=Y outline="2px solid" - button.rail__item "Progress"
+
+   (repeat seen at 69: button.rail__item "Progress")
+
+70 ring=Y outline="2px solid" - button.rail__item "Revision"
+
+   (repeat seen at 70: button.rail__item "Revision")
+
+### TABLIST arrow: button[tab].ptabs__tab "Problem" -> button[tab].ptabs__tab "Solution"
+
+### SEPARATORS count=1
+
+  sep0 orientation=vertical 42 -> 44 focusstyle=3px none / shadow / bg=rgb(124, 58, 237)
+
+[2/2] [desktop-1280] › e2e\tmp-kbd-problem.spec.ts:83:1 › reduced motion DSA 1280
+[desktop-1280] › e2e\tmp-kbd-problem.spec.ts:83:1 › reduced motion DSA 1280
+  RM .pstep: MISSING: Error: locator.evaluate: Test ended.
+Call log:
+  - waiti
+
+  RM .pstep__step: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptabs__tab: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptabs__more-chev: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptest: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptest__chev: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptest__toggle: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .ptest__body: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .pbench__panel: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  RM .psep: MISSING: Error: locator.evaluate: Target page, context or browser has
+
+  1) [desktop-1280] › e2e\tmp-kbd-problem.spec.ts:83:1 › reduced motion DSA 1280 ───────────────────
+
+    Test timeout of 150000ms exceeded.
+
+    Error: locator.count: Target page, context or browser has been closed
+
+       96 |   // operate collapsible results panel under reduced motion
+       97 |   const toggle = page.locator('.ptest__toggle').first();
+    >  98 |   if (await toggle.count()) {
+          |                    ^
+       99 |     await toggle.click();
+      100 |     await page.waitForTimeout(300);
+      101 |     const open = await page.locator('.ptest').first().getAttribute('data-open');
+        at E:\odyssey\e2e\tmp-kbd-problem.spec.ts:98:20
+
+    Error Context: test-results\tmp-kbd-problem-reduced-motion-DSA-1280-desktop-1280\error-context.md
+
+
+  1 failed
+    [desktop-1280] › e2e\tmp-kbd-problem.spec.ts:83:1 › reduced motion DSA 1280 ────────────────────
+  1 passed (2.6m)

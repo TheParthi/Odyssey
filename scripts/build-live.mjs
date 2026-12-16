@@ -1,0 +1,46 @@
+// The build that goes on the internet: accounts on, no source maps, in apps/web/dist-live.
+// It refuses to finish if anything that must not be public is in it.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const web = join(root, 'apps/web');
+const out = join(web, 'dist-live');
+const values = (file) =>
+  existsSync(join(web, file))
+    ? Object.fromEntries([...readFileSync(join(web, file), 'utf8').matchAll(/^([A-Z_]+)=(.*)$/gm)].map((m) => [m[1], m[2].trim()]))
+    : {};
+const stop = (why) => {
+  console.error(`build:live stopped: ${why}`);
+  process.exit(1);
+};
+
+const live = values('.env.live.local');
+for (const key of ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'])
+  if (!live[key]) stop(`${key} is missing from apps/web/.env.live.local`);
+for (const key of Object.keys(live)) if (/EMULATOR|ADMIN/.test(key)) stop(`${key} does not belong in the live build`);
+
+const node = (args, cwd, env = {}) => execFileSync(process.execPath, args, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
+node(['scripts/gen-sim-refs.mjs'], root);
+node(['scripts/gen-licences.mjs'], root);
+node([join(root, 'node_modules/vite/bin/vite.js'), 'build', '--mode', 'live', '--outDir', 'dist-live', '--emptyOutDir'], web);
+node(['scripts/check-budget.mjs'], root, { ODYSSEY_DIST: 'dist-live' });
+
+const owner = values('.env.development.local').ODYSSEY_ADMIN_EMAIL;
+const secret = [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, /firebase-adminsdk-/];
+let files = 0;
+let bytes = 0;
+for (const name of readdirSync(out, { recursive: true })) {
+  const path = join(out, name);
+  if (!statSync(path).isFile()) continue;
+  files += 1;
+  bytes += statSync(path).size;
+  if (name.endsWith('.map')) stop(`a source map is in the build: ${name}`);
+  if (!/\.(js|html|css|json|txt|svg)$/.test(name)) continue;
+  const text = readFileSync(path, 'utf8');
+  if (owner && text.toLowerCase().includes(owner.toLowerCase())) stop(`the administrator's email is in ${name}`);
+  for (const s of secret) if (s.test(text)) stop(`something like a private key is in ${name}`);
+}
+console.log(`build:live: ${files} files, ${(bytes / 1e6).toFixed(0)} MB, no source maps, no keys.`);

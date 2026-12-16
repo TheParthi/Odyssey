@@ -1,0 +1,60 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 1280 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 1280 light
+### dsa 1280 light violations=0 nodes=0
+
+[2/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 1280 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 1280 dark
+### dsa 1280 dark violations=0 nodes=0
+
+[3/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 768 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 768 light
+### dsa 768 light violations=0 nodes=0
+
+[4/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 768 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 768 dark
+### dsa 768 dark violations=0 nodes=0
+
+[5/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 375 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 375 light
+### dsa 375 light violations=0 nodes=0
+
+[6/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 375 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe dsa 375 dark
+### dsa 375 dark violations=0 nodes=0
+
+[7/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 1280 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 1280 light
+### lld 1280 light violations=1 nodes=1
+
+  scrollable-region-focusable [serious] .cm-scroller :: Scrollable region must have keyboard access
+
+[8/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 1280 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 1280 dark
+### lld 1280 dark violations=1 nodes=1
+
+  scrollable-region-focusable [serious] .cm-scroller :: Scrollable region must have keyboard access
+
+[9/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 768 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 768 light
+### lld 768 light violations=1 nodes=1
+
+  scrollable-region-focusable [serious] .cm-scroller :: Scrollable region must have keyboard access
+
+[10/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 768 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 768 dark
+### lld 768 dark violations=1 nodes=1
+
+  scrollable-region-focusable [serious] .cm-scroller :: Scrollable region must have keyboard access
+
+[11/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 375 light
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 375 light
+### lld 375 light violations=0 nodes=0
+
+[12/12] [desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 375 dark
+[desktop-1280] › e2e\tmp-axe-problem.spec.ts:16:7 › axe lld 375 dark
+### lld 375 dark violations=0 nodes=0
+
+  12 passed (57.1s)

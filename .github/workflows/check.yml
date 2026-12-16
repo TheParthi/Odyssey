@@ -4,9 +4,10 @@
 # starts real PGlite in Node) AND "content CI green". Until this file existed, every check was
 # real and every check was MANUAL, so "CI" was not a true word. This makes it true.
 #
-# HONEST STATUS: this workflow has never run. It cannot run until the owner commits and pushes
-# — including `package-lock.json`, which is currently untracked and which `npm ci` requires.
-# Nobody may describe CI as green on the strength of this file alone.
+# STATUS: this workflow has run. The first execution on commit 6645708 passed every step;
+# the run URL is recorded in docs/validation/03-ci-change-set.md §8. A green badge still
+# means only what the steps below actually check — see docs/validation/05 for what is not
+# machine-verifiable.
 name: check
 
 on:
@@ -36,8 +37,9 @@ jobs:
       - name: Install
         run: npm ci
 
-      # typecheck + lint:tokens + lint:provenance + lint:contrast + the unit suite, which
-      # includes the test that re-measures every curriculum figure against real PGlite.
+      # 2 typechecks + lint:tokens + lint:provenance + lint:timeouts + lint:contrast +
+      # lint:deps:offline + the unit suite,
+      # which includes the test that re-measures every curriculum figure against real PGlite.
       - name: Check
         run: npm run check
 

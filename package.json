@@ -2,6 +2,7 @@
   "name": "odyssey",
   "private": true,
   "version": "0.1.0-dev",
+  "license": "UNLICENSED",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -12,25 +13,33 @@
   },
   "scripts": {
     "dev": "npm run dev -w @odyssey/web",
-    "build": "npm run build -w @odyssey/web",
+    "build": "node scripts/gen-sim-refs.mjs && node scripts/gen-licences.mjs && npm run build -w @odyssey/web",
+    "build:live": "node scripts/build-live.mjs",
     "typecheck": "tsc --build --force",
+    "typecheck:e2e": "tsc --noEmit -p e2e/tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:accounts": "playwright test -c playwright.accounts.config.ts",
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "lint:provenance": "node scripts/lint-provenance.mjs",
-    "check": "npm run typecheck && npm run lint:tokens && npm run lint:provenance && npm run lint:contrast && npm run test",
-    "lint:contrast": "node scripts/check-contrast.mjs"
+    "lint:timeouts": "node scripts/lint-test-timeouts.mjs",
+    "lint:deps": "node scripts/check-deps.mjs",
+    "check": "npm run typecheck && npm run typecheck:e2e && npm run lint:tokens && npm run lint:provenance && npm run lint:timeouts && npm run lint:contrast && npm run lint:deps:offline && npm run lint:sql-bank && npm run test",
+    "lint:contrast": "node scripts/check-contrast.mjs",
+    "lint:deps:offline": "node scripts/check-deps.mjs --offline",
+    "lint:sql-bank": "node scripts/sql-bank/build-catalogue.mjs --check && node scripts/sql-bank/build-source-check.mjs --check && node scripts/sql-bank/build-reconciliation.mjs --check && node scripts/sql-bank/build-leetcode-facts.mjs --check"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.0.1",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "5.1.2",
-    "jsdom": "31.0.1",
-    "@testing-library/react": "16.3.3",
-    "@testing-library/jest-dom": "6.9.1"
+    "vitest": "5.1.2"
   }
 }

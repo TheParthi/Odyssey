@@ -19,7 +19,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 
-const root = new URL('../apps/web/dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const root = new URL(`../apps/web/${process.env.ODYSSEY_DIST ?? 'dist'}/`, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const DIST = join(root, 'assets');
 const INITIAL_BUDGET_KIB = 180; // gzip, excluding fonts
 
@@ -34,8 +34,14 @@ try {
 }
 
 // The initial set, taken from the document itself rather than guessed from file names.
+//
+// The path is matched up to `assets/` rather than anchored at `/assets/`, because a deployment
+// to a sub-path (`ODYSSEY_BASE=/Odyssey/`, which is what GitHub Pages needs) rewrites every
+// URL in this document. Anchored, this check did not fail on such a build — it reported finding
+// no entry scripts at all, and exited 1 with a message about being vacuous. It was right that
+// it was vacuous; it was wrong about why.
 const referenced = new Set(
-  [...html.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)].map((m) => m[1]),
+  [...html.matchAll(/(?:src|href)="[^"]*assets\/([^"]+\.js)"/g)].map((m) => m[1]),
 );
 if (referenced.size === 0) {
   console.error('FAIL check-budget found no entry scripts in index.html — the check would be vacuous.');

@@ -1,0 +1,143 @@
+
+Running 32 tests using 1 worker
+
+[1/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1440 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1440 light
+JOURNEY dsa-1440-light cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[2/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1440 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1440 dark
+JOURNEY dsa-1440-dark cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[3/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1280 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1280 light
+JOURNEY dsa-1280-light cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[4/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1280 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 1280 dark
+JOURNEY dsa-1280-dark cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[5/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 768 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 768 light
+JOURNEY dsa-768-light cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=-1 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[6/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 768 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 768 dark
+JOURNEY dsa-768-dark cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[7/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 375 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 375 light
+JOURNEY dsa-375-light cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=600 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[8/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 375 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey dsa 375 dark
+JOURNEY dsa-375-dark cont="MISSING" progressEls=0 groups=0 opened="" scrollBefore=600 back(scroll=1155 open=0) reload(scroll=0 open=0) hoverflow=0 problemUrl=/dsa/problem-t0001
+
+[9/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1440 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1440 light
+JOURNEY sql-1440-light cont="START LEARNING" progressEls=13 groups=3 opened="Filters" scrollBefore=600 back(scroll=600 open=0) reload(scroll=600 open=0) hoverflow=0 problemUrl=/sql/problem-lc182
+
+[10/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1440 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1440 dark
+JOURNEY sql-1440-dark cont="START LEARNING" progressEls=13 groups=3 opened="Filters" scrollBefore=600 back(scroll=600 open=0) reload(scroll=600 open=0) hoverflow=0 problemUrl=/sql/problem-lc182
+
+[11/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1280 light
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1280 light
+JOURNEY sql-1280-light cont="START LEARNING" progressEls=13 groups=3 opened="Filters" scrollBefore=600 back(scroll=600 open=0) reload(scroll=600 open=0) hoverflow=0 problemUrl=/sql/problem-lc182
+
+[12/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1280 dark
+[desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 1280 dark
+JOURNEY sql-1280-dark cont="START LEARNING" progressEls=13 groups=3 opened="Filters" scrollBefore=600 back(scroll=600 open=0) reload(scroll=600 open=0) hoverflow=0 problemUrl=/sql/problem-lc182
+
+[13/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 768 light
+  1) [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 768 light ─────────────────────────
+
+    Test timeout of 150000ms exceeded.
+
+    Error: locator.click: Test timeout of 150000ms exceeded.
+    Call log:
+      - waiting for locator('.lrow a, a.lrow__link, .lrow button').first()
+        - locator resolved to <button type="button" data-row-stop="" class="lrow__open" title="Email Duplicates">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label class="lcheck">…</label> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <label class="lcheck">…</label> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <input value="" type="search" autocomplete="off" placeholder="Search titles" id="list-title-odysseysqlbankv1-q"/> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+      69 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label class="lcheck">…</label> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label class="lcheck">…</label> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <input value="" type="search" autocomplete="off" placeholder="Search titles" id="list-title-odysseysqlbankv1-q"/> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <input value="" type="search" autocomplete="off" placeholder="Search titles" id="list-title-odysseysqlbankv1-q"/> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label class="lcheck">…</label> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <input value="" type="search" autocomplete="off" placeholder="Search titles" id="list-title-odysseysqlbankv1-q"/> from <div class="ltool" role="search">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      45 |         const linkN = await link.count();
+      46 |         if (linkN === 0) { console.log(`JOURNEY ${tag} NO-ROW-LINK groups=${gN} cont="${contText}"`); return; }
+    > 47 |         await link.click();
+         |                    ^
+      48 |         await page.waitForTimeout(1500);
+      49 |         const onProblem = page.url();
+      50 |
+        at E:\odyssey\e2e\tmp-journey.spec.ts:47:20
+
+    Error Context: test-results\tmp-journey-journey-sql-768-light-desktop-1280\error-context.md
+
+
+[14/32] [desktop-1280] › e2e\tmp-journey.spec.ts:15:7 › journey sql 768 dark

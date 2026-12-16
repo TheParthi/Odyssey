@@ -1,0 +1,64 @@
+# Deployment configuration for GitHub Pages — PREPARED, NOT USED.
+#
+# Nothing has been deployed. No deployment of Odyssey exists anywhere, and running this
+# workflow is a deliberate act by the repository owner, not a consequence of pushing code:
+#
+#   * the only trigger is `workflow_dispatch`, so a push never starts it;
+#   * it does nothing until the owner turns Pages on for the repository and sets its source to
+#     "GitHub Actions", which cannot be done from a file in the repository;
+#   * publishing the site is an owner decision that also depends on the content-licence
+#     decision in docs/decisions/OWNER-DECISION-REGISTER.md, which is open.
+#
+# It is here so that the decision, when it is taken, is a button rather than a project.
+#
+# What it does: builds exactly what `npm run build` builds, with `ODYSSEY_BASE` set to the
+# sub-path a project Pages site is served from, and uploads `apps/web/dist`. Routing is
+# hash-based, so no SPA rewrite rule is needed. `.wasm` is served correctly by Pages.
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never cancel one half-way: a cancelled deploy can leave the
+# site serving an index.html whose assets are from the build before it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The same gate as CI. A deployment that skips the checks is how a broken build reaches
+      # a URL, and the whole point of this project is not making claims it has not tested.
+      - run: npm run check
+      - run: npm run build
+        env:
+          # github.event.repository.name — so a fork serves from its own path without editing
+          # this file. Trailing slash is required by Vite.
+          ODYSSEY_BASE: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

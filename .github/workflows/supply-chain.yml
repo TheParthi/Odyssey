@@ -1,0 +1,65 @@
+# Odyssey — the supply chain, checked on a schedule as well as on a change.
+#
+# Separate from `check.yml` on purpose. `check.yml` answers "does this change work"; this
+# answers "is what we depend on still all right", and the answer can change with no commit at
+# all — an advisory published tomorrow applies to the code that is already here. A check that
+# only runs when somebody pushes cannot see that.
+#
+# It is also the only workflow in this repository that talks to the network beyond `npm ci`:
+# `npm audit` queries the registry. `npm run check` deliberately does not, so a contributor
+# without network access can still run every local check.
+name: supply-chain
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - package-lock.json
+      - 'packages/*/package.json'
+      - 'apps/*/package.json'
+      - scripts/check-deps.mjs
+      - .github/workflows/supply-chain.yml
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - 'packages/*/package.json'
+      - 'apps/*/package.json'
+  schedule:
+    # Mondays, 07:00 UTC. Weekly rather than daily: the project has 16 direct dependencies and
+    # no server, and a daily run would mostly be noise someone learns to ignore.
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      # `npm ci` fails outright if package-lock.json and the manifests disagree, which is the
+      # first of the four things check-deps looks for — so this step is part of the check.
+      - name: Install from the lockfile
+        run: npm ci
+
+      # Pinning, lockfile integrity hashes, install scripts, and advisories at or above
+      # high. The threshold is stated in the script, not left to npm's default.
+      - name: Dependency and lockfile checks
+        run: npm run lint:deps
+
+      # The full advisory list, for the record, whatever the threshold decided. `|| true`
+      # because `npm audit` exits non-zero for a moderate finding and a moderate finding is
+      # not a failure here — the previous step is what decides pass or fail.
+      - name: Advisory report
+        if: always()
+        run: npm audit || true
