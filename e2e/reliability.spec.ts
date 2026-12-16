@@ -1,4 +1,5 @@
 import { expect, test, type ConsoleMessage, type Page } from '@playwright/test';
+import { showPane, setEditor, openSqlLesson } from './actions.js';
 
 /**
  * `Q-G7` — NO UNHANDLED REJECTION AND NO CONSOLE ERROR ON THE TEN CORE FLOWS.
@@ -31,22 +32,11 @@ async function grantEngine(page: Page): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('odyssey:engine-optin', 'granted'));
 }
 
-async function showPane(page: Page, name: 'Read' | 'Write' | 'Result' | 'Schema'): Promise<void> {
-  const tab = page.getByRole('tab', { name, exact: true });
-  if (await tab.isVisible()) {
-    await tab.click();
-    return;
-  }
-  if (name === 'Schema') {
-    const drawer = page.getByRole('button', { name: /^Schema: / });
-    if (await drawer.isVisible()) await drawer.click();
-  }
-}
 
 async function run(page: Page, sql: string): Promise<void> {
   await showPane(page, 'Write');
-  await page.getByRole('textbox', { name: 'Your SQL query' }).fill(sql);
-  await page.getByRole('button', { name: 'Run query' }).click();
+  await setEditor(page, sql);
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
 }
 
 const FLOWS: ReadonlyArray<{ name: string; go: (page: Page) => Promise<void> }> = [
@@ -54,8 +44,8 @@ const FLOWS: ReadonlyArray<{ name: string; go: (page: Page) => Promise<void> }> 
     name: '1 · open the studio index and enter a studio',
     go: async (page) => {
       await page.goto('/');
-      await page.getByRole('button', { name: /Open the SQL studio/ }).click();
-      await expect(page.locator('.lesson__title').first()).toBeVisible();
+      await openSqlLesson(page);
+      await expect(page.locator('.pbar__title').first()).toBeVisible();
     },
   },
   {
@@ -72,7 +62,7 @@ const FLOWS: ReadonlyArray<{ name: string; go: (page: Page) => Promise<void> }> 
       await showPane(page, 'Read');
       await page.getByRole('button', { name: 'Curriculum' }).click();
       await page.locator('.outline__item', { hasText: 'Grouping' }).first().click();
-      await expect(page.locator('.lesson__title').first()).toContainText('Grouping');
+      await expect(page.locator('.pbar__title').first()).toContainText('Grouping');
     },
   },
   {
@@ -92,7 +82,7 @@ const FLOWS: ReadonlyArray<{ name: string; go: (page: Page) => Promise<void> }> 
       const keepReading = page.getByRole('button', { name: /Keep reading/ });
       if (await keepReading.isVisible()) await keepReading.click();
       await showPane(page, 'Read');
-      await expect(page.locator('.lesson__title').first()).toBeVisible();
+      await expect(page.locator('.pbar__title').first()).toBeVisible();
     },
   },
   {
@@ -144,11 +134,11 @@ const FLOWS: ReadonlyArray<{ name: string; go: (page: Page) => Promise<void> }> 
     name: '10 · switch theme and open the provenance key',
     go: async (page) => {
       await page.goto(LESSON);
-      await page.getByRole('button', { name: /provenance/i }).first().click();
+      await page.getByRole('button', { name: /How we know/i }).first().click();
       await page.keyboard.press('Escape');
       const theme = page.getByLabel(/Theme/);
       if (await theme.isVisible()) await theme.selectOption('dark');
-      await expect(page.locator('.lesson__title').first()).toBeVisible();
+      await expect(page.locator('.pbar__title').first()).toBeVisible();
     },
   },
 ];

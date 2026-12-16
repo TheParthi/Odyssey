@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { showPane, setEditor } from './actions.js';
 
 /**
  * THE ACCEPTANCE GAPS, CLOSED IN A REAL BROWSER.
@@ -12,11 +13,6 @@ import { expect, test, type Page } from '@playwright/test';
 
 const LESSON_1 = '/#/sql/sql-01-select';
 const LESSON_2 = '/#/sql/sql-02-where';
-
-async function showPane(page: Page, name: 'Read' | 'Write' | 'Result' | 'Schema') {
-  const tab = page.getByRole('tab', { name, exact: true });
-  if (await tab.isVisible()) await tab.click();
-}
 
 const predict = (page: Page) => page.locator('section[aria-label="Exercise 2"]');
 
@@ -66,8 +62,8 @@ test.describe('Q-G3 — locking a prediction', () => {
 
     // Run something real first.
     await showPane(page, 'Write');
-    await page.getByRole('textbox', { name: 'Your SQL query' }).fill('select count(*) from employees');
-    await page.getByRole('button', { name: 'Run query' }).click();
+    await setEditor(page, 'select count(*) from employees');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
     await showPane(page, 'Result');
     await expect(page.locator('.results__count')).toContainText('1 row', { timeout: 120_000 });
 
@@ -86,12 +82,12 @@ test.describe('Q-G4 — the learner can take their work with them', () => {
   test('export downloads a file containing the queries they wrote', async ({ page }) => {
     await page.goto(LESSON_2);
     await showPane(page, 'Write');
-    await page.getByRole('textbox', { name: 'Your SQL query' }).fill('select name from employees where salary > 1');
+    await setEditor(page, 'select name from employees where salary > 1');
     // Saving happens on Run, before anything that can fail.
-    await page.getByRole('button', { name: 'Run query' }).click();
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
 
-    // Running switches to the result pane on the narrow layout; come back for the control.
-    await showPane(page, 'Write');
+    // The export control is in Settings (mandate §14); the query was saved by the Run above.
+    await page.goto('/#/settings');
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export my queries' }).click();
     const file = await download;
@@ -105,8 +101,7 @@ test.describe('Q-G4 — the learner can take their work with them', () => {
   });
 
   test('asking the browser to keep the work reports what the browser actually said', async ({ page }) => {
-    await page.goto(LESSON_2);
-    await showPane(page, 'Write');
+    await page.goto('/#/settings');
     await page.getByRole('button', { name: 'Keep this in my browser' }).click();
     // Granted or refused — both are real answers, and neither is silence.
     await expect(
@@ -115,9 +110,9 @@ test.describe('Q-G4 — the learner can take their work with them', () => {
   });
 
   test('the first visit says where work lives, and never says "saved" unqualified', async ({ page }) => {
-    await page.goto(LESSON_2);
-    await showPane(page, 'Write');
-    await expect(page.getByText(/Your work stays in this browser on this device/)).toBeVisible();
+    await page.goto('/#/settings');
+    await expect(page.getByText(/Everything here stays in this browser, on this device/)).toBeVisible();
+    await expect(page.locator('.settings')).not.toContainText(/\bsaved\b/);
   });
 });
 
@@ -126,15 +121,15 @@ test.describe('Q-G2 — no dead ends', () => {
     await page.goto(LESSON_2);
     await showPane(page, 'Result');
     await expect(page.getByText('Nothing has run yet.')).toBeVisible();
-    await expect(page.locator('.smsg__next')).toContainText('press Run query');
+    await expect(page.locator('.smsg__next')).toContainText('press Run.');
   });
 
   test('a rejected query names what to do', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('odyssey:engine-optin', 'granted'));
     await page.goto(LESSON_2);
     await showPane(page, 'Write');
-    await page.getByRole('textbox', { name: 'Your SQL query' }).fill('selct 1');
-    await page.getByRole('button', { name: 'Run query' }).click();
+    await setEditor(page, 'selct 1');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
     await showPane(page, 'Result');
     await expect(page.getByText('The database rejected that query.')).toBeVisible({ timeout: 120_000 });
     await expect(page.locator('.smsg__next')).toContainText('change the query and run it again');
@@ -144,7 +139,7 @@ test.describe('Q-G2 — no dead ends', () => {
 test.describe('Q-G5 — the narrow layout states its limitation', () => {
   test('the limitation is stated at 375 and absent above it', async ({ page }, testInfo) => {
     await page.goto(LESSON_2);
-    const note = page.getByText(/This screen shows one panel at a time/);
+    const note = page.getByText(/Problem holds the lesson; Code holds your query and its results/);
     if (testInfo.project.name === 'mobile-375') {
       await expect(note).toBeVisible();
     } else {

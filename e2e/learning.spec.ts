@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { editorValue, openSqlLesson, showPane, writeExerciseQuery } from './actions.js';
 
 /**
  * The learning workflow, driven the way a learner drives it. These assert FUNCTION, not
@@ -9,12 +10,22 @@ async function openStudio(page: Page) {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await page.getByRole('button', { name: /Open the SQL studio/ }).click();
-  const readTab = page.getByRole('tab', { name: 'Read' });
-  if (await readTab.isVisible()) await readTab.click();
+  await openSqlLesson(page);
+  await showPane(page, 'Read');
 }
 
 const ex = (page: Page, n: number) => page.locator(`section[aria-label="Exercise ${String(n)}"]`);
+
+/**
+ * The lesson's own count of settled exercises. The bar above the task that used to show it was
+ * removed (mandate §14); the curriculum outline shows it beside the lesson.
+ */
+async function expectLessonCount(page: Page, count: string) {
+  await page.getByRole('button', { name: 'Curriculum' }).click();
+  await expect(page.locator('.outline__item[aria-current="true"] .outline__count')).toHaveText(count);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.outline__item').first()).toBeHidden();
+}
 
 test('a wrong answer is explained specifically, not just rejected', async ({ page }) => {
   await openStudio(page);
@@ -39,14 +50,14 @@ test('hints are revealed one at a time, only when asked for', async ({ page }) =
 
 test('a right answer settles the exercise and advances the lesson progress', async ({ page }) => {
   await openStudio(page);
-  await expect(page.locator('.studio__lesson-progress')).toContainText('0/2');
+  await expectLessonCount(page, '0/2');
 
   await ex(page, 1).locator('input[value="b"]').check();
   await ex(page, 1).getByRole('button', { name: 'Check my answer' }).click();
   await expect(ex(page, 1).getByText('That is right.')).toBeVisible();
   await expect(ex(page, 1).getByText(/SELECT chooses columns/)).toBeVisible();
   await expect(ex(page, 1)).toContainText('Done');
-  await expect(page.locator('.studio__lesson-progress')).toContainText('1/2');
+  await expectLessonCount(page, '1/2');
 });
 
 test('a prediction is checked against evidence, and the evidence is named', async ({ page }) => {
@@ -73,7 +84,8 @@ test('a wrong prediction is explained, and cannot be quietly replaced with the r
 
 test('the open lesson is in the URL, so a reload keeps the learner in place', async ({ page }) => {
   await openStudio(page);
-  await page.getByRole('button', { name: /Next: Filtering rows/ }).click();
+  // The problem bar's "next lesson" (the Task tab also ends with the same button).
+  await page.getByRole('button', { name: /Next: Filtering rows/ }).first().click();
   expect(page.url()).toContain('#/sql/sql-02-where');
 
   await page.reload();
@@ -84,12 +96,11 @@ test('progress survives a reload', async ({ page }) => {
   await openStudio(page);
   await ex(page, 1).locator('input[value="b"]').check();
   await ex(page, 1).getByRole('button', { name: 'Check my answer' }).click();
-  await expect(page.locator('.studio__lesson-progress')).toContainText('1/2');
+  await expectLessonCount(page, '1/2');
 
   await page.reload();
-  const readTab = page.getByRole('tab', { name: 'Read' });
-  if (await readTab.isVisible()) await readTab.click();
-  await expect(page.locator('.studio__lesson-progress')).toContainText('1/2');
+  await showPane(page, 'Read');
+  await expectLessonCount(page, '1/2');
   await expect(ex(page, 1)).toContainText('Done');
 });
 
@@ -98,8 +109,7 @@ test('a written query is marked by running it, not by matching text', async ({ p
   await page.getByRole('button', { name: 'Curriculum' }).click();
   await page.locator('.outline__item', { hasText: 'Filtering rows' }).click();
 
-  const area = ex(page, 2).locator('textarea');
-  await area.fill('select name, salary from employees where salary > 90000');
+  await writeExerciseQuery(page, ex(page, 2), 'select name, salary from employees where salary > 90000');
   await ex(page, 2).getByRole('button', { name: 'Run it and check' }).click();
 
   // It is verified against a real execution, and says so in those terms.
@@ -113,7 +123,7 @@ test('a written query that does not run is a fault, not a wrong answer', async (
   await page.getByRole('button', { name: 'Curriculum' }).click();
   await page.locator('.outline__item', { hasText: 'Filtering rows' }).click();
 
-  await ex(page, 2).locator('textarea').fill('select nope from employees');
+  await writeExerciseQuery(page, ex(page, 2), 'select nope from employees');
   await ex(page, 2).getByRole('button', { name: 'Run it and check' }).click();
 
   await expect(ex(page, 2).getByText('That query did not run.')).toBeVisible({ timeout: 90_000 });
@@ -144,22 +154,31 @@ test('the curriculum outline shows real position and completion', async ({ page 
 
   await page.getByRole('button', { name: 'Curriculum' }).click();
   const outline = page.locator('dialog.dialog');
-  await expect(outline.locator('.outline__item')).toHaveCount(5);
-  await expect(outline.locator('.outline__item[aria-current="true"]')).toContainText('Choosing columns');
-  await expect(outline.locator('.outline__item').first()).toContainText('1/2');
-  await expect(outline.locator('.outline__item').first()).toHaveAttribute('data-status', 'in-progress');
+  // Twelve: the five v0.1 lessons, sql-06-join (Q-G1 option A), sql-07-join-fix, the two
+  // "Changing data" lessons added 2026-12-06 (see validation record 25), and the three
+  // "Foundations" lessons added 2026-12-07 (validation record 28). This number is deliberately
+  // literal rather than derived from the curriculum - if someone adds a lesson, this test should
+  // make them look at the outline and confirm it still reads well. Looked at, at 1280 and 375,
+  // when it went from 9 to 12: no horizontal overflow, every item 44 px or taller.
+  // Foundations now comes first in the outline, but the studio still opens on Choosing columns,
+  // so the lesson in progress is the current one rather than the first in the list.
+  await expect(outline.locator('.outline__item')).toHaveCount(12);
+  const current = outline.locator('.outline__item[aria-current="true"]');
+  await expect(current).toContainText('Choosing columns');
+  await expect(current).toContainText('1/2');
+  await expect(current).toHaveAttribute('data-status', 'in-progress');
 });
 
 test('moving to the next lesson swaps the content and the starter query', async ({ page }) => {
   await openStudio(page);
   await expect(page.getByRole('heading', { name: 'Choosing columns' })).toBeVisible();
 
-  await page.getByRole('button', { name: /Next: Filtering rows/ }).click();
+  // The problem bar's "next lesson" (the Task tab also ends with the same button).
+  await page.getByRole('button', { name: /Next: Filtering rows/ }).first().click();
   await expect(page.getByRole('heading', { name: 'Filtering rows' })).toBeVisible();
 
-  const writeTab = page.getByRole('tab', { name: 'Write' });
-  if (await writeTab.isVisible()) await writeTab.click();
-  await expect(page.locator('.editor__area')).toHaveValue(/where salary > 50000/);
+  await showPane(page, 'Write');
+  await expect.poll(() => editorValue(page)).toMatch(/where salary > 50000/);
 });
 
 test('every lesson in the curriculum renders with its exercises', async ({ page }) => {

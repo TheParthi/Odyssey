@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One practice summary for each person. Only they can read or write it. The admin page
+    // reads them all with the owner's key, which does not pass through these rules.
+    match /summaries/{person} {
+      function isThem() {
+        return request.auth != null && request.auth.uid == person && request.auth.token.email_verified == true;
+      }
+      allow get: if isThem();
+      allow create, update: if isThem()
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 200000;
+    }
+    // Everything not named here is refused.
+  }
+}

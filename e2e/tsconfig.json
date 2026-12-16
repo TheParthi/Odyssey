@@ -1,0 +1,21 @@
+{
+  // The browser suite was not typechecked by anything. `tsconfig.json` is a solution file and
+  // lists the eight library/app projects; `e2e/` was in none of them, so a type error in a spec
+  // or in `actions.ts` showed up only as a runtime failure in Playwright, or not at all. This
+  // project closes that: `npm run typecheck:e2e` is part of `npm run check`, so CI runs it too.
+  //
+  // `process.env` is read in `playwright.config.ts`; @types/node is not installed, so that one
+  // global is declared locally in `e2e/globals.d.ts` rather than by pulling in a dependency.
+  //
+  // Not `composite`, and `noEmit`: nothing imports these files, so there is no declaration
+  // output to build and no reference to add to the solution.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["**/*.ts", "../playwright.config.ts", "../e2e-accounts/**/*.ts", "../apps/web/admin/**/*.ts", "../playwright.accounts.config.ts"]
+}
