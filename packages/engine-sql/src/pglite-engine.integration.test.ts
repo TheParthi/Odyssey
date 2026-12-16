@@ -10,10 +10,13 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
+  BUDGET_ROWS,
   DEPARTMENT_ROWS,
   EMPLOYEE_ROWS,
   EngineDisposed,
+  PGLITE_PARSERS,
   PGliteSqlEngine,
+  relationFrom,
   SEED_VERSION,
   SqlFault,
   type PGliteLike,
@@ -46,6 +49,7 @@ describe('initialisation and dataset integrity', () => {
     expect(engine.integrity).toEqual([
       { table: 'employees', documented: EMPLOYEE_ROWS, counted: EMPLOYEE_ROWS, agrees: true },
       { table: 'departments', documented: DEPARTMENT_ROWS, counted: DEPARTMENT_ROWS, agrees: true },
+      { table: 'budgets', documented: BUDGET_ROWS, counted: BUDGET_ROWS, agrees: true },
     ]);
   });
 
@@ -104,6 +108,21 @@ describe('real SELECT execution', () => {
       PROGRAM('select id, dept_id from employees where dept_id is null order by id limit 1'),
     );
     expect(r.output.value.rows[0]?.[1]).toBeNull();
+  });
+
+  it('keeps two output columns that share a name, instead of collapsing them into one', async () => {
+    // Regression: object-mode rows keyed by column name lost the first `name` of a join.
+    const r = await engine.execute(
+      PROGRAM('select e.name, e.id as eid, d.name from employees e join departments d on d.id = e.dept_id order by e.id limit 1'),
+    );
+    expect(r.output.value.columns).toEqual(['name', 'eid', 'name']);
+    const row = r.output.value.rows[0]!;
+    expect(row).toHaveLength(3);
+    const direct = await engine.execute(
+      PROGRAM(`select e.name as a, d.name as b from employees e join departments d on d.id = e.dept_id where e.id = ${String(row[1])}`),
+    );
+    expect([row[0], row[2]]).toEqual(direct.output.value.rows[0]);
+    expect(row[0]).not.toEqual(row[2]);
   });
 
   it('is deterministic: the same query twice gives identical rows', async () => {
@@ -276,4 +295,16 @@ describe('disposal', () => {
     expect(e.disposed).toBe(true);
     await expect(e.execute(PROGRAM('select 1'))).rejects.toBeInstanceOf(EngineDisposed);
   }, 60_000);
+});
+
+describe('date and time values', () => {
+  it('with PGLITE_PARSERS, dates and timestamps come back as PostgreSQL wrote them, whatever the machine’s time zone', async () => {
+    const db = (await PGlite.create({ parsers: PGLITE_PARSERS })) as unknown as PGliteLike;
+    const r = relationFrom(
+      await db.query("select date '2020-01-02' as d, timestamp '2020-12-30 00:00:00' as midnight, timestamp '2020-12-30 15:16:17' as afternoon", [], {
+        rowMode: 'array',
+      }),
+    );
+    expect(r.rows).toEqual([['2020-01-02', '2020-12-30 00:00:00', '2020-12-30 15:16:17']]);
+  }, 120_000);
 });

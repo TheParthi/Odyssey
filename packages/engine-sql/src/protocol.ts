@@ -2,7 +2,7 @@
 
 export type WorkerRequest =
   | { readonly id: number; readonly kind: 'init' }
-  | { readonly id: number; readonly kind: 'query'; readonly sql: string }
+  | { readonly id: number; readonly kind: 'query'; readonly sql: string; readonly rowMode?: 'array' | 'object' }
   | { readonly id: number; readonly kind: 'exec'; readonly sql: string }
   | { readonly id: number; readonly kind: 'close' };
 
@@ -12,6 +12,8 @@ export interface WireError {
   readonly position?: string;
   readonly hint?: string;
   readonly detail?: string;
+  /** SQLSTATE. Present on PostgreSQL's own errors and nothing else. */
+  readonly code?: string;
 }
 
 export type WorkerResponse =
@@ -34,6 +36,7 @@ export function toWireError(err: unknown): WireError {
     ...(pick('position') === undefined ? {} : { position: pick('position')! }),
     ...(pick('hint') === undefined ? {} : { hint: pick('hint')! }),
     ...(pick('detail') === undefined ? {} : { detail: pick('detail')! }),
+    ...(pick('code') === undefined ? {} : { code: pick('code')! }),
   };
 }
 

@@ -1,0 +1,13 @@
+int solve(vector<int>& a, string& s) {
+    int n = s.size(), count = 0;
+    for (int v = 1; v <= n; v++) {
+        int balance = 0;
+        for (int u = v; u <= n; u++) {
+            int x = u;
+            while (x > v) x = a[x - 2];
+            if (x == v) balance += s[u - 1] == 'W' ? 1 : -1;
+        }
+        if (balance == 0) count++;
+    }
+    return count;
+}

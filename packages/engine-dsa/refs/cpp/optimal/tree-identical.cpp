@@ -1,0 +1,5 @@
+bool solve(TreeNode* p, TreeNode* q) {
+    if (!p || !q) return p == q;
+    if (p->val != q->val) return false;
+    return solve(p->left, q->left) && solve(p->right, q->right);
+}

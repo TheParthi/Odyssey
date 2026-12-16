@@ -84,4 +84,9 @@ export class EngineSlot {
   cancel(): void {
     this.#controller?.abort();
   }
+
+  /** Forget a ready engine that was stopped, so the next request starts a fresh one. */
+  reset(): void {
+    if (this.#state.kind === 'ready') this.#set({ kind: 'absent', reason: { kind: 'not-requested' } });
+  }
 }

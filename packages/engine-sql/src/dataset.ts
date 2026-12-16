@@ -12,15 +12,30 @@
  * count teaches nothing about grouping and one with 121 distinct salaries makes ORDER BY a
  * wall of ties.
  *
- * The row counts are the ones the curated manifest claims (22,685 and 4,537). They are
- * asserted after seeding rather than assumed, because S22/A1 found two research fixtures
+ * The row counts are the ones the curated manifest claims (22,685, 4,537 and 13,611). They
+ * are asserted after seeding rather than assumed, because S22/A1 found two research fixtures
  * whose documented and measured counts disagreed with no recorded reason.
+ *
+ * `budgets` was added in seed.5 for `sql-07-join-fix`, and it exists for one reason the other
+ * two tables cannot serve. `J2` step 6 of `docs/phase0/02-personas-and-journeys.md` asks the
+ * learner to **fix an incorrect join condition and watch the fan-out disappear**. Over
+ * `departments` and `employees` that is impossible: the fan-out there is intrinsic to the data
+ * (a department really does have many employees), so no corrected predicate removes it.
+ * `budgets` holds exactly three rows per department — one per quarter — so
+ * `on b.dept_id = d.id` is a predicate a learner plausibly writes, it executes without error,
+ * it returns 13,611 rows instead of 4,537 and a total about 3.12x too large, and adding the
+ * forgotten `and b.period = '...'` removes the fan-out completely. Three rows per department
+ * also keeps it cheap: 13,611 rows, measured at 263 ms of seeding in Node against the base
+ * dataset's 339 ms.
  */
 export const EMPLOYEE_ROWS = 22_685;
 export const DEPARTMENT_ROWS = 4_537;
+/** Three quarters per department. The 3:1 grain is what makes a forgotten predicate visible. */
+export const BUDGET_PERIODS = ['2026-Q1', '2026-Q2', '2026-Q3'] as const;
+export const BUDGET_ROWS = DEPARTMENT_ROWS * BUDGET_PERIODS.length;
 
 /** Bumped whenever the generated data changes. Part of the dataset hash. */
-export const SEED_VERSION = 'staffing-v2.seed.4';
+export const SEED_VERSION = 'staffing-v2.seed.5';
 
 const FIRST_NAMES = [
   'Asha','Brian','Chitra','Daniel','Esha','Farid','Gita','Hari','Ida','Jonas',
@@ -55,6 +70,13 @@ create table employees (
   hired_on  date    not null
 );
 create index employees_dept_id_idx on employees (dept_id);
+create table budgets (
+  id       integer primary key,
+  dept_id  integer not null references departments(id),
+  period   text    not null,
+  amount   integer not null
+);
+create index budgets_dept_id_idx on budgets (dept_id);
 `;
 
 export const SEED_SQL = `
@@ -89,6 +111,23 @@ select
   date '2008-01-02' + ((g::bigint * 6151) % 6400)::int
 from generate_series(1, ${String(EMPLOYEE_ROWS)}) as g;
 
+-- Three budget rows per department, one per quarter, in department order: rows 1-3 belong to
+-- department 1, rows 4-6 to department 2, and so on. Every department gets all three, so the
+-- grain is exactly 3:1 and a join that forgets the period predicate returns exactly three
+-- times too many rows -- a number the learner can check rather than take on trust.
+--
+-- The amount grows 4% a quarter from a per-department base, so the three rows of one
+-- department are three DIFFERENT values. That matters: it is what makes SELECT DISTINCT
+-- fail to hide the fan-out, which is the trap J2 step 5 asks the lesson to name.
+insert into budgets (id, dept_id, period, amount)
+select
+  g,
+  (1 + ((g - 1) / ${String(BUDGET_PERIODS.length)}))::int,
+  (${sqlArray(BUDGET_PERIODS)})[1 + ((g - 1) % ${String(BUDGET_PERIODS.length)})]::text,
+  ((120000 + ((1 + ((g - 1) / ${String(BUDGET_PERIODS.length)}))::bigint * 7919) % 880000)
+     * (100 + 4 * ((g - 1) % ${String(BUDGET_PERIODS.length)})) / 100)::int
+from generate_series(1, ${String(BUDGET_ROWS)}) as g;
+
 analyze;
 `;
 
@@ -103,4 +142,5 @@ export interface DatasetIntegrity {
 export const DOCUMENTED_COUNTS: ReadonlyArray<{ table: string; rows: number }> = [
   { table: 'employees', rows: EMPLOYEE_ROWS },
   { table: 'departments', rows: DEPARTMENT_ROWS },
+  { table: 'budgets', rows: BUDGET_ROWS },
 ];

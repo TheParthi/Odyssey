@@ -1,0 +1,68 @@
+// Planted bug: cancel also accepts an order that is already PREPARING, so food being cooked can be cancelled.
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class OrderService {
+  private final RestaurantSelector selector;
+  private final List<OrderListener> listeners;
+  private final List<Restaurant> restaurants = new ArrayList<>();
+  private final Map<String, Order> orders = new LinkedHashMap<>();
+  private long seq = 1;
+
+  OrderService(RestaurantSelector selector, List<OrderListener> listeners) {
+    this.selector = selector;
+    this.listeners = listeners;
+  }
+
+  void addRestaurant(Restaurant r) {
+    restaurants.add(r);
+  }
+
+  String place(String user, Map<String, Object> raw) {
+    if (raw.isEmpty()) throw new IllegalArgumentException("Order is empty");
+    Map<String, Long> items = new LinkedHashMap<>();
+    for (Map.Entry<String, Object> e : raw.entrySet()) {
+      Object q = e.getValue();
+      if (!(q instanceof Long) || (Long) q < 1) throw new IllegalArgumentException("Quantity must be a whole number of at least 1");
+      items.put(e.getKey(), (Long) q);
+    }
+    Restaurant r = selector.select(restaurants, items);
+    if (r == null) return "refused: no restaurant can take this order";
+    Order order = new Order("O" + seq++, user, r, r.quote(items));
+    orders.put(order.id, order);
+    publish(order);
+    return order.id + " → " + r.id + ", total " + order.total;
+  }
+
+  String advance(String id) {
+    Order order = get(id);
+    Order.Status next = order.status.next();
+    if (next == null) return "refused: " + id + " already " + order.status;
+    order.status = next;
+    return publish(order);
+  }
+
+  String cancel(String id) {
+    Order order = get(id);
+    if (order.status != Order.Status.PLACED && order.status != Order.Status.ACCEPTED && order.status != Order.Status.PREPARING) return "refused: " + id + " is " + order.status;
+    order.status = Order.Status.CANCELLED;
+    return publish(order);
+  }
+
+  private String publish(Order order) {
+    List<String> notes = new ArrayList<>();
+    for (OrderListener l : listeners) {
+      String n = l.onStatus(order);
+      if (n != null) notes.add(n);
+    }
+    return order.id + " " + order.status + (notes.isEmpty() ? "" : " (" + String.join(", ", notes) + ")");
+  }
+
+  private Order get(String id) {
+    Order o = orders.get(id);
+    if (o == null) throw new IllegalArgumentException("Unknown order " + id);
+    return o;
+  }
+}

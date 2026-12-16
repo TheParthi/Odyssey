@@ -1,0 +1,246 @@
+import type { SqlProblemDef } from '../model.js';
+
+const REFERENCE = `select t.team_id,
+       t.team_name,
+       t.wins * 3 + t.draws as points,
+       (select count(*) from team_stats o where o.wins * 3 + o.draws > t.wins * 3 + t.draws) + 1 as position
+from team_stats t
+order by points desc, t.team_name;`;
+
+export const pointsTableSharedPositions: SqlProblemDef = {
+  id: 'points-table-shared-positions',
+  title: 'League table: points and shared positions',
+  catalogueIds: ['lc3246'],
+  interpreted: false,
+  area: 14,
+  concepts: ['a computed column: 3 points a win, 1 a draw', 'position as 1 + the number of teams with more points', 'ties share a position and the next one is skipped (RANK)', 'RANK vs DENSE_RANK vs ROW_NUMBER'],
+  tables: [
+    {
+      name: 'team_stats',
+      meaning: 'Season record of each club in a regional football league.',
+      columns: [
+        { name: 'team_id', type: 'integer', primaryKey: true, meaning: 'Club number.' },
+        { name: 'team_name', type: 'text', meaning: 'Club name.' },
+        { name: 'matches_played', type: 'integer', meaning: 'Matches played so far this season.' },
+        { name: 'wins', type: 'integer', meaning: 'Matches won (3 points each).' },
+        { name: 'draws', type: 'integer', meaning: 'Matches drawn (1 point each).' },
+        { name: 'losses', type: 'integer', meaning: 'Matches lost (no points).' },
+      ],
+    },
+  ],
+  cases: [
+    {
+      id: 'sample',
+      name: 'Sample',
+      why: 'Hillcrest United and Riverside Rovers both have 20 points, so both are position 1, listed by name, and the next club is position 3.',
+      rows: {
+        team_stats: [
+          [101, 'Riverside Rovers', 10, 6, 2, 2],
+          [102, 'Hillcrest United', 10, 5, 5, 0],
+          [103, 'Ashford Athletic', 10, 4, 3, 3],
+          [104, 'Kestrel Town', 10, 3, 2, 5],
+          [105, 'Mill Lane FC', 10, 1, 4, 5],
+        ],
+      },
+    },
+    {
+      id: 'three-way-tie',
+      name: 'Three clubs level and a pointless club',
+      why: 'Three clubs reach 7 points in different ways (2 wins 1 draw, 1 win 4 draws, 7 draws) and share position 2; the next club is position 5, not 3. Eastbrook lost every match and has 0 points.',
+      rows: {
+        team_stats: [
+          [201, 'Zenith Wanderers', 8, 2, 1, 5],
+          [202, 'Bayview City', 8, 1, 4, 3],
+          [203, 'Copperfield', 8, 0, 7, 1],
+          [204, 'Northgate', 8, 3, 0, 5],
+          [205, 'Eastbrook', 8, 0, 0, 8],
+        ],
+      },
+    },
+    {
+      id: 'no-teams',
+      name: 'No clubs registered',
+      why: 'Before any club is registered there is nothing to rank, so the answer is empty.',
+      rows: { team_stats: [] },
+    },
+  ],
+  orderMatters: true,
+  reference: REFERENCE,
+  expected: {
+    sample: {
+      columns: ['team_id', 'team_name', 'points', 'position'],
+      rows: [[102, 'Hillcrest United', 20, 1], [101, 'Riverside Rovers', 20, 1], [103, 'Ashford Athletic', 15, 3], [104, 'Kestrel Town', 11, 4], [105, 'Mill Lane FC', 7, 5]],
+    },
+    'three-way-tie': {
+      columns: ['team_id', 'team_name', 'points', 'position'],
+      rows: [[204, 'Northgate', 9, 1], [202, 'Bayview City', 7, 2], [203, 'Copperfield', 7, 2], [201, 'Zenith Wanderers', 7, 2], [205, 'Eastbrook', 0, 5]],
+    },
+    'no-teams': {
+      columns: ['team_id', 'team_name', 'points', 'position'],
+      rows: [],
+    },
+  },
+  notes: [
+    {
+      line: 1,
+      what: 'Starts the table with each club’s number.',
+      why: 'The question asks for team_id first in every row.',
+      how: 'Riverside Rovers shows 101.',
+      alternatives: 'Leaving the id out would make two clubs with the same name indistinguishable.',
+      tradeoff: 'The id costs nothing and identifies the club exactly.',
+      when: 'Any ranked list where names might repeat.',
+    },
+    {
+      line: 2,
+      what: 'Shows the club’s name next to its number.',
+      why: 'The name is what a reader looks for in a league table and is the tie-break for listing order.',
+      how: 'Hillcrest United and Riverside Rovers are listed in name order when level on points.',
+      alternatives: 'A separate clubs table could supply a short name or badge.',
+      tradeoff: 'The name is already in team_stats, so no join is needed.',
+      when: 'Readable ranked reports such as league tables.',
+    },
+    {
+      line: 3,
+      what: 'Computes points as 3 per win plus 1 per draw.',
+      why: 'League position is decided by points, which the table does not store.',
+      how: 'Riverside Rovers: 6 × 3 + 2 = 20; Hillcrest United: 5 × 3 + 5 = 20.',
+      alternatives: 'A generated column on the table could store points once.',
+      tradeoff: 'Computing it in the query keeps the table free of derived data.',
+      when: 'Scores derived from counts with weights.',
+    },
+    {
+      line: 4,
+      what: 'Gives the position: one more than the number of clubs with strictly more points.',
+      why: 'Clubs level on points must share a position, and the following club must skip the shared places.',
+      how: 'For Ashford Athletic (15) two clubs have more points, so it is position 3; for each 20-point club no club has more, so both are 1.',
+      alternatives: 'rank() over (order by wins * 3 + draws desc) returns exactly the same numbers.',
+      tradeoff: 'The subquery shows what RANK means and can be traced; the window function is shorter and faster.',
+      when: 'Competition ranking (1, 1, 3) wherever ties share a place.',
+    },
+    {
+      line: 5,
+      what: 'Reads every club, calling the table t.',
+      why: 'Every club appears in the league table.',
+      how: 'Five clubs in the sample, all of them ranked.',
+      alternatives: 'A WHERE on matches_played could hide clubs that have not played yet.',
+      tradeoff: 'The question lists every club, so there is no filter.',
+      when: 'Ranking all rows of a table.',
+    },
+    {
+      line: 6,
+      what: 'Sorts by points from high to low, then by club name, and ends the statement.',
+      why: 'The question lists the table by points descending, breaking ties alphabetically.',
+      how: 'Hillcrest United comes before Riverside Rovers at 20 points; Mill Lane FC is last on 7.',
+      alternatives: 'Ordering by position, then name, gives the same order because position follows points.',
+      tradeoff: 'Ordering by points states the rule directly.',
+      when: 'Ranked lists with a readable tie-break.',
+    },
+  ],
+  alternatives: [
+    {
+      name: 'RANK window function',
+      sql: `select team_id, team_name, wins * 3 + draws as points,
+       rank() over (order by wins * 3 + draws desc) as position
+from team_stats
+order by points desc, team_name;`,
+      verdict: 'equivalent',
+      explanation: 'RANK gives tied rows the same number and skips the following numbers, which is the counting rule of the reference.',
+      readability: 'Shorter and the usual way to write it.',
+      performance: 'One sort instead of a subquery per club.',
+      prefer: 'This in practice; the reference shows what RANK computes and can be traced.',
+    },
+    {
+      name: 'DENSE_RANK',
+      sql: `select team_id, team_name, wins * 3 + draws as points,
+       dense_rank() over (order by wins * 3 + draws desc) as position
+from team_stats
+order by points desc, team_name;`,
+      verdict: 'differs',
+      differsOn: ['sample', 'three-way-tie'],
+      explanation: 'DENSE_RANK does not skip after a tie, so the club after two leaders is 2 instead of 3.',
+      readability: 'Looks almost the same as RANK.',
+      performance: 'The same.',
+      prefer: 'The reference: a league table skips positions after a tie.',
+    },
+  ],
+  debugging: [
+    {
+      name: 'Ranking by the alias',
+      sql: `select team_id, team_name, wins * 3 + draws as points,
+       rank() over (order by points desc) as position
+from team_stats;`,
+      errorPattern: 'column "points" does not exist',
+      what: 'PostgreSQL refuses the statement.',
+      where: '`order by points` inside OVER.',
+      why: 'An alias from the SELECT list is not visible inside the same SELECT list; only the final ORDER BY may use it.',
+      diagnose: 'An error saying column "points" does not exist.',
+      fix: 'Repeat the expression wins * 3 + draws inside OVER.',
+      prevent: 'Use aliases only in the outer ORDER BY, or compute them in a CTE first.',
+    },
+    {
+      name: 'ROW_NUMBER for position',
+      sql: `select team_id, team_name, wins * 3 + draws as points,
+       row_number() over (order by wins * 3 + draws desc, team_name) as position
+from team_stats
+order by points desc, team_name;`,
+      errorPattern: null,
+      differsOn: ['sample', 'three-way-tie'],
+      what: 'No error; clubs level on points get different positions.',
+      where: '`row_number()`.',
+      why: 'ROW_NUMBER numbers every row uniquely, so ties are split by name.',
+      diagnose: 'Two clubs with the same points show different positions.',
+      fix: 'Use RANK, or count the clubs with more points and add 1.',
+      prevent: 'Choose the ranking function by how ties must behave.',
+    },
+    {
+      name: 'MySQL backticks',
+      sql: 'select team_id, team_name, wins * 3 + draws as `points`\nfrom team_stats;',
+      errorPattern: 'syntax error at or near "`"',
+      what: 'PostgreSQL refuses the statement.',
+      where: 'The backticks around points.',
+      why: 'MySQL quotes names with backticks; PostgreSQL uses double quotes.',
+      diagnose: 'A syntax error at the first backtick.',
+      fix: 'Remove the backticks, or use double quotes.',
+      prevent: 'Use plain lower-case names that need no quoting.',
+    },
+  ],
+  experiments: [
+    {
+      name: 'Kestrel Town wins a rearranged match',
+      hypothesis: 'Turning one of Kestrel Town’s losses into a win adds 3 points, but 14 is still below Ashford’s 15, so its position stays 4.',
+      caseId: 'sample',
+      before: REFERENCE,
+      after: REFERENCE,
+      dataChange: ['update team_stats set wins = 4, losses = 4 where team_id = 104'],
+      why: 'Points change from 11 to 14 while the number of clubs above it does not change.',
+      conclusion: 'The table changes (points) even though the order does not.',
+      changesResult: true,
+    },
+    {
+      name: 'Mill Lane FC loses another match',
+      hypothesis: 'A loss adds a match played but no points, so the table is unchanged.',
+      caseId: 'sample',
+      before: REFERENCE,
+      after: REFERENCE,
+      dataChange: ['update team_stats set matches_played = 11, losses = 6 where team_id = 105'],
+      why: 'Losses are worth 0 and matches_played is not part of points or position.',
+      conclusion: 'Only wins and draws move a club in this table.',
+      changesResult: false,
+    },
+  ],
+  teaching: {
+    scenario: 'A regional football league publishes its table each week from the clubs’ win, draw and loss records.',
+    statement: 'Return team_id, team_name, points (3 per win, 1 per draw, 0 per loss) and position for every club. Clubs with equal points share a position, and the next club’s position skips the shared places (1, 1, 3). Order by points descending, then team_name.',
+    objective: 'Compute a derived score and a competition rank, and see how RANK, DENSE_RANK and ROW_NUMBER differ on ties.',
+    assumptions: ['Every club appears once.', 'wins, draws and losses are never NULL.', 'Position follows RANK: ties share a number and the following numbers are skipped.'],
+    intuition: 'A club’s position is simply 1 plus the number of clubs that are strictly ahead of it on points.',
+    construction: ['Compute points as wins × 3 + draws.', 'For each club, count clubs with more points and add 1.', 'Order by points descending, then name.'],
+    processing: 'FROM team_stats → per row compute points and the correlated count → SELECT → ORDER BY points DESC, team_name.',
+    complexity: 'The correlated count compares every pair of clubs: O(n²); the RANK window version is O(n log n).',
+    mistakes: ['Using ROW_NUMBER, which splits ties.', 'Using DENSE_RANK, which does not skip after a tie.', 'Referring to the points alias inside OVER.'],
+    hints: ['How many clubs are ahead of a club with 15 points in the sample?', 'What position should the club after two leaders get?', 'Which window function skips numbers after a tie?'],
+    edgeCases: ['Two or three clubs level on points.', 'A club with 0 points.', 'Equal points reached by different mixes of wins and draws.', 'No clubs: empty.'],
+    postgresNotes: ['MySQL quotes identifiers with backticks; PostgreSQL uses double quotes.', 'RANK and DENSE_RANK behave the same in PostgreSQL and MySQL 8.'],
+    practice: 'Add goal difference to the table and use it to break ties in position.',
+  },
+};

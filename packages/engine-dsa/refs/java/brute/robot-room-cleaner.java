@@ -1,0 +1,67 @@
+import java.util.*;
+
+class Robot {
+    private static final int[] DR = { -1, 0, 1, 0 };
+    private static final int[] DC = { 0, 1, 0, -1 };
+    private final int[][] room;
+    private int r, c, dir;
+    final List<int[]> cleaned = new ArrayList<>();
+
+    Robot(int[][] room, int row, int col) { this.room = room; r = row; c = col; }
+
+    boolean move() {
+        int nr = r + DR[dir], nc = c + DC[dir];
+        if (nr < 0 || nr >= room.length || nc < 0 || nc >= room[nr].length || room[nr][nc] != 1) return false;
+        r = nr;
+        c = nc;
+        return true;
+    }
+
+    void turnRight() { dir = (dir + 1) % 4; }
+
+    void clean() { cleaned.add(new int[] { r, c }); }
+}
+
+class Solution {
+    private static final int[] DR = { -1, 0, 1, 0 };
+    private static final int[] DC = { 0, 1, 0, -1 };
+    private Robot robot;
+    private int heading = 0;
+
+    private void face(int d) {
+        while (heading != d) { robot.turnRight(); heading = (heading + 1) % 4; }
+    }
+
+    public int[][] solve(int[][] room, int row, int col) {
+        robot = new Robot(room, row, col);
+        Set<String> seen = new HashSet<>();
+        seen.add("0,0");
+        List<List<Integer>> paths = new ArrayList<>();
+        paths.add(new ArrayList<>());
+        int head = 0;
+        while (head < paths.size()) {
+            List<Integer> path = paths.get(head++);
+            int pr = 0, pc = 0;
+            for (int d : path) { face(d); robot.move(); pr += DR[d]; pc += DC[d]; }
+            robot.clean();
+            for (int d = 0; d < 4; d++) {
+                String key = (pr + DR[d]) + "," + (pc + DC[d]);
+                if (!seen.contains(key)) {
+                    seen.add(key);
+                    face(d);
+                    if (robot.move()) {
+                        List<Integer> next = new ArrayList<>(path);
+                        next.add(d);
+                        paths.add(next);
+                        face((d + 2) % 4);
+                        robot.move();
+                    }
+                }
+            }
+            for (int s = path.size() - 1; s >= 0; s--) { face((path.get(s) + 2) % 4); robot.move(); }
+        }
+        List<int[]> out = robot.cleaned;
+        out.sort((p, q) -> p[0] != q[0] ? Integer.compare(p[0], q[0]) : Integer.compare(p[1], q[1]));
+        return out.toArray(new int[0][]);
+    }
+}

@@ -1,0 +1,275 @@
+import type { SqlProblemDef } from '../model.js';
+
+const REFERENCE = `select sample_id, dna_sequence, species,
+       case when dna_sequence like 'ATG%' then 1 else 0 end as has_start,
+       case when dna_sequence ~ '(TAA|TAG|TGA)$' then 1 else 0 end as has_stop,
+       case when dna_sequence like '%ATAT%' then 1 else 0 end as has_atat,
+       case when dna_sequence like '%GGG%' then 1 else 0 end as has_ggg
+from samples
+order by sample_id;`;
+
+export const dnaSampleFlags: SqlProblemDef = {
+  id: 'dna-sample-flags',
+  title: 'Flag start codons, stop codons and repeats in DNA samples',
+  catalogueIds: ['lc3475'],
+  interpreted: false,
+  area: 6,
+  concepts: ['LIKE with a prefix and with a fragment anywhere', 'a regular expression anchored at the end', 'CASE turns a test into 1 or 0', 'several independent flags in one row'],
+  tables: [
+    {
+      name: 'samples',
+      meaning: 'DNA fragments sequenced by a teaching lab, one row per fragment.',
+      columns: [
+        { name: 'sample_id', type: 'integer', primaryKey: true, meaning: 'Number of the sample.' },
+        { name: 'dna_sequence', type: 'text', meaning: 'The fragment as a string of the upper-case letters A, T, G and C.' },
+        { name: 'species', type: 'text', meaning: 'Organism the fragment was taken from.' },
+      ],
+    },
+  ],
+  cases: [
+    {
+      id: 'sample',
+      name: 'Sample',
+      why: 'Five fragments with different mixes of flags: sample 3 has all four, sample 4 has none, and sample 5 has ATG in the middle, which is not a start.',
+      rows: {
+        samples: [
+          [1, 'ATGCTAGCTAA', 'Zebrafish'],
+          [2, 'GGGTCATATAG', 'Fruit fly'],
+          [3, 'ATGATATGGGCTGA', 'House mouse'],
+          [4, 'CCTAGGATCC', 'Baker’s yeast'],
+          [5, 'TTATGGGGCAT', 'Rice'],
+        ],
+      },
+    },
+    {
+      id: 'overlaps',
+      name: 'Short and overlapping fragments',
+      why: 'ATGA is both a start and a stop because the two codons overlap; TAA alone is a stop; ATG alone is a start without a stop; GG runs split by other letters are not GGG.',
+      rows: {
+        samples: [
+          [11, 'ATGA', 'Tomato'],
+          [12, 'ATATAT', 'Wheat'],
+          [13, 'TAA', 'Maize'],
+          [14, 'GGAGGTGG', 'Chicken'],
+          [15, 'ATG', 'Clawed frog'],
+        ],
+      },
+    },
+    {
+      id: 'no-samples',
+      name: 'Nothing sequenced yet',
+      why: 'With no fragments in the table there is no row to flag, so the answer is empty.',
+      rows: { samples: [] },
+    },
+  ],
+  orderMatters: true,
+  reference: REFERENCE,
+  expected: {
+    sample: {
+      columns: ['sample_id', 'dna_sequence', 'species', 'has_start', 'has_stop', 'has_atat', 'has_ggg'],
+      rows: [[1, 'ATGCTAGCTAA', 'Zebrafish', 1, 1, 0, 0], [2, 'GGGTCATATAG', 'Fruit fly', 0, 1, 1, 1], [3, 'ATGATATGGGCTGA', 'House mouse', 1, 1, 1, 1], [4, 'CCTAGGATCC', 'Baker’s yeast', 0, 0, 0, 0], [5, 'TTATGGGGCAT', 'Rice', 0, 0, 0, 1]],
+    },
+    overlaps: {
+      columns: ['sample_id', 'dna_sequence', 'species', 'has_start', 'has_stop', 'has_atat', 'has_ggg'],
+      rows: [[11, 'ATGA', 'Tomato', 1, 1, 0, 0], [12, 'ATATAT', 'Wheat', 0, 0, 1, 0], [13, 'TAA', 'Maize', 0, 1, 0, 0], [14, 'GGAGGTGG', 'Chicken', 0, 0, 0, 0], [15, 'ATG', 'Clawed frog', 1, 0, 0, 0]],
+    },
+    'no-samples': {
+      columns: ['sample_id', 'dna_sequence', 'species', 'has_start', 'has_stop', 'has_atat', 'has_ggg'],
+      rows: [],
+    },
+  },
+  notes: [
+    {
+      line: 1,
+      what: 'Returns the sample’s identity columns before the four flags.',
+      why: 'Each output row describes one fragment, so its number, sequence and species come first.',
+      how: 'Sample 1 starts its row with 1, ATGCTAGCTAA and Zebrafish.',
+      alternatives: 'Leaving out dna_sequence would make the flags harder to check by eye.',
+      tradeoff: 'Repeating the sequence makes the row wide but self-explanatory.',
+      when: 'Per-row reports that add computed columns to the original data.',
+    },
+    {
+      line: 2,
+      what: 'Gives 1 when the sequence begins with ATG and 0 otherwise.',
+      why: 'A start codon only counts at the very beginning, so the pattern is anchored at the start.',
+      how: "'ATGCTAGCTAA' matches 'ATG%' and gets 1; 'TTATGGGGCAT' has ATG only in the middle and gets 0.",
+      alternatives: "dna_sequence ~ '^ATG' or left(dna_sequence, 3) = 'ATG' test the same thing.",
+      tradeoff: 'LIKE with a trailing % is the simplest prefix test and can use an index.',
+      when: 'Testing whether text starts with a fixed fragment.',
+    },
+    {
+      line: 3,
+      what: 'Gives 1 when the sequence ends with one of the stop codons TAA, TAG or TGA.',
+      why: 'A stop codon only counts at the end, and there are three possible ones, so an anchored alternation is natural.',
+      how: "'GGGTCATATAG' ends in TAG and gets 1; 'CCTAGGATCC' contains TAG in the middle but ends in TCC, so it gets 0.",
+      alternatives: "Three LIKE tests joined with OR (like '%TAA' or like '%TAG' or like '%TGA') say the same thing.",
+      tradeoff: 'The regular expression is shorter; the three LIKEs avoid regex syntax.',
+      when: 'Testing whether text ends with any one of several suffixes.',
+    },
+    {
+      line: 4,
+      what: 'Gives 1 when ATAT appears anywhere in the sequence.',
+      why: 'The motif may sit at any position, so % is placed on both sides.',
+      how: "'GGGTCATATAG' contains ATAT starting at its sixth letter, so it gets 1.",
+      alternatives: "position('ATAT' in dna_sequence) > 0 or strpos(dna_sequence, 'ATAT') > 0 work too.",
+      tradeoff: 'LIKE reads naturally; strpos makes the substring search explicit.',
+      when: 'Checking for a fragment anywhere inside text.',
+    },
+    {
+      line: 5,
+      what: 'Gives 1 when three G letters appear in a row anywhere.',
+      why: 'A run of at least three G contains GGG, so finding GGG is enough for any longer run as well.',
+      how: "'TTATGGGGCAT' has four Gs in a row and gets 1; 'GGAGGTGG' never has three together and gets 0.",
+      alternatives: "dna_sequence ~ 'G{3,}' states the at-least-three rule literally.",
+      tradeoff: 'GGG is simpler and gives the same answer, since any longer run contains it.',
+      when: 'Detecting repeated characters of a minimum length.',
+    },
+    {
+      line: 6,
+      what: 'Reads every fragment in the samples table.',
+      why: 'Every sample gets a row in the answer, whatever its flags are.',
+      how: 'The sample case has five fragments, so five rows come out.',
+      alternatives: 'Adding a WHERE would drop samples, but the question wants all of them.',
+      tradeoff: 'No filter means one output row per stored row.',
+      when: 'Reports that annotate every row instead of selecting some.',
+    },
+    {
+      line: 7,
+      what: 'Lists the samples by their number and ends the statement.',
+      why: 'The question asks for sample_id order, so the order is part of the answer.',
+      how: 'Rows come out as samples 1, 2, 3, 4 and 5.',
+      alternatives: 'Ordering by species would group organisms but is not what is asked.',
+      tradeoff: 'The key order is unique, so there are no ties to break.',
+      when: 'Any per-row report with a fixed order.',
+    },
+  ],
+  alternatives: [
+    {
+      name: 'Boolean tests cast to integers',
+      sql: `select sample_id, dna_sequence, species,
+       (dna_sequence ~ '^ATG')::int as has_start,
+       (dna_sequence ~ '(TAA|TAG|TGA)$')::int as has_stop,
+       (dna_sequence ~ 'ATAT')::int as has_atat,
+       (dna_sequence ~ 'G{3,}')::int as has_ggg
+from samples
+order by sample_id;`,
+      verdict: 'equivalent',
+      explanation: 'In PostgreSQL true::int is 1 and false::int is 0, so each regular-expression test becomes the flag directly.',
+      readability: 'Shorter, and every flag uses the same style of pattern.',
+      performance: 'The same single scan.',
+      prefer: 'This when the reader knows the boolean cast; CASE when the 1/0 meaning should be spelled out.',
+    },
+    {
+      name: 'Stop codon anywhere',
+      sql: `select sample_id, dna_sequence, species,
+       case when dna_sequence like 'ATG%' then 1 else 0 end as has_start,
+       case when dna_sequence like '%TAA%' or dna_sequence like '%TAG%' or dna_sequence like '%TGA%' then 1 else 0 end as has_stop,
+       case when dna_sequence like '%ATAT%' then 1 else 0 end as has_atat,
+       case when dna_sequence like '%GGG%' then 1 else 0 end as has_ggg
+from samples
+order by sample_id;`,
+      verdict: 'differs',
+      differsOn: ['sample'],
+      explanation: 'Without the end anchor, CCTAGGATCC is flagged as having a stop codon because TAG appears in its middle.',
+      readability: 'Looks reasonable, which is why it is a tempting mistake.',
+      performance: 'Three LIKE tests per row instead of one regular expression.',
+      prefer: 'The reference: a stop codon only counts at the end.',
+    },
+  ],
+  debugging: [
+    {
+      name: 'IF() from MySQL',
+      sql: `select sample_id, dna_sequence, species,
+       if(dna_sequence like 'ATG%', 1, 0) as has_start
+from samples
+order by sample_id;`,
+      errorPattern: 'function if\\(boolean, integer, integer\\) does not exist',
+      what: 'PostgreSQL refuses the statement.',
+      where: 'The call if(dna_sequence like ...) on the second line.',
+      why: 'IF() as a function is MySQL only; PostgreSQL uses CASE WHEN ... THEN ... ELSE ... END.',
+      diagnose: 'A "function if(boolean, integer, integer) does not exist" error.',
+      fix: "Write case when dna_sequence like 'ATG%' then 1 else 0 end.",
+      prevent: 'Use CASE, which is standard SQL and works in every database.',
+    },
+    {
+      name: 'Two G letters instead of three',
+      sql: `select sample_id, dna_sequence, species,
+       case when dna_sequence like 'ATG%' then 1 else 0 end as has_start,
+       case when dna_sequence ~ '(TAA|TAG|TGA)$' then 1 else 0 end as has_stop,
+       case when dna_sequence like '%ATAT%' then 1 else 0 end as has_atat,
+       case when dna_sequence like '%GG%' then 1 else 0 end as has_ggg
+from samples
+order by sample_id;`,
+      errorPattern: null,
+      differsOn: ['sample', 'overlaps'],
+      what: 'No error, but CCTAGGATCC and GGAGGTGG are flagged as having a GGG run.',
+      where: "The pattern '%GG%' on the has_ggg line.",
+      why: 'Two Gs together is a shorter run than the rule allows.',
+      diagnose: 'Find a flagged sequence and look for three Gs side by side; there are none.',
+      fix: "Use '%GGG%' (or the regex G{3,}).",
+      prevent: 'Count the characters in a pattern against the rule, and test a run that is one short.',
+    },
+    {
+      name: 'Booleans in place of 1 and 0',
+      sql: `select sample_id, dna_sequence, species,
+       dna_sequence like 'ATG%' as has_start,
+       dna_sequence ~ '(TAA|TAG|TGA)$' as has_stop,
+       dna_sequence like '%ATAT%' as has_atat,
+       dna_sequence like '%GGG%' as has_ggg
+from samples
+order by sample_id;`,
+      errorPattern: null,
+      differsOn: ['sample', 'overlaps'],
+      what: 'No error, but the flags come out as true and false instead of 1 and 0.',
+      where: 'Each flag column, which returns the comparison itself.',
+      why: 'In PostgreSQL a comparison is a real boolean, not a number as in MySQL.',
+      diagnose: 'The output shows t/f (or true/false) where 1/0 is expected.',
+      fix: 'Wrap each test in CASE ... THEN 1 ELSE 0 END or cast it with ::int.',
+      prevent: 'Check the output type the question asks for, not only the logic.',
+    },
+  ],
+  experiments: [
+    {
+      name: 'Sample 1 stored in lower case',
+      hypothesis: 'If sample 1 were typed in lower case, every one of its flags would drop to 0.',
+      caseId: 'sample',
+      before: REFERENCE,
+      after: REFERENCE,
+      dataChange: ['update samples set dna_sequence = lower(dna_sequence) where sample_id = 1'],
+      changesResult: true,
+      why: "LIKE and ~ are case-sensitive in PostgreSQL, so 'atg' does not match 'ATG%'.",
+      conclusion: 'If sequences might be stored in mixed case, test upper(dna_sequence) instead.',
+    },
+    {
+      name: 'A regex anchor instead of LIKE for the start',
+      hypothesis: "Replacing like 'ATG%' with ~ '^ATG' gives the same flags.",
+      caseId: 'sample',
+      before: REFERENCE,
+      after: `select sample_id, dna_sequence, species,
+       case when dna_sequence ~ '^ATG' then 1 else 0 end as has_start,
+       case when dna_sequence ~ '(TAA|TAG|TGA)$' then 1 else 0 end as has_stop,
+       case when dna_sequence like '%ATAT%' then 1 else 0 end as has_atat,
+       case when dna_sequence like '%GGG%' then 1 else 0 end as has_ggg
+from samples
+order by sample_id;`,
+      changesResult: false,
+      why: 'A LIKE pattern ending in % and a regex starting with ^ both mean starts with.',
+      conclusion: 'LIKE and regular expressions overlap for simple prefix, suffix and contains tests; choose the clearer one.',
+    },
+  ],
+  teaching: {
+    scenario: 'A teaching lab sequences short DNA fragments from many organisms and wants a quick table of four features for each fragment before students analyse them.',
+    statement: 'For every sample return sample_id, dna_sequence, species and four flags (1 or 0): has_start (the sequence begins with ATG), has_stop (it ends with TAA, TAG or TGA), has_atat (it contains ATAT) and has_ggg (it contains at least three G in a row). Order by sample_id.',
+    objective: 'Turn several prefix, suffix and contains tests into 1/0 columns with CASE.',
+    assumptions: ['Sequences are stored in upper case.', 'Every sample is reported, even one with no flags set.', 'Overlapping matches count: ATGA both starts with ATG and ends with TGA.'],
+    intuition: 'Each flag is a yes/no question about the text; ask it with LIKE or a regular expression and turn the answer into 1 or 0.',
+    construction: ['Select the three sample columns.', 'Test the start with a prefix pattern.', 'Test the end with an anchored alternation of the three stop codons.', 'Test ATAT and GGG anywhere.', 'Order by sample_id.'],
+    processing: 'FROM samples → SELECT the columns and evaluate four CASE expressions per row → ORDER BY sample_id.',
+    complexity: 'One scan with four string tests per row: O(n × sequence length).',
+    mistakes: ['Testing for a stop codon anywhere instead of at the end.', 'Using MySQL IF().', 'Returning booleans instead of 1 and 0.', 'Searching for GG instead of GGG.'],
+    hints: ['Where must the % go for a prefix test, and where for a suffix test?', 'How can one pattern say “ends with any of three codons”?', 'Does a run of four Gs contain GGG?'],
+    edgeCases: ['ATG in the middle is not a start.', 'A stop codon in the middle is not a stop.', 'A sequence shorter than six letters can be both start and stop.', 'No samples: empty result.'],
+    postgresNotes: ['MySQL REGEXP / RLIKE becomes ~ in PostgreSQL, and ~* ignores case.', 'PostgreSQL LIKE is case-sensitive; MySQL LIKE usually is not under its default collation.', 'MySQL returns 1/0 for a comparison; PostgreSQL returns a boolean, so use CASE or ::int to get numbers.'],
+    practice: 'Add a column with the length of each sequence and flag sequences whose length is a multiple of three.',
+  },
+};

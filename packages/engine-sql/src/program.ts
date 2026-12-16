@@ -33,6 +33,11 @@ export interface SqlRunMetrics {
    * interface is required to say so rather than presenting them as one measurement.
    */
   readonly planFromSeparateRun: boolean;
+  /**
+   * Rows the statement changed, as PostgreSQL counted them. `null` for a statement that reads,
+   * which is a different fact from a statement that changed zero rows.
+   */
+  readonly affectedRows: number | null;
 }
 
 /**
@@ -58,5 +63,15 @@ export interface SqlEngine extends Engine<SqlProgram, SqlStageState, SqlRelation
   /** The engine's self-reported version string, or null before it has been asked. */
   readonly serverVersion: string | null;
   readonly disposed: boolean;
+  /** Rebuild the writable dataset from its seed. A no-op for every read-only dataset. */
+  resetScratch(): Promise<void>;
+  /** Rebuild a writable dataset (the scratch workspace or a problem lab) from its seed. */
+  resetDataset(datasetId: string): Promise<void>;
+  /** How the query turns its inputs into its result, from PostgreSQL's own answers. */
+  trace(program: SqlProgram): Promise<import('./logical-trace.js').LogicalTrace>;
+  /** The query opened part by part: helper tables, inner questions, stacked results and window functions. */
+  walk(program: SqlProgram): Promise<ReadonlyArray<import('./walk.js').WalkPart>>;
+  /** Run a data-changing statement on a private copy of a case and report the state it leaves. */
+  checkChange(request: import('./pglite-engine.js').ChangeRequest): Promise<import('./pglite-engine.js').ChangeOutcome>;
   dispose(): Promise<void>;
 }

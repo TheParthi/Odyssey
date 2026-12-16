@@ -13,6 +13,11 @@ const fakeEngine = (): SqlEngine => ({
   integrity: [],
   serverVersion: null,
   disposed: false,
+  resetScratch: async () => {},
+  resetDataset: async () => {},
+  trace: () => Promise.reject(new Error('not used')),
+  walk: () => Promise.reject(new Error('not used')),
+  checkChange: () => Promise.reject(new Error('not used')),
   dispose: async () => {},
 });
 

@@ -1,0 +1,456 @@
+import type { LldChange } from '../../../change.js';
+import { CONTRACTS_B4 } from '../contracts-b4.js';
+
+const ops = (id: string): LldChange['ops'] => CONTRACTS_B4[id]?.ops ?? [];
+const refusal = (id: string, more: string): string => `${CONTRACTS_B4[id]?.refusal ?? ''}${more === '' ? '' : ` After the change also: ${more}`}`;
+const tweak = (id: string, changes: Readonly<Record<string, { fields?: string; does?: string }>>): LldChange['ops'] =>
+  ops(id).map((o) => {
+    const c = changes[o.op];
+    return c === undefined ? o : { ...o, fields: c.fields ?? o.fields, does: c.does === undefined ? o.does : `${o.does} ${c.does}` };
+  });
+
+/** Runnable requirement changes for the problems of batch-04 (see change.ts). */
+export const CHANGES_B4: Readonly<Record<string, LldChange>> = {
+  'lld-25': {
+    id: 'lld-25',
+    index: 1,
+    change: 'Hard close for charity auctions.',
+    ops: tweak('lld-25', {
+      list: { fields: `${CONTRACTS_B4['lld-25']?.ops[0]?.fields ?? ''}, charity?: boolean (default false)`, does: 'A charity listing appends ", hard close" to the output, and late bids on it never extend its close.' },
+    }),
+    refusal: refusal('lld-25', ''),
+    cases: [
+      {
+        name: 'a late bid on a charity auction does not extend it',
+        kind: 'example',
+        input: [
+          { op: 'list', id: 'C1', seller: 'sel', item: 'quilt', start: 50, step: 5, reserve: 0, opensAt: 0, closesAt: 60, charity: true },
+          { op: 'bid', auction: 'C1', bidder: 'ana', max: 80, at: 58 },
+          { op: 'tick', at: 60 },
+        ],
+        expected: ['C1: quilt by sel, from 50 (step 5), open 0–60, hard close', 'C1: ana leads at 50', 'C1 sold to ana for 50'],
+        why: 'The charity listing carries its own no-extension policy.',
+      },
+      {
+        name: 'ordinary auctions keep anti-sniping next to a charity one',
+        kind: 'edge',
+        input: [
+          { op: 'list', id: 'N1', seller: 'sel', item: 'lamp', start: 50, step: 5, reserve: 0, opensAt: 0, closesAt: 60 },
+          { op: 'list', id: 'C1', seller: 'sel', item: 'quilt', start: 50, step: 5, reserve: 0, opensAt: 0, closesAt: 60, charity: true },
+          { op: 'bid', auction: 'C1', bidder: 'ana', max: 80, at: 50 },
+          { op: 'bid', auction: 'N1', bidder: 'bo', max: 80, at: 57 },
+          { op: 'tick', at: 60 },
+          { op: 'tick', at: 62 },
+        ],
+        expected: ['N1: lamp by sel, from 50 (step 5), open 0–60', 'C1: quilt by sel, from 50 (step 5), open 0–60, hard close', 'C1: ana leads at 50', 'N1: bo leads at 50 | closes at 62 (extended)', 'C1 sold to ana for 50', 'N1 sold to bo for 50'],
+        why: 'The policy belongs to the listing, not to the whole house.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-26': {
+    id: 'lld-26',
+    index: 1,
+    change: 'Long jobs (hours).',
+    ops: [
+      ...ops('lld-26'),
+      { op: 'heartbeat', fields: 'job: string, worker: string, at: number', does: 'The lease holder says it is still working: the lease now runs to at + 30. Output: "<job> lease extended to <at + 30>", or "refused: <worker> does not hold <job>" when that worker does not hold the running job.' },
+    ],
+    refusal: refusal('lld-26', 'a heartbeat from a worker that was never registered ("Unknown worker").'),
+    cases: [
+      {
+        name: 'heartbeats keep a long job leased',
+        kind: 'example',
+        input: [
+          { op: 'worker', id: 'w1', slots: 1 },
+          { op: 'submit', id: 'J', runAt: 0, priority: 1, every: null, maxAttempts: 2 },
+          { op: 'tick', at: 0 },
+          { op: 'heartbeat', job: 'J', worker: 'w1', at: 25 },
+          { op: 'tick', at: 40 },
+          { op: 'heartbeat', job: 'J', worker: 'w1', at: 50 },
+          { op: 'tick', at: 70 },
+          { op: 'finish', job: 'J', worker: 'w1', ok: true, at: 75 },
+        ],
+        expected: ['w1: 1 slot(s)', 'J queued for 0 (priority 1)', 'J → w1', 'J lease extended to 55', 'nothing to do', 'J lease extended to 80', 'nothing to do', 'J done'],
+        why: 'Without heartbeats the lease would expire at 30 although the worker is alive.',
+      },
+      {
+        name: 'only the holder can extend the lease',
+        kind: 'failure',
+        input: [
+          { op: 'worker', id: 'w1', slots: 1 },
+          { op: 'worker', id: 'w2', slots: 1 },
+          { op: 'submit', id: 'J', runAt: 0, priority: 1, every: null, maxAttempts: 2 },
+          { op: 'tick', at: 0 },
+          { op: 'heartbeat', job: 'J', worker: 'w2', at: 10 },
+          { op: 'tick', at: 30 },
+        ],
+        expected: ['w1: 1 slot(s)', 'w2: 1 slot(s)', 'J queued for 0 (priority 1)', 'J → w1', 'refused: w2 does not hold J', 'J lease expired on w1; requeued; J → w1'],
+        why: 'Heartbeats are fenced like results: a stranger cannot keep a lease alive.',
+      },
+    ],
+    invalid: [{ name: 'heartbeat from an unknown worker', input: [{ op: 'heartbeat', job: 'J', worker: 'ghost', at: 0 }], error: 'Unknown worker', why: 'Only registered workers can report.' }],
+  },
+  'lld-27': {
+    id: 'lld-27',
+    index: 1,
+    change: 'WhatsApp channel.',
+    ops: tweak('lld-27', {
+      user: { fields: "id: string, channels: string[] ('email', 'sms', 'push', 'whatsapp', in order of preference), quiet: [fromHour, toHour] or null (may wrap midnight), optOut: categories", does: 'After the change "whatsapp" is a channel too.' },
+      send: { does: 'WhatsApp renders the full text prefixed with "WA: ".' },
+      outage: { does: '"whatsapp" can be marked down like any channel.' },
+    }),
+    refusal: refusal('lld-27', ''),
+    cases: [
+      {
+        name: 'whatsapp first, email as fallback',
+        kind: 'example',
+        input: [
+          { op: 'template', event: 'shipped', category: 'transactional', text: 'Your order {id} has shipped today' },
+          { op: 'user', id: 'u', channels: ['whatsapp', 'email'], quiet: null, optOut: [] },
+          { op: 'send', key: 'k1', user: 'u', event: 'shipped', data: { id: '7' }, at: 600 },
+          { op: 'outage', channel: 'whatsapp', down: true },
+          { op: 'send', key: 'k2', user: 'u', event: 'shipped', data: { id: '8' }, at: 610 },
+        ],
+        expected: ['template shipped (transactional)', 'u: whatsapp > email; no quiet hours', 'N1 sent via whatsapp — WA: Your order 7 has shipped today', 'whatsapp down', 'N2 sent via email — Your order 8 has shipped today'],
+        why: 'The new medium is one more channel in the registry; routing and fallback are unchanged.',
+      },
+      {
+        name: 'security goes to whatsapp as well',
+        kind: 'edge',
+        input: [
+          { op: 'template', event: 'login', category: 'security', text: 'New sign-in from a laptop in Pune' },
+          { op: 'user', id: 'u', channels: ['email', 'whatsapp'], quiet: null, optOut: [] },
+          { op: 'send', key: 'k1', user: 'u', event: 'login', data: {}, at: 0 },
+        ],
+        expected: ['template login (security)', 'u: email > whatsapp; no quiet hours', 'N1 sent via email, whatsapp — New sign-in from a laptop in Pune'],
+        why: 'AllReachable includes the new channel without being changed.',
+      },
+      {
+        name: 'whatsapp does not cut long text',
+        kind: 'edge',
+        input: [
+          { op: 'template', event: 'promo', category: 'marketing', text: 'Half price on every lamp this weekend only' },
+          { op: 'user', id: 'u', channels: ['whatsapp'], quiet: null, optOut: [] },
+          { op: 'send', key: 'k1', user: 'u', event: 'promo', data: {}, at: 0 },
+        ],
+        expected: ['template promo (marketing)', 'u: whatsapp; no quiet hours', 'N1 sent via whatsapp — WA: Half price on every lamp this weekend only'],
+        why: 'Each channel renders in its own way.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-28': {
+    id: 'lld-28',
+    index: 0,
+    change: 'A cleanup step must run whatever happens.',
+    ops: tweak('lld-28', {
+      define: { fields: "workflow: string, steps: array of { id: string, after: string[] (dependencies), retries: number (>= 0), runIf?: 'all-ok' (default), 'any-failed' or 'always' }", does: "A step with runIf 'always' waits until every step it follows is finished (ok, failed or skipped), then runs; it is never skipped." },
+    }),
+    refusal: refusal('lld-28', ''),
+    cases: [
+      {
+        name: 'cleanup runs after a failure',
+        kind: 'example',
+        input: [
+          { op: 'define', workflow: 'w', steps: [{ id: 'a', after: [], retries: 0 }, { id: 'b', after: ['a'], retries: 0 }, { id: 'clean', after: ['a', 'b'], retries: 0, runIf: 'always' }] },
+          { op: 'start', run: 'r', workflow: 'w', outcomes: { a: ['fail'] } },
+          { op: 'step', run: 'r' },
+          { op: 'step', run: 'r' },
+          { op: 'status', run: 'r' },
+        ],
+        expected: ['w: a → b → clean', 'r started (w)', 'r round 1: a failed; b skipped (a not ok)', 'r round 2: clean ok | r failed (a)', 'r failed — a failed, b skipped, clean ok'],
+        why: 'A skipped or failed dependency does not skip an always-run step.',
+      },
+      {
+        name: 'cleanup also runs after success, and waits for its dependencies',
+        kind: 'edge',
+        input: [
+          { op: 'define', workflow: 'w', steps: [{ id: 'a', after: [], retries: 1 }, { id: 'clean', after: ['a'], retries: 0, runIf: 'always' }] },
+          { op: 'start', run: 'r', workflow: 'w', outcomes: { a: ['fail', 'ok'] } },
+          { op: 'step', run: 'r' },
+          { op: 'step', run: 'r' },
+          { op: 'step', run: 'r' },
+        ],
+        expected: ['w: a → clean', 'r started (w)', 'r round 1: a failed, retrying (1 of 1)', 'r round 2: a ok', 'r round 3: clean ok | r succeeded'],
+        why: 'Always-run still waits while a dependency is pending or retrying.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-29': {
+    id: 'lld-29',
+    index: 1,
+    change: 'Limit versions to the last 10.',
+    ops: tweak('lld-29', {
+      upload: { does: 'Only the last 10 versions are kept: adding an 11th drops the oldest and releases its chunks (so they count as new when stored again). Version numbers keep counting.' },
+      restore: { does: 'Also subject to the 10-version limit; a dropped version cannot be restored ("has no version <n>").' },
+      read: { does: 'A dropped version gives "refused: <path> has no version <n>".' },
+      delete: { does: 'Counts and frees only the versions still kept.' },
+    }),
+    refusal: refusal('lld-29', ''),
+    cases: [
+      {
+        name: 'the eleventh version drops the first and frees its chunks',
+        kind: 'example',
+        input: [
+          { op: 'upload', user: 'ana', path: '/ana/f', content: 'aaaa' },
+          ...['b001', 'b002', 'b003', 'b004', 'b005', 'b006', 'b007', 'b008', 'b009', 'b010'].map((content) => ({ op: 'upload', user: 'ana', path: '/ana/f', content })),
+          { op: 'read', user: 'ana', path: '/ana/f', version: 1 },
+          { op: 'read', user: 'ana', path: '/ana/f', version: 2 },
+          { op: 'upload', user: 'ana', path: '/ana/f', content: 'aaaa' },
+          { op: 'ls', user: 'ana', path: '/ana' },
+          { op: 'delete', user: 'ana', path: '/ana/f' },
+        ],
+        expected: [
+          '/ana/f v1 (4 bytes, 4 new stored)',
+          ...[2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `/ana/f v${String(n)} (4 bytes, 4 new stored)`),
+          'refused: /ana/f has no version 1',
+          '/ana/f v2: b001',
+          '/ana/f v12 (4 bytes, 4 new stored)',
+          '/ana: f (v12)',
+          'deleted /ana/f (10 versions, freed 40 bytes)',
+        ],
+        why: 'Dropping a version must release its chunks, or the limit saves no storage.',
+      },
+      {
+        name: 'a dropped version cannot be restored',
+        kind: 'failure',
+        input: [
+          ...['v001', 'v002', 'v003', 'v004', 'v005', 'v006', 'v007', 'v008', 'v009', 'v010', 'v011'].map((content) => ({ op: 'upload', user: 'ana', path: '/ana/g', content })),
+          { op: 'restore', user: 'ana', path: '/ana/g', version: 1 },
+          { op: 'restore', user: 'ana', path: '/ana/g', version: 2 },
+        ],
+        expected: [...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `/ana/g v${String(n)} (4 bytes, 4 new stored)`), 'refused: /ana/g has no version 1', '/ana/g v12 = v2 (4 bytes, 0 new stored)'],
+        why: 'Restore looks versions up by number, not by position.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-30': {
+    id: 'lld-30',
+    index: 1,
+    change: 'Meal limit becomes per day, not per item.',
+    ops: tweak('lld-30', {
+      item: { fields: "report: string, category: 'meal', 'travel', 'lodging' or 'gift', amount: number (positive whole number), receipt: boolean, day?: number (default 1)", does: 'The day records when the expense happened.' },
+      submit: { does: 'After the change the meal limit applies per day: the meals of one day together may not exceed 1000 ("meal <day total> over limit 1000", listed first, by day).' },
+    }),
+    refusal: refusal('lld-30', ''),
+    cases: [
+      {
+        name: 'two meals on one day go over the limit together',
+        kind: 'example',
+        input: [
+          { op: 'employee', id: 'mo', manager: null },
+          { op: 'employee', id: 'ana', manager: 'mo' },
+          { op: 'report', id: 'E1', employee: 'ana' },
+          { op: 'item', report: 'E1', category: 'meal', amount: 600, receipt: true, day: 3 },
+          { op: 'item', report: 'E1', category: 'meal', amount: 500, receipt: true, day: 3 },
+          { op: 'submit', report: 'E1' },
+        ],
+        expected: ['mo has no manager', 'ana reports to mo', 'E1 draft for ana', 'E1: meal 600 with receipt — total 600', 'E1: meal 500 with receipt — total 1100', 'refused: E1 — meal 1100 over limit 1000'],
+        why: 'Each meal is under 1000, but the day is not.',
+      },
+      {
+        name: 'meals on different days are counted separately',
+        kind: 'edge',
+        input: [
+          { op: 'employee', id: 'mo', manager: null },
+          { op: 'employee', id: 'ana', manager: 'mo' },
+          { op: 'report', id: 'E1', employee: 'ana' },
+          { op: 'item', report: 'E1', category: 'meal', amount: 600, receipt: true, day: 3 },
+          { op: 'item', report: 'E1', category: 'meal', amount: 700, receipt: true, day: 4 },
+          { op: 'item', report: 'E1', category: 'meal', amount: 900, receipt: true, day: 5 },
+          { op: 'item', report: 'E1', category: 'meal', amount: 200, receipt: true, day: 5 },
+          { op: 'submit', report: 'E1' },
+        ],
+        expected: ['mo has no manager', 'ana reports to mo', 'E1 draft for ana', 'E1: meal 600 with receipt — total 600', 'E1: meal 700 with receipt — total 1300', 'E1: meal 900 with receipt — total 2200', 'E1: meal 200 with receipt — total 2400', 'refused: E1 — meal 1100 over limit 1000'],
+        why: 'Only day 5 is over; days 3 and 4 are fine on their own.',
+      },
+      {
+        name: 'a multi-day trip within the daily limit is approved',
+        kind: 'edge',
+        input: [
+          { op: 'employee', id: 'mo', manager: null },
+          { op: 'employee', id: 'ana', manager: 'mo' },
+          { op: 'report', id: 'E1', employee: 'ana' },
+          { op: 'item', report: 'E1', category: 'meal', amount: 800, receipt: true, day: 1 },
+          { op: 'item', report: 'E1', category: 'meal', amount: 800, receipt: true, day: 2 },
+          { op: 'submit', report: 'E1' },
+        ],
+        expected: ['mo has no manager', 'ana reports to mo', 'E1 draft for ana', 'E1: meal 800 with receipt — total 800', 'E1: meal 800 with receipt — total 1600', 'E1 submitted (total 1600); approvals: mo'],
+        why: 'The limit is per day, not per report.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-31': {
+    id: 'lld-31',
+    index: 1,
+    change: 'Upgrades during a trial.',
+    ops: tweak('lld-31', {
+      upgrade: { does: 'During a trial the switch is allowed and free: "<sub>: <old> → <new> on day <day>, no charge during trial"; the trial-end invoice uses the new plan.' },
+    }),
+    refusal: refusal('lld-31', ''),
+    cases: [
+      {
+        name: 'upgrade during a trial is free and the first invoice uses the new plan',
+        kind: 'example',
+        input: [
+          { op: 'plan', id: 'basic', price: 300 },
+          { op: 'plan', id: 'pro', price: 900 },
+          { op: 'subscribe', sub: 'S1', customer: 'ana', plan: 'basic', day: 0, trialDays: 14 },
+          { op: 'upgrade', sub: 'S1', plan: 'pro', day: 5 },
+          { op: 'advance', day: 14 },
+        ],
+        expected: ['plan basic: 300 per 30 days', 'plan pro: 900 per 30 days', 'S1: ana on basic, trial until day 14', 'S1: basic → pro on day 5, no charge during trial', 'day 14: S1 trial ended; invoice 900 paid'],
+        why: 'Trialing gains a legal upgrade transition.',
+      },
+      {
+        name: 'a trial still cannot move to a cheaper plan by upgrade',
+        kind: 'edge',
+        input: [
+          { op: 'plan', id: 'basic', price: 300 },
+          { op: 'plan', id: 'pro', price: 900 },
+          { op: 'subscribe', sub: 'S1', customer: 'ana', plan: 'pro', day: 0, trialDays: 14 },
+          { op: 'upgrade', sub: 'S1', plan: 'basic', day: 3 },
+        ],
+        expected: ['plan basic: 300 per 30 days', 'plan pro: 900 per 30 days', 'S1: ana on pro, trial until day 14', 'refused: basic is not an upgrade from pro; use downgrade'],
+        why: 'The new transition keeps the upgrade rule.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-32': {
+    id: 'lld-32',
+    index: 1,
+    change: '30-day returns for premium members.',
+    ops: tweak('lld-32', {
+      place: { fields: 'order: string, lines: array of [sku, qty] pairs, premium?: boolean (default false)', does: 'A premium order gets a 30-day return window instead of 7; the policy is fixed at placement.' },
+      return: { does: 'The window is the order\'s own: 7 days, or 30 for a premium order.' },
+    }),
+    refusal: refusal('lld-32', ''),
+    cases: [
+      {
+        name: 'premium order returns after 20 days, ordinary one cannot',
+        kind: 'example',
+        input: [
+          { op: 'stock', sku: 'mug', qty: 10, price: 50 },
+          { op: 'place', order: 'O1', lines: [['mug', 1]], premium: true },
+          { op: 'place', order: 'O2', lines: [['mug', 1]] },
+          { op: 'ship', order: 'O1', lines: [['mug', 1]] },
+          { op: 'ship', order: 'O2', lines: [['mug', 1]] },
+          { op: 'deliver', shipment: 'S1', day: 1 },
+          { op: 'deliver', shipment: 'S2', day: 1 },
+          { op: 'return', order: 'O1', sku: 'mug', qty: 1, day: 20 },
+          { op: 'return', order: 'O2', sku: 'mug', qty: 1, day: 20 },
+        ],
+        expected: ['mug: 10 in stock at 50', 'O1 placed: 1 mug; 50 authorised', 'O2 placed: 1 mug; 50 authorised', 'S1 for O1: 1 mug; captured 50 | O1 shipped', 'S2 for O2: 1 mug; captured 50 | O2 shipped', 'S1 delivered | O1 delivered', 'S2 delivered | O2 delivered', 'O1 returned 1 mug; refunded 50; mug stock 9', 'refused: return window for O2 closed on day 8'],
+        why: 'The policy belongs to the order, chosen when it is placed.',
+      },
+      {
+        name: 'the premium window still closes',
+        kind: 'failure',
+        input: [
+          { op: 'stock', sku: 'mug', qty: 10, price: 50 },
+          { op: 'place', order: 'O1', lines: [['mug', 2]], premium: true },
+          { op: 'ship', order: 'O1', lines: [['mug', 2]] },
+          { op: 'deliver', shipment: 'S1', day: 2 },
+          { op: 'return', order: 'O1', sku: 'mug', qty: 1, day: 32 },
+          { op: 'return', order: 'O1', sku: 'mug', qty: 1, day: 33 },
+        ],
+        expected: ['mug: 10 in stock at 50', 'O1 placed: 2 mug; 100 authorised', 'S1 for O1: 2 mug; captured 100 | O1 shipped', 'S1 delivered | O1 delivered', 'O1 returned 1 mug; refunded 50; mug stock 9', 'refused: return window for O1 closed on day 32'],
+        why: '30 days after the last delivery, inclusive.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-33': {
+    id: 'lld-33',
+    index: 1,
+    change: 'Monthly limit as well as daily.',
+    ops: tweak('lld-33', {
+      open: { does: 'After the change transfers out are also limited per month (days 0–29, 30–59, ...): basic 12000, full 200000.' },
+      transfer: { does: 'After the daily check: "refused: <from>\'s monthly limit <limit> would be exceeded (<total this month>)".' },
+    }),
+    refusal: refusal('lld-33', ''),
+    cases: [
+      {
+        name: 'the monthly limit stops a transfer the daily limit allows, and resets next month',
+        kind: 'example',
+        input: [
+          { op: 'open', user: 'ana', kyc: 'basic' },
+          { op: 'open', user: 'bo', kyc: 'full' },
+          { op: 'topup', id: 't1', user: 'ana', amount: 10000 },
+          { op: 'transfer', id: 'x1', from: 'ana', to: 'bo', amount: 5000, day: 1 },
+          { op: 'transfer', id: 'x2', from: 'ana', to: 'bo', amount: 5000, day: 2 },
+          { op: 'topup', id: 't2', user: 'ana', amount: 10000 },
+          { op: 'transfer', id: 'x3', from: 'ana', to: 'bo', amount: 3000, day: 3 },
+          { op: 'transfer', id: 'x4', from: 'ana', to: 'bo', amount: 2000, day: 3 },
+          { op: 'transfer', id: 'x5', from: 'ana', to: 'bo', amount: 3000, day: 30 },
+        ],
+        expected: [
+          'ana: wallet opened (basic KYC)',
+          'bo: wallet opened (full KYC)',
+          't1: ana +10000 from bank (balance 10000)',
+          'x1: ana → bo 5000 (ana 5000, bo 5000)',
+          'x2: ana → bo 5000 (ana 0, bo 10000)',
+          't2: ana +10000 from bank (balance 10000)',
+          "refused: ana's monthly limit 12000 would be exceeded (13000)",
+          'x4: ana → bo 2000 (ana 8000, bo 12000)',
+          'x5: ana → bo 3000 (ana 5000, bo 15000)',
+        ],
+        why: 'The month total comes from the ledger, like the day total; a new month starts at zero.',
+      },
+    ],
+    invalid: [],
+  },
+  'lld-34': {
+    id: 'lld-34',
+    index: 0,
+    change: 'Prices rise 10% after 80% sold.',
+    ops: tweak('lld-34', {
+      hold: { does: 'After the change, a ticket whose position (issued + i) is at or above 80% of the capacity costs 10% more, rounded, than its early-bird or regular price.' },
+    }),
+    refusal: refusal('lld-34', ''),
+    cases: [
+      {
+        name: 'the last fifth of the tickets costs 10% more',
+        kind: 'example',
+        input: [
+          { op: 'event', id: 'E', types: [{ name: 'GA', capacity: 10, early: 0, earlyPrice: 0, price: 100 }] },
+          { op: 'hold', hold: 'h1', customer: 'a', event: 'E', type: 'GA', qty: 4, at: 0 },
+          { op: 'hold', hold: 'h2', customer: 'b', event: 'E', type: 'GA', qty: 4, at: 0 },
+          { op: 'hold', hold: 'h3', customer: 'c', event: 'E', type: 'GA', qty: 2, at: 0 },
+        ],
+        expected: ['E: GA 10 (100)', 'h1: a holds 4 GA for 400 until 10', 'h2: b holds 4 GA for 400 until 10', 'h3: c holds 2 GA for 220 until 10'],
+        why: 'Tickets 9 and 10 of 10 are past 80% sold.',
+      },
+      {
+        name: 'a hold that crosses 80% pays per ticket',
+        kind: 'edge',
+        input: [
+          { op: 'event', id: 'E', types: [{ name: 'GA', capacity: 10, early: 0, earlyPrice: 0, price: 100 }] },
+          { op: 'hold', hold: 'h1', customer: 'a', event: 'E', type: 'GA', qty: 4, at: 0 },
+          { op: 'hold', hold: 'h2', customer: 'b', event: 'E', type: 'GA', qty: 3, at: 0 },
+          { op: 'hold', hold: 'h3', customer: 'c', event: 'E', type: 'GA', qty: 3, at: 0 },
+        ],
+        expected: ['E: GA 10 (100)', 'h1: a holds 4 GA for 400 until 10', 'h2: b holds 3 GA for 300 until 10', 'h3: c holds 3 GA for 320 until 10'],
+        why: 'Ticket 8 is at 70% issued (regular), tickets 9 and 10 are surged: 100 + 110 + 110.',
+      },
+      {
+        name: 'released tickets fall back below 80%',
+        kind: 'edge',
+        input: [
+          { op: 'event', id: 'E', types: [{ name: 'GA', capacity: 5, early: 2, earlyPrice: 50, price: 100 }] },
+          { op: 'hold', hold: 'h1', customer: 'a', event: 'E', type: 'GA', qty: 4, at: 0 },
+          { op: 'tick', at: 10 },
+          { op: 'hold', hold: 'h2', customer: 'b', event: 'E', type: 'GA', qty: 3, at: 11 },
+        ],
+        expected: ['E: GA 5 (first 2 at 50, then 100)', 'h1: a holds 4 GA for 300 until 10', 'h1 expired: 4 GA released', 'h2: b holds 3 GA for 200 until 21'],
+        why: 'Of 5 tickets only the fifth is past 80%; the first hold (50 + 50 + 100 + 100) stops short of it, and after the release demand is read again from what is issued now.',
+      },
+    ],
+    invalid: [],
+  },
+};

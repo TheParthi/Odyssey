@@ -1,6 +1,7 @@
 {
   "name": "@odyssey/engine-sql",
   "version": "0.1.0-dev",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
@@ -9,7 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite": "0.6.1",
     "@odyssey/contracts": "0.1.0-dev",
     "@odyssey/provenance": "0.1.0-dev"
   }

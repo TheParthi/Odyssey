@@ -1,0 +1,19 @@
+int solve(vector<vector<int>>& edges) {
+    int n = edges.size();
+    int best = 0;
+    for (int mask = 0; mask < (1 << (n - 1)); mask++) {
+        vector<bool> used(n, false);
+        bool ok = true;
+        int sum = 0;
+        for (int e = 1; e < n && ok; e++) {
+            if (((mask >> (e - 1)) & 1) == 1) {
+                if (used[e] || used[edges[e][0]]) ok = false;
+                used[e] = true;
+                used[edges[e][0]] = true;
+                sum += edges[e][1];
+            }
+        }
+        if (ok && sum > best) best = sum;
+    }
+    return best;
+}

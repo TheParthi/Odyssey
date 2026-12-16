@@ -1,0 +1,19 @@
+from typing import Any, List, Optional
+
+class Solution:
+    def __init__(self, tree: Optional[TreeNode]):
+        self.stack = []
+        self._push_left(tree)
+
+    def _push_left(self, node):
+        while node:
+            self.stack.append(node)
+            node = node.left
+
+    def next(self) -> int:
+        node = self.stack.pop()
+        self._push_left(node.right)
+        return node.val
+
+    def hasNext(self) -> bool:
+        return len(self.stack) > 0
