@@ -65,7 +65,7 @@ an aspiration.
 |---|---|---|---|
 | **G-A · Product design** | Token set defined and used on every v0.1 surface; **zero ad-hoc values** | Review + lint | 📋 new |
 | **G-B · UX completeness** | Every interaction in Doc 08 §8's twelve groups that v0.1 claims is implemented, keyboard-reachable, and has defined loading / empty / error / success states | **Enumeration** against Doc 08 §8 | 📋 new |
-| **G-C · Functional completeness** | **No non-functional control ships.** No empty buttons, no decorative features, no placeholder panels | Enumeration | 📋 new |
+| **G-C · Functional completeness** | **No non-functional control ships.** No empty buttons, no decorative features, no placeholder panels. **`[OWNER-APPROVED EXCEPTION 2026-12-05]`** — one, and only one: the five `planned` studios in the rail and on the studio index. They stay, visibly badged *Soon*, `disabled`, and non-navigable. The exception is explicit and conditional, not an unconditional PASS; its full terms are in `../decisions/G-C-DISCLOSED-EXCEPTION.md` | Enumeration | 📋 new |
 | **G-D · Execution correctness** | `AC-MVP-01` / `02` / `03` / `06` / `07` | Already specified | ✅ exists (Phase 0) |
 | **G-E · Educational correctness** | `educationally-reviewed` required to publish; the nine-point checklist actually used | Doc 07 §5; efficacy via spike `S15` | ✅ exists · 🔬 **unvalidated** |
 | **G-F · Accessibility** | WCAG 2.1 AA on non-visualisation UI; keyboard-complete; accessible data equivalent **or** a documented limitation | `AC-MVP-22` / `23` / `24` / `25` | ✅ exists · 🔬 needs an `S11` participant |
@@ -94,7 +94,7 @@ ten places where nothing testable existed.
 
 | ID | Criterion | Why it was needed | Gate |
 |---|---|---|---|
-| **`Q-G1`** | All ten of Doc 08 §2.3's steps demonstrably work **end to end for ≥ 3 concepts**, not just a single filtering query | `AC-MVP-08/09` specify two journeys; one worked example is not a working workflow | G-B |
+| **`Q-G1`** | The end-to-end learning workflow of **`J1` (8 steps)** and **`J2` (7 steps)**, `../phase0/02-personas-and-journeys.md` §2, demonstrably works **end to end for ≥ 3 concepts**, not just a single filtering query | `AC-MVP-08/09` specify two journeys; one worked example is not a working workflow. **`[AMENDED 2026-12-05, owner decision: option A]`** — the original wording cited *"all ten of Doc 08 §2.3's steps"*. `08-ux-and-interaction.md` has **no §2.3** in any committed revision and **no ten-step list exists anywhere in the baseline**; the coverage column's own `AC-MVP-08/09` resolve to `J1` and `J2`, which are the real step lists. The substantive clause — ≥ 3 concepts, end to end, not just filtering — is **unchanged**. See `../decisions/Q-G1-OWNER-DECISION.md` and `../decisions/Q-G1-CITATION-CORRECTION.md` | G-B |
 | **`Q-G2`** | **Every** error, empty and failure state **names a next action** — verified by **enumeration**, not assertion | `AC-MVP-19` + Doc 08 §2 principle 5 existed as prose with nothing to check | G-B, G-C |
 | **`Q-G3`** | **Prediction locking verified by test** | **L2 predictive competency is unmeasurable without it** (Doc 08 §8). The single most load-bearing interaction in the product had no test. | G-B, G-D |
 | **`Q-G4`** | **P12 non-silence**: first-run disclosure of where work is stored, an explicit persistent-storage request, and a **proactive export prompt** | `AC-MVP-18` covers persistence, not the learner *knowing*. Carries principle 12 and risk `R15`. | G-B |
@@ -197,7 +197,7 @@ has been run**, because no code exists.
 
 | ID | Method | Who / what performs it | Automatable? |
 |---|---|---|---|
-| `Q-G1` | Three scripted end-to-end runs over distinct concepts, each covering all ten §2.3 steps | Integration test + manual walkthrough | Partly |
+| `Q-G1` | Scripted end-to-end runs over ≥ 3 distinct concepts, covering `J1`'s 8 and `J2`'s 7 steps **`[AMENDED 2026-12-05]`** | Integration test + manual walkthrough | Partly |
 | `Q-G2` | **Enumeration**: list every state, assert each names a next action | Checklist + test per state | Partly — the *presence* of a message automates; its *usefulness* does not |
 | `Q-G3` | Test asserting a locked prediction cannot be altered after execution begins | Unit + integration test | **Yes** |
 | `Q-G4` | Three behaviours observed on a clean profile: disclosure, storage request, export prompt | Manual + test | Partly |

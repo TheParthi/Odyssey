@@ -99,7 +99,7 @@ both.** A backup that is only checked for "files are there" would have shipped t
 | | |
 |---|---|
 | `evidence/s16-raw.json` and `evidence/s16b-raw.json` | **2 bytes each, containing `{`** — not valid JSON **at source**. The named raw outputs for `S16` are `s16-output.txt` and `s16b-editors.txt`, which are intact. **Pre-existing, not caused by the backup**, and recorded here rather than altered: raw evidence is not rewritten after the fact |
-| `docs/README.md` | Still describes the repository as Phase 0 only. Left as-is per `00` §4.1 — a presentation decision for the owner |
+| `docs/README.md` | ~~Still describes the repository as Phase 0 only.~~ **Fixed 2026-12-06**: the index now opens on the real state — six studios, a prepared release candidate, no licence — and lists every validation record. Recorded in [`validation/23-documentation-audit.md`](validation/23-documentation-audit.md) |
 
 ## 6. Remaining risks
 
@@ -123,3 +123,47 @@ cd s17/old && tar -xzf pglite-0.5.14-node_modules.tgz      # restores PGlite 0.5
 ```
 
 Reproduction instructions for every spike: `docs/phase1/15-research-limitations.md` §5.2–5.3a.
+
+---
+
+## 8. The local snapshot store, and what verifying it actually found
+
+| | |
+|---|---|
+| **Added** | 2026-12-06 |
+| **Where** | `C:\odyssey-snapshots` — **thirteen** snapshots as of 2026-12-06, the latest being `2026-12-06d-release-finalisation` (424 files; `2026-12-06c-completion-sprint` before it) (428 files, verified by extraction as well as by hash; the archive's SHA-256 is in the snapshot's own `README.md` and `SHA256SUMS.archive.posix.txt`, not repeated here — a hash recorded inside the tree it hashes can never be correct). Ten as of this document's original date, each a `tar.gz` of the working tree plus its checksums and `git status -uall`. **None has been deleted, moved or overwritten** |
+| **Why it is separate from §1** | This store holds the work while it is **uncommitted by instruction**. The two GitHub repositories hold only what has been pushed, and nothing has been pushed since `6645708` |
+| **Verified** | **All ten archives are intact**, by recomputing SHA-256 and comparing against the hash recorded at capture |
+
+**What verifying it found — part of it already known, and credited:** the checksum files of the
+six earliest snapshots carry a UTF-8 BOM and CRLF line endings, and three of those store a bare
+hash with no filename field, so `sha256sum -c` fails on all six — reporting, misleadingly, that
+the archive is missing.
+
+The bare-digest problem was **already recorded on 2026-12-05** in
+[`validation/05-consolidated-acceptance-matrix.md`](validation/05-consolidated-acceptance-matrix.md)
+§*Snapshot integrity*, for the three snapshots it then affected, and those three were compared by
+hand and matched. What today's run added is that the defect is **broader than three** — BOM and
+CRLF make three *more* files unverifiable for a different reason than the missing filename — and
+that it was never fixed, only noted. **A backup whose verification command fails is a backup
+nobody verifies.** The archives themselves were fine; the records of them were not usable.
+
+Each snapshot now carries an additional `SHA256SUMS.archive.posix.txt` (LF, no BOM, correct
+format). **No original checksum file was altered or removed** — a historical record that is
+wrong is still the historical record. The full account, including the per-snapshot table, is in
+`C:\odyssey-snapshots\VERIFICATION-2026-12-06.md`, which is outside this repository because the
+store is.
+
+**The single-provider risk in §6 is now worse than it reads, not better:** the snapshot store is
+on `C:`, and `C:` and `E:` are partitions of the same physical SSD. Thirteen verified snapshots
+and the working tree share one disk. An external destination remains the open item.
+
+### The final snapshot of the release candidate
+
+`2026-12-06d-release-finalisation`, taken after the documentation audit and the release artefacts.
+**424 files**, against snapshot `c`'s 428: `428 − 14 + 10`, where the 14 are `tsconfig.tsbuildinfo`
+build artefacts now excluded and the 10 are the new release and record documents plus
+`browserStore.test.ts`. The two file lists were compared with `comm`, not by eye. Verified at
+capture by `sha256sum -c` **and** by extraction — file count, the closed storage finding, the
+corrected README, the seven commit groups and the seal all checked inside the extracted copy.
+The archive's hash lives in the snapshot's own `SHA256SUMS.archive.posix.txt` and nowhere else.

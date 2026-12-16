@@ -106,3 +106,21 @@ Separate from the `G-*` corrections: these are changes the **decisions** require
    `../phase0.5-owner-review/09-comprehensive-owner-review-record.md` §1). A review that got three
    things wrong about its own findings is not a review whose remaining findings should be taken on
    trust.
+
+---
+
+## Addendum, 2026-12-05 — `Q-G1`'s citation
+
+| | |
+|---|---|
+| **ID** | `C-10` |
+| **What was wrong** | `Q-G1`, in `../phase0.5/15-professional-first-release-standard.md` §3, required *"all ten of **Doc 08 §2.3's** steps"*. `../phase0.5/08-ux-and-interaction.md` has **no §2.3** — not in either committed revision (`05c95b2`, `08f76d8`), each of which returns **zero** occurrences of the string `2.3`. Its §2 is **eight principles**, not ten steps. **No ten-step list exists anywhere in the repository or in any commit of its history**, and no numbered list under `docs/` reaches item 10 |
+| **Where it came from** | Transcribed verbatim from `../phase0.5-owner-review/09-comprehensive-owner-review-record.md:207` §F.3 and adopted by owner decision `Q-10`. The likeliest source of "ten" is the immediate neighbourhood: §F.3 is itself a list of **ten** criteria, and `Q-G7` in the same table counts **ten** core flows |
+| **Correction applied** | The citation now reads **`J1` (8 steps) and `J2` (7 steps), `../phase0/02-personas-and-journeys.md` §2** — which is what the row's own coverage column, `AC-MVP-08/09`, already resolved to. Marked in place as `[AMENDED 2026-12-05, owner decision: option A]`, and the verification-method row in §5 is amended to match |
+| **What was NOT changed** | The substantive clause: **≥ 3 concepts, end to end, not just a single filtering query.** It is unchanged, and the amendment makes `Q-G1` **harder** to pass, not easier — fifteen enumerated steps can be audited where "ten steps of a section that does not exist" could only ever pass by default |
+| **Owner decision** | Option A, 2026-12-05. Logged as `D-023` in [`DECISION-LOG.md`](DECISION-LOG.md). Full analysis in [`Q-G1-OWNER-DECISION.md`](Q-G1-OWNER-DECISION.md); the investigation is in [`Q-G1-CITATION-CORRECTION.md`](Q-G1-CITATION-CORRECTION.md) |
+| **The verbatim record** | `09-comprehensive-owner-review-record.md` is **not** edited. It is a verbatim record and stays one; the correction lives here and in the normative standard, exactly as `D-3` was handled |
+| **Consequence** | `Q-G1` stays **PARTIAL**. The amendment did not close it — it made the gap nameable. `J1` scores 7 of 8 and `J2` 4 of 7 fully, so a JOIN lesson was authored (`sql-06-join`) and `J2` still has two partial steps and one that this dataset cannot demonstrate |
+
+`[CONSTRAINT]` **No ten steps were invented.** The option that would have recovered the original
+number required a list only the owner could supply, and it does not exist.

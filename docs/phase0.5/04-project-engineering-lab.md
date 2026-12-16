@@ -2,6 +2,14 @@
 
 Phase 0.5 · Odyssey · 2026-12-03 · `[RECOMMENDED]` — new module
 
+> **Implementation status, 2026-12-06.** This is the specification, not a description of what
+> exists. **Three** of the ten projects are implemented to the full twelve-part workflow — the
+> task tracker on `ody@1`, the library reporting tool on PGlite with its own `library-v1`
+> dataset, and a small HTTP API on `odyssey-http@1`. Projects **4 to 10 are not built** and sit
+> behind the evaluation gate. **Part 11 of the twelve-part structure (deployment) is marked
+> `not-implementable` in the interface** rather than quietly skipped. What is built is recorded
+> in [`validation/21-completion-sprint-2026-12-06.md`](../validation/21-completion-sprint-2026-12-06.md) §2.
+
 ---
 
 ## 1. Why this module exists

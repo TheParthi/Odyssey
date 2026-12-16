@@ -2,10 +2,14 @@
 
 | | |
 |---|---|
-| **Status** | **Proposed** — awaiting owner review of the Phase 2 architecture package |
+| **Status** | **Accepted, and now a product commitment.** Decision `D-C` on 2026-12-06 made local-only storage **permanent** — no server storage, no telemetry, no sync, no recovery — rather than a property of v0.1. The commitment is stated to learners in [`../PRIVACY.md`](../PRIVACY.md) §*The commitment*; the log entry is in [`DECISION-LOG.md`](DECISION-LOG.md) |
 | **Date** | 2026-12-05 |
 | **Phase** | 2 (architecture) |
-| **Related** | `phase1/06-s7-persistence.md` · `phase1/14-product-feasibility.md` §2 · `R15` · open owner decision `D-9` |
+| **Related** | `phase1/06-s7-persistence.md` · `phase1/14-product-feasibility.md` §2 · `R15` · owner decision `D-C` (**decided 2026-12-06**) |
+
+> **Nothing below this line has been edited.** `D-C` did not change the architecture — it changed
+> what the product is allowed to promise about it. If sync is ever wanted it needs a **new ADR
+> superseding this one**, not an amendment here.
 
 ---
 

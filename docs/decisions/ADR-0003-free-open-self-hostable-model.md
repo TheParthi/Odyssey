@@ -2,10 +2,15 @@
 
 | | |
 |---|---|
-| **Status** | Accepted |
+| **Status** | **Partly superseded, 2026-12-06** — accepted as written below, except that items **4 (self-hostable)** and **5 (open-source)** were reversed by the owner's decision `D-A`. See [`ADR-0016`](ADR-0016-proprietary-all-rights-reserved.md). Items 1, 2, 3, 6 and 7 stand |
 | **Date** | 2026-12-03 |
 | **Decided by** | Owner (hard requirement from the brief) |
-| **Related** | [ADR-0002](ADR-0002-sql-studio-as-anchor.md) |
+| **Related** | [ADR-0002](ADR-0002-sql-studio-as-anchor.md) · [ADR-0016](ADR-0016-proprietary-all-rights-reserved.md) |
+
+> **Nothing below this line has been edited.** A decision record that is rewritten when the
+> decision changes stops being a record. `ADR-0016` carries the reversal, its reasoning and what
+> it costs — including that `R10`'s main mitigation is gone and that `AC-MVP-12` no longer
+> describes the product.
 
 ---
 

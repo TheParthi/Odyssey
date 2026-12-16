@@ -295,6 +295,22 @@ requires.
 
 ---
 
+## 9.6 Scope: `H-6` covers the original five lessons, and deliberately not the two join lessons
+
+The curriculum has **seven** lessons as of 2026-12-05. `H-6` covers **five** — `sql-01-select`
+through `sql-05-plan` — and that is a decision, not an oversight.
+
+| | |
+|---|---|
+| **Why not seven** | §9.3's thresholds were **pre-registered and dated on 2026-12-05 against a five-lesson variant**, before the planted variant existed. Adding two lessons changes the number of planted defects, the detection denominator and the false-positive baseline, so every pre-registered number would have to be rewritten. **Re-registering thresholds after the fact is the exact thing pre-registration exists to prevent**, and the temptation would be to pick numbers the study then meets |
+| **Why it costs nothing** | `H-6` measures whether **human review catches planted defects**. It is a study of the *method*, not an audit of the *content*. Five lessons is enough to measure the method; it was enough on 2026-12-05 and the two new lessons do not make it less so |
+| **What covers lessons 6 and 7 instead** | `G-E` — [`G-E-REVIEW-SESSION.md`](G-E-REVIEW-SESSION.md), which reviews **all seven** real lessons and whose §4 names the specific claim worth attacking in each, including the three reconciliations in `sql-06-join` and the diagnosis path in `sql-07-join-fix`. `G-E` is also the gate that lifts *not reviewed yet*; `H-6` never does |
+| **If the owner wants seven** | That is a legitimate choice and it is **a new pre-registration**: new thresholds, newly dated, recorded as superseding §9.3, with the old numbers kept visible. It must happen **before** the planted variant is authored. It is not a document edit |
+
+`[CONSTRAINT]` Nothing in this pack may be read as saying lessons 6 and 7 have been reviewed, or
+that they are exempt from review. They are unreviewed, they print *not reviewed yet*, and they
+are inside `G-E`'s scope and outside `H-6`'s.
+
 ## 10. `H-6` readiness checklist
 
 The conditional authorisation from `D-3` is unchanged: **`S15`/`H-6` runs when two or three
@@ -311,7 +327,7 @@ weakens that, and nothing below has been executed.
 | 6 | Debrief script | **Done** — §8.5. Its second question is the study's most valuable output |
 | 7 | Data handling, with nothing collected that needs a retention policy | **Done** — §8.6, which is why unsettled `D-9` does not block this |
 | 8 | Planted-error methodology, class mix constrained | **Done** — §9.1–9.2 |
-| 9 | Thresholds **pre-registered and dated** before the variant exists | **Done** — §9.3, 2026-12-05 |
+| 9 | Thresholds **pre-registered and dated** before the variant exists | **Done** — §9.3, 2026-12-05. Scope held at five lessons for the reason in §9.6; the two join lessons added later are `G-E`'s, not this study's |
 | 10 | Per-reviewer measures defined | **Done** — §9.4 |
 | 11 | Reporting rule — published whatever it says | **Done** — §9.5 |
 | 12 | Recording instrument | **Done** — §7 |

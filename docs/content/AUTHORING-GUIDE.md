@@ -4,35 +4,41 @@
 |---|---|
 | **For** | Someone who knows SQL, has never seen this repository, and wants to add a lesson or a unit |
 | **Criterion this answers** | **`Q-G8`** — *"one authoring guide sufficient for a stranger to add a unit"*, which is also the measurement for risk `R18` (contributor onboarding) |
-| **Honest status** | **The commands in §1 have been run and verified on a clean copy (§1.2). No stranger has used this guide.** `Q-G8` is satisfied by a stranger succeeding with it, not by its existence, so the criterion stays open until someone who did not write Odyssey uses it and reports where it failed them. The test package for that is §11 |
+| **Honest status** | **The commands in §1 have been run and verified on a clean clone of the public repository (§1). No stranger has used this guide.** `Q-G8` is satisfied by a stranger succeeding with it, not by its existence, so the criterion stays open until someone who did not write Odyssey uses it and reports where it failed them. The test package for that is §11 |
 | **You will need** | Node (this repo is developed on v24), about 2 GB free disk for `node_modules`, and a browser |
 
 ---
 
 ## 1. Get it running
 
-> ### Read this first — as of 2026-12-05 the clone does not contain the application
+> ### The clone contains the application, as of 2026-12-05
 >
-> `git clone` of `https://github.com/TheParthi/Odyssey.git` gives you **`README.md`,
-> `.gitattributes` and `docs/` and nothing else.** `apps/`, `packages/`, `e2e/`, `scripts/`,
-> `package.json` and `package-lock.json` are all **untracked** in the owner's working tree, so
-> there is no code and no `package.json` on the remote and `npm install` has nothing to install.
+> Until 2026-12-05 it did not: the remote held `README.md` and `docs/` and nothing else, and this
+> guide carried a warning saying so. Commit **`6645708`** pushed the application, and a clean clone
+> was then run from start to finish to check that the five commands below actually work for someone
+> who has never seen this repository.
 >
-> **Verified, not assumed:** cloning the repository into an empty directory produced exactly
-> those three entries, and `test -f package.json` failed.
+> **Measured on a clean clone into an empty directory, 2026-12-05:**
 >
-> **Until the owner commits and pushes the application, ask them for the working tree
-> directly.** Everything below works once you have it — that has been tested on a clean copy
-> with no `node_modules` (§1.2).
+> | Step | Real result |
+> |---|---|
+> | `git clone` | **2.3 s**, and `apps/`, `packages/`, `e2e/`, `scripts/`, `package.json` and `package-lock.json` are all present |
+> | `npm ci` | **6.9 s**, 109 packages, **0 vulnerabilities** |
+> | `npm run check` | **two** typechecks (the solution, then `e2e/`), **five** lints, **679 tests in 36 files, all passing**. The clean-clone run was timed at **8.6 s** when the suite held 157 tests; it has grown steadily since — six studios' worth of content now — and that timing is not re-measured on every change |
+> | `npm run dev` | ready in **292 ms**, `http://localhost:5173/` returns **HTTP 200** |
+>
+> The same commands also run on Linux in CI on every push:
+> [`.github/workflows/check.yml`](../../.github/workflows/check.yml), first green run
+> [47510299814](https://github.com/TheParthi/Odyssey/actions/runs/47510299814).
 
 ### 1.1 The commands
 
 ```bash
-git clone https://github.com/TheParthi/Odyssey.git   # see the warning above
+git clone https://github.com/TheParthi/Odyssey.git
 cd Odyssey
-npm ci               # or `npm install` if there is no lockfile
+npm ci               # the lockfile is committed; this is what CI runs
 npm run dev          # http://localhost:5173
-npm run check        # typecheck + 3 lints + 144 tests, ~1 minute
+npm run check        # 2 typechecks + 5 lints + 679 tests
 ```
 
 `npm ci` is preferred over `npm install`: it installs exactly what `package-lock.json` pins, which
@@ -46,17 +52,17 @@ On 2026-12-05, on a **clean copy of the working tree in a different directory wi
 | Command | Result |
 |---|---|
 | `npm ci` | **exit 0**, 0 vulnerabilities |
-| `npm run check` | **exit 0** — 15 test files, **144 tests passed** |
+| `npm run check` | **exit 0** — 27 test files, **551 tests passed** |
 | `npm run dev` | Vite ready in 316 ms; `GET /` returned **200** and the page title `Odyssey` |
 | `npx vite build` (in `apps/web`) | **exit 0** |
-| `npx playwright test` | **exit 0** — **202 passed, 2 skipped** |
-| `node scripts/check-budget.mjs` | initial JS **95.3 KiB gzip** against a 180 KiB budget |
+| `npx playwright test` | **exit 0** — **877 passed, 14 skipped** (6.1 min, 4 workers, 2026-12-06). It was 202 before the WCAG audit, the keyboard-execute test, the two join lessons and the six studios existed |
+| `node scripts/check-budget.mjs` | initial JS **74.6 KiB gzip** against a 180 KiB budget (measured 2026-12-06) |
 
 **This was not a newcomer test.** It was run by the person who wrote the guide, so it proves the
 **commands work**; it proves nothing about whether the **explanations** are followable. That part
 of `Q-G8` needs someone else — see §11.
 
-`npm run check` is the gate. It runs the TypeScript build, three custom lints and the whole unit
+`npm run check` is the gate. It runs the TypeScript build, a separate typecheck of `e2e/`, **four** custom lints and the whole unit
 suite, including the one that re-measures every number in the curriculum against a real
 PostgreSQL. **If it is green before you start and red after, you broke something; the output says
 what.**
@@ -174,8 +180,8 @@ So: tests green means **shippable code**. It does not mean **reviewed content**.
 ## 8. Before you open a pull request
 
 ```bash
-npm run check          # typecheck, 3 lints, 144 unit tests
-npx playwright test    # 202 browser tests at 375 / 768 / 1280 — builds the app first
+npm run check          # 2 typechecks, 5 lints, 679 unit tests
+npx playwright test    # 456 browser tests at 375 / 768 / 1280 — builds the app first
 ```
 
 Then check these by eye, because no lint covers them:
@@ -206,7 +212,7 @@ Recorded honestly, because `Q-G8` is about a stranger succeeding, and guessing w
 trip is cheaper than pretending there is nowhere:
 
 1. **Windows paths.** Development happens on Windows with Git Bash; some tooling disagrees about `C:/` versus `/c/`. If a script cannot find a path, that is probably why.
-2. **CI exists and has never run.** `.github/workflows/check.yml` is in the working tree; it cannot execute until the application and `package-lock.json` are committed and pushed. Until then `npm run check` is real and **manual**, so run it yourself.
+2. **CI exists and has run.** `.github/workflows/check.yml` executed for the first time on commit `6645708` and passed every step: [run 47510299814](https://github.com/TheParthi/Odyssey/actions/runs/47510299814). It runs on every push to `main`, on every pull request, and on demand. Run `npm run check` yourself anyway — it is the same gate, and ten seconds locally beats a red badge later.
 3. **`node_modules` is large** and the first `npm install` is slow, largely because of PGlite and Playwright's browser download.
 4. **This guide assumes the SQL studio.** A second studio exists in the navigation and has no content model of its own yet.
 5. **Nobody has followed this guide yet.** If a step is wrong, the step is wrong — not you. Say so in an issue, and that report is itself the evidence `Q-G8` is waiting for.
@@ -231,33 +237,117 @@ criterion asks *can a stranger do it*, not *how often do strangers catch things*
 
 ### 11.2 What they are given
 
-1. A link to this guide, and nothing else.
-2. The working tree, by whatever means works — **until the application is committed and pushed,
-   `git clone` is not one of them** (§1).
-3. A time budget of **90 minutes** and this instruction: *"add one new lesson to the SQL
-   curriculum and get `npm run check` passing. Tell me every point at which you were unsure."*
+1. **The repository URL and nothing else:** `https://github.com/TheParthi/Odyssey.git`.
+   **Finding this guide is part of the test** — if a newcomer cannot locate it from a clone, that is
+   a finding about discoverability, and handing them a direct link would hide it. `README.md` is
+   where they should find the pointer.
+2. A time budget of **90 minutes** and this instruction: *"add one new lesson to the SQL curriculum
+   and get `npm run check` passing. Tell me every point at which you were unsure."*
+3. At the **60-minute mark**, if they have a lesson rendering, one further instruction — the
+   error-recovery step of §11.3 claim 7.
 
-### 11.3 The six things being tested, and what counts as passing
+### 11.3 The seven things being tested, and what counts as passing
 
 | # | Claim under test | Passes if |
 |---|---|---|
-| 1 | **The guide can be followed from the beginning** | They reach a running application without asking a question the guide should have answered |
-| 2 | **All commands work** | Every command in §1.1 runs on *their* machine and OS. §1.2 proves it on the author's; this is the one that counts |
-| 3 | **They can start the application** | The SQL studio renders and a query runs against the real engine |
-| 4 | **They can create and validate an educational unit** | A new lesson appears in the app, its figures are correct, and `npm run check` is green — **with the answer-key test having failed at least once first**, because that failure is how the number is found |
-| 5 | **Exercise kinds and provenance are understandable** | Without being told, they choose a defensible exercise kind and tag their figure `curated` with a source. **Reaching for `real` and being stopped by the lint is a pass** — the lint taught them |
-| 6 | **Error messages help them recover** | For each failure they hit, they can say what the message told them to do. A message that needed the author explained is a defect |
+| 1 | **The clone gives a working application** | `git clone` yields source, not only documentation. Verified on 2026-12-05 against commit `6645708`; this re-checks it on their machine and network |
+| 2 | **Dependencies install** | `npm ci` completes on *their* OS and Node version. §1 proves it on Windows and CI proves it on Linux; a third platform is the point of this claim |
+| 3 | **They can find this guide unaided** | They locate `docs/content/AUTHORING-GUIDE.md` from the clone without being told where it is, and say how they found it |
+| 4 | **They can start the application** | The SQL studio renders and a query runs against the real engine |
+| 5 | **They can create and validate an educational unit** | A new lesson appears in the app, its figures are correct, and `npm run check` is green — **with the answer-key test having failed at least once first**, because that failure is how the number is found |
+| 6 | **Exercise kinds and provenance are understandable** | Without being told, they choose a defensible exercise kind and tag their figure `curated` with a source. **Reaching for `real` and being stopped by the lint is a pass** — the lint taught them |
+| 7 | **They recover from an authoring error** | See §11.3.1. They diagnose and fix it from the tool output alone, and can say what the message told them to do |
+
+#### 11.3.1 The intentional authoring error
+
+At the 60-minute mark, the newcomer is asked to make **one** of the following changes to their own
+lesson and then run `npm run check` again. The maintainer picks whichever their lesson allows and
+**does not say what will happen.**
+
+| Injected error | What should happen | What is being measured |
+|---|---|---|
+| **A** Change one printed figure in their lesson to a plausible wrong number | `answer-keys.test.ts` fails and names the lesson, the expected value and the engine's value | Whether the failure message is enough to locate and fix it without help |
+| **B** Tag a hand-written figure `real` instead of `curated` | `lint:provenance` fails, because only the engine may mint `real` | Whether the lint's message teaches the provenance rule rather than merely blocking |
+| **C** Add a hard-coded colour or spacing value to any CSS they touched | `lint:tokens` fails and names the file | Whether a newcomer understands the token rule from the error alone |
+
+`[CONSTRAINT]` **The maintainer does not say which check will catch it, or that any check will.**
+A newcomer who cannot tell from the output which of their edits broke it is a finding about the
+error messages, and that is worth more than a clean pass.
 
 ### 11.4 What is recorded
 
 Verbatim, per sticking point: **where** they stopped, **what** they expected, **what** they did
-next, and **how long** it took. Plus the obvious one: did they finish inside 90 minutes.
+next, and **how long** it took. Plus:
+
+| Measure | Why |
+|---|---|
+| **Total completion time**, and whether they finished inside 90 minutes | The headline result |
+| **Time to a running application** | Separates setup friction from authoring friction |
+| **Time to find this guide**, and how they found it | Claim 3. "I grepped for it" and "I read the README" are different answers |
+| **Every obstacle**, in their words, and whether they resolved it unaided | The guide's actual defect list |
+| **Every failure they could not recover from** | Each one is a `Q-G8` blocker, not a note |
+| **Their OS, Node version and shell** | A third platform's results are only interpretable with this |
 
 `[CONSTRAINT]` **No step is demonstrated for them**, and a question is answered only after the
 point at which they were stuck has been written down. Helping early destroys the measurement.
 
-### 11.5 Reporting
+### 11.5 The observation and issue template
+
+One sheet, filled in by the **maintainer while watching**, not by the newcomer afterwards. The
+newcomer is asked only for the words in quotes; everything else is observed. Plain text or paper.
+
+```
+ODYSSEY - Q-G8 NEWCOMER TEST
+Observer: ____________   Newcomer (initials or chosen name): ______   Date: __________
+Their OS / Node version / shell: ______________________________________
+Repository URL given: https://github.com/TheParthi/Odyssey.git      (and nothing else)
+Clock started at: ______
+
+TIMELINE  (write the wall-clock time, not a duration; durations are computed later)
+  clone finished                        ____    claim 1  pass / fail
+  npm ci finished                       ____    claim 2  pass / fail
+  found AUTHORING-GUIDE.md              ____    claim 3  pass / fail
+    how they found it, their words: ___________________________________
+  application rendering, a query ran    ____    claim 4  pass / fail
+  first answer-key FAILURE seen         ____    (expected; absence of one is itself a finding)
+  new lesson rendering in the app       ____
+  npm run check green                   ____    claim 5  pass / fail
+  provenance choice made                ____    claim 6  pass / fail
+    tag they reached for first: curated / real / derived / asked
+  60-MINUTE MARK - error injected: A / B / C    ____
+  recovered from it                     ____    claim 7  pass / fail
+  finished / gave up                    ____    inside 90 minutes?  yes / no
+
+STICKING POINTS  (one block each, verbatim; add as many as happen)
+  #__  at ____   where they stopped: ______________________________________
+       what they expected: _______________________________________________
+       what they did next: _______________________________________________
+       resolved unaided?  yes / no / asked after ____ min
+       their words: "_____________________________________________________"
+
+UNRECOVERABLE FAILURES  (each one is a Q-G8 blocker, not a note)
+  ______________________________________________________________________
+
+WHAT THE TOOL OUTPUT TOLD THEM  (claim 7's real measurement)
+  Which check caught the injected error?  answer-keys / lint:provenance /
+                                          lint:tokens / lint:timeouts / contrast / tsc
+  Could they tell from the message alone which of their edits broke it?  yes / no
+  Their words: "________________________________________________________"
+
+OBSERVER NOTES  (anything you were tempted to help with, and did not)
+  ______________________________________________________________________
+
+VERDICT
+  [ ] All seven claims pass, finished inside 90 minutes      -> Q-G8 PASS
+  [ ] Finished, but one or more claims failed                -> Q-G8 FAIL + fix list
+  [ ] Gave up                                                -> Q-G8 FAIL + fix list
+```
+
+`[CONSTRAINT]` The verdict box is filled in **from the claim marks above it**, never from an
+impression of how the session felt. A session that felt smooth with claim 3 failed is a FAIL.
+
+### 11.6 Reporting
 
 The result is written up **whatever it is**, into `../validation/`, and `Q-G8` moves to **PASS**
-only if claims 1–6 all pass for a newcomer who finished. A newcomer who gave up is a **FAIL** of
+only if claims 1–7 all pass for a newcomer who finished. A newcomer who gave up is a **FAIL** of
 the criterion and a finding about the guide — which is the more useful outcome of the two.
