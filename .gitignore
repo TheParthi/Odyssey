@@ -32,3 +32,5 @@ firebase-debug.log
 
 # Java crash dumps.
 hs_err_pid*.log
+# Test and tool output.
+*.log
