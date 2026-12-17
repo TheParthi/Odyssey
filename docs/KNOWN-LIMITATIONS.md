@@ -17,7 +17,6 @@ Updated 2026-12-17. The README points here. It is meant to be read before trusti
 |---|---|
 | **Firefox and Safari** | The browser suite runs Chromium only, at phone, tablet and laptop sizes |
 | **Real, older phones** | Phone sizes are tested on a laptop. The compilers are large downloads and may be slow |
-| **About 740 C++ reference solutions** | They are shown, but have not been run against their tests |
 
 ## Not built, or limited
 

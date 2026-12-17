@@ -145,7 +145,7 @@ const CPP_SCALAR_WORDS = new Set(['int', 'long', 'short', 'char', 'bool', 'doubl
 const QUALIFIERS_AFTER_PARAMS = new Set(['const', 'override', 'noexcept', 'final', 'mutable', 'volatile', '&', '&&']);
 
 type Ctx =
-  | { kind: 'block'; vars: string[]; lambda: boolean; switchBody: boolean; isDo: boolean; fn: string | null; /** A C++ `[&]` lambda. */ byRef?: boolean; isStatic?: boolean }
+  | { kind: 'block'; vars: string[]; lambda: boolean; switchBody: boolean; isDo: boolean; fn: string | null; /** A C++ `[&]` lambda. */ byRef?: boolean; /** Names the statement around a lambda is still giving a value to. */ unset?: ReadonlyArray<string>; isStatic?: boolean }
   | { kind: 'class'; /** Instance fields of the Java class `Solution`. */ fields?: ReadonlyArray<string> }
   | { kind: 'init' };
 
@@ -303,15 +303,16 @@ export function rewrite(source: string, lang: Lang, mode: RewriteMode, splitFram
     for (let k = stack.length - 1; k >= 0; k--) {
       const c = stack[k];
       if (c === undefined || c.kind !== 'block') break;
-      for (const v of c.switchBody ? [] : c.vars) if (!out.includes(v)) out.push(v);
-      // `[&]` reaches the names around it; the variable it is being assigned to has no value yet.
+      for (const v of c.switchBody ? [] : c.vars) if (!out.includes(v) && !own.has(v)) out.push(v);
+      // `[&]` reaches the names around it; the variable it is being assigned to has no value yet,
+      // and nor has one it helps to work out (`auto it = find_if(…, [&](int x) { … })`).
       if (c.lambda && c.byRef !== true) break;
       if (c.lambda && c.fn !== null) own.add(c.fn);
+      for (const v of c.unset ?? []) own.add(v);
       if (!c.lambda && c.fn !== null) break;
     }
-    const seen = out.filter((v) => !own.has(v));
-    for (const f of fieldsHere()) if (!seen.includes(f)) seen.push(f);
-    return seen;
+    for (const f of fieldsHere()) if (!out.includes(f)) out.push(f);
+    return out;
   };
 
   /** Names declared by the statement starting at token k (a declaration with a value), or []. */
@@ -437,6 +438,17 @@ export function rewrite(source: string, lang: Lang, mode: RewriteMode, splitFram
   /** A lambda is known by the variable it is assigned to (`dfs = [&](…)`, `f = x -> …`), if it is. */
   const lambdaName = (start: number): string => (toks[start - 1]?.t === '=' && toks[start - 2]?.kind === 'id' ? (toks[start - 2]?.t ?? 'lambda') : 'lambda');
 
+  /** The names declared by the statement the token at `from` is part of. */
+  const beingDeclared = (from: number): string[] => {
+    let q = from - 1;
+    for (; q >= 0; q--) {
+      const t = toks[q]?.t ?? '';
+      if (t === ';' || t === '{' || t === '}') break;
+      if (t === ')' || t === ']') q = match.get(q) ?? q;
+    }
+    return declaredAt(q + 1);
+  };
+
   /** `Box(int n) : a(n), b{0} {`: the parameter list is the one before the colon, not the last initializer's. */
   const beforeInitializers = (open: number): number => {
     let o = open;
@@ -453,6 +465,8 @@ export function rewrite(source: string, lang: Lang, mode: RewriteMode, splitFram
   /** What kind of `{` is at token k, and what it brings into scope. */
   const classify = (k: number): Ctx => {
     const cur = top();
+    // Right after one of these a brace can only open a list of values: `memo(v.size(), {-1, -1})`.
+    if (['=', ',', '(', '[', 'return'].includes(toks[k - 1]?.t ?? '')) return { kind: 'init' };
     // C++ `) -> T {`, where T may hold `<…>` and commas: the parameter list is the one before the arrow.
     let arrow = k - 1;
     while (lang === 'cpp' && arrow > 0 && (toks[arrow]?.kind === 'id' || toks[arrow]?.kind === 'num' || ['::', '<', '>', '>>', '*', '&', '&&', ','].includes(toks[arrow]?.t ?? ''))) arrow--;
@@ -500,7 +514,7 @@ export function rewrite(source: string, lang: Lang, mode: RewriteMode, splitFram
         if (head.t === ']' && lang === 'cpp') {
           const from = match.get(open - 1) ?? open;
           const byRef = open - 1 === from + 2 && toks[from + 1]?.t === '&';
-          return { ...(block(paramsOf(open), true, false, false, lambdaName(from)) as Extract<Ctx, { kind: 'block' }>), byRef }; // C++ lambda
+          return { ...(block(paramsOf(open), true, false, false, lambdaName(from)) as Extract<Ctx, { kind: 'block' }>), byRef, unset: beingDeclared(from) }; // C++ lambda
         }
         if (lang === 'java' && head.kind === 'id' && toks[open - 2]?.t === 'new') return { kind: 'class' }; // anonymous class
         if (lang === 'java') {

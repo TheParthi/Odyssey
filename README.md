@@ -46,8 +46,7 @@ failed because the computer slept; two found a real defect, which was fixed. All
 the tests of every page the fix touched. The separate accounts suite passed 27 of 27. Reference solutions are
 run against their tests, except the C++ ones below.
 
-**What is not done:** no teacher has reviewed the lessons, Firefox and Safari are untested, and the C++
-versions of about 740 solutions have not been checked. The full list is in
+**What is not done:** no teacher has reviewed the lessons, and Firefox and Safari are untested. The full list is in
 [`docs/KNOWN-LIMITATIONS.md`](docs/KNOWN-LIMITATIONS.md).
 
 ## Run it
