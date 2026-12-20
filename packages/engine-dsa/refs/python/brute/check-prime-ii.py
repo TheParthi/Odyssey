@@ -1,6 +1,9 @@
 def solve(n: int) -> bool:
-    count = 0
-    for i in range(1, n + 1):
-        if n % i == 0:
-            count += 1
-    return count == 2
+    def go(d: int) -> bool:
+        if d * d > n:
+            return True
+        if n % d == 0:
+            return False
+        return go(d + 1)
+
+    return n >= 2 and go(2)

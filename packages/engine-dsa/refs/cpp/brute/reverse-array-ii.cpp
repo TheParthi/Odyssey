@@ -1,6 +1,10 @@
+static void go(vector<int>& nums, int l, int r) {
+    if (l >= r) return;
+    swap(nums[l], nums[r]);
+    go(nums, l + 1, r - 1);
+}
+
 vector<int> solve(vector<int>& nums) {
-    vector<int> copy;
-    for (int i = (int)nums.size() - 1; i >= 0; i--) copy.push_back(nums[i]);
-    for (size_t i = 0; i < nums.size(); i++) nums[i] = copy[i];
+    go(nums, 0, (int)nums.size() - 1);
     return nums;
 }

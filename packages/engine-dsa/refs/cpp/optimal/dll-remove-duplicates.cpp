@@ -17,8 +17,13 @@ static DNode* build(const vector<int>& values) {
 }
 
 static vector<int> toVector(DNode* head) {
+    // Walk to the tail along next, then read the values back along prev,
+    // so a broken prev link shows up as a wrong answer.
+    DNode* tail = head;
+    while (tail && tail->next) tail = tail->next;
     vector<int> out;
-    for (DNode* p = head; p; p = p->next) out.push_back(p->val);
+    for (DNode* p = tail; p; p = p->prev) out.push_back(p->val);
+    reverse(out.begin(), out.end());
     return out;
 }
 

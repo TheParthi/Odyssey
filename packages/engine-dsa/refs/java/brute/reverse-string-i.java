@@ -1,10 +1,16 @@
 import java.util.*;
 
 class Solution {
+    private void go(String[] s, int i, int j) {
+        if (i >= j) return;
+        String t = s[i];
+        s[i] = s[j];
+        s[j] = t;
+        go(s, i + 1, j - 1);
+    }
+
     public String[] solve(String[] s) {
-        List<String> out = new ArrayList<>();
-        for (int i = s.length - 1; i >= 0; i--) out.add(s[i]);
-        for (int i = 0; i < s.length; i++) s[i] = out.get(i);
+        go(s, 0, s.length - 1);
         return s;
     }
 }

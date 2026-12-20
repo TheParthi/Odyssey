@@ -1,9 +1,13 @@
 import java.util.*;
 
 class Solution {
+    private boolean go(String s, int i, int j) {
+        if (i >= j) return true;
+        if (s.charAt(i) != s.charAt(j)) return false;
+        return go(s, i + 1, j - 1);
+    }
+
     public boolean solve(String s) {
-        StringBuilder back = new StringBuilder();
-        for (int i = s.length() - 1; i >= 0; i--) back.append(s.charAt(i));
-        return back.toString().equals(s);
+        return go(s, 0, s.length() - 1);
     }
 }

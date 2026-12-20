@@ -1,6 +1,9 @@
+static bool go(const vector<int>& nums, int i) {
+    if (i >= (int)nums.size() - 1) return true;
+    if (nums[i] > nums[i + 1]) return false;
+    return go(nums, i + 1);
+}
+
 bool solve(vector<int>& nums) {
-    for (size_t i = 0; i < nums.size(); i++)
-        for (size_t j = i + 1; j < nums.size(); j++)
-            if (nums[j] < nums[i]) return false;
-    return true;
+    return go(nums, 0);
 }

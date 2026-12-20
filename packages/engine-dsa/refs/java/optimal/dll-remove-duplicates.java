@@ -19,8 +19,13 @@ class Solution {
     }
 
     static int[] toArray(DNode head) {
+        // Walk to the tail along next, then read the values back along prev,
+        // so a broken prev link shows up as a wrong answer.
+        DNode tail = head;
+        while (tail != null && tail.next != null) tail = tail.next;
         List<Integer> out = new ArrayList<>();
-        for (DNode p = head; p != null; p = p.next) out.add(p.val);
+        for (DNode p = tail; p != null; p = p.prev) out.add(p.val);
+        Collections.reverse(out);
         int[] res = new int[out.size()];
         for (int i = 0; i < res.length; i++) res[i] = out.get(i);
         return res;

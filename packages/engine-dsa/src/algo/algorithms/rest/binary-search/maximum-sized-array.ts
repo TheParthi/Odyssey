@@ -33,7 +33,7 @@ export const maximumSizedArray = problem<In, number>({
   family: 'search-sort',
   catalogueIds: ['t0853'],
   fields: [{ name: 's', label: 'Budget s', hint: 'A whole number from 0 to 10000: the most the cube may add up to.' }],
-  limits: 's from 0 to 10,000, so n is at most 8. (The original allows s up to 10^15, where n reaches about 1,300 and totals need 64-bit integers.)',
+  limits: 's from 0 to 10,000, so n is at most 8. (The original allows s up to 10^15, where n reaches 1,196 and totals need 64-bit integers.)',
   parse(raw): Parsed<In> {
     const s = intValue(raw['s'], 's', 0, MAX_S);
     if (!s.ok) return s;
@@ -143,7 +143,7 @@ export const maximumSizedArray = problem<In, number>({
 }`,
     notes: [
       header,
-      N(2, 'Sets top, the largest side the table covers.', 'With s at most 10,000 the answer is at most 8, so 10 is a safe ceiling.', 'A constant; for s up to 10^15 the same code would use about 1,300.', 'Growing the table until it passes s avoids choosing a ceiling, at the cost of a less clean search.', 'Fixing the search range of a search on answers.'),
+      N(2, 'Sets top, the largest side the table covers.', 'With s at most 10,000 the answer is at most 8, so 10 is a safe ceiling.', 'A constant; for s up to 10^15 the same code would use 1,197 (the answer is at most 1,196).', 'Growing the table until it passes s avoids choosing a ceiling, at the cost of a less clean search.', 'Fixing the search range of a search on answers.'),
       N(3, 'Starts the table with orSum[0] = 0.', 'An empty square has no cells.', 'orSum[m] will hold the sum of (j OR k) over all j, k below m.', 'Filling a 2D table of OR values would use O(top²) memory for nothing.', 'A prefix-style table built row by row.'),
       N(4, 'Declares m, the side whose table entry is being built.', 'Declared once so the step panel can show it on every step.', 'The table loop sets it from 1 to top.', 'A let in the for header would also work.', 'Sharing a loop counter with the panel.'),
       N(5, 'Declares x, the older index paired with the new one.', 'Declared once so every step can show it.', 'Reused by every pass of the inner loop.', 'A let in the for header would also work.', 'Sharing a loop counter with the panel.'),

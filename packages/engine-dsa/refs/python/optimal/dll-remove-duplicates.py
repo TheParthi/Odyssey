@@ -19,10 +19,16 @@ def build(values):
 
 
 def to_list(head):
+    # Walk to the tail along next, then read the values back along prev,
+    # so a broken prev link shows up as a wrong answer.
+    tail = head
+    while tail is not None and tail.next is not None:
+        tail = tail.next
     out = []
-    while head is not None:
-        out.append(head.val)
-        head = head.next
+    while tail is not None:
+        out.append(tail.val)
+        tail = tail.prev
+    out.reverse()
     return out
 
 

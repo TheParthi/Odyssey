@@ -2,9 +2,11 @@ from typing import List
 
 
 def solve(s: List[str]) -> List[str]:
-    out = []
-    for i in range(len(s) - 1, -1, -1):
-        out.append(s[i])
-    for i in range(len(s)):
-        s[i] = out[i]
+    def go(i: int, j: int) -> None:
+        if i >= j:
+            return
+        s[i], s[j] = s[j], s[i]
+        go(i + 1, j - 1)
+
+    go(0, len(s) - 1)
     return s

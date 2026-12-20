@@ -1,10 +1,13 @@
 import java.util.*;
 
 class Solution {
+    private boolean go(int[] nums, int i) {
+        if (i >= nums.length - 1) return true;
+        if (nums[i] > nums[i + 1]) return false;
+        return go(nums, i + 1);
+    }
+
     public boolean solve(int[] nums) {
-        for (int i = 0; i < nums.length; i++)
-            for (int j = i + 1; j < nums.length; j++)
-                if (nums[j] < nums[i]) return false;
-        return true;
+        return go(nums, 0);
     }
 }

@@ -2,9 +2,11 @@ from typing import List
 
 
 def solve(nums: List[int]) -> List[int]:
-    copy = []
-    for i in range(len(nums) - 1, -1, -1):
-        copy.append(nums[i])
-    for i in range(len(nums)):
-        nums[i] = copy[i]
+    def go(l: int, r: int) -> None:
+        if l >= r:
+            return
+        nums[l], nums[r] = nums[r], nums[l]
+        go(l + 1, r - 1)
+
+    go(0, len(nums) - 1)
     return nums

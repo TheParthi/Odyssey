@@ -115,7 +115,7 @@ export const bitwiseAndAcrossARange = problem<In, number>({
       N(6, 'Drops the lowest bit of a.', 'That bit is not part of the common prefix yet.', '>> 1 shifts right by one, halving and discarding the low bit (safe for values below 2^31).', 'Math.floor(a / 2) gives the same for non-negative numbers.', 'Peeling bits off the low end of a number.'),
       N(7, 'Drops the lowest bit of b.', 'Both numbers must be shortened by the same amount to stay aligned.', 'The same right shift as for a.', 'Shifting only b would compare misaligned bits.', 'Peeling bits off in lockstep.'),
       N(8, 'Counts one more dropped bit.', 'The answer needs that many zeros put back on the right.', 'A plain increment.', 'Recomputing it from left and a later is possible but harder to read.', 'Counting shifts.'),
-      N(10, 'Puts the dropped low bits back as zeros and returns the result.', 'The common prefix keeps its place value; every lower bit is 0 in the range AND.', 'Multiplying by 2^shift is a left shift that can never turn negative, unlike << near bit 31.', 'a << shift gives the same here because the result is below 2^31.', 'Rebuilding a number from its prefix.'),
+      N(10, 'Puts the dropped low bits back as zeros and returns the result.', 'The common prefix keeps its place value; every lower bit is 0 in the range AND.', 'Multiplying by 2^shift is the same as a left shift by shift bits.', 'a << shift gives the same here: the result is at most left, so it stays below 2^31 and never turns negative.', 'Rebuilding a number from its prefix.'),
     ],
     complexity: { time: 'O(log right)', space: 'O(1)', reason: 'Each pass drops one bit, so at most 31 passes for 31-bit numbers; three small counters are kept.' },
   },
@@ -126,7 +126,7 @@ export const bitwiseAndAcrossARange = problem<In, number>({
     intuition: 'Look at left and right in binary. Above the highest bit where they differ, every number in between has exactly the same bits. At and below that bit, counting up passes through a number with that bit 0 and through numbers with every lower bit 0, so all those positions end up 0. The answer is the common prefix followed by zeros.',
     bruteForce: 'AND the numbers one by one from left to right, stopping early if the result becomes 0: O(right - left) time, which can be two billion steps.',
     optimal: 'Shift left and right right together until they are equal, counting the shifts, then shift the common part back: O(log right) time, O(1) memory.',
-    edgeCases: ['left = right → the answer is that number itself (including 0 and 0).', 'A range crossing a power of two (for example 7 to 8) → the answer is 0.', 'Values near 2^31 - 1: shifting back with << could overflow into the sign bit in a 32-bit language; multiply or use unsigned shifts.'],
+    edgeCases: ['left = right → the answer is that number itself (including 0 and 0).', 'A range crossing a power of two (for example 7 to 8) → the answer is 0.', 'Values near 2^31 - 1: shifting the prefix back with << is safe, because the result is a common prefix of left and right, so it is at most left ≤ 2^31 - 1 and never reaches the sign bit.'],
     mistakes: ['Looping over the whole range for wide inputs: up to 2^31 iterations.', 'Shifting only one of the two numbers.', 'Forgetting to shift the prefix back by the number of dropped bits.'],
     hints: ['If left and right have different highest bits, what can you say about the answer?', 'Which bits of left and right are the same in every number between them?'],
     interview: 'Start with the linear fold and its early exit, then argue why only the common binary prefix survives. Mention the alternative of repeatedly clearing the lowest set bit of right (right & (right - 1)) while it is above left; both are O(log n).',
@@ -135,7 +135,7 @@ export const bitwiseAndAcrossARange = problem<In, number>({
     { name: 'A short run inside one block', raw: { left: '12', right: '15' }, why: '12 to 15 share the prefix 11 in binary, so the answer is 12; the loop runs to the end without hitting 0.' },
     { name: 'Crossing a power of two', raw: { left: '5', right: '8' }, why: '7 and 8 share no bits, so the running AND hits 0 and the scan stops early.' },
     { name: 'Both zero', raw: { left: '0', right: '0' }, why: 'The smallest input: one number, no shifts at all.' },
-    { name: 'Near the 32-bit limit', raw: { left: '2147483620', right: '2147483647' }, why: 'Large values: the prefix must be shifted back without overflowing a signed 32-bit integer.' },
+    { name: 'Near the 32-bit limit', raw: { left: '2147483620', right: '2147483647' }, why: 'Large values: the prefix shifted back is at most left, so it still fits a signed 32-bit integer.' },
   ],
   generate(rand) {
     const big = rand() < 0.3;

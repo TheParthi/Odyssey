@@ -1,10 +1,16 @@
 import java.util.*;
 
 class Solution {
+    private void go(int[] nums, int l, int r) {
+        if (l >= r) return;
+        int t = nums[l];
+        nums[l] = nums[r];
+        nums[r] = t;
+        go(nums, l + 1, r - 1);
+    }
+
     public int[] solve(int[] nums) {
-        int[] copy = new int[nums.length];
-        for (int i = nums.length - 1, k = 0; i >= 0; i--) copy[k++] = nums[i];
-        for (int i = 0; i < nums.length; i++) nums[i] = copy[i];
+        go(nums, 0, nums.length - 1);
         return nums;
     }
 }

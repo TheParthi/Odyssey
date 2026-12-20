@@ -1,9 +1,13 @@
 import java.util.*;
 
 class Solution {
+    private boolean go(int n, int d) {
+        if (d * d > n) return true;
+        if (n % d == 0) return false;
+        return go(n, d + 1);
+    }
+
     public boolean solve(int n) {
-        int count = 0;
-        for (int i = 1; i <= n; i++) if (n % i == 0) count++;
-        return count == 2;
+        return n >= 2 && go(n, 2);
     }
 }
