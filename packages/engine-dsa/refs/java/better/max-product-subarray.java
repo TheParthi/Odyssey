@@ -1,7 +1,7 @@
 import java.util.*;
 
 class Solution {
-    public int solve(int[] nums) {
+    public long solve(int[] nums) {
         long best = Long.MIN_VALUE;
         for (int i = 0; i < nums.length; i++) {
             long prod = 1;
@@ -10,6 +10,6 @@ class Solution {
                 best = Math.max(best, prod);
             }
         }
-        return (int) best;
+        return best;
     }
 }

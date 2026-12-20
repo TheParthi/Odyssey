@@ -221,6 +221,12 @@ export const maxProductSubarray: AlgorithmDef<In, number> = {
     { name: 'Single negative', raw: { nums: '-3' }, why: 'The answer is negative.' },
   ],
   generate(rand) {
+    // About one input in five is drawn at the stated limits (10 to 12 numbers of size 6 to 9), so the
+    // hidden tests reach products past 2^31 and the Java and C++ answer type is inferred as 64-bit.
+    if (rand() < 0.2) {
+      const n = randInt(rand, 10, 12);
+      return { nums: Array.from({ length: n }, () => (rand() < 0.5 ? -1 : 1) * randInt(rand, 6, 9)).join(', ') };
+    }
     const n = randInt(rand, 1, 10);
     return { nums: Array.from({ length: n }, () => randInt(rand, -5, 5)).join(', ') };
   },

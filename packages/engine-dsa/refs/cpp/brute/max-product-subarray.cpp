@@ -1,4 +1,4 @@
-int solve(vector<int>& nums) {
+long long solve(vector<int>& nums) {
     long long best = LLONG_MIN;
     int n = nums.size();
     for (int i = 0; i < n; i++)
@@ -7,5 +7,5 @@ int solve(vector<int>& nums) {
             for (int k = i; k <= j; k++) prod *= nums[k];
             best = max(best, prod);
         }
-    return (int)best;
+    return best;
 }
