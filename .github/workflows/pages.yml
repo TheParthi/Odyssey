@@ -31,7 +31,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The full validation, exactly as CI runs it: lint, every unit shard (Java, C++ and Python
+  # included) and the whole browser suite. Nothing is built for release unless all of it passes.
+  validate:
+    uses: ./.github/workflows/check.yml
+
   build:
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,9 +46,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # The same gate as CI. A deployment that skips the checks is how a broken build reaches
+      # The gate is the `validate` job above (the same checks as CI, split into parallel jobs
+      # since 20 Dec 2026). A deployment that skips the checks is how a broken build reaches
       # a URL, and the whole point of this project is not making claims it has not tested.
-      - run: npm run check
       - run: npm run build
         env:
           # github.event.repository.name — so a fork serves from its own path without editing

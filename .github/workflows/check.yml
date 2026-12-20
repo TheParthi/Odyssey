@@ -8,6 +8,25 @@
 # the run URL is recorded in docs/validation/03-ci-change-set.md §8. A green badge still
 # means only what the steps below actually check — see docs/validation/05 for what is not
 # machine-verifiable.
+#
+# PARALLEL SINCE 20 DEC 2026. The single 20-minute job was cancelled on 16 and 17 Dec while
+# `npm run test` was still running: the engine suites now compile and run every Java, C++ and
+# Python reference. Measured one job at a time on the maintainer's laptop, the two compiled
+# suites took 75 min (System Design) and 63 min (LLD), almost all of it C++. Each is ONE test
+# file, so file sharding cannot split it; the shards below split it by test name instead.
+# Every test runs in exactly one shard (the patterns were checked against the full list of
+# 957 + 852 test names from the last full run), and no test is skipped or weakened:
+#
+#   lint      every step of `npm run check` except `npm run test`, unchanged
+#   unit      core     = the whole unit suite except the two compiled files
+#             sd-*     = engine-sysdesign compiled suite, C++ ports split 4 ways, the rest
+#             lld-*    = engine-lld compiled suite, C++ (and C++ v2) split 2+2, the rest
+#   e2e       the whole Playwright suite at 375 / 768 / 1280, split into 4 shards
+#   check     passes only if every job above passed (the one name to require)
+#
+# The compiled suites skip a language whose toolchain is missing (`describe.skipIf`). So each
+# shard installs Java 17 and Python 3.12 explicitly, and fails if it passed fewer tests than
+# the last full run did (`min`): a missing compiler turns red instead of quietly green.
 name: check
 
 on:
@@ -15,12 +34,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The release workflow calls this file, so a deployment runs exactly these checks.
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  lint:
     # The toolchain is developed on Windows; it is run here on Linux deliberately, because a
     # contributor's machine will not be the maintainer's and a path assumption should fail in
     # CI rather than in someone's first pull request.
@@ -28,44 +49,152 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-
       - name: Install
         run: npm ci
-
-      # 2 typechecks + lint:tokens + lint:provenance + lint:timeouts + lint:contrast +
-      # lint:deps:offline + the unit suite,
-      # which includes the test that re-measures every curriculum figure against real PGlite.
-      - name: Check
-        run: npm run check
-
-      # Built explicitly, and before the budget, so a build failure and a browser failure are
-      # two different red lights rather than one.
+      - name: Typecheck and lints (npm run check without the unit suite)
+        run: |
+          npm run typecheck
+          npm run typecheck:e2e
+          npm run lint:tokens
+          npm run lint:provenance
+          npm run lint:timeouts
+          npm run lint:contrast
+          npm run lint:deps:offline
+          npm run lint:sql-bank
       - name: Build
         run: npm run build
-
       - name: Budget
         run: node scripts/check-budget.mjs
 
+  unit:
+    name: unit (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      # Let every shard finish, so one red shard does not hide another.
+      fail-fast: false
+      matrix:
+        include:
+          - name: core
+            args: "--exclude '**/harness/compiled.integration.test.ts'"
+            min: 53314
+          - name: sd-cpp-1
+            args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^SD C\\+\\+ ports.*sd-0[0-3]\\d'"
+            min: 78
+          - name: sd-cpp-2
+            args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^SD C\\+\\+ ports.*sd-0[4-7]\\d'"
+            min: 80
+          - name: sd-cpp-3
+            args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^SD C\\+\\+ ports.*sd-(0[89]\\d|10\\d|11[0-4])'"
+            min: 70
+          - name: sd-cpp-4
+            args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^SD C\\+\\+ ports.*sd-1(1[5-9]|[2-5]\\d)'"
+            min: 72
+          - name: sd-rest
+            args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^(?!SD C\\+\\+ ports.*sd-\\d{3})'"
+            min: 657
+          - name: lld-cpp-a
+            args: "packages/engine-lld/src/harness/compiled.integration.test.ts -t '^C\\+\\+ references.*lld-[0-2]\\d'"
+            min: 58
+          - name: lld-cpp-b
+            args: "packages/engine-lld/src/harness/compiled.integration.test.ts -t '^C\\+\\+ references.*lld-[3-4]\\d'"
+            min: 36
+          - name: lld-cppv2-a
+            args: "packages/engine-lld/src/harness/compiled.integration.test.ts -t '^C\\+\\+ v2 references.*lld-[0-2]\\d'"
+            min: 87
+          - name: lld-cppv2-b
+            args: "packages/engine-lld/src/harness/compiled.integration.test.ts -t '^C\\+\\+ v2 references.*lld-[3-4]\\d'"
+            min: 54
+          - name: lld-rest
+            args: "packages/engine-lld/src/harness/compiled.integration.test.ts -t '^(?!C\\+\\+ (v2 )?references.*lld-\\d\\d)'"
+            min: 617
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: npm ci
+      - name: Toolchains present
+        run: |
+          javac -version
+          java -version
+          python --version
+      - name: Tests
+        run: npx vitest run ${{ matrix.args }} --reporter=default --reporter=json --outputFile=vitest-report.json
+      - name: Passed at least as many tests as the last full run
+        run: |
+          node -e "
+            const r = require('./vitest-report.json');
+            const min = Number(process.argv[1]);
+            console.log('passed', r.numPassedTests, 'failed', r.numFailedTests, 'skipped (other shards)', r.numPendingTests, 'minimum', min);
+            if (r.numFailedTests > 0 || r.numPassedTests < min || r.numPassedTests === 0) process.exit(1);
+          " ${{ matrix.min }}
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-${{ matrix.name }}
+          path: vitest-report.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  e2e:
+    name: e2e (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install
+        run: npm ci
       - name: Install browsers
         run: npx playwright install --with-deps chromium
-
       # Serves the production bundle and drives it at 375 / 768 / 1280. Playwright starts its
       # own server here: `reuseExistingServer` is off when CI is set.
       - name: End-to-end
-        run: npx playwright test
-
+        run: npx playwright test --shard=${{ matrix.shard }}/4
       - name: Upload failure artefacts
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  check:
+    # The single status to require on `main`. It is green only when every job above is green;
+    # a cancelled, skipped or failed job makes it red.
+    if: always()
+    needs: [lint, unit, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every required job passed
+        run: |
+          echo "lint=${{ needs.lint.result }} unit=${{ needs.unit.result }} e2e=${{ needs.e2e.result }}"
+          test "${{ needs.lint.result }}" = success
+          test "${{ needs.unit.result }}" = success
+          test "${{ needs.e2e.result }}" = success
