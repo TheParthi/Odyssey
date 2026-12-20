@@ -392,6 +392,8 @@ test.describe('problem: two-sum', () => {
   });
 
   test('submit: hidden tests pass the reference, wrong code gets its smallest failing input, growth and own trace run', async ({ page }) => {
+    // Today's streak celebration (StreakParty, a modal) counts as already shown, so it cannot cover this flow; same format as claimTodaysFire.
+    await page.addInitScript(() => { const d = new Date(), p = (n: number) => String(n).padStart(2, '0'); localStorage.setItem('odyssey:fire:here', JSON.stringify(`${String(d.getFullYear())}-${p(d.getMonth() + 1)}-${p(d.getDate())}`)); });
     await openProblem(page, 't0002');
     await loadReference(page);
     await press(page, 'Submit');
