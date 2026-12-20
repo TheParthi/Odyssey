@@ -83,7 +83,7 @@ export const p082: BankProblem<LamportInput, LamportOutput> = {
     { name: 'receiver already ahead', kind: 'edge', input: { events: [{ proc: 'P1', type: 'local' }, { proc: 'P1', type: 'local' }, { proc: 'P1', type: 'local' }, { proc: 'P2', type: 'send', msg: 'm' }, { proc: 'P1', type: 'recv', msg: 'm' }] }, expected: { stamps: [1, 2, 3, 1, 4], clocks: { P1: 4, P2: 1 } }, why: 'max(3, 1) + 1.' },
     { name: 'equal stamps are not simultaneity', kind: 'failure', input: { events: [{ proc: 'P1', type: 'local' }, { proc: 'P2', type: 'local' }] }, expected: { stamps: [1, 1], clocks: { P1: 1, P2: 1 } }, why: 'Two unrelated events get the same stamp; Lamport stamps cannot say whether events were concurrent.' },
   ],
-  invalid: [{ name: 'receive before send', input: { events: [{ proc: 'P1', type: 'recv', msg: 'x' }] }, error: 'never sent', why: 'Causality violated.' }],
+  invalid: [{ name: 'receive before send', input: { events: [{ proc: 'P1', type: 'recv', msg: 'x' }] }, error: 'never sent', why: 'Causality violated.' }, { name: 'message sent twice', input: { events: [{ proc: 'P1', type: 'send', msg: 'm' }, { proc: 'P2', type: 'send', msg: 'm' }] }, error: 'sent twice', why: 'Two sends under one id would make a receive ambiguous.' }],
   failureScenarios: ['Using stamps to decide “which write was really last” picks an arbitrary winner among concurrent writes.', 'A process that forgets its counter after a restart can reuse stamps.'],
   alternatives: [
     { name: 'Vector clocks', tradeoff: 'Detect concurrency; size grows with processes.' },

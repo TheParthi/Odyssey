@@ -320,14 +320,21 @@ export const l21: LldProblem<ReadonlyArray<PayOp>, string[]> = {
       ],
       why: 'Three failed attempts still count; the cap check runs first in the chain, so k4 gets the cap message.',
     },
+    {
+      name: 'retries after an outage replay the stored outcome',
+      kind: 'edge',
+      input: [{ op: 'outage', method: 'upi', down: true }, pay('k1', 'dee', 100, 'upi'), { op: 'outage', method: 'upi', down: false }, pay('k1', 'dee', 100, 'upi'), pay('k2', 'dee', 100, 'upi'), pay('k2', 'dee', 100, 'upi'), pay('k2', 'dee', 100, 'upi'), pay('k3', 'dee', 50, 'card'), status('P1')],
+      expected: ['upi down', 'P1: failed (upi unavailable)', 'upi up', 'P1: replay — failed (upi unavailable)', 'P2: captured 100 via upi', 'P2: replay — captured 100 via upi', 'P2: replay — captured 100 via upi', 'P3: captured 50 via card', 'P1: failed — upi unavailable'],
+      why: 'A key is bound to its first outcome, even a failure, so a retry after recovery must use a new key; two duplicate retries charge nothing and use no attempts, so the third real payment is still allowed.',
+    },
   ],
   invalid: [
     { name: 'unknown method', input: [pay('k1', 'ana', 10, 'cheque')], error: 'Unknown method', why: 'Only three gateways are registered.' },
     { name: 'fractional amount', input: [pay('k1', 'ana', 10.5, 'card')], error: 'positive whole number', why: 'Money is whole units.' },
     { name: 'unknown payment', input: [refund('P9', 10)], error: 'Unknown payment', why: 'No such record.' },
   ],
-  edgeCases: ['A retry arrives while the first attempt is still in progress (needs a lock or pending state per key).', 'A refund while the gateway is down.', 'Two partial refunds that together equal the capture.', 'A decline after the wallet was topped up in between (a new key is a new attempt).'],
-  extensions: ['Authorise now, capture at shipping, void if cancelled.', 'Fallback to a second card gateway when the first is down.', 'Webhooks from gateways that confirm payments asynchronously.', 'Ledger entries (double-entry) for every movement.'],
+  edgeCases: ['A retry with the same key after the first attempt finished, even after it failed: the stored outcome is replayed, and replays do not count as attempts. (Here every call finishes before the next starts, so a retry cannot arrive while the first attempt is still in progress; that needs the pending-state extension below.)', 'A refund while the gateway is down.', 'Two partial refunds that together equal the capture.', 'A decline after the wallet was topped up in between (a new key is a new attempt).'],
+  extensions: ['Authorise now, capture at shipping, void if cancelled.', 'Fallback to a second card gateway when the first is down.', 'Webhooks from gateways that confirm payments asynchronously.', 'Ledger entries (double-entry) for every movement.', 'Concurrent requests: record the key as PENDING atomically (a unique insert) before calling the gateway, answer a second request with the same key "in progress, retry later" instead of charging, store the outcome when the gateway answers, and after a crash resolve a stale PENDING key by asking the gateway for that key before allowing a new charge.'],
   alternatives: [
     { name: 'Exceptions for declines', tradeoff: 'Less code at call sites, but declines are normal results and get lost in error handling.' },
     { name: 'One big validate() method', tradeoff: 'Simple at first; every new rule edits the same function and ordering becomes implicit.' },

@@ -94,6 +94,6 @@ export const i01: InterviewPrompt = {
   ],
   exercises: [
     { task: 'Size the key: how many base62 characters cover 10 years of creation at 864 k links/day with 100× headroom?', hint: '864 k × 3650 × 100 ≈ 3.2 × 10^11.', check: '62^7 ≈ 3.5 × 10^12 ≥ 3.2 × 10^11, while 62^6 ≈ 5.7 × 10^10 is too small → 7 characters.' },
-    { task: 'In the studio, find the smallest number of redirect replicas that keeps utilisation under 80% at 4 000/s.', hint: 'Each replica serves 1000 / 3 ≈ 333 requests/s.', check: '4 000 / (0.8 × 333) ≈ 15 → 15 replicas.' },
+    { task: 'In the studio, find the smallest number of redirect replicas that keeps utilisation under 80% at 4 000/s.', hint: 'Each replica serves 1000 / 3 ≈ 333 requests/s.', check: '4 000 / (0.8 × 333.3) = 15.0, and 15 replicas run at exactly 80% (4 000 / 5 000), so 16 replicas (≈ 75%).' },
   ],
 };

@@ -132,6 +132,19 @@ export const freeSeatStreaks: SqlProblemDef = {
   ],
   alternatives: [
     {
+      name: 'Neighbours as an IN list',
+      sql: `select distinct a.seat_id
+from cinema a
+join cinema b on b.seat_id in (a.seat_id - 1, a.seat_id + 1)
+where a.free and b.free
+order by a.seat_id;`,
+      verdict: 'equivalent',
+      explanation: 'Seat b is next to seat a exactly when its number is a − 1 or a + 1, which is what abs(a − b) = 1 says.',
+      readability: 'Names the two neighbours instead of hiding them in abs().',
+      performance: 'Each seat looks up its two neighbours in the primary-key index, so the work grows as O(n log n) instead of comparing every pair.',
+      prefer: 'This on large tables; the reference when the either-side idea is the lesson.',
+    },
+    {
       name: 'Without DISTINCT',
       sql: `select a.seat_id
 from cinema a
@@ -225,7 +238,7 @@ order by a.seat_id, b.seat_id;`,
     intuition: 'For each free seat, look left and right; if either is free, keep the seat.',
     construction: ['Self-join where the seat numbers differ by 1.', 'Keep pairs where both are free.', 'DISTINCT a.seat_id.', 'Sort.'],
     processing: 'Logically: FROM cinema a JOIN cinema b (neighbours) → WHERE both free → SELECT DISTINCT a.seat_id → ORDER BY.',
-    complexity: 'With an index or hash join, each seat finds its two neighbours: O(n log n).',
+    complexity: 'abs(a.seat_id − b.seat_id) = 1 cannot use the index or a hash join, so PostgreSQL compares every pair of free seats: O(n²). Written as b.seat_id in (a.seat_id − 1, a.seat_id + 1), each seat looks up its two neighbours in the primary-key index: O(n log n).',
     mistakes: ['Looking at one side only.', 'Forgetting DISTINCT.', 'Comparing a boolean with text.'],
     hints: ['Which seats are next to seat 4?', 'How do you match both sides with one condition?', 'Why could a seat appear twice?'],
     edgeCases: ['A seat free on both sides.', 'Separate pairs.', 'No two free seats together: empty result.'],

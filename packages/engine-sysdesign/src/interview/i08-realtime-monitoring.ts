@@ -32,7 +32,7 @@ export const i08: InterviewPrompt = {
   capacity: {
     input: { users: 1_728_000, requestsPerUserPerDay: 10000, peakFactor: 1, bytesPerRequest: 2 },
     expected: { averageRps: 200000, peakRps: 200000 },
-    assumptions: ['1.728 M hosts, 10 000 samples each per day (≈100 series every 10 s, batched).', 'Flat load: agents push on a timer, so peak ≈ average.', '~2 B per sample after time-series compression.'],
+    assumptions: ['1.728 M hosts, 10 000 samples each per day (≈ one sample every 8.6 s, e.g. 7 series scraped once a minute, sent in batches).', 'Flat load: agents push on a timer, so peak ≈ average.', '~2 B per sample after time-series compression.'],
     derived: ['17.28 B samples/day ≈ 34.6 GB/day compressed raw; 7 days ≈ 242 GB.', 'Series count (cardinality) — not sample rate — drives index memory.'],
   },
   api: [

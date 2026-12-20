@@ -22,6 +22,16 @@ public final class Solution {
       }
     }
     if (roots.size() != 1) throw new IllegalArgumentException("A trace needs exactly one root span");
+    Map<String, Map<String, Object>> byId = new HashMap<>();
+    for (Map<String, Object> s : spans) byId.put(Json.str(s.get("id")), s);
+    for (Map<String, Object> s : spans) {
+      Set<String> seen = new HashSet<>();
+      Map<String, Object> x = s;
+      while (x != null && x.get("parent") != null) {
+        if (!seen.add(Json.str(x.get("id")))) throw new IllegalArgumentException("Cycle in span parents");
+        x = byId.get(Json.str(x.get("parent")));
+      }
+    }
     List<Object> path = new ArrayList<>();
     Set<String> visited = new HashSet<>();
     Map<String, Object> cur = roots.get(0);

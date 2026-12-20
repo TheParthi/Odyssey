@@ -36,7 +36,7 @@ export const i18: InterviewPrompt = {
     input: { users: 216_000_000, requestsPerUserPerDay: 20, peakFactor: 3, bytesPerRequest: 5000 },
     expected: { averageRps: 50000, peakRps: 150000 },
     assumptions: ['216 M daily members, 20 API calls each (video bytes go to the CDN).', 'Evening peak 3×.', '~5 KB per API response.'],
-    derived: ['Play starts ≈ 10% of calls → 15 000/s at peak.', 'At ~5 Mb/s per stream, millions of concurrent streams need terabits per second — only an ISP-embedded CDN can carry that.'],
+    derived: ['4.32 B requests/day × 5 KB ≈ 21.6 TB/day of API responses served: transfer, not storage.', 'Play starts ≈ 10% of calls → 15 000/s at peak.', 'At ~5 Mb/s per stream, millions of concurrent streams need terabits per second — only an ISP-embedded CDN can carry that.'],
   },
   api: [
     { method: 'GET', path: '/v1/home?profile', purpose: 'Personalised rows.' },

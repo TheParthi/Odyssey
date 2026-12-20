@@ -6,6 +6,15 @@ def solve(input):
     roots = [s for s in spans if s["parent"] is None]
     if len(roots) != 1:
         raise ValueError("A trace needs exactly one root span")
+    by_id = {s["id"]: s for s in spans}
+    for s in spans:
+        seen = set()
+        x = s
+        while x is not None and x["parent"] is not None:
+            if x["id"] in seen:
+                raise ValueError("Cycle in span parents")
+            seen.add(x["id"])
+            x = by_id.get(x["parent"])
     children = {}
     for s in spans:
         if s["parent"] is not None:

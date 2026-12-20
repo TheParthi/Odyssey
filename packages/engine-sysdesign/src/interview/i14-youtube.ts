@@ -35,7 +35,7 @@ export const i14: InterviewPrompt = {
     input: { users: 864_000_000, requestsPerUserPerDay: 10, peakFactor: 2, bytesPerRequest: 2000 },
     expected: { averageRps: 100000, peakRps: 200000 },
     assumptions: ['864 M daily viewers, 10 API requests each (pages, metadata; video bytes go to the CDN).', 'Peak 2×.', '~2 KB per API response.'],
-    derived: ['Uploads ≈ 0.1% of requests → ~100 videos/s at peak.', 'Video bytes dwarf everything else: a CDN serves them, not these servers.'],
+    derived: ['Uploads ≈ 0.1% of requests → ~100 videos/s on average, ~200/s at peak.', '8.64 B requests/day × 2 KB ≈ 17 TB/day of API responses served: transfer, not storage.', 'Video bytes dwarf everything else: a CDN serves them, not these servers.'],
   },
   api: [
     { method: 'POST', path: '/v1/uploads → { uploadId, signedUrls[] }', purpose: 'Start a resumable upload directly to storage.' },

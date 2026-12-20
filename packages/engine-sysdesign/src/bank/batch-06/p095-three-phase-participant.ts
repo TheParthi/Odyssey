@@ -66,6 +66,7 @@ export const p095: BankProblem<ThreePcInput, ThreePcOutput> = {
     { name: 'happy path', kind: 'example', input: { vote: 'yes', messages: ['canCommit', 'preCommit', 'doCommit'] }, expected: { final: 'committed', history: ['init', 'waiting', 'prepared', 'committed'] }, why: 'Three rounds.' },
     { name: 'coordinator dies after preCommit', kind: 'edge', input: { vote: 'yes', messages: ['canCommit', 'preCommit', 'timeout', 'doCommit'] }, expected: { final: 'committed', history: ['init', 'waiting', 'prepared', 'committed'] }, why: 'Prepared + timeout = commit; the late doCommit is ignored.' },
     { name: 'coordinator dies before preCommit', kind: 'failure', input: { vote: 'yes', messages: ['canCommit', 'timeout'] }, expected: { final: 'aborted', history: ['init', 'waiting', 'aborted'] }, why: 'Nobody can have committed yet, so abort is safe.' },
+    { name: 'participant votes no', kind: 'edge', input: { vote: 'no', messages: ['canCommit', 'preCommit', 'doCommit'] }, expected: { final: 'aborted', history: ['init', 'aborted'] }, why: 'A no vote aborts at once; the later preCommit and doCommit arrive after a final state and are ignored.' },
   ],
   invalid: [{ name: 'preCommit before canCommit', input: { vote: 'yes', messages: ['preCommit'] }, error: 'Unexpected preCommit', why: 'Protocol violation.' }],
   failureScenarios: ['Under a network partition one side times out in prepared (commits) while the other times out in waiting (aborts) — problem 96.', 'Clock-based timeouts that are too short abort healthy transactions.'],

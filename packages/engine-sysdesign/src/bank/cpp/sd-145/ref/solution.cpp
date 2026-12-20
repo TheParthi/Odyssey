@@ -28,6 +28,17 @@ Value solve(const Value& input) {
     else children[odyssey::str(*parent)].push_back(&s);
   }
   if (roots.size() != 1) odyssey::refuse("A trace needs exactly one root span");
+  std::map<std::string, const Value*> byId;
+  for (const Value& s : odyssey::items(odyssey::at(input, "spans"))) byId[odyssey::str(odyssey::at(s, "id"))] = &s;
+  for (const Value& s : odyssey::items(odyssey::at(input, "spans"))) {
+    std::set<std::string> seen;
+    const Value* x = &s;
+    while (x != nullptr && x->get("parent") != nullptr) {
+      if (!seen.insert(odyssey::str(odyssey::at(*x, "id"))).second) odyssey::refuse("Cycle in span parents");
+      auto it = byId.find(odyssey::str(*x->get("parent")));
+      x = it == byId.end() ? nullptr : it->second;
+    }
+  }
   Value path = odyssey::list();
   std::set<std::string> visited;
   const Value* cur = roots[0];

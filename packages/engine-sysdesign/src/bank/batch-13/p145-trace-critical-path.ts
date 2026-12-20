@@ -7,6 +7,16 @@ export function solve(input: { readonly spans: ReadonlyArray<PathSpan> }, rec: R
   const roots = input.spans.filter((s) => s.parent === null);
   const root = roots[0];
   if (roots.length !== 1 || root === undefined) throw new Error('A trace needs exactly one root span');
+  const byId = new Map(input.spans.map((s) => [s.id, s] as const));
+  for (const s of input.spans) {
+    const seen = new Set<string>();
+    let x: PathSpan | undefined = s;
+    while (x !== undefined && x.parent !== null) {
+      if (seen.has(x.id)) throw new Error('Cycle in span parents');
+      seen.add(x.id);
+      x = byId.get(x.parent);
+    }
+  }
   const children = new Map<string, PathSpan[]>();
   for (const s of input.spans) if (s.parent !== null) children.set(s.parent, [...(children.get(s.parent) ?? []), s]);
   const path: string[] = [];
@@ -61,7 +71,7 @@ export const p145: BankProblem<{ readonly spans: ReadonlyArray<PathSpan> }, Read
     { name: 'single span', kind: 'edge', input: { spans: [sp('r', null, 'root', 0, 5)] }, expected: ['root'], why: 'No children.' },
     { name: 'async child outlives the parent', kind: 'failure', input: { spans: [sp('r', null, 'root', 0, 100), sp('w', 'r', 'work', 0, 98), sp('e', 'r', 'async-email', 10, 300)] }, expected: ['root', 'work'], why: 'Naively following the latest end would blame the email, which the request never waited for.' },
   ],
-  invalid: [{ name: 'two roots', input: { spans: [sp('a', null, 'a', 0, 1), sp('b', null, 'b', 0, 1)] }, error: 'exactly one root', why: 'Not one trace.' }],
+  invalid: [{ name: 'two roots', input: { spans: [sp('a', null, 'a', 0, 1), sp('b', null, 'b', 0, 1)] }, error: 'exactly one root', why: 'Not one trace.' }, { name: 'parent cycle', input: { spans: [sp('r', null, 'root', 0, 10), sp('a', 'b', 'a', 1, 2), sp('b', 'a', 'b', 2, 3)] }, error: 'Cycle', why: 'a and b name each other as parent: corrupt ids, refused as the statement promises.' }],
   failureScenarios: ['Async spans mistaken for bottlenecks (the failure case).', 'Clock skew between hosts distorts child end times.'],
   alternatives: [
     { name: 'Self-time ranking (problem 146)', tradeoff: 'Finds expensive spans; ignores whether they were on the path.' },

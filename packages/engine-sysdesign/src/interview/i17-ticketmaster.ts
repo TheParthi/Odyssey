@@ -37,7 +37,7 @@ export const i17: InterviewPrompt = {
     input: { users: 4_320_000, requestsPerUserPerDay: 100, peakFactor: 4, bytesPerRequest: 2000 },
     expected: { averageRps: 5000, peakRps: 20000 },
     assumptions: ['4.32 M daily users, 100 requests each.', 'Normal peak 4×; on-sales go 10× beyond that and need a waiting room.', '~2 KB per response.'],
-    derived: ['Bookings ≈ 10% of requests; payments ≈ a quarter of those.', 'A 50 000-seat on-sale with 2 M fans: 40 fans per seat — most must be told no quickly.'],
+    derived: ['432 M requests/day × 2 KB ≈ 864 GB/day of responses served: transfer, not storage.', 'Bookings ≈ 10% of requests; payments ≈ a quarter of those.', 'A 50 000-seat on-sale with 2 M fans: 40 fans per seat — most must be told no quickly.'],
   },
   api: [
     { method: 'GET', path: '/v1/events/{id}/seats', purpose: 'Seat map with availability.' },

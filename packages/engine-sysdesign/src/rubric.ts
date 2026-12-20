@@ -160,9 +160,9 @@ export function rubricReport(prompt: InterviewPrompt, targets: PromptTargets, an
         checks.push({ name: 'Peak rate arithmetic', status: close(cap.peakRps, e.peakRps, ARITHMETIC_TOLERANCE) ? 'met' : 'not-met', saw: `Average ${fmt(e.averageRps)}/s × peak factor ${fmt(cap.input.peakFactor)} = ${fmt(e.peakRps)}/s; you wrote ${fmt(cap.peakRps)}/s (tolerance ${String(ARITHMETIC_TOLERANCE * 100)}%).` });
       if (cap.dailyStorageBytes !== undefined)
         checks.push({
-          name: 'Storage arithmetic',
+          name: 'Bytes-per-day arithmetic',
           status: close(cap.dailyStorageBytes, e.dailyStorageBytes, ARITHMETIC_TOLERANCE) ? 'met' : 'not-met',
-          saw: `${fmt(e.dailyRequests)} requests/day × ${fmt(cap.input.bytesPerRequest)} bytes = ${fmt(e.dailyStorageBytes)} bytes/day; you wrote ${fmt(cap.dailyStorageBytes)}.`,
+          saw: `${fmt(e.dailyRequests)} requests/day × ${fmt(cap.input.bytesPerRequest)} bytes = ${fmt(e.dailyStorageBytes)} bytes/day (stored or served, as the prompt's bytes per request defines); you wrote ${fmt(cap.dailyStorageBytes)}.`,
         });
     }
     if (cap?.peakRps !== undefined) {

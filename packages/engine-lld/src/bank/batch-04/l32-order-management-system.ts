@@ -253,7 +253,7 @@ export const l32: LldProblem<ReadonlyArray<OrderOp>, string[]> = {
     { label: 'low-level-design-primer — questions list (order management prompt)', url: 'https://github.com/prasadgujar/low-level-design-primer/blob/master/questions.md' },
   ]),
   statement:
-    'Design the order management core of a shop: placing an order reserves stock for every line and authorises the total; orders ship in several shipments, each capturing payment for what it carries; unshipped lines can be cancelled (releasing stock and the unused authorisation); shipments are delivered, and delivered items can be returned within 7 days of the last delivery for a refund. The order’s status is derived from its lines.',
+    'Design the order management core of a shop: placing an order reserves stock for every line and authorises the total; orders ship in several shipments, each capturing payment for what it carries; unshipped lines can be cancelled (releasing stock and the unused authorisation); shipments are delivered, and delivered items can be returned within 7 days of the last delivery that carried that item (not the order’s last delivery) for a refund. The order’s status is derived from its lines.',
   functional: [
     'Place an order all-or-nothing: reserve stock, authorise the total.',
     'Ship any subset of open quantities; capture payment per shipment.',
@@ -277,7 +277,7 @@ export const l32: LldProblem<ReadonlyArray<OrderOp>, string[]> = {
     { name: 'Inventory', responsibility: 'Stock items by SKU.' },
     { name: 'StockItem', responsibility: 'On hand, reserved, price.' },
     { name: 'ReturnPolicy', responsibility: 'When returns close.' },
-    { name: 'WindowReturn', responsibility: 'N days after the last delivery.' },
+    { name: 'WindowReturn', responsibility: 'N days after the last delivery that carried the item.' },
   ],
   relationships: [
     { from: 'OrderService', to: 'Order', kind: 'composition', multiplicity: '1 → 0..*', why: 'All orders.' },
@@ -367,6 +367,23 @@ export const l32: LldProblem<ReadonlyArray<OrderOp>, string[]> = {
         'refused: return window for O1 closed on day 9',
       ],
       why: 'A refused placement creates no order, so O1 can be placed again. Delivered on day 2, the window closes on day 9.',
+    },
+    {
+      name: 'the window counts from the item’s own delivery',
+      kind: 'edge',
+      input: [stock('pen', 10, 50), stock('ink', 5, 150), place('O1', [['pen', 1], ['ink', 1]]), ship('O1', [['pen', 1]]), ship('O1', [['ink', 1]]), deliver('S1', 1), deliver('S2', 6), { op: 'return', order: 'O1', sku: 'pen', qty: 1, day: 9 }, { op: 'return', order: 'O1', sku: 'ink', qty: 1, day: 9 }],
+      expected: [
+        'pen: 10 in stock at 50',
+        'ink: 5 in stock at 150',
+        'O1 placed: 1 pen, 1 ink; 200 authorised',
+        'S1 for O1: 1 pen; captured 50 | O1 partially shipped',
+        'S2 for O1: 1 ink; captured 150 | O1 shipped',
+        'S1 delivered | O1 partially delivered',
+        'S2 delivered | O1 delivered',
+        'refused: return window for O1 closed on day 8',
+        'O1 returned 1 ink; refunded 150; ink stock 5',
+      ],
+      why: 'The pen came on day 1, so its window closed on day 8 even though the order’s last delivery (the ink, day 6) keeps the ink returnable until day 13.',
     },
   ],
   invalid: [

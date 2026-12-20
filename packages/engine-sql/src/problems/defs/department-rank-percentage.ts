@@ -7,7 +7,7 @@ const REFERENCE = `select s.student_id,
            where h.department_id = s.department_id and h.mark > s.mark) * 100.0
          / nullif((select count(*) from students d
                    where d.department_id = s.department_id) - 1, 0),
-         2), 0) as percentage
+         2), 0.00) as percentage
 from students s
 order by s.student_id;`;
 
@@ -78,7 +78,7 @@ export const departmentRankPercentage: SqlProblemDef = {
   expected: {
     sample: {
       columns: ['student_id', 'department_id', 'percentage'],
-      rows: [[101, 10, '0.00'], [102, 10, '33.33'], [103, 10, '33.33'], [104, 10, '100.00'], [201, 20, '0.00'], [202, 20, '50.00'], [203, 20, '100.00'], [301, 30, '0']],
+      rows: [[101, 10, '0.00'], [102, 10, '33.33'], [103, 10, '33.33'], [104, 10, '100.00'], [201, 20, '0.00'], [202, 20, '50.00'], [203, 20, '100.00'], [301, 30, '0.00']],
     },
     'ties-and-thirds': {
       columns: ['student_id', 'department_id', 'percentage'],
@@ -110,9 +110,9 @@ export const departmentRankPercentage: SqlProblemDef = {
     },
     {
       line: 3,
-      what: 'Opens the percentage expression: round it, then turn a missing value into 0.',
+      what: 'Opens the percentage expression: round it, then turn a missing value into 0.00.',
       why: 'The question asks for two decimals, and a lone student’s division produces NULL that must become 0.',
-      how: 'For student 301, alone in department 30, round gives NULL and coalesce replaces it with 0.',
+      how: 'For student 301, alone in department 30, round gives NULL and coalesce replaces it with 0.00, keeping the two decimals.',
       alternatives: 'A CASE testing the department size first would avoid the NULL instead of repairing it.',
       tradeoff: 'NULLIF plus COALESCE is compact; CASE spells the lone-student rule out more explicitly.',
       when: 'Any ratio whose denominator can legitimately be zero.',
@@ -167,7 +167,7 @@ export const departmentRankPercentage: SqlProblemDef = {
       what: 'Reads every student once as the outer row, aliased s.',
       why: 'Every student gets a percentage, so every row of students drives one answer row.',
       how: 'The sample has eight students, so the answer has eight rows.',
-      alternatives: 'No filter is needed; even a lone student appears, with 0.',
+      alternatives: 'No filter is needed; even a lone student appears, with 0.00.',
       tradeoff: 'The outer alias lets the subqueries refer to the current student’s department and mark.',
       when: 'The outer table of any correlated subquery.',
     },
@@ -187,7 +187,7 @@ export const departmentRankPercentage: SqlProblemDef = {
       sql: `select student_id,
        department_id,
        coalesce(round((rank() over (partition by department_id order by mark desc) - 1) * 100.0
-             / nullif(count(*) over (partition by department_id) - 1, 0), 2), 0) as percentage
+             / nullif(count(*) over (partition by department_id) - 1, 0), 2), 0.00) as percentage
 from students
 order by student_id;`,
       verdict: 'equivalent',
@@ -201,7 +201,7 @@ order by student_id;`,
       sql: `select student_id,
        department_id,
        coalesce(round((dense_rank() over (partition by department_id order by mark desc) - 1) * 100.0
-             / nullif(count(*) over (partition by department_id) - 1, 0), 2), 0) as percentage
+             / nullif(count(*) over (partition by department_id) - 1, 0), 2), 0.00) as percentage
 from students;`,
       verdict: 'differs',
       differsOn: ['sample', 'ties-and-thirds'],
@@ -280,7 +280,7 @@ from students s;`,
            where h.department_id = s.department_id and h.mark >= s.mark) * 100.0
          / nullif((select count(*) from students d
                    where d.department_id = s.department_id) - 1, 0),
-         2), 0) as percentage
+         2), 0.00) as percentage
 from students s
 order by s.student_id;`,
       why: 'With >= each student counts themself, and students 102 and 103 also count each other.',
@@ -290,11 +290,11 @@ order by s.student_id;`,
   ],
   teaching: {
     scenario: 'A technical college publishes how each student placed within their own department, as a percentage from the top (0) to the bottom (100).',
-    statement: 'For every student return student_id, department_id and percentage = (rank − 1) × 100 / (number of students in the department − 1), rounded to two decimals. Rank is by mark, highest first, and equal marks share a rank. Any order is accepted.',
+    statement: 'For every student return student_id, department_id and percentage = (rank − 1) × 100 / (number of students in the department − 1), rounded to two decimals. Rank is by mark, highest first, and equal marks share a rank. A student alone in their department gets 0.00. Any order is accepted.',
     objective: 'Compute a tie-sharing rank and a group size with correlated subqueries, then divide safely in numeric.',
-    assumptions: ['A department with a single student gets 0, because its divisor is zero.', 'Equal marks share a rank and the next rank is skipped (RANK, not DENSE_RANK).', 'Rounding is to two decimals, half away from zero as PostgreSQL rounds numeric.'],
+    assumptions: ['A department with a single student gets 0.00, because its divisor is zero.', 'Equal marks share a rank and the next rank is skipped (RANK, not DENSE_RANK).', 'Rounding is to two decimals, half away from zero as PostgreSQL rounds numeric.'],
     intuition: 'Your rank minus one is just how many classmates in your department beat you; divide that by how many classmates you have.',
-    construction: ['For each student count departmental marks strictly higher than theirs.', 'Count the department’s students and subtract one.', 'Multiply by 100.0 and divide, with NULLIF guarding zero.', 'Round to two decimals and turn NULL into 0.'],
+    construction: ['For each student count departmental marks strictly higher than theirs.', 'Count the department’s students and subtract one.', 'Multiply by 100.0 and divide, with NULLIF guarding zero.', 'Round to two decimals and turn NULL into 0.00.'],
     processing: 'FROM students s → for each row run the two correlated counts → compute and ROUND the ratio → COALESCE → SELECT → ORDER BY.',
     complexity: 'Two correlated counts per student: O(n²) as written, O(n log n) with the window form.',
     mistakes: ['Integer division turning 33.33 into 33.', 'Dividing by zero for a one-student department.', 'DENSE_RANK, which does not skip after ties.'],

@@ -51,7 +51,7 @@ export const p035: BankProblem<RetryInput, RetryOutput> = {
   prerequisites: ['Queues'],
   intuition: 'Retrying helps only when the failure might go away (a timeout, a busy database). A message that is wrong will be wrong every time.',
   algorithm: ['For attempt 1..max: ok → done; fatal → DLQ; retryable → continue.', 'If all attempts were retryable failures → DLQ.'],
-  pseudocode: ['for i in 1..max:', '  r = attempts[i]', '  if ok: return i == 1 ? succeeded : succeeded-after-retry', '  if fatal: return dlq-fatal', 'return dlq-exhausted'],
+  pseudocode: ['for i in 1..max:', '  r = attempts[i]', '  if ok: return i == 1 ? succeeded : succeeded-after-retry', '  if fatal: return dead-lettered-fatal', 'return dead-lettered-exhausted'],
   solve,
   code: [
     { src: "if (r === undefined) throw new Error(`${id}: the scenario gives no result for attempt ${String(i + 1)}`);", what: 'Insists the scenario covers each attempt used.', why: 'Guessing an outcome would make the answer an invention.', how: 'Only attempts actually reached need a result.' },

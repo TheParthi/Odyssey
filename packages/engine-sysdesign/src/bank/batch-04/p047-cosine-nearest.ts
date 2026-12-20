@@ -60,7 +60,7 @@ export const p047: BankProblem<VectorInput, VectorOutput> = {
     { name: 'k larger than the collection', kind: 'edge', input: { items: [{ id: 'x', vector: [0, 1] }], query: [1, 1], k: 5 }, expected: [{ id: 'x', score: Math.SQRT1_2 }], why: 'Returns what exists.' },
     { name: 'orthogonal results only', kind: 'failure', input: { items: [{ id: 'p', vector: [0, 1] }, { id: 'q', vector: [0, 2] }], query: [1, 0], k: 2 }, expected: [{ id: 'p', score: 0 }, { id: 'q', score: 0 }], why: 'Nothing relevant: the top results score 0. A threshold should hide them.' },
   ],
-  invalid: [{ name: 'zero query', input: { items: [], query: [0, 0], k: 1 }, error: 'all zeros', why: 'Undefined angle.' }, { name: 'dimension mismatch', input: { items: [{ id: 'a', vector: [1] }], query: [1, 0], k: 1 }, error: 'dimension', why: 'Different embedding models.' }],
+  invalid: [{ name: 'zero query', input: { items: [], query: [0, 0], k: 1 }, error: 'all zeros', why: 'Undefined angle.' }, { name: 'dimension mismatch', input: { items: [{ id: 'a', vector: [1] }], query: [1, 0], k: 1 }, error: 'dimension', why: 'Different embedding models.' }, { name: 'stored zero vector', input: { items: [{ id: 'ok', vector: [1, 0] }, { id: 'blank', vector: [0, 0] }], query: [1, 0], k: 1 }, error: 'blank is all zeros', why: 'A stored vector with no direction has no cosine with anything.' }],
   failureScenarios: ['Mixing vectors from two embedding models gives meaningless scores even with matching dimensions.', 'Top-k always returns k results; without a minimum score, irrelevant items are shown confidently.'],
   alternatives: [
     { name: 'Euclidean distance', tradeoff: 'Sensitive to magnitude; equivalent ranking for unit vectors.' },

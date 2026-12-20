@@ -355,7 +355,7 @@ function Capacity({ plan }: { plan: Prompt['capacity'] }) {
           ['Daily active users', fmt(i.users)],
           ['Requests per user per day', fmt(i.requestsPerUserPerDay)],
           ['Peak factor', `${fmt(i.peakFactor)}×`],
-          ['Bytes stored per request, on average', fmt(i.bytesPerRequest)],
+          ['Bytes per request, on average (stored or served: the assumptions say which)', fmt(i.bytesPerRequest)],
           ['Average requests per second', fmt(plan.expected.averageRps)],
           ['Peak requests per second', fmt(plan.expected.peakRps)],
         ]}

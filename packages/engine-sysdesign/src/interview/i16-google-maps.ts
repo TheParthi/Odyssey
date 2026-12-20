@@ -35,7 +35,7 @@ export const i16: InterviewPrompt = {
     input: { users: 86_400_000, requestsPerUserPerDay: 50, peakFactor: 2, bytesPerRequest: 20000 },
     expected: { averageRps: 50000, peakRps: 100000 },
     assumptions: ['86.4 M daily users, 50 requests each (mostly tiles).', 'Peak 2× (commutes).', '~20 KB per tile on average.'],
-    derived: ['~86 TB/day of tile traffic — a CDN job.', 'Routing is ~15% of requests but by far the most CPU per request.'],
+    derived: ['~69 TB/day of tile traffic (80% of 4.32 B requests × 20 KB; all requests together ≈ 86 TB/day served) — a CDN job, and transfer, not storage.', 'Routing is ~15% of requests but by far the most CPU per request.'],
   },
   api: [
     { method: 'GET', path: 'CDN: /tiles/{z}/{x}/{y}.pbf', purpose: 'Vector tile.' },
