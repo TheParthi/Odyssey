@@ -12,6 +12,8 @@ public class Controller {
   final long walk;
   private long now = 0;
   int preempt = NONE;
+  /** Maintenance was requested during a yellow: flash red once that yellow ends. */
+  boolean toFlash = false;
   private SignalState state;
   private long left;
 
@@ -75,7 +77,7 @@ public class Controller {
 
   String emergency(String name) {
     int target = index(name);
-    if (state instanceof FlashingState) return "refused: signal is in maintenance";
+    if (state instanceof FlashingState || toFlash) return "refused: signal is in maintenance";
     if (preempt != NONE) return "refused: emergency for " + phase(preempt).name + " already active";
     preempt = target;
     if (state instanceof GreenState) {
@@ -101,9 +103,26 @@ public class Controller {
   }
 
   String flash(boolean on) {
-    preempt = NONE;
-    enter(on ? new FlashingState() : new GreenState(0));
-    return "t=" + now + " " + label() + (on ? " (maintenance)" : "");
+    if (on) {
+      if (state instanceof FlashingState || toFlash) return "refused: already in maintenance";
+      preempt = NONE;
+      // Never skip yellow: a green ends through yellow, and the junction flashes red after it.
+      if (state instanceof GreenState) enter(new YellowState(((GreenState) state).phase));
+      if (state instanceof YellowState) {
+        toFlash = true;
+        return "t=" + now + " " + label() + " (entering maintenance)";
+      }
+      enter(new FlashingState());
+      return "t=" + now + " " + label() + " (maintenance)";
+    }
+    if (toFlash) {
+      toFlash = false;
+      return "t=" + now + " maintenance cancelled: " + label();
+    }
+    if (!(state instanceof FlashingState)) return "refused: not in maintenance";
+    // Leave through an all-red gap: no direction goes green straight from flashing red.
+    enter(new AllRedState(0));
+    return "t=" + now + " " + label() + " (leaving maintenance)";
   }
 
   private void enter(SignalState s) {

@@ -44,6 +44,11 @@ class YellowState implements SignalState {
     return c.phase(this.phase).yellow;
   }
   next(c: Controller): SignalState {
+    // Maintenance requested during this yellow: the junction flashes red once the yellow ends.
+    if (c.toFlash) {
+      c.toFlash = false;
+      return new FlashingState();
+    }
     return new AllRedState(c.preempt ?? (this.phase + 1) % c.phases.length);
   }
 }
@@ -77,6 +82,7 @@ class FlashingState implements SignalState {
 class Controller {
   now = 0;
   preempt: number | null = null;
+  toFlash = false;
   private state: SignalState;
   private left: number;
   constructor(readonly phases: ReadonlyArray<PhaseSpec>, readonly allRed: number) {
@@ -125,7 +131,7 @@ class Controller {
 
   emergency(name: string): string {
     const target = this.index(name);
-    if (this.state instanceof FlashingState) return 'refused: signal is in maintenance';
+    if (this.state instanceof FlashingState || this.toFlash) return 'refused: signal is in maintenance';
     if (this.preempt !== null) return `refused: emergency for ${this.phase(this.preempt).name} already active`;
     this.preempt = target;
     if (this.state instanceof GreenState) {
@@ -151,9 +157,26 @@ class Controller {
   }
 
   flash(on: boolean): string {
-    this.preempt = null;
-    this.enter(on ? new FlashingState() : new GreenState(0));
-    return `t=${String(this.now)} ${this.label()}${on ? ' (maintenance)' : ''}`;
+    if (on) {
+      if (this.state instanceof FlashingState || this.toFlash) return 'refused: already in maintenance';
+      this.preempt = null;
+      // Never skip yellow: a green ends through yellow, and the junction flashes red after it.
+      if (this.state instanceof GreenState) this.enter(new YellowState(this.state.phase));
+      if (this.state instanceof YellowState) {
+        this.toFlash = true;
+        return `t=${String(this.now)} ${this.label()} (entering maintenance)`;
+      }
+      this.enter(new FlashingState());
+      return `t=${String(this.now)} ${this.label()} (maintenance)`;
+    }
+    if (this.toFlash) {
+      this.toFlash = false;
+      return `t=${String(this.now)} maintenance cancelled: ${this.label()}`;
+    }
+    if (!(this.state instanceof FlashingState)) return 'refused: not in maintenance';
+    // Leave through an all-red gap: no direction goes green straight from flashing red.
+    this.enter(new AllRedState(0));
+    return `t=${String(this.now)} ${this.label()} (leaving maintenance)`;
   }
 
   private enter(s: SignalState): void {
@@ -246,6 +269,8 @@ export const l36: LldProblem<ReadonlyArray<SignalOp>, string[]> = {
     { src: 'return new AllRedState(c.preempt ?? (this.phase + 1) % c.phases.length);', what: 'Next phase in order, unless pre-empted.', why: 'Round-robin keeps every direction served.', how: 'Pre-emption jumps to the requested phase.' },
     { src: 'while (rest >= this.left) {', what: 'Possibly several changes in one tick.', why: 'A long tick may cross yellow, all-red and green.', how: 'Each crossing is reported with its exact time.' },
     { src: '// Cut the current green short, but never skip yellow: drivers need the warning.', what: 'Safe pre-emption.', why: 'Jumping from green to red causes crashes.', how: 'Enter yellow now.' },
+    { src: '// Never skip yellow: a green ends through yellow, and the junction flashes red after it.', what: 'Safe entry into maintenance.', why: 'Green straight to flashing red gives drivers no warning.', how: 'Enter yellow and mark the request; YellowState.next returns FlashingState.' },
+    { src: '// Leave through an all-red gap: no direction goes green straight from flashing red.', what: 'Safe exit from maintenance.', why: 'The junction is cleared before the first phase moves.', how: 'AllRedState(0) leads to the first phase green.' },
   ],
   sample: [setup, tick(31)],
   cases: [
@@ -267,8 +292,22 @@ export const l36: LldProblem<ReadonlyArray<SignalOp>, string[]> = {
       name: 'already green, double emergency, maintenance',
       kind: 'failure',
       input: [setup, { op: 'emergency', phase: 'NS' }, { op: 'emergency', phase: 'EW' }, { op: 'clear' }, { op: 'clear' }, { op: 'flash', on: true }, tick(50), { op: 'emergency', phase: 'EW' }, { op: 'status' }, { op: 'flash', on: false }, tick(30)],
-      expected: [SETUP_LINE, 'emergency for NS: NS green held', 'refused: emergency for NS already active', 'emergency cleared at t=0: NS green for 30 s', 'refused: no emergency active', 't=0 flashing red (maintenance)', 'no change (t=50)', 'refused: signal is in maintenance', 't=50: flashing red', 't=50 NS green', 't=80 NS yellow'],
-      why: 'Refusals change nothing; leaving maintenance restarts the cycle at the first phase.',
+      expected: [SETUP_LINE, 'emergency for NS: NS green held', 'refused: emergency for NS already active', 'emergency cleared at t=0: NS green for 30 s', 'refused: no emergency active', 't=0 NS yellow (entering maintenance)', 't=5 flashing red', 'refused: signal is in maintenance', 't=50: flashing red', 't=50 all red (leaving maintenance)', 't=52 NS green'],
+      why: 'Refusals change nothing; maintenance starts only after the NS yellow, and leaving it goes through all-red before the first phase is green again.',
+    },
+    {
+      name: 'maintenance never skips yellow',
+      kind: 'edge',
+      input: [setup, tick(10), { op: 'flash', on: true }, { op: 'status' }, { op: 'emergency', phase: 'NS' }, { op: 'flash', on: true }, tick(5), { op: 'flash', on: false }, { op: 'flash', on: false }, tick(2), tick(30)],
+      expected: [SETUP_LINE, 'no change (t=10)', 't=10 NS yellow (entering maintenance)', 't=10: NS yellow (5 s left)', 'refused: signal is in maintenance', 'refused: already in maintenance', 't=15 flashing red', 't=15 all red (leaving maintenance)', 'refused: not in maintenance', 't=17 NS green', 't=47 NS yellow'],
+      why: 'A green ends through its full yellow before flashing; a second request and an emergency are refused while it is pending; leaving goes through all-red.',
+    },
+    {
+      name: 'maintenance from yellow and all-red, and a cancelled request',
+      kind: 'edge',
+      input: [setup, tick(32), { op: 'flash', on: true }, { op: 'flash', on: false }, tick(3), { op: 'flash', on: true }, tick(10)],
+      expected: [SETUP_LINE, 't=30 NS yellow', 't=32 NS yellow (entering maintenance)', 't=32 maintenance cancelled: NS yellow', 't=35 all red', 't=35 flashing red (maintenance)', 'no change (t=45)'],
+      why: 'A yellow already running finishes first; cancelling lets the normal cycle continue; from all-red (already red) flashing starts at once.',
     },
   ],
   invalid: [

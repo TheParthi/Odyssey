@@ -48,6 +48,10 @@ class YellowState(SignalState):
         return c.phase(self.phase)["yellow"]
 
     def next(self, c):
+        # Maintenance requested during this yellow: the junction flashes red once the yellow ends.
+        if c.to_flash:
+            c.to_flash = False
+            return FlashingState()
         return AllRedState(c.preempt if c.preempt is not None else (self.phase + 1) % len(c.phases))
 
 
@@ -84,6 +88,7 @@ class Controller:
         self.all_red = all_red
         self.now = 0
         self.preempt = None
+        self.to_flash = False
         if len(phases) < 2:
             raise ValueError("A junction needs at least two phases")
         for p in phases:
@@ -136,7 +141,7 @@ class Controller:
 
     def emergency(self, name):
         target = self.index(name)
-        if isinstance(self.state, FlashingState):
+        if isinstance(self.state, FlashingState) or self.to_flash:
             return "refused: signal is in maintenance"
         if self.preempt is not None:
             return f"refused: emergency for {self.phase(self.preempt)['name']} already active"
@@ -160,9 +165,26 @@ class Controller:
         return f"emergency cleared at t={self.now}"
 
     def flash(self, on):
-        self.preempt = None
-        self.enter(FlashingState() if on else GreenState(0))
-        return f"t={self.now} {self.label()}{' (maintenance)' if on else ''}"
+        if on:
+            if isinstance(self.state, FlashingState) or self.to_flash:
+                return "refused: already in maintenance"
+            self.preempt = None
+            # Never skip yellow: a green ends through yellow, and the junction flashes red after it.
+            if isinstance(self.state, GreenState):
+                self.enter(YellowState(self.state.phase))
+            if isinstance(self.state, YellowState):
+                self.to_flash = True
+                return f"t={self.now} {self.label()} (entering maintenance)"
+            self.enter(FlashingState())
+            return f"t={self.now} {self.label()} (maintenance)"
+        if self.to_flash:
+            self.to_flash = False
+            return f"t={self.now} maintenance cancelled: {self.label()}"
+        if not isinstance(self.state, FlashingState):
+            return "refused: not in maintenance"
+        # Leave through an all-red gap: no direction goes green straight from flashing red.
+        self.enter(AllRedState(0))
+        return f"t={self.now} {self.label()} (leaving maintenance)"
 
     def enter(self, s):
         self.state = s

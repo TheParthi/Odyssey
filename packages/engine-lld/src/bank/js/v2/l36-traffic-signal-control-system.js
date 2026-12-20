@@ -29,6 +29,11 @@ class YellowState {
     return c.phase(this.phase).yellow;
   }
   next(c) {
+    // Maintenance requested during this yellow: the junction flashes red once the yellow ends.
+    if (c.toFlash) {
+      c.toFlash = false;
+      return new FlashingState();
+    }
     return new AllRedState(c.preempt ?? (this.phase + 1) % c.phases.length);
   }
 }
@@ -84,6 +89,7 @@ class Controller {
     if (!Number.isInteger(this.walk) || this.walk < 0) throw new Error('Walk must be a whole number of seconds');
     this.now = 0;
     this.preempt = null;
+    this.toFlash = false;
     if (phases.length < 2) throw new Error('A junction needs at least two phases');
     for (const p of phases) if (!Number.isInteger(p.green) || p.green < 1 || !Number.isInteger(p.yellow) || p.yellow < 1) throw new Error('Green and yellow must be positive whole seconds');
     if (!Number.isInteger(allRed) || allRed < 0) throw new Error('All-red must be a whole number of seconds');
@@ -129,7 +135,7 @@ class Controller {
 
   emergency(name) {
     const target = this.index(name);
-    if (this.state instanceof FlashingState) return 'refused: signal is in maintenance';
+    if (this.state instanceof FlashingState || this.toFlash) return 'refused: signal is in maintenance';
     if (this.preempt !== null) return `refused: emergency for ${this.phase(this.preempt).name} already active`;
     this.preempt = target;
     if (this.state instanceof GreenState) {
@@ -155,9 +161,26 @@ class Controller {
   }
 
   flash(on) {
-    this.preempt = null;
-    this.enter(on ? new FlashingState() : new GreenState(0));
-    return `t=${this.now} ${this.label()}${on ? ' (maintenance)' : ''}`;
+    if (on) {
+      if (this.state instanceof FlashingState || this.toFlash) return 'refused: already in maintenance';
+      this.preempt = null;
+      // Never skip yellow: a green ends through yellow, and the junction flashes red after it.
+      if (this.state instanceof GreenState) this.enter(new YellowState(this.state.phase));
+      if (this.state instanceof YellowState) {
+        this.toFlash = true;
+        return `t=${this.now} ${this.label()} (entering maintenance)`;
+      }
+      this.enter(new FlashingState());
+      return `t=${this.now} ${this.label()} (maintenance)`;
+    }
+    if (this.toFlash) {
+      this.toFlash = false;
+      return `t=${this.now} maintenance cancelled: ${this.label()}`;
+    }
+    if (!(this.state instanceof FlashingState)) return 'refused: not in maintenance';
+    // Leave through an all-red gap: no direction goes green straight from flashing red.
+    this.enter(new AllRedState(0));
+    return `t=${this.now} ${this.label()} (leaving maintenance)`;
   }
 
   enter(s) {

@@ -32,9 +32,9 @@ export const i10: InterviewPrompt = {
     { question: 'Real-time updates?', assumption: 'Polling or a “new comments” banner; no live streaming.' },
   ],
   capacity: {
-    input: { users: 17_280_000, requestsPerUserPerDay: 50, peakFactor: 2, bytesPerRequest: 300 },
+    input: { users: 17_280_000, requestsPerUserPerDay: 50, peakFactor: 2, bytesPerRequest: 15 },
     expected: { averageRps: 10000, peakRps: 20000 },
-    assumptions: ['17.28 M daily users, 50 requests each.', 'Writes ≈ 5% of requests, ~300 B per comment.', 'Peak 2×.'],
+    assumptions: ['17.28 M daily users, 50 requests each.', 'Writes ≈ 5% of requests, ~300 B per comment → 5% × 300 B = 15 B stored per request on average.', 'Peak 2×.'],
     derived: ['500 writes/s average → 43.2 M comments/day ≈ 13 GB/day.', 'Thread reads dominate; caching the first page of each hot thread is the main lever.'],
   },
   api: [
@@ -43,7 +43,7 @@ export const i10: InterviewPrompt = {
     { method: 'POST', path: '/v1/comments/{id}/vote { value }', purpose: 'Vote.' },
   ],
   dataModel: [
-    { entity: 'comment', fields: ['id', 'post_id', 'parent_id', 'path (materialised, e.g. 0001.0007)', 'author_id', 'body', 'score', 'created_at', 'deleted'], store: 'Relational database sharded by post_id', why: 'A whole thread lives on one shard; the path orders a subtree with one range scan.' },
+    { entity: 'comment', fields: ['id', 'post_id', 'parent_id', 'path (materialised, fixed-width 6-character base-36 segments, e.g. 000001.000007)', 'author_id', 'body', 'score', 'created_at', 'deleted'], store: 'Relational database sharded by post_id', why: 'A whole thread lives on one shard; the path orders a subtree with one range scan.' },
     { entity: 'vote', fields: ['comment_id', 'user_id', 'value'], store: 'Key-value store', why: 'One vote per user per comment; counters aggregated asynchronously.' },
   ],
   architecture,
@@ -57,7 +57,7 @@ export const i10: InterviewPrompt = {
     { id: 'notify', responsibility: 'Sends reply notifications; updates counters and search.' },
   ],
   deepDives: [
-    { topic: 'Tree storage', design: 'Materialised path per comment so a subtree is one ordered range query; parent_id kept for integrity.', tradeoff: 'Paths cost space and limit siblings per level; adjacency lists need recursive queries.' },
+    { topic: 'Tree storage', design: 'Materialised path per comment so a subtree is one ordered range query; parent_id kept for integrity.', tradeoff: 'Paths cost 6 characters per level and cap siblings at 36^6 − 1 ≈ 2.18 billion per parent, far above the few hundred thousand comments on the largest threads (4 decimal digits would stop at 9 999); adjacency lists need recursive queries.' },
     { topic: 'Ranking', design: '“Top” uses a confidence score of up/down votes recomputed asynchronously; replies ranked within their parent.', tradeoff: 'Scores lag votes by seconds; avoids write contention on hot comments.' },
     { topic: 'Hot threads', design: 'Cache first pages per sort; invalidate on write with a short delay to batch bursts.', tradeoff: 'Others may see a new comment a few seconds late.' },
   ],
@@ -95,7 +95,7 @@ export const i10: InterviewPrompt = {
     { name: 'Notifications fan out to followers too', what: 'Each event takes 10 ms of work.', design: vary(architecture, { components: { notify: { serviceMs: 10 } } }), expect: { bottleneck: 'notify', saturated: true }, lesson: 'The queue keeps the write path fast, but its consumers must be sized for the real work per event.' },
   ],
   exercises: [
-    { task: 'Give the path of the 3rd reply to the comment with path 0004.0012.', hint: 'Append a fixed-width child index.', check: '0004.0012.0003' },
+    { task: 'Give the path of the 3rd reply to the comment with path 000004.000012.', hint: 'Append a fixed-width 6-character child index.', check: '000004.000012.000003' },
     { task: 'Why shard by post_id rather than comment id?', hint: 'Think about the read query.', check: 'A thread read hits one shard instead of all of them.' },
   ],
 };

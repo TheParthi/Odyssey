@@ -32,9 +32,9 @@ export const i11: InterviewPrompt = {
     { question: 'Search and trends?', assumption: 'Out of scope.' },
   ],
   capacity: {
-    input: { users: 216_000_000, requestsPerUserPerDay: 20, peakFactor: 2, bytesPerRequest: 300 },
+    input: { users: 216_000_000, requestsPerUserPerDay: 20, peakFactor: 2, bytesPerRequest: 15 },
     expected: { averageRps: 50000, peakRps: 100000 },
-    assumptions: ['216 M daily users, 20 timeline-related requests each.', 'Writes ≈ 5% → 2 500 tweets/s average.', '~300 B per tweet row; media stored separately.'],
+    assumptions: ['216 M daily users, 20 timeline-related requests each.', 'Writes ≈ 5% → 2 500 tweets/s average.', '~300 B per tweet row; media stored separately → 5% × 300 B = 15 B stored per request on average.'],
     derived: ['216 M tweets/day ≈ 65 GB/day of tweet rows.', 'Fan-out on write: 2 500 tweets/s × ~200 followers ≈ 500 000 timeline inserts/s.'],
   },
   api: [

@@ -47,6 +47,8 @@ class Controller {
   long long walk = 0;  // seconds of the pedestrian phase after each cycle; 0 for none
   long long now = 0;
   int preempt = NONE;
+  // Maintenance was requested during a yellow: flash red once that yellow ends.
+  mutable bool toFlash = false;
   std::unique_ptr<SignalState> state;
   long long left = 0;
 
@@ -120,9 +122,7 @@ class YellowState : public SignalState {
   explicit YellowState(int p) : phase(p) {}
   std::string describe() const override { return "yellow"; }
   long long duration(const Controller& c) const override { return c.phase(phase).yellow; }
-  std::unique_ptr<SignalState> next(const Controller& c) const override {
-    return std::make_unique<AllRedState>(c.preempt != NONE ? c.preempt : (phase + 1) % static_cast<int>(c.phases.size()));
-  }
+  std::unique_ptr<SignalState> next(const Controller& c) const override;
   int phaseOf() const override { return phase; }
 };
 
@@ -135,6 +135,15 @@ class FlashingState : public SignalState {
   std::unique_ptr<SignalState> next(const Controller&) const override { return std::make_unique<FlashingState>(); }
   bool isFlashing() const override { return true; }
 };
+
+std::unique_ptr<SignalState> YellowState::next(const Controller& c) const {
+  // Maintenance requested during this yellow: the junction flashes red once the yellow ends.
+  if (c.toFlash) {
+    c.toFlash = false;
+    return std::make_unique<FlashingState>();
+  }
+  return std::make_unique<AllRedState>(c.preempt != NONE ? c.preempt : (phase + 1) % static_cast<int>(c.phases.size()));
+}
 
 static bool positiveWhole(const odyssey::Op& p, const char* key) {
   const odyssey::Value* v = p.raw(key);
@@ -178,7 +187,7 @@ std::string Controller::status() const {
 
 std::string Controller::emergency(const std::string& name) {
   int target = index(name);
-  if (state->isFlashing()) return "refused: signal is in maintenance";
+  if (state->isFlashing() || toFlash) return "refused: signal is in maintenance";
   if (preempt != NONE) return "refused: emergency for " + phase(preempt).name + " already active";
   preempt = target;
   if (state->isGreen()) {
@@ -204,10 +213,26 @@ std::string Controller::clear() {
 }
 
 std::string Controller::flash(bool on) {
-  preempt = NONE;
-  if (on) enter(std::make_unique<FlashingState>());
-  else enter(std::make_unique<GreenState>(0));
-  return "t=" + to_string(now) + " " + label() + (on ? " (maintenance)" : "");
+  if (on) {
+    if (state->isFlashing() || toFlash) return "refused: already in maintenance";
+    preempt = NONE;
+    // Never skip yellow: a green ends through yellow, and the junction flashes red after it.
+    if (state->isGreen()) enter(std::make_unique<YellowState>(state->phaseOf()));
+    if (state->phaseOf() != NONE) {  // a yellow (greens were turned yellow just above)
+      toFlash = true;
+      return "t=" + to_string(now) + " " + label() + " (entering maintenance)";
+    }
+    enter(std::make_unique<FlashingState>());
+    return "t=" + to_string(now) + " " + label() + " (maintenance)";
+  }
+  if (toFlash) {
+    toFlash = false;
+    return "t=" + to_string(now) + " maintenance cancelled: " + label();
+  }
+  if (!state->isFlashing()) return "refused: not in maintenance";
+  // Leave through an all-red gap: no direction goes green straight from flashing red.
+  enter(std::make_unique<AllRedState>(0));
+  return "t=" + to_string(now) + " " + label() + " (leaving maintenance)";
 }
 
 static Controller& need(std::unique_ptr<Controller>& c) {

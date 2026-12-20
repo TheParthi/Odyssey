@@ -43,30 +43,30 @@ export const i15: InterviewPrompt = {
   ],
   dataModel: [
     { entity: 'driver_location', fields: ['driver_id', 'cell', 'lat', 'lng', 'status', 'ts'], store: 'In-memory geospatial index with TTL', why: 'Overwritten constantly; only the latest matters.' },
-    { entity: 'trip', fields: ['id', 'rider', 'driver', 'status', 'route', 'fare'], store: 'Relational database', why: 'Money and state transitions need transactions.' },
+    { entity: 'trip', fields: ['id', 'rider', 'driver', 'status', 'route', 'fare', 'request_id (unique)'], store: 'Relational database with a unique index on driver where status is active, and on request_id', why: 'Money and state transitions need transactions; the unique indexes make “one active trip per driver” and “one trip per request” rules the database enforces.' },
   ],
   architecture,
   components: [
     { id: 'client', responsibility: 'Driver app streams location; rider app requests and tracks.' },
     { id: 'gw', responsibility: 'Auth and routing; persistent connections for live updates.' },
     { id: 'location', responsibility: 'Validates pings and updates the geo index.' },
-    { id: 'match', responsibility: 'Finds nearby available drivers, offers the trip, locks the driver on accept.' },
+    { id: 'match', responsibility: 'Finds nearby available drivers, offers the trip, and on accept inserts the active trip in the trip database, which refuses a driver who already has one.' },
     { id: 'geo', responsibility: 'Answers “drivers within r of point” using geohash/H3 cells.' },
     { id: 'trips', responsibility: 'Stores trips and their state machine.' },
   ],
   deepDives: [
     { topic: 'Geospatial index', design: 'Bucket drivers by geohash or hexagonal cells; search the rider’s cell and neighbours.', tradeoff: 'Cell size trades search breadth against hot cells downtown.' },
-    { topic: 'No double booking', design: 'Offer to one driver at a time with a short timeout; acceptance takes a lock on the driver (conditional write).', tradeoff: 'Sequential offers are slower; parallel offers need conflict resolution.' },
+    { topic: 'No double booking', design: 'Offer to one driver at a time with a short timeout. Acceptance inserts the trip in one transaction; a unique index on driver for active trips rejects a second active trip, so the lock lives in the durable trip database. The status in the in-memory geo index is only a hint for search and is corrected from the trip database.', tradeoff: 'Sequential offers are slower; parallel offers need conflict resolution.' },
     { topic: 'Location fan-out', design: 'Only stream a driver’s location to the rider on their trip; batch pings server-side.', tradeoff: 'Lower freshness for distant observers.' },
   ],
   flows: [
-    { name: 'Request', steps: ['Rider requests; fare estimated.', 'Matching queries nearby available drivers.', 'Offers the closest; on timeout, the next.', 'On accept, driver locked and trip created.'] },
+    { name: 'Request', steps: ['Rider requests; fare estimated.', 'Matching queries nearby available drivers.', 'Offers the closest; on timeout, the next.', 'On accept, the trip is inserted; the unique active-trip index refuses a driver already on a trip.'] },
     { name: 'Trip', steps: ['Both apps share live location via the trip channel.', 'Driver ends trip; fare computed from route.', 'Payment charged asynchronously.'] },
   ],
   scaling: ['Partition the geo index by city/region.', 'Location service stateless; batched index writes.', 'Matching per region; trip DB sharded by city.', 'Persistent connections on dedicated gateways.'],
   reliability: [
-    { failure: 'Geo index node lost', handling: 'Rebuilt within seconds from the next pings (data is ephemeral).' },
-    { failure: 'Driver accepts twice / two riders', handling: 'Conditional write on driver status rejects the second.' },
+    { failure: 'Geo index node lost', handling: 'Rebuilt within seconds from the next pings (data is ephemeral); driver locks are not lost because they are the active trips in the trip database.' },
+    { failure: 'Driver accepts twice / two riders', handling: 'The unique active-trip index rejects the second insert; a retried request with the same request_id returns the existing trip.' },
     { failure: 'Payment provider down', handling: 'Trip completes; charge retried from a queue.' },
   ],
   security: ['Verify drivers; detect GPS spoofing with speed/route checks.', 'Location visible only to trip participants.', 'Mask phone numbers between rider and driver.'],
@@ -89,7 +89,7 @@ export const i15: InterviewPrompt = {
     { dimension: 'Failure', weak: 'Ignored.', solid: 'Replicas.', strong: 'Ephemeral rebuild, async payments.' },
   ],
   experiments: [
-    { name: 'Concert ends: ride requests ×4', what: 'Request share rises to 20%.', design: vary(architecture, { links: [l('client', 'gw'), l('gw', 'location', 0.95), l('gw', 'match', 0.2), l('location', 'geo'), l('match', 'geo'), l('match', 'trips', 0.2)] }), expect: { bottleneck: 'match', saturated: true }, lesson: 'Matching is the expensive step; scale it per region ahead of known events.' },
+    { name: 'Concert ends: ride requests ×4', what: 'Request share rises to 20%; location pings fall to the other 80%.', design: vary(architecture, { links: [l('client', 'gw'), l('gw', 'location', 0.8), l('gw', 'match', 0.2), l('location', 'geo'), l('match', 'geo'), l('match', 'trips', 0.2)] }), expect: { bottleneck: 'match', saturated: true }, lesson: 'Matching is the expensive step; scale it per region ahead of known events.' },
     { name: 'Geo index not partitioned', what: 'Only 5 index nodes.', design: vary(architecture, { components: { geo: { replicas: 5 } } }), expect: { bottleneck: 'geo', saturated: true }, lesson: 'Location writes are the volume; the index must be partitioned by region.' },
   ],
   exercises: [

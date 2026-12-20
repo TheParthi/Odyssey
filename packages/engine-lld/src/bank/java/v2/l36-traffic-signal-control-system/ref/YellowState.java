@@ -19,6 +19,11 @@ public class YellowState implements SignalState {
   }
 
   public SignalState next(Controller c) {
+    // Maintenance requested during this yellow: the junction flashes red once the yellow ends.
+    if (c.toFlash) {
+      c.toFlash = false;
+      return new FlashingState();
+    }
     return new AllRedState(c.preempt != Controller.NONE ? c.preempt : (phase + 1) % c.phases.size());
   }
 }
