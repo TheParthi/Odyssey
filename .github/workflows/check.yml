@@ -81,7 +81,8 @@ jobs:
         include:
           - name: core
             args: "--exclude '**/harness/compiled.integration.test.ts'"
-            min: 53314
+            # 53,313 tracked tests (the local 53,314 counted one untracked file).
+            min: 53313
           - name: sd-cpp-1
             args: "packages/engine-sysdesign/src/bank/harness/compiled.integration.test.ts -t '^SD C\\+\\+ ports.*sd-0[0-3]\\d'"
             min: 78
@@ -127,6 +128,10 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: npm ci
+      # Generated, git-ignored inputs (sim-refs, licences) that some tests and the
+      # Playwright build read; the root `npm run build` makes them, the workspace build does not.
+      - name: Generate build inputs
+        run: node scripts/gen-sim-refs.mjs && node scripts/gen-licences.mjs
       - name: Toolchains present
         run: |
           javac -version
@@ -167,6 +172,10 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      # Generated, git-ignored inputs (sim-refs, licences) that some tests and the
+      # Playwright build read; the root `npm run build` makes them, the workspace build does not.
+      - name: Generate build inputs
+        run: node scripts/gen-sim-refs.mjs && node scripts/gen-licences.mjs
       - name: Install browsers
         run: npx playwright install --with-deps chromium
       # Serves the production bundle and drives it at 375 / 768 / 1280. Playwright starts its
