@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { adminServer } from './admin/server.ts';
+import { hostAssets } from './build/hostAssets.ts';
 
 /** What the live host must send with every file. Sent here too, so the browser suite runs under the same rules. */
 const headers = JSON.parse(readFileSync(new URL('../../deploy/headers.json', import.meta.url), 'utf8')) as Record<string, string>;
@@ -24,7 +25,7 @@ export default defineConfig(({ mode }) => ({
    * Hash routing means no server rewrite rule is needed either way.
    */
   base: process.env.ODYSSEY_BASE ?? '/',
-  plugins: [react(), adminServer()],
+  plugins: [react(), adminServer(), hostAssets(headers)],
   preview: { headers },
   /**
    * Workers are ES modules (every `new Worker` here passes `type: 'module'`), which lets a worker

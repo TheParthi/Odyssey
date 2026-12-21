@@ -226,3 +226,25 @@ None. No product fix was needed.
 - **Untracked:** `e2e-local-only/`, `playwright.local-only.config.ts`, `reports/` (4 reports), plus the preserved `packages/engine-dsa/src/algo/zz-boundary.test.ts`, `quality-audit/`, `quality-audit.zip`.
 
 **STOP: waiting for approval before any Cloudflare work.**
+
+---
+
+## Stage 5 closure: GitHub CI (2026-12-21)
+
+- **Commit:** `6296c682` "feat(auth): isolate Firestore progress sharing from production"
+  - 18 files: the 16 reviewed files plus the Stage 5 plan and this report.
+  - Pushed to `origin/main` with a normal fast-forward (`165dda1f..6296c682`).
+- **`supply-chain` run 50766550442:** success.
+- **`check` run 50766550155, attempt 1:** failure. All jobs passed except **e2e (7/8)**: 289 passed, 1 failed.
+  - **The test:** `lld-terminal.spec.ts:53` "Java: Main, service, repository and entity in packages".
+  - **What happened:** the first Run stopped at "Java compiler: 1 error: `Member.java:6:8 duplicate class: club.entity.Member`". The program never started, so the test's wait for the terminal input ran out.
+  - **Evidence:** the CI artifact page snapshot. A 5-line `Member.java` reporting an error on line 6 means the file held more text than the test typed in.
+  - **Not caused by this change:**
+    - Stage 5 touches no LLD, IDE or Java code.
+    - CI runs the main suite with accounts off, so `SHARING_ON` and `Gate` are not involved.
+    - The same test passed in the full local suite on the same code, and in CI at `165dda1f`.
+  - **Likely cause, not proven:** a race between creating a new file and the test filling its editor.
+  - Left as a separate, unfixed finding: outside Stage 5 scope, and no test was changed.
+- **`check` run 50766550155, attempt 2** (failed jobs only rerun): **success**. e2e (7/8) passed, the `check` gate passed, and all 20 jobs are green.
+
+**Phase 6 Stage 5: CLOSED.**

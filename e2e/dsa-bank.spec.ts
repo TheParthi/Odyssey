@@ -461,6 +461,38 @@ test.describe('problem: two-sum', () => {
     await closeSheet(page);
     await expect(page.getByRole('region', { name: 'Compiler messages' })).toContainText('solution.cpp:2');
   });
+
+  test('C++: the compiler arrives in checked parts (no file over the host limit), and the second visit needs none of them', async ({ page }) => {
+    test.setTimeout(150_000);
+    const asked: string[] = [];
+    page.on('request', (r) => {
+      const path = new URL(r.url()).pathname;
+      if (path.includes('llvm')) asked.push(path.replace(/^.*\//, ''));
+    });
+    const compileError = async () => {
+      await openProblem(page, 't0002');
+      await showPane(page, 'Code');
+      await page.getByLabel('Language', { exact: true }).selectOption('cpp');
+      await (await editor(page)).fill('vector<int> solve(vector<int>& nums, int target) {\n    int x = 1\n    return {};\n}');
+      await press(page, 'Run');
+      await expect(page.getByText('Your code did not compile.')).toBeVisible({ timeout: 120_000 });
+    };
+    await compileError();
+    // The two big files: their parts lists and every part, and never the whole file.
+    expect(asked.filter((n) => n.endsWith('.parts.json')).sort()).toEqual([expect.stringMatching(/^llvm-resources-[\w-]+\.tar\.parts\.json$/), expect.stringMatching(/^llvm\.core-[\w-]+\.wasm\.parts\.json$/)]);
+    expect(asked.filter((n) => /^llvm\.core-[\w-]+\.part\d\.wasm$/.test(n))).toHaveLength(4);
+    expect(asked.filter((n) => /^llvm-resources-[\w-]+\.part\d\.tar$/.test(n))).toHaveLength(2);
+    expect(asked.filter((n) => /^llvm\.core-[\w-]+\.wasm$|^llvm-resources-[\w-]+\.tar$/.test(n))).toEqual([]);
+
+    // Kept whole in Cache Storage: a reload compiles with no part downloaded again.
+    await expect.poll(() => page.evaluate(async () => (await (await caches.open('odyssey-toolchains-v1')).keys()).map((r) => new URL(r.url).pathname.replace(/^.*\//, '')).sort()), { timeout: 30_000 }).toEqual(
+      expect.arrayContaining([expect.stringMatching(/^llvm\.core-[\w-]+\.wasm$/), expect.stringMatching(/^llvm-resources-[\w-]+\.tar$/)]),
+    );
+    asked.length = 0;
+    await page.reload();
+    await compileError();
+    expect(asked.filter((n) => /\.part\d\.|parts\.json/.test(n))).toEqual([]);
+  });
 });
 
 test.describe('problem: two-sum in Java (the default language)', () => {

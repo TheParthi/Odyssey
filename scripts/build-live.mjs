@@ -1,6 +1,7 @@
 // The build that goes on the internet: accounts on, no source maps, in apps/web/dist-live.
 // It refuses to finish if anything that must not be public is in it.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,4 +61,32 @@ for (const name of readdirSync(out, { recursive: true })) {
   for (const s of secret) if (s.test(text)) stop(`something like a private key is in ${name}`);
   for (const [re, what] of sharing) if (re.test(text)) stop(`${what} is in ${name}; progress sharing must not be in the live build`);
 }
-console.log(`build:live: ${files} files, ${(bytes / 1e6).toFixed(0)} MB, no source maps, no keys, no Firestore or progress sharing.`);
+// The static host (Cloudflare Pages) takes no file over 25 MiB; the build keeps a 1 MiB margin.
+const LIMIT = 24 * 1024 * 1024;
+for (const name of readdirSync(out, { recursive: true })) {
+  const path = join(out, name);
+  if (statSync(path).isFile() && statSync(path).size >= LIMIT) stop(`${name} is ${String(statSync(path).size)} bytes, too big for the host`);
+}
+// The C++ toolchain's split files must put back together into exactly what @yowasp/clang ships.
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+const gen = join(root, 'node_modules/@yowasp/clang/gen');
+const manifests = readdirSync(join(out, 'assets')).filter((n) => n.endsWith('.parts.json'));
+if (manifests.length !== 2) stop(`expected 2 parts lists for the C++ toolchain, found ${String(manifests.length)}`);
+for (const m of manifests) {
+  const list = JSON.parse(readFileSync(join(out, 'assets', m), 'utf8'));
+  const whole = Buffer.concat(list.parts.map((p) => {
+    const b = readFileSync(join(out, 'assets', p.name));
+    if (b.length !== p.size || sha(b) !== p.sha256) stop(`${p.name} does not match its parts list`);
+    return b;
+  }));
+  const original = readFileSync(join(gen, list.file.startsWith('llvm.core-') ? 'llvm.core.wasm' : 'llvm-resources.tar'));
+  if (whole.length !== list.size || sha(whole) !== list.sha256 || !whole.equals(original)) stop(`the parts of ${list.file} do not rebuild the original file`);
+  if (existsSync(join(out, 'assets', list.file))) stop(`${list.file} is still in the build whole`);
+}
+// Cloudflare Pages reads its headers from _headers: it must carry every header in deploy/headers.json.
+const headerFile = join(out, '_headers');
+if (!existsSync(headerFile)) stop('_headers is missing');
+const headerText = readFileSync(headerFile, 'utf8');
+for (const [k, v] of Object.entries(JSON.parse(readFileSync(join(root, 'deploy/headers.json'), 'utf8')))) if (!headerText.includes(`  ${k}: ${v}\n`)) stop(`_headers does not send ${k} as deploy/headers.json says`);
+
+console.log(`build:live: ${files} files, ${(bytes / 1e6).toFixed(0)} MB, no source maps, no keys, no Firestore or progress sharing; no file over 24 MiB; C++ parts rebuild the originals; _headers matches.`);

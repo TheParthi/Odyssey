@@ -40,11 +40,12 @@ const scope = self as unknown as DedicatedWorkerGlobalScope & Record<string, unk
 const tape = createTape();
 
 const ASSETS: ReadonlyArray<ToolchainAsset> = [
-  { name: 'llvm.core.wasm', url: coreUrl },
+  // A production build serves these two in parts (each over Cloudflare Pages' 25 MiB limit); the dev server serves them whole.
+  { name: 'llvm.core.wasm', url: coreUrl, parts: !import.meta.env.DEV },
   { name: 'llvm.core2.wasm', url: core2Url },
   { name: 'llvm.core3.wasm', url: core3Url },
   { name: 'llvm.core4.wasm', url: core4Url },
-  { name: 'llvm-resources.tar', url: resourcesUrl },
+  { name: 'llvm-resources.tar', url: resourcesUrl, parts: !import.meta.env.DEV },
 ];
 
 const stats: FetchStats = { hits: 0, misses: 0 };

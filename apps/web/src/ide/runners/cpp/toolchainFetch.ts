@@ -22,6 +22,8 @@
  * files are fetched normally and the browser's HTTP cache is all there is.
  */
 
+import { fetchJoined } from './toolchainParts.js';
+
 export const TOOLCHAIN_CACHE = 'odyssey-toolchains-v1';
 
 export interface ToolchainAsset {
@@ -29,6 +31,8 @@ export interface ToolchainAsset {
   readonly name: string;
   /** The URL this build serves it at (Vite's `?url`), possibly relative to the worker or a data: URL. */
   readonly url: string;
+  /** Served in parts beside a manifest (production builds; see toolchainParts.ts), and put back together here. */
+  readonly parts?: boolean;
 }
 
 export interface FetchStats {
@@ -83,6 +87,7 @@ export function makeToolchainFetch(opts: {
 }): typeof fetch {
   const { assets, base, realFetch, caches, stats } = opts;
   const current = new Set(assets.map((a) => new URL(a.url, base).href).filter((h) => !h.startsWith('data:')));
+  const inParts = new Set(assets.filter((a) => a.parts === true).map((a) => new URL(a.url, base).href));
   let pruned = false;
 
   const prune = async (cache: Cache) => {
@@ -116,7 +121,8 @@ export function makeToolchainFetch(opts: {
     }
 
     stats.misses++;
-    const res = await realFetch(url, init);
+    // The whole file, either way: a part that fails its checksum ends this body with an error.
+    const res = inParts.has(url) ? await fetchJoined(url, realFetch) : await realFetch(url, init);
     if (!res.ok) throw new Error(`Could not download the C++ toolchain file ${url}: HTTP ${res.status}.`);
     if (cache === null || res.body === null) return asWasmIfNeeded(url, res);
 
