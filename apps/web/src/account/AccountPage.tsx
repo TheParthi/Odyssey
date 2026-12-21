@@ -1,13 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@odyssey/ui';
 import { explainPasswordChange } from './errors.js';
 import { Field, Outcome, PasswordField, TOO_SHORT, read, tooShort, useAction } from './forms.js';
 import { Picture } from './Picture.js';
 import { useSession, type AccountUser } from './session.js';
 import { useAdmin } from '../admin/adminApi.js';
-import { ShareSetting } from '../share/Sharing.js';
+import { SHARING_ON } from './config.js';
 import '../app/page.css';
 import './AccountPage.css';
+
+/** `import.meta.env.DEV` written here, not only inside SHARING_ON, so a production build drops the sharing code from this file too. */
+const SHARES = import.meta.env.DEV && SHARING_ON;
+
+/** Only in a development build that switched sharing on (see SHARING_ON); not built for production. */
+const ShareSetting = SHARES ? lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.ShareSetting }))) : null;
 
 /** `#/account`: how you sign in. Who you are is the profile's page; this one is email and password. */
 export function AccountPage() {
@@ -123,7 +129,15 @@ function Account({ user }: { user: AccountUser }) {
           Who sees your progress
         </h2>
         <div className="pg__body">
-          <ShareSetting uid={user.uid} />
+          {ShareSetting !== null ? (
+            <Suspense fallback={null}>
+              <ShareSetting uid={user.uid} />
+            </Suspense>
+          ) : (
+            <p className="pg__text" data-acct="local-only">
+              Only you. Your progress is kept in this browser, on this device, and is not sent anywhere: your account signs you in and holds nothing else. Sharing progress between devices is not available.
+            </p>
+          )}
         </div>
       </section>
 

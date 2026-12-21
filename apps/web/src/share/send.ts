@@ -9,10 +9,12 @@ import { EMPTY_SUMMARY, encodeOff, encodeSummary, merge, parseSummary, readOff, 
  * site's own Firestore, holding the summary as text. `firestore.rules` lets a person reach their own
  * and nobody else's. Plain requests, because Firestore's SDK would be a large download for this.
  */
+const FIRESTORE = 'https://firestore.googleapis.com';
+
 function addressOf(uid: string): string {
   if (ACCOUNTS.kind !== 'on') throw new Error('Accounts are not configured.');
   const { database, projectId } = ACCOUNTS.config;
-  return `${database}/v1/projects/${projectId}/databases/(default)/documents/summaries/${encodeURIComponent(uid)}`;
+  return `${database === '' ? FIRESTORE : database}/v1/projects/${projectId}/databases/(default)/documents/summaries/${encodeURIComponent(uid)}`;
 }
 
 async function ask(method: 'GET' | 'PATCH', uid: string, body?: unknown): Promise<Response> {

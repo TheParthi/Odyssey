@@ -21,6 +21,10 @@ import { SortNet } from './SortNet.js';
 import { resolveTheme, useThemeChoice } from './theme.js';
 import { placeKind, useHomeFacts, type StudioFacts, type TitleState } from './useHomeFacts.js';
 import './StudioIndex.css';
+import { SHARING_ON } from '../account/config.js';
+
+/** Progress sharing exists only in a development build that asks for it (see SHARING_ON). */
+const SHARES = import.meta.env.DEV && SHARING_ON;
 
 /**
  * The home page.
@@ -437,7 +441,7 @@ export function StudioIndex({ visitor = false, onOpen, onNavigate }: { /** Accou
       <footer className="band band--flip index__footer" data-theme={flip}>
         <div className="index__inner index__inner--foot">
           <p className="index__foot">
-            <strong>Your work stays on this device.</strong> {visitor ? 'Your code is never sent, and you choose whether to share your progress:' : 'Odyssey has no account and no server:'} progress is kept in this
+            <strong>Your work stays on this device.</strong> {visitor ? (SHARES ? 'Your code is never sent, and you choose whether to share your progress:' : 'Your account only signs you in, and nothing you do is sent anywhere:') : 'Odyssey has no account and no server:'} progress is kept in this
             browser, and you can export all of it from the <a href="#/progress">Progress page</a>.
           </p>
           <ul className="index__foot-links">

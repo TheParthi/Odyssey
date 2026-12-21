@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readAccountsSetting } from './config.js';
+import { readAccountsSetting, readSharing } from './config.js';
 import { explain, explainPasswordChange } from './errors.js';
 
 const FULL = {
@@ -25,6 +25,27 @@ describe('the accounts setting', () => {
     const env = { ...FULL, VITE_FIREBASE_AUTH_EMULATOR: 'http://127.0.0.1:9099' };
     expect(readAccountsSetting({ ...env, DEV: true })).toMatchObject({ kind: 'on', config: { emulator: 'http://127.0.0.1:9099' } });
     expect(readAccountsSetting({ ...env, DEV: false })).toMatchObject({ kind: 'on', config: { emulator: null } });
+  });
+
+  it('carries no Firestore address: only a development stand-in, and only when one is set', () => {
+    expect(readAccountsSetting({ ...FULL, DEV: false, VITE_FIRESTORE_EMULATOR: 'http://127.0.0.1:8099' })).toMatchObject({ config: { database: '' } });
+    expect(readAccountsSetting({ ...FULL, DEV: true })).toMatchObject({ config: { database: '' } });
+    expect(readAccountsSetting({ ...FULL, DEV: true, VITE_FIRESTORE_EMULATOR: 'http://127.0.0.1:8099' })).toMatchObject({ config: { database: 'http://127.0.0.1:8099' } });
+  });
+});
+
+describe('progress sharing (off at launch: Firebase Authentication only)', () => {
+  it('is off when the setting is missing or is anything but "on"', () => {
+    for (const v of [undefined, '', 'true', '1', 'ON', ' on', 'yes']) expect(readSharing({ DEV: true, VITE_PROGRESS_SHARING: v }), String(v)).toBe(false);
+  });
+
+  it('is never on in a production build, even when asked for', () => {
+    expect(readSharing({ DEV: false, VITE_PROGRESS_SHARING: 'on' })).toBe(false);
+    expect(readSharing({ VITE_PROGRESS_SHARING: 'on' })).toBe(false);
+  });
+
+  it('is on only in development, asked for explicitly', () => {
+    expect(readSharing({ DEV: true, VITE_PROGRESS_SHARING: 'on' })).toBe(true);
   });
 });
 

@@ -39,6 +39,8 @@ export default defineConfig({
         ODYSSEY_ADMIN_FOLDER: '../../node_modules/.vite-accounts/admin',
         VITE_FIREBASE_AUTH_EMULATOR: 'http://127.0.0.1:9099',
         VITE_FIRESTORE_EMULATOR: 'http://127.0.0.1:8099',
+        // This suite covers progress sharing (ADR-0018), which is off unless a development build asks for it.
+        VITE_PROGRESS_SHARING: 'on',
       },
       timeout: 120_000,
     },

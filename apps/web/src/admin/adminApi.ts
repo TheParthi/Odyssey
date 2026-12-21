@@ -7,7 +7,8 @@ import { parseSummary, type Summary } from '../share/model.js';
  * The browser's side of the admin page. It decides nothing: `admin/server.ts` asks Google who is
  * calling on every request. That server exists only on the owner's computer, so a built site never asks.
  */
-export const ADMIN_HERE = ACCOUNTS_ON && import.meta.env.DEV;
+// DEV first: it is the constant `false` in a production build, so everything behind it is left out.
+export const ADMIN_HERE = import.meta.env.DEV && ACCOUNTS_ON;
 
 export interface Person {
   readonly id: string;
@@ -78,7 +79,7 @@ const asked = new Map<string, Promise<boolean>>();
 
 /** Asked once for each account; confirming the email is a reason to ask again. */
 export function askAdmin(user: Pick<AccountUser, 'uid' | 'verified'>): Promise<boolean> {
-  if (!ADMIN_HERE || !user.verified) return Promise.resolve(false);
+  if (!import.meta.env.DEV || !ADMIN_HERE || !user.verified) return Promise.resolve(false);
   let p = asked.get(user.uid);
   if (p === undefined) {
     p = call('GET', 'me').then(

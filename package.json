@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:accounts": "playwright test -c playwright.accounts.config.ts",
+    "test:local-only": "playwright test -c playwright.local-only.config.ts",
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "lint:provenance": "node scripts/lint-provenance.mjs",
     "lint:timeouts": "node scripts/lint-test-timeouts.mjs",

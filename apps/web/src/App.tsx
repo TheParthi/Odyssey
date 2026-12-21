@@ -91,7 +91,8 @@ const Terms = lazy(() => import('./app/Terms.js').then((m) => ({ default: m.Term
 
 /** Accounts: reachable only in a build that has Firebase settings. The SDK is a further chunk. */
 const ProfilePage = lazy(() => import('./profile/ProfilePage.js').then((m) => ({ default: m.ProfilePage })));
-const AdminPage = lazy(() => import('./admin/AdminPage.js').then((m) => ({ default: m.AdminPage })));
+/** The admin page works only beside the local admin server (`npm run dev`), so production builds leave it out. */
+const AdminPage = import.meta.env.DEV ? lazy(() => import('./admin/AdminPage.js').then((m) => ({ default: m.AdminPage }))) : null;
 const HomeDash = lazy(() => import('./app/HomeDash.js').then((m) => ({ default: m.HomeDash })));
 const AccountPage = lazy(() => import('./account/AccountPage.js').then((m) => ({ default: m.AccountPage })));
 
@@ -124,7 +125,7 @@ function Site() {
   const isRevision = route.view === 'studio' && route.studioId === 'revision';
   const isSettings = route.view === 'studio' && route.studioId === 'settings';
   const isAccount = ACCOUNTS_ON && route.view === 'studio' && route.studioId === 'account';
-  const isAdmin = ACCOUNTS_ON && route.view === 'studio' && route.studioId === 'admin';
+  const isAdmin = AdminPage !== null && ACCOUNTS_ON && route.view === 'studio' && route.studioId === 'admin';
   const isProfile = ACCOUNTS_ON && route.view === 'studio' && route.studioId === 'profile';
   const isTerms = route.view === 'studio' && route.studioId === 'terms';
   const isCredits = route.view === 'studio' && route.studioId === 'credits';
@@ -224,7 +225,7 @@ function Site() {
             <AccountPage />
           </Suspense>
         </StudioBoundary>
-      ) : isAdmin ? (
+      ) : isAdmin && AdminPage !== null ? (
         <StudioBoundary key="admin" studioTitle="Admin" onHome={home}>
           <Suspense fallback={<RouteLoading label="Loading the admin page…" />}>
             <AdminPage person={asked} />

@@ -1,8 +1,7 @@
 import { readLocal } from '@odyssey/persistence';
 import { lessonStatus, studioCompletion } from '@odyssey/progress';
-import { ACCOUNTS_ON } from '../account/config.js';
+import { ACCOUNTS_ON, SHARING_ON } from '../account/config.js';
 import { useSession } from '../account/session.js';
-import { removeSummary } from '../share/send.js';
 import { Button, Icon, StateMessage } from '@odyssey/ui';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { STUDIOS } from '../studios/registry.js';
@@ -17,6 +16,9 @@ import { useAttempts } from '../practice/useAttempts.js';
 import { useDueCount } from '../practice/useDueCount.js';
 import { ActivityGrid } from './ActivityGrid.js';
 import './Dashboard.css';
+
+/** `import.meta.env.DEV` written here, not only inside SHARING_ON, so a production build drops the sharing code from this file too. */
+const SHARES = import.meta.env.DEV && SHARING_ON;
 
 /** Problems the learner ticked done across the banks; an unreadable list counts as none here. */
 function tickedInBanks(): number {
@@ -112,7 +114,11 @@ export function Dashboard({
 
   function forget() {
     // Before the keys go, and whatever they said: after this there must be no copy anywhere.
-    if (uid !== null) removeSummary(uid).then(() => setCopy('gone'), () => setCopy('left'));
+    // Only where sharing exists (SHARING_ON, never in production) is there a copy anywhere else.
+    if (SHARES && uid !== null)
+      import('../share/send.js')
+        .then((m) => m.removeSummary(uid))
+        .then(() => setCopy('gone'), () => setCopy('left'));
     setCleared(deleteLearnerData());
   }
 
@@ -193,7 +199,7 @@ export function Dashboard({
                 }
               >
                 <p>
-                  Six studios, {totals.lessons} lessons. Progress is kept in this browser{ACCOUNTS_ON ? '.' : ' and nowhere else.'}
+                  Six studios, {totals.lessons} lessons. Progress is kept in this browser{SHARES ? '.' : ' and nowhere else.'}
                 </p>
               </StateMessage>
             </div>
@@ -343,13 +349,13 @@ export function Dashboard({
           {/* `data-dash` so a test can name THIS paragraph. The class is shared with several
               others now, and a test that matches four paragraphs is a test about nothing. */}
           <p className="dash__data-text u-measure" data-dash="storage">
-            Everything above is stored in <strong>this browser, on this device</strong>. {ACCOUNTS_ON ? 'Only a short summary is shared, if you said yes to that on your Account page. Your work itself is never sent,' : 'There is no account and no server: nothing you do here is sent anywhere,'} which also means
+            Everything above is stored in <strong>this browser, on this device</strong>. {SHARES ? 'Only a short summary is shared, if you said yes to that on your Account page. Your work itself is never sent,' : ACCOUNTS_ON ? 'Your account only signs you in, and there is no server: nothing you do here is sent anywhere,' : 'There is no account and no server: nothing you do here is sent anywhere,'} which also means
             nobody can recover it for you. Clearing site data removes it.
           </p>
           <p className="dash__data-text u-measure">
             The export is <strong>everything</strong>: this progress record, your project work
             and decision journal, the SQL you saved in each lesson, and your preferences. The
-            delete is the same list.{ACCOUNTS_ON && ' It also deletes the summary you shared, if you did. Your account itself stays.'}
+            delete is the same list.{SHARES ? ' It also deletes the summary you shared, if you did. Your account itself stays.' : ACCOUNTS_ON && ' Your account itself stays.'}
           </p>
           <div className="dash__actions">
             <Button onClick={download}>Export all my data</Button>
@@ -368,7 +374,7 @@ export function Dashboard({
               memory.
             </p>
           )}
-          {copy !== null && (
+          {SHARES && copy !== null && (
             <p className="dash__cleared" role="status">
               {copy === 'gone' ? 'No shared summary is left either.' : 'The summary you shared could not be deleted. Check your connection and press the button again.'}
             </p>

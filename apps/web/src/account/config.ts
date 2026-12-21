@@ -12,7 +12,11 @@ export interface AccountsConfig {
   readonly appId: string;
   /** Development only: the address of the local Auth emulator, such as http://127.0.0.1:9099. */
   readonly emulator: string | null;
-  /** Where the shared summaries are kept: Google's address, or in development a stand-in. */
+  /**
+   * Development only: a stand-in for the store of shared summaries, such as http://127.0.0.1:8099.
+   * Empty otherwise. Google's own address lives in share/send.ts, so a build without sharing does
+   * not carry it (owner, 2026-12-21: Firebase Authentication only at launch, no Firestore).
+   */
   readonly database: string;
 }
 
@@ -37,7 +41,8 @@ export function readAccountsSetting(env: Readonly<Record<string, unknown>>): Acc
   if (missing.length === NAMES.length) return { kind: 'off' };
   if (missing.length > 0) return { kind: 'incomplete', missing };
   const emulator = env['DEV'] === true ? value('VITE_FIREBASE_AUTH_EMULATOR') : '';
-  const database = env['DEV'] === true ? value('VITE_FIRESTORE_EMULATOR') : '';
+  // `import.meta.env.DEV` first, so a production build does not even carry the setting's name.
+  const database = import.meta.env.DEV && env['DEV'] === true ? value('VITE_FIRESTORE_EMULATOR') : '';
   return {
     kind: 'on',
     config: {
@@ -46,7 +51,7 @@ export function readAccountsSetting(env: Readonly<Record<string, unknown>>): Acc
       projectId: value('VITE_FIREBASE_PROJECT_ID'),
       appId: value('VITE_FIREBASE_APP_ID'),
       emulator: emulator === '' ? null : emulator,
-      database: database === '' ? 'https://firestore.googleapis.com' : database,
+      database,
     },
   };
 }
@@ -55,6 +60,22 @@ export const ACCOUNTS: AccountsSetting = readAccountsSetting(import.meta.env);
 
 /** True only when all four settings are present. Every account feature hangs on this. */
 export const ACCOUNTS_ON = ACCOUNTS.kind === 'on';
+
+/**
+ * Whether learners may share a progress summary across devices (ADR-0018). Off unless a development
+ * build asks for it with VITE_PROGRESS_SHARING=on; any other value, or none, is off.
+ */
+export function readSharing(env: Readonly<Record<string, unknown>>): boolean {
+  return env['DEV'] === true && env['VITE_PROGRESS_SHARING'] === 'on';
+}
+
+/**
+ * Sharing is off in every production build (owner, 2026-12-21): progress stays in the browser and
+ * Firestore is never contacted. `import.meta.env.DEV` is replaced with `false` when building for
+ * production, so this is a constant there whatever the environment says, and the sharing code is
+ * left out of the build (`scripts/build-live.mjs` fails if any of it is found).
+ */
+export const SHARING_ON: boolean = import.meta.env.DEV && ACCOUNTS_ON && readSharing(import.meta.env);
 
 if (ACCOUNTS.kind === 'incomplete') {
   console.warn(`Odyssey accounts are off: ${ACCOUNTS.missing.join(', ')} not set. See docs/FIREBASE-SETUP.md.`);

@@ -8,9 +8,13 @@ import { parseRoute } from '../app/route.js';
 import { applyTheme, useThemeChoice } from '../app/theme.js';
 import { useProfile } from '../profile/model.js';
 import { useChoice } from '../share/choice.js';
+import { SHARING_ON } from './config.js';
 import './Entry.css';
 import { takeLink } from './link.js';
 import { retrySession, useSession, type AccountUser } from './session.js';
+
+/** `import.meta.env.DEV` written here, not only inside SHARING_ON, so a production build drops the sharing code from this file too. */
+const SHARES = import.meta.env.DEV && SHARING_ON;
 
 /**
  * Who sees what, in a build that has accounts (owner, 2026-12-16): a visitor sees the launch page,
@@ -25,9 +29,14 @@ const Entry = lazy(() => import('./Entry.js').then((m) => ({ default: m.Entry })
 const Confirm = lazy(() => import('./Entry.js').then((m) => ({ default: m.Confirm })));
 const Finish = lazy(() => import('./Entry.js').then((m) => ({ default: m.Finish })));
 
-const AskToShare = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.AskToShare })));
-const KeepCleared = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepCleared })));
-const KeepShared = lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepShared })));
+// Progress sharing (ADR-0018) is off in production (see SHARING_ON); its pages are not even built then.
+const sharing = SHARES
+  ? {
+      AskToShare: lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.AskToShare }))),
+      KeepCleared: lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepCleared }))),
+      KeepShared: lazy(() => import('../share/Sharing.js').then((m) => ({ default: m.KeepShared }))),
+    }
+  : null;
 
 const LinkPage = lazy(() => import('./LinkPage.js').then((m) => ({ default: m.LinkPage })));
 
@@ -113,6 +122,8 @@ function Member({ user, note, onNote, children }: { user: AccountUser; note: str
   // The administrator is here to look after accounts, so the questions about college are not asked.
   if (profile === null && admin === 'asking') return <div className="gate">{wait}</div>;
   if (profile === null && admin === 'no') return <Finish user={user} />;
+  if (sharing === null) return <>{children}</>;
+  const { AskToShare, KeepCleared, KeepShared } = sharing;
   if (choice === null) return <AskToShare uid={user.uid} />;
   return (
     <>

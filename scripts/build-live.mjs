@@ -20,7 +20,12 @@ const stop = (why) => {
 const live = values('.env.live.local');
 for (const key of ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'])
   if (!live[key]) stop(`${key} is missing from apps/web/.env.live.local`);
-for (const key of Object.keys(live)) if (/EMULATOR|ADMIN/.test(key)) stop(`${key} does not belong in the live build`);
+for (const key of Object.keys(live)) if (/EMULATOR|ADMIN|SHARING/.test(key)) stop(`${key} does not belong in the live build`);
+
+// Firebase Authentication only at launch (owner, 2026-12-21): no Firestore, and progress sharing
+// off. The code already leaves sharing out of production builds; these checks make sure of it.
+const csp = JSON.parse(readFileSync(join(root, 'deploy/headers.json'), 'utf8'))['Content-Security-Policy'] ?? '';
+if (/firestore/i.test(csp)) stop('deploy/headers.json still lets the page reach Firestore');
 
 const node = (args, cwd, env = {}) => execFileSync(process.execPath, args, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
 node(['scripts/gen-sim-refs.mjs'], root);
@@ -30,6 +35,17 @@ node(['scripts/check-budget.mjs'], root, { ODYSSEY_DIST: 'dist-live' });
 
 const owner = values('.env.development.local').ODYSSEY_ADMIN_EMAIL;
 const secret = [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, /firebase-adminsdk-/];
+/** Progress sharing and the admin page, which must not be in a live build: endpoints, words on screen, and their code. */
+const sharing = [
+  [/firestore\.googleapis\.com/i, 'the Firestore address'],
+  [/\/documents\/summaries/, 'the shared-summary request'],
+  [/FIRESTORE_EMULATOR/, 'the Firestore stand-in setting'],
+  [/Share my progress/, 'the share-progress button'],
+  [/share your progress/i, 'text offering to share progress'],
+  [/summary you shared/, 'text about a shared summary'],
+  [/Firestore Database/, 'the Firestore setup steps'],
+  [/\/admin-api\//, 'the admin page'],
+];
 let files = 0;
 let bytes = 0;
 for (const name of readdirSync(out, { recursive: true })) {
@@ -42,5 +58,6 @@ for (const name of readdirSync(out, { recursive: true })) {
   const text = readFileSync(path, 'utf8');
   if (owner && text.toLowerCase().includes(owner.toLowerCase())) stop(`the administrator's email is in ${name}`);
   for (const s of secret) if (s.test(text)) stop(`something like a private key is in ${name}`);
+  for (const [re, what] of sharing) if (re.test(text)) stop(`${what} is in ${name}; progress sharing must not be in the live build`);
 }
-console.log(`build:live: ${files} files, ${(bytes / 1e6).toFixed(0)} MB, no source maps, no keys.`);
+console.log(`build:live: ${files} files, ${(bytes / 1e6).toFixed(0)} MB, no source maps, no keys, no Firestore or progress sharing.`);
