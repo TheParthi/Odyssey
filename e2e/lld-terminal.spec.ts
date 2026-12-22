@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { activate } from './actions.js';
+import { activate, setEditor } from './actions.js';
 
 /**
  * A low-level design as a machine-coding round is held: the learner's own program of several
@@ -25,7 +25,11 @@ async function addFile(page: Page, name: string, code: string) {
   await page.getByRole('button', { name: 'New file' }).click();
   await page.getByLabel('New file name').fill(name);
   await page.getByRole('button', { name: 'Add file' }).click();
-  await page.getByRole('textbox', { name: `Your program, ${name}` }).fill(code);
+  // Replace the new file's starter the way a learner does (select all, then type), not with
+  // `fill`. `fill` selects through the DOM and inserts in the same task; a CodeMirror editor
+  // created a moment earlier sometimes still holds its own selection at 0-0 then, so the code
+  // went in ahead of the stub `public class X {}` and javac saw the class twice.
+  await setEditor(page, code, `Your program, ${name}`);
 }
 
 const MAIN = `package club;

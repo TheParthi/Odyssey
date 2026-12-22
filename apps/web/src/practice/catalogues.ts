@@ -38,24 +38,31 @@ export const LIST_NAME: Readonly<Record<PracticeStudio, string>> = {
   lld: 'the LLD problem bank',
 };
 
+/**
+ * Which rows have a workspace, and the LLD and System Design titles, without the engines: reading
+ * them from the engines made the home page download every one of them (about 9 MB of JavaScript)
+ * to count problems and name the next one. catalogueIndex.test.ts keeps the file in step.
+ */
+const index = () => import('./catalogueIndex.generated.js');
+
 export function loadCatalogue(studio: PracticeStudio): Promise<ReadonlyArray<CatalogueItem>> {
   switch (studio) {
     // DSA and SQL: only problems with a workspace, so "next" is always something the learner can
     // actually open and solve. (Catalogued-only rows stay in the bank, marked as such.)
     case 'dsa':
-      return Promise.all([import('../content/dsa-bank/catalogue.generated.js'), import('@odyssey/engine-dsa/algo')]).then(([m, algo]) =>
-        m.CATALOGUE.filter((e) => e.kind === 'problem' && algo.ALGORITHM_FOR_PROBLEM.has(e.id)).map((e) => ({ id: e.id, title: e.title, easy: isEasy(e.difficulty) })),
-      );
+      return Promise.all([import('../content/dsa-bank/catalogue.generated.js'), index()]).then(([m, ix]) => {
+        const has = new Set(ix.DSA_WORKSPACE_IDS);
+        return m.CATALOGUE.filter((e) => e.kind === 'problem' && has.has(e.id)).map((e) => ({ id: e.id, title: e.title, easy: isEasy(e.difficulty) }));
+      });
     case 'sql':
-      return Promise.all([import('../content/sql-bank/catalogue.generated.js'), import('../studios/sql/bank/status.js')]).then(([m, st]) =>
-        m.SQL_CATALOGUE.filter((e) => st.PROBLEM_FOR_ENTRY.has(e.id)).map((e) => ({ id: e.id, title: e.title, easy: isEasy(e.sources.find((x) => x.difficulty !== null)?.difficulty) })),
-      );
+      return Promise.all([import('../content/sql-bank/catalogue.generated.js'), index()]).then(([m, ix]) => {
+        const has = new Set(ix.SQL_WORKSPACE_IDS);
+        return m.SQL_CATALOGUE.filter((e) => has.has(e.id)).map((e) => ({ id: e.id, title: e.title, easy: isEasy(e.sources.find((x) => x.difficulty !== null)?.difficulty) }));
+      });
     case 'lld':
-      return import('@odyssey/engine-lld').then((m) =>
-        [...m.lldBank.LLD_BANK].sort((a, b) => a.source.number - b.source.number).map((p) => ({ id: p.id, title: p.source.title })),
-      );
+      return index().then((ix) => ix.LLD_TITLES.map(([id, title]) => ({ id, title })));
     case 'system-design':
-      return import('@odyssey/engine-sysdesign').then((m) => m.sdInterview.INTERVIEW.map((p) => ({ id: p.id, title: p.source.title })));
+      return index().then((ix) => ix.SD_INTERVIEW_TITLES.map(([id, title]) => ({ id, title })));
   }
 }
 
@@ -71,7 +78,7 @@ export function problemRoute(studio: PracticeStudio, id: string): string {
  */
 export function extraTitles(studio: PracticeStudio): Promise<ReadonlyArray<CatalogueItem>> {
   if (studio !== 'system-design') return Promise.resolve([]);
-  return import('@odyssey/engine-sysdesign').then((m) => m.sdBank.BANK.map((p) => ({ id: p.id, title: p.source.title })));
+  return index().then((ix) => ix.SD_BANK_TITLES.map(([id, title]) => ({ id, title })));
 }
 
 /** The list route of each studio's catalogue. */
