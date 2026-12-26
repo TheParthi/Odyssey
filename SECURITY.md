@@ -3,14 +3,22 @@
 | | |
 |---|---|
 | **Applies to** | This repository, `TheParthi/Odyssey`, at every commit on `main` |
-| **Status** | Odyssey has **not been released and is not deployed anywhere**. There is no server and no API. Learning data is held only in the learner's own browser. Optional accounts (Firebase Authentication, [`ADR-0017`](docs/decisions/ADR-0017-accounts-firebase-authentication.md)) are off unless a build is configured for them |
+| **Status** | The site is live since 2026-12-22. Learning data is held in the learner's own browser, and also on the Odyssey server when the site is built with one ([`ADR-0019`](docs/decisions/ADR-0019-saved-work-on-a-server.md)). Optional accounts (Firebase Authentication, [`ADR-0017`](docs/decisions/ADR-0017-accounts-firebase-authentication.md)) are off unless a build is configured for them |
 | **Private channel** | **Not yet established.** Choosing one is still open. With the repository private (`ADR-0016`), a reporter will usually be someone the owner invited, which narrows the question rather than answering it |
 
 ## What the attack surface actually is
 
-Odyssey is a static site. It stores progress in `localStorage` in the learner's own browser and
-sends nothing anywhere. So the realistic surface is **the code that executes what a learner
-types**:
+There are two parts. **The saving server** (`apps/api`, `deploy/api`) holds people's work, names, emails and
+mobile numbers, so it matters most:
+
+- Every request needs a Firebase sign-in token, checked before anything else of the request is read: signature,
+  project and expiry. Nothing is stored for, or shown to, an account whose email is not confirmed. The person's id
+  is read from the token only.
+- Every query is parameterised and limited to that id. The admin routes need the administrator's email in the token.
+- Only the listed site addresses may call it from a browser. Requests, sizes and counts are limited.
+- PostgreSQL is not reachable from the internet, and there is no SSH: the machine is reached through AWS only.
+
+**The site** is static files. Its surface is **the code that executes what a learner types**:
 
 - `packages/engine-prog` — the `ody` interpreter. It is a tree-walking evaluator with **no
   `eval` and no `Function` constructor**; a learner's program cannot reach the host page.

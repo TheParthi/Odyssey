@@ -7,6 +7,7 @@ import '@odyssey/ui/base.css';
 import './app/app.css';
 import { AppBoundary } from './app/AppBoundary.js';
 import { App } from './App.js';
+import { startCloud } from './account/cloud.js';
 
 const host = document.getElementById('root');
 if (host === null) throw new Error('index.html is missing #root');
@@ -20,3 +21,4 @@ createRoot(host).render(
 // Tells index.html's watchdog that the application exists, so it stops waiting to show the boot
 // fallback. Set after render() on purpose: React has produced the first tree by this line.
 document.documentElement.dataset.booted = 'yes';
+startCloud();

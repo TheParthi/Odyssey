@@ -2,13 +2,63 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-06. Accounts added 2026-12-16 ([`ADR-0017`](decisions/ADR-0017-accounts-firebase-authentication.md)), then sharing a progress summary, by choice ([`ADR-0018`](decisions/ADR-0018-shared-progress-summary.md)) |
+| **Date** | 2026-12-26. First written 2026-12-06. Accounts added 2026-12-16 ([`ADR-0017`](decisions/ADR-0017-accounts-firebase-authentication.md)), then sharing a progress summary, by choice ([`ADR-0018`](decisions/ADR-0018-shared-progress-summary.md)), then saving work to the account ([`ADR-0019`](decisions/ADR-0019-saved-work-on-a-server.md)) |
 | **Audience** | A learner using Odyssey, and anyone hosting a copy for other people |
 | **Status** | **Policy, as well as description.** Decision `D-C` on 2026-12-06 made local-only storage a commitment; `ADR-0018` made one exception to it, only for somebody who says yes — see §*The commitment* below. It is still not a legal privacy policy, and nobody has reviewed it as one |
 
 ---
 
-## The short version
+## Two kinds of site
+
+Odyssey is built in one of two ways, and what happens to your work depends on which one you are using.
+The site's own **Terms and privacy** page always describes the one you are on.
+
+- **With a server** (built with `VITE_API_BASE`): your work is saved to your account. Read
+  §*If your site saves work to your account* below. The rest of this document does not describe that site,
+  except for §*What is not stored* and what §*If you make an account* says about Google.
+- **Without a server**: everything after that section applies as written.
+
+---
+
+## If your site saves work to your account
+
+| What | Where it goes |
+|---|---|
+| Your progress, tries, code, drafts, notes, saved SQL and project work | The Odyssey server, and a copy in this browser while you are signed in |
+| Your profile: college, year, mobile number and the rest | The same |
+| Your name and email, and when you first and last used the site | The same, read from your sign-in |
+| Your theme and last-used languages | The same |
+| Panel sizes and whether you agreed to download the database engine | This browser only |
+
+**Who can see it.** You, and the person who runs the site. Nobody else who uses Odyssey can. The server is a
+computer rented from Amazon Web Services in Sydney.
+
+**Work from before you signed in** is sent only after you say it is yours.
+
+**Earlier copies.** When you replace or remove something, up to five earlier copies of it are kept, so a
+mistake can be undone. They go when newer copies take their place, or when you delete everything. The person who runs the site can see those too.
+
+**Signing out** saves what is left and clears your work from the browser. If it cannot be saved, it stays in the
+browser, set aside for your account.
+
+**Deleting.** *Delete everything stored*, on the Progress page, removes your work and its earlier copies from the
+server at once, for every device. The names of the items stay for a while as empty rows, so that your other
+devices learn to remove theirs. Something you change on another device before it hears of this is kept as new. If the server cannot be reached, nothing is deleted and the page says so.
+Backups of the database are kept for about 37 days and then run out. If one had to be put back in that time,
+work deleted after it was made would return, and would have to be deleted again. The account itself stays: write to the
+address on the Terms and privacy page to have it removed.
+
+**Not collected:** analytics, tracking, or which pages you open beyond the place to continue from.
+
+| Claim | How it was checked |
+|---|---|
+| One person cannot read or change another's work | `apps/api/src` tests, against a real PostgreSQL engine |
+| Work reaches another browser, survives clearing, is removed at sign-out, and is deleted everywhere | `e2e-saving/saving.spec.ts`, with the real server code and Firebase's local emulator |
+| Work from before the first sign-in is not sent without a yes | The same suite reads every request |
+
+---
+
+## The short version, for a site without a server
 
 Nothing you run, write or save while learning is sent anywhere. If you have an account **and say yes when asked**, a short summary of your progress is shared with the person who runs the site: see §*If you share your progress*. Everything it remembers is in your own browser's storage, on the device
 you are using, and you can export it or delete all of it from the **Progress** page.
@@ -46,6 +96,9 @@ give it back.
 **If this ever changes** it needs a new ADR and a new version of this document, and the change
 would be announced rather than discovered. Amending this section is not the way it would happen.
 
+**What changed on 2026-12-26.** The owner asked for work to be saved to the account. `ADR-0019` ends this commitment for a
+site built with a server, and this version of the document describes both. A site without a server still keeps it.
+
 **What changed on 2026-12-16, second.** The owner asked to see how each person is getting on, and chose to
 change "progress is never sent". `ADR-0018` records it. It is asked of everybody with an account, those who already had one
 included, before anything is sent.
@@ -63,10 +116,10 @@ that date this section also said "no account"; the commitment about learning dat
 | Your password, if you use one | Sent to Firebase over HTTPS when you sign in. Odyssey never stores it, and the person who runs the site cannot read it |
 | Your Google name, email and picture address, if you use Google | The same place. The picture is then loaded from Google when your account page opens |
 | What any web request carries: your IP address, your browser type, and the version of Google's sign-in code | Google |
-| Your college, year, mobile number and the rest of your profile | This browser only. They are never sent, so another browser asks for them again |
+| Your college, year, mobile number and the rest of your profile | Without a server: this browser only, so another browser asks for them again. Never Google |
 | A sign-in token | This browser, under a key beginning `firebase:`, so that you stay signed in |
 
-**Not sent, ever:** code, drafts, runs, notes, or your college and phone number. The person who
+**Not sent to Google, ever:** code, drafts, runs, notes, or your college and phone number. The person who
 runs the site can see the list of accounts in Firebase.
 
 ### If you share your progress
@@ -119,7 +172,8 @@ adds its own key beginning `firebase:`, described above.
 - **No cookies** from Odyssey.
 - **No third-party scripts**, except that Google's own sign-in window code loads from Google when you use
   the account page. The fonts are part of the download, not fetched from a font host.
-- **No server logs about you**, from Odyssey. Whoever hosts the files sees the requests for those
+- **No server logs about what you do**, from Odyssey. With a server, a fault can leave an address and a time in
+  its log, never your work. Whoever hosts the files sees the requests for those
   files, the way any web server does; that is their log, not Odyssey's, and it contains no part
   of your work.
 

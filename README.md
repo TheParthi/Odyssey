@@ -33,10 +33,12 @@ admin page for the owner.
   (TeaVM) and C++ (Clang).
 - **The pictures come from the run.** A simulation is drawn from a trace of the code that ran, not from
   a prepared animation.
-- **Privacy.** Code, notes and drafts stay in the visitor's browser. A short progress summary is shared
-  only by somebody who says yes. See [`docs/PRIVACY.md`](docs/PRIVACY.md).
+- **Saved work.** On a site built with the saving server (`apps/api`: Node.js, Fastify, PostgreSQL), progress,
+  code and notes are saved to the account, merged between devices, and come back after a cleared browser. Without
+  it they stay in the visitor's browser. See [`ADR-0019`](docs/decisions/ADR-0019-saved-work-on-a-server.md) and
+  [`docs/PRIVACY.md`](docs/PRIVACY.md).
 - **Built with** React 19, TypeScript, Vite, CodeMirror, Three.js, Firebase Authentication and
-  Firestore. It is one repository: the site is in `apps/web`, the engines are in `packages`.
+  Firestore. It is one repository: the site is in `apps/web`, the saving server in `apps/api`, the engines in `packages`.
 
 ## Tests
 

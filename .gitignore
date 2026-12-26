@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-live/
+dist-e2e/
 coverage/
 .vite/
 test-results/
@@ -34,3 +35,7 @@ firebase-debug.log
 hs_err_pid*.log
 # Test and tool output.
 *.log
+
+# Built by scripts/make-api-bundle.mjs; local database copies.
+deploy/api/out/
+deploy/api/backups/

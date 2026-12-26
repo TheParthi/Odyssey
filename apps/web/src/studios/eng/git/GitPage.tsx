@@ -1,7 +1,8 @@
 import type { Repo } from '@odyssey/engine-git';
 import { Button, Icon } from '@odyssey/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { readProgram, saveProgram } from '../../../app/programStore.js';
+import { onOutsideChange } from '../../../account/sync/status.js';
+import { PROGRAM_PREFIX, readProgram, saveProgram } from '../../../app/programStore.js';
 import { Separator } from '../../../problem/Separator.js';
 import '../../prog/compiler/Compiler.css';
 import './GitPage.css';
@@ -17,6 +18,8 @@ const DONE = 'git-done';
 const LAST = 'git-mission';
 const WATCH_MS = 2600;
 
+const readDone = (): ReadonlySet<string> => new Set((readProgram(DONE) ?? '').split(' ').filter((x) => x !== ''));
+
 export function GitPage({ onLessons }: { readonly onLessons: () => void }) {
   const [index, setIndex] = useState(() => Math.max(0, MISSIONS.findIndex((m) => m.id === readProgram(LAST))));
   const mission = MISSIONS[index]!;
@@ -24,7 +27,9 @@ export function GitPage({ onLessons }: { readonly onLessons: () => void }) {
   const [line, setLine] = useState('');
   const [recall, setRecall] = useState<number | null>(null);
   const [watching, setWatching] = useState(false);
-  const [done, setDone] = useState<ReadonlySet<string>>(() => new Set((readProgram(DONE) ?? '').split(' ').filter((x) => x !== '')));
+  const [done, setDone] = useState<ReadonlySet<string>>(readDone);
+  // The list is written back whole, so missions finished on another device must be in hand first.
+  useEffect(() => onOutsideChange((k) => k === `${PROGRAM_PREFIX}${DONE}`, () => setDone(readDone())), []);
   const [share, setShare] = useState(42);
   const work = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLDivElement>(null);

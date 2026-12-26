@@ -97,8 +97,8 @@ export function Credits({ anchor }: { anchor: string | null }) {
             <p className="credits__count">{RUNTIMES.length} entries</p>
           </header>
           <p className="credits__note">
-            Odyssey has no server: every compiler, interpreter and database below runs in your
-            browser. Each keeps its own licence, which Odyssey’s does not change. The versions are
+            Odyssey never sends your code to a server to run it: every compiler, interpreter and
+            database below runs in your browser. Each keeps its own licence, which Odyssey’s does not change. The versions are
             the pinned ones, and a test compares them with what is installed. Every licence is printed
             in full in{' '}
             <a className="pg__link" href="licences.txt">

@@ -91,8 +91,8 @@ const Terms = lazy(() => import('./app/Terms.js').then((m) => ({ default: m.Term
 
 /** Accounts: reachable only in a build that has Firebase settings. The SDK is a further chunk. */
 const ProfilePage = lazy(() => import('./profile/ProfilePage.js').then((m) => ({ default: m.ProfilePage })));
-/** The admin page works only beside the local admin server (`npm run dev`), so production builds leave it out. */
-const AdminPage = import.meta.env.DEV ? lazy(() => import('./admin/AdminPage.js').then((m) => ({ default: m.AdminPage }))) : null;
+/** The admin page needs something to ask: the server that keeps saved work, or the local admin server (`npm run dev`). A build with neither leaves it out. */
+const AdminPage = import.meta.env.DEV || (import.meta.env.VITE_API_BASE ?? '') !== '' ? lazy(() => import('./admin/AdminPage.js').then((m) => ({ default: m.AdminPage }))) : null;
 const HomeDash = lazy(() => import('./app/HomeDash.js').then((m) => ({ default: m.HomeDash })));
 const AccountPage = lazy(() => import('./account/AccountPage.js').then((m) => ({ default: m.AccountPage })));
 

@@ -1,4 +1,6 @@
+import { HAS_SERVER } from '../account/apiBase.js';
 import { exportProjectWork } from '../studios/projects/workStore.js';
+import { ATTEMPTS_KEY, decodeAttempts } from '../practice/model/attempts.js';
 import { PROGRAM_PREFIX } from './programStore.js';
 
 /**
@@ -46,6 +48,20 @@ const readRaw = (key: string): string | null => {
   }
 };
 
+/** What of one stored value is this person's, when a browser is used by more than one. */
+function ownPart(key: string, raw: string | null, uid: string): string | null {
+  const whose = /^odyssey:(?:profile|share):(.*)$/.exec(key);
+  if (whose !== null && whose[1] !== uid) return null;
+  if (key !== ATTEMPTS_KEY || raw === null) return raw;
+  try {
+    const log = decodeAttempts(JSON.parse(raw));
+    if (log.ok) return JSON.stringify({ ...log.value, attempts: log.value.attempts.filter((a) => a.by === undefined || a.by === uid) });
+  } catch {
+    /* damaged: exported as it is, like everything that cannot be read */
+  }
+  return raw;
+}
+
 /**
  * Collect everything, including anything that cannot be parsed.
  *
@@ -56,6 +72,8 @@ const readRaw = (key: string): string | null => {
 export function collectLearnerData(
   progressJson: string,
   now: () => string = () => new Date().toISOString(),
+  /** With a server: whose copy this is. Other people's profiles and tries in this browser stay out of it. */
+  uid: string | null = null,
 ): LearnerDataExport {
   const keys = allOdysseyKeys();
   const savedSql: Record<string, unknown> = {};
@@ -63,7 +81,7 @@ export function collectLearnerData(
   const otherKeys: Record<string, string> = {};
 
   for (const key of keys) {
-    const raw = readRaw(key);
+    const raw = uid === null ? readRaw(key) : ownPart(key, readRaw(key), uid);
     if (raw === null) continue;
     if (key.startsWith(`${ODYSSEY_PREFIX}workspace:`)) {
       try {
@@ -96,7 +114,8 @@ export function collectLearnerData(
     whatThisIs:
       'Everything Odyssey had stored in this browser for you: lesson progress, your project ' +
       'work and decision journal, the SQL and the programs you saved in each lesson, and the ' +
-      'remaining preferences. This file is the only copy: if you shared your progress, only a short summary of it was sent.',
+      'remaining preferences. ' +
+      (HAS_SERVER ? 'The same work is saved to your account.' : 'This file is the only copy: if you shared your progress, only a short summary of it was sent.'),
     progress,
     projectWork: exportProjectWork(),
     savedSql,

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { onOutsideChange } from '../account/sync/status.js';
 import type { SourceFile } from './runners/types.js';
 import type { LanguageId } from './languages.js';
 
 /**
  * Drafts: the learner's files, kept in this browser per (studio, problem, language), so switching
- * language or coming back tomorrow finds the work where it was left. Nothing leaves the browser.
+ * language or coming back tomorrow finds the work where it was left. Saving to the account, where there is one, is account/sync.
  *
  * A stored draft that cannot be read (hand-edited, or from another build) is ignored and the
  * starter is used; the starter is never written over a draft that exists.
@@ -62,6 +63,21 @@ export function useDraftFiles(studio: string, problem: string, language: Languag
     // starter is a factory for this key; it changes with it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+
+  // The draft was edited on another device or in another tab, and not here since: show that one.
+  useEffect(
+    () =>
+      onOutsideChange(
+        (k) => k === key,
+        () => {
+          const now = readDraft(key);
+          if (now !== null) setFiles(now);
+          else if (localStorage.getItem(key) === null) setFiles(starter());
+        },
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key],
+  );
 
   const update = useCallback(
     (next: SourceFile[]) => {

@@ -33,7 +33,7 @@ export function applyTheme(choice: ThemeChoice): void {
   }
 }
 
-const CHOICE_EVENT = 'odyssey:theme-choice';
+export const CHOICE_EVENT = 'odyssey:theme-choice';
 
 /**
  * The theme choice, shared by every control that offers it. The sidebar and Settings each have a

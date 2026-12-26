@@ -6,12 +6,12 @@ import { currentStreak } from '../profile/days.js';
 import { Flame } from '../streak/Flame.js';
 import { localDate } from '../studios/dsa/bank/bankStore.js';
 import { EMPTY_SUMMARY, lastActive, type Summary } from '../share/model.js';
-import { AdminError, changePerson, listPeople, listSummaries, useAdmin, type People, type Person } from './adminApi.js';
+import { AdminError, changePerson, CLOUD_ADMIN, listPeople, listSummaries, useAdmin, type People, type Person } from './adminApi.js';
 import { PersonPage } from './PersonPage.js';
 import '../app/page.css';
 import './AdminPage.css';
 
-/** `#/admin`: everybody who has an account; `#/admin/<id>`: one of them. Works only on the computer that runs Odyssey. */
+/** `#/admin`: everybody who has an account; `#/admin/<id>`: one of them. */
 export function AdminPage({ person }: { person: string | null }) {
   const session = useSession();
   const admin = useAdmin(session.kind === 'in' ? session.user : null);
@@ -23,7 +23,7 @@ export function AdminPage({ person }: { person: string | null }) {
         ) : (
           <>
             <h1 className="adm__title">Admin</h1>
-            <p className="pg__text">{admin === 'asking' ? 'Checking your account…' : 'This page is for the administrator. Sign in with the administrator’s email, on the computer that runs Odyssey.'}</p>
+            <p className="pg__text">{admin === 'asking' ? 'Checking your account…' : CLOUD_ADMIN ? 'This page is for the administrator. Sign in with the administrator’s email.' : 'This page is for the administrator. Sign in with the administrator’s email, on the computer that runs Odyssey.'}</p>
           </>
         )}
       </div>
@@ -147,7 +147,7 @@ function List({ person }: { person: string | null }) {
             </div>
           </div>
 
-          {shared.kind === 'bad' && (shared.code === 'no-database' ? <DatabaseSteps onAgain={refresh} /> : <p className="adm__said" data-fault>Their progress could not be loaded. {shared.text}</p>)}
+          {shared.kind === 'bad' && (import.meta.env.DEV && shared.code === 'no-database' ? <DatabaseSteps onAgain={refresh} /> : <p className="adm__said" data-fault>Their progress could not be loaded. {shared.text}</p>)}
 
           <div aria-live="polite">
             {said !== null && (
@@ -182,7 +182,7 @@ function List({ person }: { person: string | null }) {
                   const streak = s === undefined ? 0 : currentStreak(new Set(s.won), now);
                   const today = s?.won.includes(localDate(now)) === true;
                   const active = s === undefined ? null : lastActive(s);
-                  const none = shared.kind === 'loading' ? 'Loading…' : shared.kind === 'bad' ? 'Not known' : 'Not shared';
+                  const none = shared.kind === 'loading' ? 'Loading…' : shared.kind === 'bad' ? 'Not known' : CLOUD_ADMIN ? 'No tries yet' : 'Not shared';
                   return (
                     <tr key={p.id} data-off={p.disabled || undefined}>
                       <th scope="row">
@@ -217,7 +217,7 @@ function List({ person }: { person: string | null }) {
                             Reset password
                           </button>
                         )}
-                        {!you && (
+                        {!you && !CLOUD_ADMIN && (
                           <button type="button" disabled={busy !== null} onClick={() => (p.disabled ? act('enable', p) : setAsking(p))} aria-label={`${p.disabled ? 'Enable' : 'Disable'} ${p.email}`}>
                             {busy === p.id ? 'Working…' : p.disabled ? 'Enable' : 'Disable'}
                           </button>
@@ -231,8 +231,9 @@ function List({ person }: { person: string | null }) {
           )}
           {load.list.cut && <p className="pg__text">Only the first {people.length.toLocaleString('en')} accounts are listed. The rest are in the Firebase console.</p>}
           <p className="pg__text adm__note">
-            Choose a name to see what they have been doing. &ldquo;Not shared&rdquo; means they kept their progress private, or have not signed in since
-            sharing began. Code, notes, colleges and phone numbers stay in their own browsers and cannot be seen here.
+            {CLOUD_ADMIN
+              ? 'Choose a name to see everything they have saved: progress, code, notes, drafts and profile. People are listed from their first sign-in after saving began. To disable an account or reset a password, use the Firebase console.'
+              : 'Choose a name to see what they have been doing. “Not shared” means they kept their progress private, or have not signed in since sharing began. Code, notes, colleges and phone numbers stay in their own browsers and cannot be seen here.'}
           </p>
         </>
       )}

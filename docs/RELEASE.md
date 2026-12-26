@@ -11,7 +11,8 @@
 
 ## 1. What a release of Odyssey actually is
 
-Odyssey is a static site with no server, no account and no API. So a release is three things, and
+Odyssey is a static site, with an optional server that saves work ([`ADR-0019`](decisions/ADR-0019-saved-work-on-a-server.md), released by its own guide,
+[`deploy/api/README.md`](../deploy/api/README.md)). For the site, a release is three things, and
 they are independent:
 
 | Thing | What it means | Required? |
@@ -34,7 +35,7 @@ and currently pass; the last two are not about code.
 | 1 | **The gate is green** | `npm run check` exit 0, the production build inside budget, and one full Playwright run on an otherwise idle machine | **Passes** |
 | 2 | **Documentation matches the implementation** | [`validation/23-documentation-audit.md`](validation/23-documentation-audit.md) | **Passes**, as audited |
 | 3 | **Human validation has happened** | `G-E` for every lesson, and `H-6`, `Q-G8`, `Q-G6`, `AC-MVP-24` (i) | **OPEN.** Nothing has been reviewed by anyone outside this repository |
-| 4 | **The owner's decisions are made** | **All four closed 2026-12-06.** `D-A` proprietary, all rights reserved, repositories private ([`ADR-0016`](decisions/ADR-0016-proprietary-all-rights-reserved.md)) · `D-B` no contributor agreement · `D-C` local-only permanently ([`PRIVACY.md`](PRIVACY.md)) · `D-D` English-only, declared | **PASSES** |
+| 4 | **The owner's decisions are made** | **All four closed 2026-12-06.** `D-A` proprietary, all rights reserved, repositories private ([`ADR-0016`](decisions/ADR-0016-proprietary-all-rights-reserved.md)) · `D-B` no contributor agreement · `D-C` local-only ([`PRIVACY.md`](PRIVACY.md)), ended by `ADR-0019` on 2026-12-22 · `D-D` English-only, declared | **PASSES** |
 
 **Gate 3 blocks a 1.0 and does not block an `-rc`.** A release candidate is allowed to say that
 its teaching is unreviewed; a release called `0.1.0` is not, because by then people will have been

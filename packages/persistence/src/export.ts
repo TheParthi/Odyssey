@@ -39,13 +39,14 @@ export async function collectExport(
  * The file's text. An empty export is still a valid file and says so: a learner who exports
  * before writing anything should get an explanation, not a zero-byte download.
  */
-export function toExportText(bundle: ExportBundle): string {
+export function toExportText(bundle: ExportBundle, toAccount = false): string {
   const head = [
     '-- Odyssey — your saved queries',
     `-- Exported ${bundle.exportedAt}`,
     '--',
-    '-- This file is yours. Odyssey keeps work in this browser only, so this export is the',
-    '-- only copy that survives clearing site data or switching device.',
+    ...(toAccount
+      ? ['-- This file is yours. The same queries are saved to your Odyssey account.']
+      : ['-- This file is yours. Odyssey keeps work in this browser only, so this export is the', '-- only copy that survives clearing site data or switching device.']),
     '',
   ];
   if (bundle.snapshots.length === 0) {

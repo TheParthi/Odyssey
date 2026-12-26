@@ -21,6 +21,7 @@ import { SortNet } from './SortNet.js';
 import { resolveTheme, useThemeChoice } from './theme.js';
 import { placeKind, useHomeFacts, type StudioFacts, type TitleState } from './useHomeFacts.js';
 import './StudioIndex.css';
+import { HAS_SERVER } from '../account/apiBase.js';
 import { SHARING_ON } from '../account/config.js';
 
 /** Progress sharing exists only in a development build that asks for it (see SHARING_ON). */
@@ -286,7 +287,7 @@ export function StudioIndex({ visitor = false, onOpen, onNavigate }: { /** Accou
             <li className="purpose__item">
               <h3 className="purpose__q">What it promises</h3>
               <p className="purpose__a">
-                It is free. {visitor ? 'You make an account, and there is nothing to install.' : 'There is no account and nothing to install.'} Your work stays on your device, and nothing tracks you. Every
+                It is free. {visitor ? 'You make an account, and there is nothing to install.' : 'There is no account and nothing to install.'} {HAS_SERVER ? 'Your work is saved to your account and follows you to any browser' : 'Your work stays on your device'}, and nothing tracks you. Every
                 source is credited on the <a href="#/credits">Credits page</a>.
               </p>
             </li>
@@ -440,10 +441,17 @@ export function StudioIndex({ visitor = false, onOpen, onNavigate }: { /** Accou
 
       <footer className="band band--flip index__footer" data-theme={flip}>
         <div className="index__inner index__inner--foot">
+          {HAS_SERVER ? (
+          <p className="index__foot">
+            <strong>Your work is saved to your account.</strong> Sign in on any browser and carry on where you stopped. The person who runs Odyssey can see what is saved, and you can export or delete all of
+            it from the <a href="#/progress">Progress page</a>.
+          </p>
+          ) : (
           <p className="index__foot">
             <strong>Your work stays on this device.</strong> {visitor ? (SHARES ? 'Your code is never sent, and you choose whether to share your progress:' : 'Your account only signs you in, and nothing you do is sent anywhere:') : 'Odyssey has no account and no server:'} progress is kept in this
             browser, and you can export all of it from the <a href="#/progress">Progress page</a>.
           </p>
+          )}
           <ul className="index__foot-links">
             <li>
               <a href="#/credits">Credits</a>

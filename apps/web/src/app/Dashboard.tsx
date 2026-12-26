@@ -1,5 +1,7 @@
 import { readLocal } from '@odyssey/persistence';
 import { lessonStatus, studioCompletion } from '@odyssey/progress';
+import { HAS_SERVER } from '../account/apiBase.js';
+import { eraseSaved } from '../account/cloud.js';
 import { ACCOUNTS_ON, SHARING_ON } from '../account/config.js';
 import { useSession } from '../account/session.js';
 import { Button, Icon, StateMessage } from '@odyssey/ui';
@@ -52,6 +54,7 @@ export function Dashboard({
 }) {
   const { progress, load, exportJson } = useProgress();
   const [cleared, setCleared] = useState<DeleteReport | null>(null);
+  const [erasing, setErasing] = useState<'idle' | 'busy' | 'failed'>('idle');
   const session = useSession();
   const uid = session.kind === 'in' ? session.user.uid : null;
   /** What became of the summary this person shared, once they asked for everything to go. */
@@ -102,7 +105,7 @@ export function Dashboard({
   function download() {
     // Everything, not only the progress record: the project work and the saved SQL are the
     // parts someone would most mind losing, and they were missing from this file.
-    const bundle = collectLearnerData(exportJson());
+    const bundle = collectLearnerData(exportJson(), undefined, HAS_SERVER ? uid : null);
     const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -119,7 +122,17 @@ export function Dashboard({
       import('../share/send.js')
         .then((m) => m.removeSummary(uid))
         .then(() => setCopy('gone'), () => setCopy('left'));
-    setCleared(deleteLearnerData());
+    if (!HAS_SERVER) return setCleared(deleteLearnerData());
+    // The server first: unless it confirms, nothing is deleted here and they are told so.
+    setErasing('busy');
+    setCleared(null);
+    eraseSaved().then(
+      (report) => {
+        setErasing('idle');
+        setCleared(report);
+      },
+      () => setErasing('failed'),
+    );
   }
 
   return (
@@ -132,7 +145,7 @@ export function Dashboard({
             <span>
               {totals.lessons} lessons, {totals.total} exercises
             </span>
-            <span>Kept in this browser</span>
+            <span>{HAS_SERVER ? 'Saved to your account' : 'Kept in this browser'}</span>
           </p>
           <h1 className="dash__title">
             Where you <em>are</em>
@@ -348,21 +361,33 @@ export function Dashboard({
           <div className="dash__data-body">
           {/* `data-dash` so a test can name THIS paragraph. The class is shared with several
               others now, and a test that matches four paragraphs is a test about nothing. */}
+          {HAS_SERVER ? (
+          <p className="dash__data-text u-measure" data-dash="saved">
+            Everything above is <strong>saved to your account</strong>, with a copy in this browser while you are signed in. The person who runs
+            Odyssey can see it. Clearing this browser does not remove it.
+          </p>
+          ) : (
           <p className="dash__data-text u-measure" data-dash="storage">
             Everything above is stored in <strong>this browser, on this device</strong>. {SHARES ? 'Only a short summary is shared, if you said yes to that on your Account page. Your work itself is never sent,' : ACCOUNTS_ON ? 'Your account only signs you in, and there is no server: nothing you do here is sent anywhere,' : 'There is no account and no server: nothing you do here is sent anywhere,'} which also means
             nobody can recover it for you. Clearing site data removes it.
           </p>
+          )}
           <p className="dash__data-text u-measure">
             The export is <strong>everything</strong>: this progress record, your project work
             and decision journal, the SQL you saved in each lesson, and your preferences. The
-            delete is the same list.{SHARES ? ' It also deletes the summary you shared, if you did. Your account itself stays.' : ACCOUNTS_ON && ' Your account itself stays.'}
+            delete is the same list.{SHARES ? ' It also deletes the summary you shared, if you did. Your account itself stays.' : HAS_SERVER ? ' It deletes the saved copy on the server too, on every device. It cannot be undone. Your account itself stays.' : ACCOUNTS_ON && ' Your account itself stays.'}
           </p>
           <div className="dash__actions">
             <Button onClick={download}>Export all my data</Button>
-            <Button variant="quiet" onClick={forget}>
-              Delete everything stored
+            <Button variant="quiet" loading={erasing === 'busy'} onClick={forget}>
+              {erasing === 'busy' ? 'Deleting…' : 'Delete everything stored'}
             </Button>
           </div>
+          {erasing === 'failed' && (
+            <p className="dash__cleared" role="alert">
+              The deletion was not confirmed, so your work is still in this browser. Check your connection and try again.
+            </p>
+          )}
           {cleared !== null && (
             <p className="dash__cleared" role="status">
               Deleted {cleared.removed.length}{' '}

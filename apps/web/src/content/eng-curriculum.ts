@@ -565,7 +565,7 @@ const security: EngLesson = {
     {
       kind: 'prose',
       body:
-        'Odyssey itself runs entirely in your browser and stores progress in it: no server holds your work, and nothing you write leaves the machine. That removes a whole class of these risks and creates a different one — anything the browser clears is gone — which is why the product offers an export and never says "saved" without qualification.',
+        'Code you write in Odyssey runs entirely in your browser: it is never sent to a server to be run, which removes a whole class of these risks. Keeping your work is a separate question, and each answer has its own risk. Work kept only in the browser is gone when the browser clears it. Work also kept on a server survives that, but the server must then check, on every request, whose work is being asked for. That is why the product offers an export and tells you where your work is saved.',
     },
   ],
   exercises: [

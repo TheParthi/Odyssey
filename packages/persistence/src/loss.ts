@@ -38,10 +38,12 @@ export async function load(
 /**
  * The copy shown for each outcome. ADR-0009 forbids an unqualified "saved": the product says
  * WHERE the work lives, because it cannot promise the browser will keep it.
+ * `toAccount`: this build saves work to the person's account as well.
  */
-export function outcomeMessage(outcome: LoadOutcome): string {
+export function outcomeMessage(outcome: LoadOutcome, toAccount = false): string {
   switch (outcome.kind) {
     case 'first-visit':
+      if (toAccount) return 'Your work is saved to your account as you go, with a copy in this browser.';
       return 'Your work stays in this browser on this device. It is not sent anywhere, and clearing site data removes it.';
     case 'restored':
       return 'Picked up where you left off, from this browser.';

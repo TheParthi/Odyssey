@@ -177,6 +177,9 @@ existing behaviour to policy without changing the architecture: `PRIVACY.md` now
 commitment section, `ADR-0009` records it, and a future sync would need a new ADR superseding
 `ADR-0009` rather than an amendment. **`D-D` is the only decision still open.**
 
+**Later: `D-C` was ended by the owner on 2026-12-22.** Work is saved to the account on a site built with a server:
+[`ADR-0019`](ADR-0019-saved-work-on-a-server.md).
+
 ---
 
 ## `D-A` and `D-B` are decided — 2026-12-06

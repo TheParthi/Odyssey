@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | **Status** | **Accepted, and now a product commitment.** Decision `D-C` on 2026-12-06 made local-only storage **permanent** — no server storage, no telemetry, no sync, no recovery — rather than a property of v0.1. The commitment is stated to learners in [`../PRIVACY.md`](../PRIVACY.md) §*The commitment*; the log entry is in [`DECISION-LOG.md`](DECISION-LOG.md) |
+| **Superseded** | By [`ADR-0019`](ADR-0019-saved-work-on-a-server.md), 2026-12-26, for a site built with a server. It still describes a site built without one |
 | **Date** | 2026-12-05 |
 | **Phase** | 2 (architecture) |
 | **Related** | `phase1/06-s7-persistence.md` · `phase1/14-product-feasibility.md` §2 · `R15` · owner decision `D-C` (**decided 2026-12-06**) |

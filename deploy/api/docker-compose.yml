@@ -1,0 +1,52 @@
+# Odyssey API: Postgres + the API + Caddy (HTTPS), on one small server.
+# Run from an unpacked bundle (see README.md); settings come from .env beside this file.
+x-logs: &logs
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: odyssey
+      POSTGRES_USER: odyssey
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    # Sized for 1 GB of memory and a small disk.
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=20", "-c", "max_wal_size=256MB"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odyssey -d odyssey"]
+      interval: 10s
+      retries: 10
+    logging: *logs
+  api:
+    image: odyssey-api:latest
+    build: { context: . }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://odyssey:${DB_PASSWORD}@db:5432/odyssey
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-odyssy-7c099}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://odyssey-tech.pages.dev}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      NODE_OPTIONS: --max-old-space-size=192
+    # If it ever needs more, it alone is restarted; the database keeps running.
+    mem_limit: 420m
+    # Only this machine can reach the API directly; the internet comes in through Caddy.
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health || exit 1"]
+      interval: 15s
+      retries: 5
+    logging: *logs
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    profiles: [server]
+    depends_on: [api]
+    ports: ["80:80", "443:443"]
+    environment: { API_HOST: "${API_HOST:?set API_HOST in .env}" }
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddydata:/data]
+    logging: *logs
+volumes: { dbdata: {}, caddydata: {} }

@@ -1,5 +1,6 @@
 import { Icon } from '@odyssey/ui';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { onOutsideChange } from '../../../../account/sync/status.js';
 import { useDraftFiles } from '../../../../ide/drafts.js';
 import { useLanguagePreference } from '../../../../ide/languagePreference.js';
 import type { LanguageId } from '../../../../ide/languages.js';
@@ -105,6 +106,8 @@ function readTicks(id: string): ReadonlyArray<string> {
 
 function WhatToTry({ problem: p }: { readonly problem: Problem }) {
   const [ticks, setTicks] = useState(() => readTicks(p.id));
+  // The list is written back whole, so ticks made on another device must be in hand first.
+  useEffect(() => onOutsideChange((k) => k === tickKey(p.id), () => setTicks(readTicks(p.id))), [p.id]);
   const tick = (name: string) => {
     const next = ticks.includes(name) ? ticks.filter((x) => x !== name) : [...ticks, name];
     setTicks(next);

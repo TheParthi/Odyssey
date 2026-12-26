@@ -50,6 +50,15 @@ export function publishSession(next: Session): void {
   for (const l of listeners) l();
 }
 
+/** The session now, outside React. */
+export const sessionNow = (): Session => current;
+
+/** Be told of every session change, outside React. Returns a function that stops it. */
+export function watchSession(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 /** The account in use now, to name a try as it is recorded. */
 export const currentUid = (): string | null => (current.kind === 'in' ? current.user.uid : null);
 

@@ -24,6 +24,7 @@ import {
   type Auth,
   type User,
 } from 'firebase/auth';
+import { HAS_SERVER } from './apiBase.js';
 import { ACCOUNTS } from './config.js';
 import { codeOf } from './errors.js';
 import type { EmailLink } from './link.js';
@@ -93,7 +94,11 @@ function me(): User {
 }
 
 /** Proof of who is signed in, for the admin page's own server and for a person's own shared summary. */
-export const token = (): Promise<string> => me().getIdToken();
+export async function token(fresh = false, uid?: string): Promise<string> {
+  const user = me();
+  if (uid !== undefined && user.uid !== uid) throw Object.assign(new Error('Somebody else is signed in now.'), { code: 'auth/user-mismatch' });
+  return user.getIdToken(fresh);
+}
 
 /** Where the links in Firebase's emails come back to. The address must be an authorised domain. */
 const backHere = () => ({ url: `${location.origin}${location.pathname}#/` });
@@ -188,6 +193,17 @@ export async function finishReset(code: string, next: string): Promise<void> {
 
 /** Signing out ends on the front page, whatever page it was pressed on (owner, 2026-12-16). */
 export async function signOut(): Promise<void> {
-  location.hash = '#/';
-  await firebaseSignOut(theAuth());
+  if (!HAS_SERVER) {
+    location.hash = '#/';
+    return firebaseSignOut(theAuth());
+  }
+  const from = location.hash;
+  const { leave, stay } = await import('./cloud.js');
+  await leave();
+  // Saving the last work can take a moment. Somebody who has opened another page since stays on it.
+  if (location.hash === from) location.hash = '#/';
+  await firebaseSignOut(theAuth()).catch((err: unknown) => {
+    stay();
+    throw err;
+  });
 }

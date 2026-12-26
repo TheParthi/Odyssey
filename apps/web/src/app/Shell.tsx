@@ -5,7 +5,9 @@ import { STUDIOS, STUDIO_BY_ID, type Studio } from '../studios/registry.js';
 import { decodeBank } from '../studios/dsa/bank/bankStore.js';
 import { BANK_CHANGE_EVENT, BANK_KEYS } from './bankKeys.js';
 import { ACCOUNTS_ON } from '../account/config.js';
+import { notSaving } from '../account/savingWords.js';
 import { useSession } from '../account/session.js';
+import { useSyncStatus } from '../account/sync/status.js';
 import type { Route } from './route.js';
 import { useAdmin } from '../admin/adminApi.js';
 import { StreakFire } from '../streak/StreakFire.js';
@@ -717,14 +719,17 @@ function RailItem({
 function AccountItem({ current, onClick }: { current: boolean; onClick: () => void }) {
   const session = useSession();
   const signedOut = session.kind === 'out';
+  const stuck = notSaving(useSyncStatus());
   return (
     <RailItem
       label={signedOut ? 'Sign in' : 'Account'}
-      tip={signedOut ? 'Sign in to Odyssey' : 'Your account: email, password, sign out'}
+      tip={signedOut ? 'Sign in to Odyssey' : stuck ? 'Your latest work is not saved to your account yet. Open to see why.' : 'Your account: email, password, sign out'}
       icon={<Icon name="user" size={18} />}
       current={current}
       onClick={onClick}
-    />
+    >
+      {stuck && <span className="rail__tally">Not saved</span>}
+    </RailItem>
   );
 }
 

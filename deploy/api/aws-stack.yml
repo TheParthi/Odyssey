@@ -1,0 +1,279 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Odyssey API on one small server: EC2 (Postgres + API + Caddy in Docker), a fixed address, and a
+  private bucket for nightly database copies - one machine instead of managed services, because it
+  serves a handful of learners and must cost close to nothing.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: browser -> Caddy:443 -> api:8080 -> postgres, all on Server; nightly pg_dump -> Backups bucket
+    must:
+      - learner data lives on Server's disk + Backups bucket; nothing else holds it
+      - never change ImageId on a live stack -> replaces Server and its disk
+      - no SSH port; operate through SSM Run Command
+      - no secrets or email addresses in this template; settings are written on the server by install.sh
+    ref:
+      - at: deploy/api/README.md
+        has: how to create, update, back up, restore and move the server
+      - at: docs/decisions/ADR-0019-saved-work-on-a-server.md
+        has: why learner work is stored on a server at all
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: The network to put the server in. The account's default VPC is fine.
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: A public subnet of that network.
+  ImageId:
+    Type: AWS::EC2::Image::Id
+    Description: >-
+      Ubuntu 24.04 arm64 image. Look it up once when creating the stack and keep the same value
+      on every update.
+  InstanceType:
+    Type: String
+    Default: t4g.micro
+    AllowedValues: [t4g.micro, t4g.small]
+    Description: Server size. t4g.micro (1 GB) is enough for tens of learners.
+  DiskGb:
+    Type: Number
+    Default: 12
+    MinValue: 10
+    MaxValue: 50
+    Description: Size of the server's disk in GB. It can be raised later, never lowered.
+
+Resources:
+  Backups:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: nightly database copies (backups/) + the program bundle (bundle/); off the server so a dead disk loses <= 1 day
+        must:
+          - stays private
+          - survives stack deletion - it may hold the only copy of learner data
+        mutable: change-with-constraints
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-backups
+            Status: Enabled
+            Prefix: backups/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 7
+          - Id: expire-old-bundles
+            Status: Enabled
+            Prefix: bundle/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 7
+          - Id: tidy
+            Status: Enabled
+            ExpiredObjectDeleteMarker: true
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 2
+
+  BackupsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Backups
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt Backups.Arn
+              - !Sub '${Backups.Arn}/*'
+            Condition:
+              Bool:
+                'aws:SecureTransport': 'false'
+
+  ServerRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: lets SSM run commands on Server (no SSH key anywhere) and lets Server write backups / read bundles
+        must:
+          - S3 access stays limited to this stack's bucket
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore'
+      Policies:
+        - PolicyName: backups-and-bundles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Backups.Arn
+              - Effect: Allow
+                Action: ['s3:GetObject', 's3:PutObject']
+                Resource: !Sub '${Backups.Arn}/backups/*'
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${Backups.Arn}/bundle/*'
+
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref ServerRole]
+
+  ServerFirewall:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: a public API - browsers anywhere must reach 443; 80 is for the certificate check and the redirect to https
+        must:
+          - only 80 and 443 are open; never add 22, 5432 or 8080
+    Properties:
+      GroupDescription: Odyssey API - web traffic only
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS from browsers
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: HTTP for certificate issue and redirect
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-web'
+
+  Server:
+    Type: AWS::EC2::Instance
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: one ARM burstable machine runs everything; standard CPU credits so a busy day slows down instead of adding charges
+        must:
+          - ImageId never changes after creation (replacement = new empty disk)
+          - disk is kept if the instance is ever terminated (DeleteOnTermination false)
+          - instance metadata needs a token and is not reachable from containers (hop limit 1)
+        mutable: change-with-constraints
+        mutability:
+          ImageId: must-never-change
+          UserData: must-never-change
+          InstanceType: review-required
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds: [!Ref ServerFirewall]
+      IamInstanceProfile: !Ref ServerProfile
+      DisableApiTermination: true
+      PropagateTagsToVolumeOnCreation: true
+      CreditSpecification:
+        CPUCredits: standard
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeType: gp3
+            VolumeSize: !Ref DiskGb
+            Encrypted: true
+            DeleteOnTermination: false
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          # First boot only. Prepares the machine; the program arrives later as a bundle.
+          set -eu
+          exec > /var/log/odyssey-bootstrap.log 2>&1
+          export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+          # The public address changes once in the first minute; a cut download is tried again.
+          try() {
+            n=0
+            until "$@"; do
+              n=$((n + 1))
+              if [ "$n" -ge 8 ]; then echo "gave up after $n tries: $*"; return 1; fi
+              echo "failed (try $n), again in 15 s: $*"
+              sleep 15
+            done
+          }
+          if [ ! -f /swapfile ]; then
+            fallocate -l 1G /swapfile
+            chmod 600 /swapfile
+            mkswap /swapfile
+            swapon /swapfile
+            echo '/swapfile none swap sw 0 0' >> /etc/fstab
+            echo 'vm.swappiness=10' > /etc/sysctl.d/60-odyssey.conf
+            sysctl -p /etc/sysctl.d/60-odyssey.conf
+          fi
+          export DEBIAN_FRONTEND=noninteractive
+          try apt-get -o DPkg::Lock::Timeout=300 update -y
+          try apt-get -o DPkg::Lock::Timeout=300 install -y docker.io docker-compose-v2 curl cron
+          systemctl enable --now docker
+          snap wait system seed.loaded
+          try snap install aws-cli --classic
+          mkdir -p /opt/odyssey/backups
+          chmod 700 /opt/odyssey
+          date -u > /opt/odyssey/.bootstrapped
+          echo "bootstrap finished"
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+
+  Address:
+    Type: AWS::EC2::EIP
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: the API's name (api-<address>.sslip.io) and its certificate are built from this address, so it must not change on a restart
+        must:
+          - releasing it changes the API's name; the site must then be rebuilt with the new name
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+
+  AddressOnServer:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt Address.AllocationId
+      InstanceId: !Ref Server
+
+Outputs:
+  InstanceId:
+    Description: The server, for SSM Run Command.
+    Value: !Ref Server
+  PublicIp:
+    Description: The server's fixed address.
+    Value: !GetAtt Address.PublicIp
+  ApiHost:
+    Description: The API's host name. The site is built with https:// in front of this.
+    Value: !Join ['', ['api-', !Join ['-', !Split ['.', !GetAtt Address.PublicIp]], '.sslip.io']]
+  BackupBucket:
+    Description: Where the nightly database copies and the program bundles go.
+    Value: !Ref Backups

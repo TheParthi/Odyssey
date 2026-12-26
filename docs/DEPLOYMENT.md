@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-06 |
+| **Date** | 2026-12-26, first written 2026-12-06 |
 | **Audience** | **The owner, and anyone the owner invites.** Odyssey is proprietary — all rights reserved, no licence granted ([`ADR-0016`](decisions/ADR-0016-proprietary-all-rights-reserved.md), [`../COPYRIGHT.md`](../COPYRIGHT.md)). This document describes how *it* is run and hosted, not a permission to host it |
 | **Verified on** | Windows 11, Node 24.20.0, npm 11.19.0. CI runs the same commands on `ubuntu-latest` with Node 24 |
 | **Honest status** | The commands below were run by the person who wrote them. **No stranger has followed this document** — that is criterion `Q-G8`, and it is open |
@@ -11,14 +11,18 @@
 
 ## 1. What Odyssey is, for deployment purposes
 
-**A pile of static files.** There is no server, no database and no runtime configuration. Optional
+**Two parts, and the second is optional.** The site is static files. The server that saves work to an account
+(`apps/api`, [`ADR-0019`](decisions/ADR-0019-saved-work-on-a-server.md)) is separate and has its own guide:
+[`deploy/api/README.md`](../deploy/api/README.md). This document is about the static files.
+
+**The site is a pile of static files.** It has no runtime configuration. Optional
 accounts use four public build-time values; without them there are no accounts. `npm run build` produces `apps/web/dist/`, and anything
 that can serve a directory over HTTP can host it.
 
 That has three consequences worth knowing before you start:
 
-- **There is no backend to secure, scale or back up.** Learner progress lives in each learner's
-  own browser.
+- **Without the saving server there is no backend to secure, scale or back up.** Learner progress lives in
+  each learner's own browser. With it there is one, and its guide covers updates, backups and restoring.
 - **There is nothing you must configure, and there are no secrets.** Accounts are switched on with four
   public Firebase values ([`FIREBASE-SETUP.md`](FIREBASE-SETUP.md)). If anything ever asks you to put a
   service account key or a password in this project, something is wrong.
@@ -112,6 +116,9 @@ finding no entry scripts.
 
 ## 4. What a learner's data is, and what backing it up means
 
+This section is about a site built **without** `VITE_API_BASE`. With it, work is saved to the account and the
+database is copied every night: see [`deploy/api/README.md`](../deploy/api/README.md) and [`PRIVACY.md`](PRIVACY.md).
+
 Progress — attempts, hints revealed, predictions locked, the project decision journal — lives in
 **`localStorage` in the learner's own browser**, keyed by origin. There is no copy anywhere else.
 
@@ -138,7 +145,9 @@ discarded.
 | `npm run test` | Unit tests only |
 | `npm run test:e2e` | The browser suite — builds the app first, then runs Playwright at 375 / 768 / 1280 |
 | `npm run test:accounts` | The accounts suite, against Firebase's local emulator. Not part of `check` or CI |
+| `npm run test:saving` | Saving to the account, with the real server code and the same emulator. Not part of `check` or CI |
 | `npm run build` | Production build and the bundle budget |
+| `npm run build:live` | The build for the live site, from `apps/web/.env.live.local`, with its checks |
 | `ODYSSEY_TRACE=1 npx playwright test` | The browser suite with traces retained. Off by default: measured at 2.6× the suite's runtime |
 
 **First time running the browser suite:** `npx playwright install --with-deps chromium`.
@@ -162,14 +171,14 @@ which is `G-E` and is open.
 
 | Thing | Why |
 |---|---|
-| A Dockerfile | Nothing to containerise: a static directory and no runtime. A container would add an abstraction over `cp -r`. `M09` tranche 3 — containers, CI/CD, deployment, operations — is research-required and not implemented, and shipping a Dockerfile would imply otherwise |
+| A Dockerfile for the site | Nothing to containerise (the saving server has one, in `deploy/api`): a static directory and no runtime. A container would add an abstraction over `cp -r`. `M09` tranche 3 — containers, CI/CD, deployment, operations — is research-required and not implemented, and shipping a Dockerfile would imply otherwise |
 | An automatic deployment | Nothing has been deployed. `.github/workflows/pages.yml` exists and is **manual-dispatch only**: a push never triggers it, and it does nothing until the owner enables Pages. **Pages from a private repository needs a paid plan** (`ADR-0016`), so this is now unlikely to be the deployment route; the product ships as a built application served from a static host |
 | Environment variables at runtime | There is none. `ODYSSEY_BASE` is read at build time only, and the built output contains no configuration to set |
-| A health check endpoint | There is no server |
+| A health check endpoint for the site | It is static files. The saving server answers on `/health` |
 | Monitoring, analytics or error reporting | Nothing is collected, by decision. `D-C` records the reasoning, [`PRIVACY.md`](PRIVACY.md) records what that means for a learner, and the Progress page's "What is running" figures are counted in memory and lost on reload |
 
-**No deployment of Odyssey exists.** It has not been hosted anywhere, by anyone, and this
-document describes how it could be rather than how it is.
+**One deployment exists**, since 2026-12-22: the static files on Cloudflare Pages, sent by hand with
+`wrangler pages deploy`. Nothing deploys by itself.
 
 ---
 
@@ -187,8 +196,8 @@ must pass** — it is the same command CI runs.
 
 ## 8. Reporting a security issue
 
-There is no server and no user data, so the realistic surface is the code that executes what a
-learner types — see
+For the static site the realistic surface is the code that executes what a
+learner types. The saving server adds people's work and contact details: see [`../SECURITY.md`](../SECURITY.md). For the first — see
 [`docs/validation/15-security-and-production-readiness.md`](validation/15-security-and-production-readiness.md),
 which names where to look first and records the findings already known.
 

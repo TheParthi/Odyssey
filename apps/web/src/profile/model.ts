@@ -50,7 +50,7 @@ export const decodeProfile: Decoder<Profile> = (raw) => {
 };
 
 const keyOf = (uid: string) => `odyssey:profile:${uid}`;
-const CHANGED = 'odyssey:profile-changed';
+export const PROFILE_CHANGE_EVENT = 'odyssey:profile-changed';
 
 export function readProfile(uid: string): Profile | null {
   const d = readLocal(keyOf(uid), decodeProfile);
@@ -59,7 +59,7 @@ export function readProfile(uid: string): Profile | null {
 
 export function saveProfile(uid: string, p: Profile): boolean {
   const ok = writeLocal(keyOf(uid), p) === 'written';
-  dispatchEvent(new Event(CHANGED));
+  dispatchEvent(new Event(PROFILE_CHANGE_EVENT));
   return ok;
 }
 
@@ -68,10 +68,10 @@ export function useProfile(uid: string): [Profile | null, (p: Profile) => boolea
   useEffect(() => {
     const again = () => setProfile(readProfile(uid));
     again();
-    addEventListener(CHANGED, again);
+    addEventListener(PROFILE_CHANGE_EVENT, again);
     addEventListener('storage', again);
     return () => {
-      removeEventListener(CHANGED, again);
+      removeEventListener(PROFILE_CHANGE_EVENT, again);
       removeEventListener('storage', again);
     };
   }, [uid]);

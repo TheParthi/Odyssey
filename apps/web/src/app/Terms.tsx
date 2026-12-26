@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { HAS_SERVER } from '../account/apiBase.js';
 import { ACCOUNTS_ON } from '../account/config.js';
 import './page.css';
 
@@ -36,19 +37,27 @@ export function Terms() {
         </Part>
 
         <Part id="keeps" title="What is kept">
+          {HAS_SERVER ? (
+          <p className="pg__text">
+            <strong>On the Odyssey server:</strong> your progress, code, notes and drafts, your profile (college, year, mobile number and the rest), and your name and email. It is a computer rented from Amazon Web Services in Sydney.
+            The person who runs Odyssey can see all of it, and nobody else using Odyssey can. When you replace or remove something, up to five earlier copies of it are kept, so that a mistake can be undone.
+            Backups are kept for up to 37 days. “Delete everything stored”, on the Progress page, removes your saved work and its earlier copies at once, and the backups run out by themselves.
+          </p>
+          ) : (
           <p className="pg__text">
             <strong>In this browser only:</strong> your code, notes and drafts{ACCOUNTS_ON && ', and your college, year and mobile number'}. They are never sent to us. Clearing your browser’s data deletes them, and nobody can
             bring them back, so export a copy from the Progress page now and then.
           </p>
+          )}
           {ACCOUNTS_ON && (
             <>
               <p className="pg__text">
                 <strong>With Google’s Firebase:</strong> your name, your email, how you sign in, and when you last did. Your password goes to Firebase when you sign in; nobody who runs Odyssey can read it.
               </p>
-              <p className="pg__text">
+              {!HAS_SERVER && <p className="pg__text">
                 <strong>Only if you say yes:</strong> a summary of your progress, seen by you and the person who runs Odyssey. It holds the days you practised, the problems you solved, your last 12 tries, and the last page you
                 opened. You can stop on the Account page, and the summary is deleted.
-              </p>
+              </p>}
             </>
           )}
           <p className="pg__text">Like any website, the computer that serves these pages sees your internet address when you open them.</p>

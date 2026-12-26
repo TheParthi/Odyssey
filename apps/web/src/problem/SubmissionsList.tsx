@@ -23,7 +23,7 @@ export function relativeTime(at: number, now: number): string {
   return d === 1 ? 'yesterday' : `${String(d)} days ago`;
 }
 
-/** The learner's submissions for this problem, newest first, kept only in this browser. */
+/** The learner's submissions for this problem, newest first. */
 export function SubmissionsList({
   list,
   onLoad,

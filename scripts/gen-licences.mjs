@@ -13,13 +13,28 @@ const byHand = {
   '@yowasp/clang': `Licence stated by the package: ISC. It contains Clang and LLVM, which are under the Apache License 2.0 with LLVM Exceptions (https://llvm.org/LICENSE.txt); the Apache text is under "Apache-2.0" at the end of this file.\nSource: https://github.com/YoWASP/clang`,
 };
 
+/** Everything the site itself needs, following the lockfile. The server (apps/api) is not sent to visitors. */
+const sent = new Set();
+const follow = (path) => {
+  const p = packages[path]?.link ? packages[packages[path].resolved] : packages[path];
+  for (const name of Object.keys({ ...p?.dependencies, ...p?.optionalDependencies, ...p?.peerDependencies })) {
+    let at = packages[path]?.link ? packages[path].resolved : path;
+    while (packages[`${at === '' ? '' : `${at}/`}node_modules/${name}`] === undefined && at !== '') at = at.includes('/node_modules/') ? at.slice(0, at.lastIndexOf('/node_modules/')) : '';
+    const found = `${at === '' ? '' : `${at}/`}node_modules/${name}`;
+    if (packages[found] === undefined || sent.has(found)) continue;
+    sent.add(found);
+    follow(found);
+  }
+};
+for (const own of Object.keys(packages)) if (!own.includes('node_modules/') && own !== 'apps/api') follow(own);
+
 const texts = new Map();
 const add = (text, name) => texts.set(text, [...(texts.get(text) ?? []), name]);
 const missing = [];
 const used = new Set(['Apache-2.0']);
 for (const [path, p] of Object.entries(packages)) {
   // Installed, not only for building, and not one of Odyssey's own.
-  if (!path.includes('node_modules/') || p.dev || p.link || !existsSync(join(root, path))) continue;
+  if (!path.includes('node_modules/') || p.dev || p.link || !sent.has(path) || !existsSync(join(root, path))) continue;
   const name = path.replace(/^.*node_modules\//, '');
   const label = `${name} ${p.version}`;
   const files = readdirSync(join(root, path), { recursive: true, withFileTypes: true })

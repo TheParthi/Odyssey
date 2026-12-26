@@ -17,6 +17,9 @@ is not started**, and that is a release blocker rather than an asterisk. See
 
 ### Added
 
+- **Work saved to the account** (`ADR-0019`), on a site built with a server: progress, code, notes and profile follow a
+  person to any device and survive a cleared browser. Two devices are merged. The account page says what is saved.
+  The server is `apps/api`; `deploy/api` holds everything that runs it. This ends `D-C` for such a site.
 - **Six studios**, each with its own workspace, execution model and idea of what evidence is:
   - **SQL** — PGlite 0.6.1 (real PostgreSQL 19.0 in WebAssembly) in a Web Worker, with an
     execution spine that **refuses** a stage the query plan cannot corroborate, and draws a join

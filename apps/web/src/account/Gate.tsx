@@ -6,6 +6,9 @@ import { StudioBoundary } from '../app/StudioBoundary.js';
 import { useAdmin } from '../admin/adminApi.js';
 import { parseRoute } from '../app/route.js';
 import { applyTheme, useThemeChoice } from '../app/theme.js';
+import { HAS_SERVER } from './apiBase.js';
+import { goOnWithout, retryLoading } from './cloud.js';
+import { useSyncStatus } from './sync/status.js';
 import { useProfile } from '../profile/model.js';
 import { useChoice } from '../share/choice.js';
 import { SHARING_ON } from './config.js';
@@ -20,13 +23,14 @@ const SHARES = import.meta.env.DEV && SHARING_ON;
  * Who sees what, in a build that has accounts (owner, 2026-12-16): a visitor sees the launch page,
  * the credits, the terms and the door; everything else is for somebody signed in with a confirmed email.
  *
- * This decides what is shown. It is not a lock on the files: the site has no server, so the problems
- * are in scripts anybody could download. Nothing private is in them.
+ * This decides what is shown. It is not a lock on the files: the problems are in scripts anybody could
+ * download. Nothing private is in them.
  */
 const PublicCredits = lazy(() => import('./PublicCredits.js').then((m) => ({ default: m.PublicCredits })));
 const PublicTerms = lazy(() => import('./PublicCredits.js').then((m) => ({ default: m.PublicTerms })));
 const Entry = lazy(() => import('./Entry.js').then((m) => ({ default: m.Entry })));
 const Confirm = lazy(() => import('./Entry.js').then((m) => ({ default: m.Confirm })));
+const Keep = lazy(() => import('./Entry.js').then((m) => ({ default: m.Keep })));
 const Finish = lazy(() => import('./Entry.js').then((m) => ({ default: m.Finish })));
 
 // Progress sharing (ADR-0018) is off in production (see SHARING_ON); its pages are not even built then.
@@ -118,7 +122,59 @@ function Member({ user, note, onNote, children }: { user: AccountUser; note: str
   const [profile] = useProfile(user.uid);
   const admin = useAdmin(user);
   const choice = useChoice(user.uid);
+  const { phase } = useSyncStatus();
   if (!user.verified) return <Confirm user={user} note={note} onNote={onNote} />;
+  // With a server, their saved work is brought in before any page reads the browser.
+  if (HAS_SERVER && phase === 'off') return <div className="gate">{wait}</div>;
+  if (HAS_SERVER && phase === 'loading') {
+    return (
+      <div className="gate">
+        <RouteLoading label="Loading your saved work…" />
+      </div>
+    );
+  }
+  if (HAS_SERVER && phase === 'asking') return <Keep user={user} />;
+  if (HAS_SERVER && (phase === 'unloaded' || phase === 'no-room')) {
+    return (
+      <div className="gate">
+        <StateMessage
+          kind="fault"
+          heading={phase === 'no-room' ? 'This browser has no space left for your work.' : 'Odyssey did not load completely.'}
+          next={
+            phase === 'no-room'
+              ? 'Your saved work is safe on the server, and nothing here was deleted. Free some space for this site, then try again, or use another browser.'
+              : 'Your saved work is safe on the server. Check your connection and try again. If that does not help, reload the page.'
+          }
+          action={
+            <Button variant="primary" onClick={retryLoading}>
+              Try again
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+  if (HAS_SERVER && phase === 'failed') {
+    return (
+      <div className="gate">
+        <StateMessage
+          kind="fault"
+          heading="Your saved work could not be loaded."
+          next="It is safe on the server. Check your connection and try again. You can also continue without it: what you do now is kept in this browser and added to your saved work later."
+          action={
+            <div className="acct__row">
+              <Button variant="primary" onClick={retryLoading}>
+                Try again
+              </Button>
+              <Button variant="secondary" onClick={goOnWithout}>
+                Continue without it
+              </Button>
+            </div>
+          }
+        />
+      </div>
+    );
+  }
   // The administrator is here to look after accounts, so the questions about college are not asked.
   if (profile === null && admin === 'asking') return <div className="gate">{wait}</div>;
   if (profile === null && admin === 'no') return <Finish user={user} />;

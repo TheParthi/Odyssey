@@ -1,10 +1,12 @@
 import { accept, isRecord, readLocal, reject, writeLocal, type Decoded, type Decoder } from '@odyssey/persistence';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { onOutsideChange } from '../../../account/sync/status.js';
 import { BANK_CHANGE_EVENT, BANK_KEYS } from '../../../app/bankKeys.js';
 
 /**
  * The learner's own marks on the problem bank: done, bookmarked, due for revision, and the
- * code they wrote in each playground. Local only, like everything Odyssey keeps.
+ * code they wrote in each playground. Kept in this browser, and copied to
+ * the server by account/sync in a build that has one.
  *
  * "Done" is the learner's own claim — a box they ticked — and is labelled that way. It is not
  * evidence of competence; the playground's test results are, and they are kept separately in
@@ -158,9 +160,24 @@ export function addDays(iso: string, days: number): string {
  * `odyssey:sql-bank:v1` — without sharing, or overwriting, the DSA bank's.
  */
 export function useBank(key: string = BANK_KEY) {
-  const [loaded] = useState<Decoded<BankState>>(() => readLocal(key, decodeBank));
+  const [loaded, setLoaded] = useState<Decoded<BankState>>(() => readLocal(key, decodeBank));
   const [state, setState] = useState<BankState>(loaded.kind === 'ok' ? loaded.value : EMPTY_BANK);
   const [saveFailed, setSaveFailed] = useState(false);
+
+  // Every write puts the whole bank back, so marks that arrived from elsewhere must be in hand
+  // first. While this page could not store its own marks, memory is their only copy: it stays.
+  useEffect(() => {
+    if (saveFailed) return undefined;
+    return onOutsideChange(
+      (k) => k === key,
+      () => {
+        const now = readLocal(key, decodeBank);
+        setLoaded(now);
+        if (now.kind === 'ok') setState(now.value);
+        else if (now.kind === 'absent') setState(EMPTY_BANK);
+      },
+    );
+  }, [key, saveFailed]);
 
   const update = useCallback(
     (fn: (s: BankState) => BankState) => {

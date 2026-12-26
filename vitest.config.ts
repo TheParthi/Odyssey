@@ -20,6 +20,7 @@ export default defineConfig({
       'packages/*/src/**/*.test.ts',
       'apps/web/src/**/*.test.ts',
       'apps/web/src/**/*.test.tsx',
+      'apps/api/src/**/*.test.ts',
     ],
     setupFiles: ['./vitest.setup.ts'],
   },

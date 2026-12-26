@@ -3,7 +3,10 @@ import { Button } from '@odyssey/ui';
 import { explainPasswordChange } from './errors.js';
 import { Field, Outcome, PasswordField, TOO_SHORT, read, tooShort, useAction } from './forms.js';
 import { Picture } from './Picture.js';
+import { HAS_SERVER } from './apiBase.js';
+import { savingWords } from './savingWords.js';
 import { useSession, type AccountUser } from './session.js';
+import { useSyncStatus } from './sync/status.js';
 import { useAdmin } from '../admin/adminApi.js';
 import { SHARING_ON } from './config.js';
 import '../app/page.css';
@@ -133,6 +136,10 @@ function Account({ user }: { user: AccountUser }) {
             <Suspense fallback={null}>
               <ShareSetting uid={user.uid} />
             </Suspense>
+          ) : HAS_SERVER ? (
+            <p className="pg__text" data-acct="saved">
+              You, and the person who runs Odyssey. Your progress, code and notes are saved on the Odyssey server so that they follow you to any browser. Other people using Odyssey cannot see them.
+            </p>
           ) : (
             <p className="pg__text" data-acct="local-only">
               Only you. Your progress is kept in this browser, on this device, and is not sent anywhere: your account signs you in and holds nothing else. Sharing progress between devices is not available.
@@ -146,10 +153,14 @@ function Account({ user }: { user: AccountUser }) {
           Your work
         </h2>
         <div className="pg__body">
-          <p className="pg__text">
-            <strong>Your code, notes and full history are not in this account.</strong> They are kept in this browser, on this device, and
-            are never sent. Signing out leaves them where they are.
-          </p>
+          {HAS_SERVER ? (
+            <Saving />
+          ) : (
+            <p className="pg__text">
+              <strong>Your code, notes and full history are not in this account.</strong> They are kept in this browser, on this device, and
+              are never sent. Signing out leaves them where they are.
+            </p>
+          )}
           <p className="pg__text">
             To keep a copy,{' '}
             <a className="pg__link" href="#/progress">
@@ -160,6 +171,29 @@ function Account({ user }: { user: AccountUser }) {
         </div>
       </section>
     </Page>
+  );
+}
+
+/** Whether their work is on the server right now, and what is keeping any of it here. */
+function Saving() {
+  const { ok, now, more } = savingWords(useSyncStatus());
+  return (
+    <>
+      <div aria-live="polite">
+        <p className="acct__status" data-ok={ok || undefined}>
+          {now}
+        </p>
+        {more.map((text) => (
+          <p className="pg__text" key={text}>
+            {text}
+          </p>
+        ))}
+      </div>
+      <p className="pg__text">
+        Progress, code, notes, drafts and your profile are saved as you go. Sign in on any browser and carry on where you stopped. Signing out saves
+        what is left, then clears your work from this browser.
+      </p>
+    </>
   );
 }
 

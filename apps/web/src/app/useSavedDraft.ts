@@ -1,5 +1,6 @@
 import { accept, readLocal, reject, removeLocal, writeLocal } from '@odyssey/persistence';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { onOutsideChange } from '../account/sync/status.js';
 
 /**
  * Typed work must survive a reload without the learner having pressed anything.
@@ -60,10 +61,26 @@ export function useSavedText(key: string, initial: string): [string, (next: stri
     setHeld({ key: full, value });
   }
   const save = useDebouncedSave();
+  // Typed here and not yet stored: what arrives from elsewhere must not replace it on screen.
+  const typing = useRef(false);
+  useEffect(
+    () =>
+      onOutsideChange(
+        (k) => k === full,
+        () => {
+          if (typing.current) return;
+          const d = readLocal(full, decodeText);
+          if (d.kind === 'ok' || d.kind === 'absent') setHeld({ key: full, value: d.kind === 'ok' ? d.value : initial });
+        },
+      ),
+    [full, initial],
+  );
   const set = useCallback(
     (next: string) => {
       setHeld({ key: full, value: next });
+      typing.current = true;
       save(() => {
+        typing.current = false;
         if (next === initial) removeLocal(full);
         else if (next.length <= MAX_CHARS) writeLocal(full, next);
       });

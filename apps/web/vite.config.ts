@@ -1,15 +1,22 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import { adminServer } from './admin/server.ts';
 import { hostAssets } from './build/hostAssets.ts';
+import { withServer } from './build/withServer.mjs';
 
 /** What the live host must send with every file. Sent here too, so the browser suite runs under the same rules. */
-const headers = JSON.parse(readFileSync(new URL('../../deploy/headers.json', import.meta.url), 'utf8')) as Record<string, string>;
+const baseHeaders = JSON.parse(readFileSync(new URL('../../deploy/headers.json', import.meta.url), 'utf8')) as Record<string, string>;
 
 // ADR-0010: the reading path and the executing path are separate build products. The engine
 // must not appear in the entry chunk; `scripts/check-budget.mjs` fails the build if it does.
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => {
+  /** The server that keeps saved work; empty for a build that keeps everything in the browser. */
+  const apiBase = loadEnv(mode, import.meta.dirname, 'VITE_')['VITE_API_BASE'] ?? '';
+  const headers = withServer(baseHeaders, apiBase);
+  return {
+  // A constant even when it is not set, so a build without a server leaves its code out.
+  define: { 'import.meta.env.VITE_API_BASE': JSON.stringify(apiBase) },
   /**
    * Where the application will be served from.
    *
@@ -52,4 +59,5 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-}));
+  };
+});

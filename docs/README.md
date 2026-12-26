@@ -143,6 +143,8 @@ Added to this index on 2026-12-06; `ADR-0001` to `ADR-0003` are also listed abov
 | [ADR-0015](decisions/ADR-0015-dsa-execution-and-provenance.md) | dsa execution and provenance |
 | [ADR-0016](decisions/ADR-0016-proprietary-all-rights-reserved.md) | **proprietary: all rights reserved, repositories private** |
 | [ADR-0017](decisions/ADR-0017-accounts-firebase-authentication.md) | **optional accounts with Firebase Authentication; learning data stays local** |
+| [ADR-0018](decisions/ADR-0018-shared-progress-summary.md) | a progress summary, shared by choice |
+| [ADR-0019](decisions/ADR-0019-saved-work-on-a-server.md) | **work is saved to the account, on a small server; ends local-only** |
 
 ## Validation and verification records
 

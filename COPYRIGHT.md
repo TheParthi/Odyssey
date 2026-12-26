@@ -20,7 +20,7 @@ is not written here does not exist, but it can be given.
 | | |
 |---|---|
 | **Free to the learner** | Unchanged, and still a commitment. When Odyssey is published it will be free to use, with no subscription, no paywalled lesson, no advertising and no tracking for advertising |
-| **Your own work** | Everything a learner writes in Odyssey stays in their own browser and belongs to them. Odyssey receives none of it — there is no server. See [`docs/PRIVACY.md`](docs/PRIVACY.md) |
+| **Your own work** | Everything a learner writes in Odyssey belongs to them. It stays in their own browser, and on a site that saves work to an account it is also kept on the Odyssey server, for them. See [`docs/PRIVACY.md`](docs/PRIVACY.md) |
 | **Third-party dependencies** | Each keeps its own licence, which this notice does not and cannot change. They are listed with their licences in [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) |
 
 ## Why this is the position

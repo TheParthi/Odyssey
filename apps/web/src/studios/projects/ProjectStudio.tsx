@@ -1,6 +1,8 @@
 import { StudioHeader } from '../../practice/StudioHeader.js';
 import { Button, Panel, Select, StateMessage } from '@odyssey/ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { HAS_SERVER } from '../../account/apiBase.js';
+import { onOutsideChange } from '../../account/sync/status.js';
 import {
   EVALUATION_GATE,
   PLANNED_PROJECTS,
@@ -17,6 +19,7 @@ import {
   MAX_JOURNAL_CHARS,
   readJournal,
   readWork,
+  PROJECT_KEYS,
   saveJournal,
   saveWork,
   workKey,
@@ -99,6 +102,22 @@ export function ProjectStudio() {
       });
     }
   }, []);
+
+  // Both maps are written back whole, so entries that arrived from elsewhere must be in hand first.
+  useEffect(
+    () =>
+      onOutsideChange(
+        (k) => PROJECT_KEYS.includes(k),
+        () => {
+          const j = readJournal();
+          const w = readWork();
+          // Gone counts too: it was deleted, and must not be written back from memory.
+          if (j.kind === 'ok' || j.kind === 'absent') setJournal(j.kind === 'ok' ? j.value : {});
+          if (w.kind === 'ok' || w.kind === 'absent') setWork(w.kind === 'ok' ? w.value : {});
+        },
+      ),
+    [],
+  );
 
   // Switching project resets the stage and the reveal, because part 9's consequence belongs
   // to the decisions of the project it was recorded against.
@@ -477,7 +496,7 @@ function JournalPane({
           );
         })}
         <p className="pjjournal__storage">
-          Kept in this browser only, like the rest of your work. The dashboard’s data controls
+          {HAS_SERVER ? 'Saved to your account' : 'Kept in this browser only'}, like the rest of your work. The dashboard’s data controls
           export it and delete it.
         </p>
       </div>

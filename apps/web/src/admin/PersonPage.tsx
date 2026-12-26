@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { Button } from '@odyssey/ui';
+import { useEffect, useMemo, useState } from 'react';
 import { useHomeFacts } from '../app/useHomeFacts.js';
 import { isPracticeStudio, problemRoute } from '../practice/catalogues.js';
 import { agoPhrase } from '../practice/relative.js';
@@ -6,14 +7,14 @@ import { YearGrid } from '../profile/YearGrid.js';
 import { currentStreak, longestStreak } from '../profile/days.js';
 import { lastActive, type Summary } from '../share/model.js';
 import { STUDIOS, STUDIO_BY_ID } from '../studios/registry.js';
-import type { Person } from './adminApi.js';
+import { CLOUD_ADMIN, earlierCopies, savedWork, type EarlierCopy, type Person, type SavedWork } from './adminApi.js';
 import type { Shared } from './AdminPage.js';
 
 const PROVIDER: Readonly<Record<string, string>> = { password: 'email', 'google.com': 'Google' };
 const DATE = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const VERDICT = { passed: 'passed', failed: 'did not pass', 'not-judged': 'not judged' } as const;
 
-/** `#/admin/<id>`: one person, from the summary they agreed to share. */
+/** `#/admin/<id>`: one person, from their saved work, or without a server from the summary they agreed to share. */
 export function PersonPage({ person, shared }: { person: Person | null; shared: Shared }) {
   const now = new Date();
   const s = shared.kind === 'ok' && person !== null ? shared.by.get(person.id) : undefined;
@@ -47,14 +48,146 @@ export function PersonPage({ person, shared }: { person: Person | null; shared: 
               {shared.kind === 'loading'
                 ? 'Loading their progress…'
                 : shared.kind === 'ok'
-                  ? 'This person has not shared their progress. They kept it private, or have not signed in since sharing began.'
+                  ? CLOUD_ADMIN
+                    ? 'They have not tried a problem yet.'
+                    : 'This person has not shared their progress. They kept it private, or have not signed in since sharing began.'
                   : shared.code === 'no-database'
                     ? 'Progress needs a database. The steps are on the page with everybody.'
                     : `Their progress could not be loaded. ${shared.text}`}
             </p>
           )}
+          {CLOUD_ADMIN && <SavedWorkList id={person.id} />}
         </>
       )}
+    </>
+  );
+}
+
+type Saved = { readonly kind: 'loading' } | { readonly kind: 'failed'; readonly text: string } | { readonly kind: 'ok'; readonly work: SavedWork };
+
+const why = (err: unknown) => (err instanceof Error ? err.message : 'Try again in a moment.');
+const nameOf = (key: string) => key.replace(/^odyssey:/, '');
+
+/** Everything this person's browsers saved to the server: tries, code, notes, drafts, settings. */
+function SavedWorkList({ id }: { id: string }) {
+  const [saved, setSaved] = useState<Saved>({ kind: 'loading' });
+  useEffect(() => {
+    let here = true;
+    setSaved({ kind: 'loading' });
+    savedWork(id).then(
+      (work) => here && setSaved({ kind: 'ok', work }),
+      (err: unknown) => here && setSaved({ kind: 'failed', text: why(err) }),
+    );
+    return () => {
+      here = false;
+    };
+  }, [id]);
+  return (
+    <section className="adm__saved" aria-labelledby="adm-saved">
+      <h2 id="adm-saved" className="adm__h">Saved work</h2>
+      {saved.kind === 'loading' ? (
+        <p className="pg__text">Loading what they saved…</p>
+      ) : saved.kind === 'failed' ? (
+        <p className="pg__text">Their saved work could not be loaded. {saved.text}</p>
+      ) : saved.work.items.length + saved.work.removed.length === 0 ? (
+        <p className="pg__text">Nothing saved yet.</p>
+      ) : (
+        <ul className="adm__saved-list">
+          {saved.work.items.map((i) => (
+            <li key={i.key}>
+              <details>
+                <summary>
+                  {nameOf(i.key)} <span className="adm__saved-when">saved {agoPhrase(i.updatedAt, new Date())}</span>
+                </summary>
+                <Value name={nameOf(i.key)} text={i.value} />
+                {i.kept > 0 && <Earlier id={id} item={i.key} n={i.kept} />}
+              </details>
+            </li>
+          ))}
+          {saved.work.removed.map((r) => (
+            <li key={r.key}>
+              <details>
+                <summary>
+                  {nameOf(r.key)} <span className="adm__saved-when">removed {agoPhrase(r.removedAt, new Date())}</span>
+                </summary>
+                <Earlier id={id} item={r.key} n={r.kept} />
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/** The copies the server kept when an item was replaced or removed, fetched when asked for. */
+function Earlier({ id, item, n }: { id: string; item: string; n: number }) {
+  const [copies, setCopies] = useState<{ readonly kind: 'closed' | 'loading' } | { readonly kind: 'failed'; readonly text: string } | { readonly kind: 'ok'; readonly list: ReadonlyArray<EarlierCopy> }>({ kind: 'closed' });
+  const show = () => {
+    setCopies({ kind: 'loading' });
+    earlierCopies(id, item).then(
+      (list) => setCopies({ kind: 'ok', list }),
+      (err: unknown) => setCopies({ kind: 'failed', text: why(err) }),
+    );
+  };
+  if (copies.kind === 'ok')
+    return (
+      <>
+        {copies.list.map((c) => (
+          <div key={c.id}>
+            <p className="adm__saved-when">An earlier copy, replaced {agoPhrase(c.keptAt, new Date())}</p>
+            <Value name={`Earlier copy of ${nameOf(item)}`} text={c.value} />
+          </div>
+        ))}
+      </>
+    );
+  return (
+    <>
+      <Button variant="quiet" loading={copies.kind === 'loading'} onClick={show}>
+        {copies.kind === 'loading' ? 'Loading…' : n === 1 ? 'Show the earlier copy' : `Show ${String(n)} earlier copies`}
+      </Button>
+      {copies.kind === 'failed' && <p className="pg__text" role="alert">The earlier copies could not be loaded. {copies.text}</p>}
+    </>
+  );
+}
+
+const SHOWN = 200_000;
+
+/** How deep the brackets of a JSON text go, not counting those inside its strings. */
+function depthOf(text: string): number {
+  let depth = 0;
+  let most = 0;
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '\\') i += 1;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === '{' || c === '[') most = Math.max(most, (depth += 1));
+    else if (c === '}' || c === ']') depth -= 1;
+  }
+  return most;
+}
+
+/**
+ * One saved value. It is whatever a learner's browser sent, so it is laid out only when it is
+ * small and stays small (deeply nested brackets grow a thousandfold), and only so much is shown.
+ */
+function Value({ name, text }: { name: string; text: string }) {
+  const shown = useMemo(() => {
+    if (text.length > SHOWN || depthOf(text) > 30) return text.slice(0, SHOWN);
+    try {
+      const laid = JSON.stringify(JSON.parse(text), null, 2);
+      return laid.length > SHOWN ? text : laid;
+    } catch {
+      return text;
+    }
+  }, [text]);
+  return (
+    <>
+      <pre className="adm__saved-value" tabIndex={0} aria-label={name}>{shown}</pre>
+      {text.length > SHOWN && <p className="pg__text">Only the first {SHOWN.toLocaleString('en')} characters are shown.</p>}
     </>
   );
 }

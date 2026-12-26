@@ -9,6 +9,7 @@ import {
   toExportText,
   type LoadOutcome,
 } from '@odyssey/persistence';
+import { HAS_SERVER } from '../account/apiBase.js';
 import { ACCOUNTS_ON } from '../account/config.js';
 import { BrowserStore } from './browserStore.js';
 import { resolveTheme, useThemeChoice, type ThemeChoice } from './theme.js';
@@ -34,7 +35,7 @@ export function Settings() {
     try {
       const bundle = await collectExport(new BrowserStore());
       const name = exportFilename(bundle.exportedAt);
-      const blob = new Blob([toExportText(bundle)], { type: 'text/plain;charset=utf-8' });
+      const blob = new Blob([toExportText(bundle, HAS_SERVER)], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -68,12 +69,13 @@ export function Settings() {
           <p className="pg__mark">
             <span>Settings</span>
             <span>Theme: {resolveTheme(choice)}</span>
-            <span>Kept in this browser</span>
+            <span>{HAS_SERVER ? 'Saved to your account' : 'Kept in this browser'}</span>
           </p>
           <h1 className="settings__title pg__title">Settings</h1>
           <p className="settings__lede pg__lede">
-            Everything here stays in this browser, on this device.{' '}
-            {ACCOUNTS_ON ? 'None of these settings is sent anywhere.' : 'Odyssey sends nothing anywhere.'}
+            {HAS_SERVER
+              ? 'Your theme and languages are saved to your account. Panel sizes stay in this browser.'
+              : `Everything here stays in this browser, on this device. ${ACCOUNTS_ON ? 'None of these settings is sent anywhere.' : 'Odyssey sends nothing anywhere.'}`}
           </p>
         </header>
 
@@ -104,9 +106,9 @@ export function Settings() {
           </h2>
           <div className="pg__body">
           <p className="settings__note pg__text">
-            Your queries, programs and progress live in this browser&rsquo;s storage. Clearing site data
-            removes them, and a browser short of space may clear them without asking. Asking the browser
-            to keep the work can be refused, and a refusal is reported as one.
+            {HAS_SERVER
+              ? 'Your queries, programs and progress are saved to your account, with a copy in this browser while you are signed in. If the browser clears its copy, it comes back the next time you open Odyssey. Your account page says whether everything is saved.'
+              : 'Your queries, programs and progress live in this browser’s storage. Clearing site data removes them, and a browser short of space may clear them without asking. Asking the browser to keep the work can be refused, and a refusal is reported as one.'}
           </p>
           {/* This button's file holds the saved SQL and nothing else, and says so: the full copy is a
               different file, made on the Progress page. */}
@@ -120,7 +122,7 @@ export function Settings() {
           </p>
           {storage !== null && (
             <p className="settings__storage" data-lost={storage.kind === 'lost' ? 'true' : undefined} aria-live="polite">
-              {outcomeMessage(storage)}
+              {outcomeMessage(storage, HAS_SERVER)}
             </p>
           )}
           <div className="settings__controls">

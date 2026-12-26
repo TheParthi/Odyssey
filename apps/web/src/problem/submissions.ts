@@ -1,9 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { onOutsideChange } from '../account/sync/status.js';
 import { isRecord, readEnvelope, writeEnvelope, type ReadNotice } from './storage.js';
 import type { Submission } from './types.js';
 
 /**
- * The learner's submissions, kept only in this browser.
+ * The learner's submissions, kept in this browser
+ * (and copied to the server by account/sync, in a build that has one).
  * Capped at 20 per problem and 200 overall; the oldest drop first and the page says so.
  */
 export const SUBMISSIONS_KEY = 'odyssey:problem:submissions';
@@ -30,7 +32,7 @@ function isSubmission(v: unknown): v is Submission {
   );
 }
 
-function isBook(v: unknown): v is SubmissionBook {
+export function isBook(v: unknown): v is SubmissionBook {
   return isRecord(v) && Object.values(v).every((list) => Array.isArray(list) && list.every(isSubmission));
 }
 
@@ -67,6 +69,20 @@ export function useSubmissions(studio: string, problemId: string) {
     const r = readSubmissions();
     return { book: r.data, notice: r.notice as ReadNotice, saved: true, dropped: 0 };
   });
+
+  // Submissions that arrived from another device or tab, unless this page's own were refused.
+  useEffect(
+    () =>
+      onOutsideChange(
+        (k) => k === SUBMISSIONS_KEY,
+        () =>
+          setState((prev) => {
+            const r = readSubmissions();
+            return prev.saved && r.notice === null ? { ...prev, book: r.data, notice: null } : prev;
+          }),
+      ),
+    [],
+  );
 
   const add = useCallback(
     (s: Submission) => {

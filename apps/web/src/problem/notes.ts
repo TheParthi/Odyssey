@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { isRecord, readEnvelope, writeEnvelope, type ReadNotice } from './storage.js';
 
 /**
- * Per-problem notes and the hint ladder's progress, kept only in this browser.
+ * Per-problem notes and the hint ladder's progress, kept in this browser
+ * (and copied to the server by account/sync, in a build that has one).
  * Studios that keep notes in their own bank store pass a `NotesAdapter` instead.
  */
 export const NOTES_KEY = 'odyssey:problem:notes';
@@ -20,7 +21,7 @@ export type NoteBook = Record<string, ProblemNote>;
 function isNote(v: unknown): v is ProblemNote {
   return isRecord(v) && typeof v.text === 'string' && typeof v.hints === 'number' && typeof v.updatedAt === 'number';
 }
-const isBook = (v: unknown): v is NoteBook => isRecord(v) && Object.values(v).every(isNote);
+export const isBook = (v: unknown): v is NoteBook => isRecord(v) && Object.values(v).every(isNote);
 
 export function readNotes() {
   return readEnvelope<NoteBook>(NOTES_KEY, NOTES_VERSION, isBook, () => ({}));

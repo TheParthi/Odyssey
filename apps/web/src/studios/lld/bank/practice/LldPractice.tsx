@@ -19,6 +19,7 @@ import { readPy } from '@odyssey/engine-lld/python';
 import { readJs } from '@odyssey/engine-lld/js';
 import type { CodeClass, CreatorMap } from '@odyssey/engine-lld';
 import { Button, Icon, ProvenanceMark, StateMessage } from '@odyssey/ui';
+import { HAS_SERVER } from '../../../../account/apiBase.js';
 import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PracticeBench, isUntouchedStarter, type PracticeEvent } from '../../../../problem/PracticeBench.js';
 import { useInProblemFrame, useRegisterActions } from '../../../../problem/actionsContext.js';
@@ -775,7 +776,7 @@ function CheckedDesign({ problem, onEvent, headerEnd, ways }: PracticeProps & { 
   return (
     <div className="lpx">
       <p className="u-measure">
-        Design your own classes and write <code>simulate(script)</code>. <strong>Run scenarios</strong> runs the example scenarios; <strong>Submit</strong> runs every scenario, including edge cases, failure cases and scripts that must be refused. Your code runs in this browser and nothing is sent anywhere.
+        Design your own classes and write <code>simulate(script)</code>. <strong>Run scenarios</strong> runs the example scenarios; <strong>Submit</strong> runs every scenario, including edge cases, failure cases and scripts that must be refused. Your code runs in this browser{HAS_SERVER ? ', and is saved to your account' : ' and nothing is sent anywhere'}.
       </p>
       <Contract problem={problem} lang={lang} />
 
