@@ -21,6 +21,7 @@
   --c-surface: #f1efe7;  /* the page's own ground: parts are divided by hairlines, not lifted on a fill */
   --c-surface-raised: #eae7dd;
   --c-surface-hover: #edeae0;
+  --c-logo-ground: #ffffff;  /* under a company's logo, in both themes: logos are drawn for white */
 
   /* ---- text ---- */
   --c-text: #22211f;

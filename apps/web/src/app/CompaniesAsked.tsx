@@ -1,8 +1,10 @@
 import { askedBy, COMPANIES_CHECKED, type Bank, type CompanyKind } from '../content/companies/companies.js';
+import { companyLogo } from '../content/companies/logos.js';
 import { creditsRoute } from './creditSources.js';
+import { CompanyLogo } from './CompanyLogo.js';
 import './CompaniesAsked.css';
 
-/** Names printed on the closed line; the rest are a count, and all of them are inside. */
+/** Companies on the closed line, as logos where there is one; the rest are a count, and all are inside. */
 const SHOWN = 4;
 
 const KIND_LABEL: Readonly<Record<CompanyKind, string>> = { product: 'Product-based', finance: 'Finance', service: 'Service-based', other: 'Other industry' };
@@ -15,13 +17,26 @@ const KIND_LABEL: Readonly<Record<CompanyKind, string>> = { product: 'Product-ba
 export function CompaniesAsked({ bank, ids }: { bank: Bank; ids: ReadonlyArray<string> }) {
   const rows = askedBy(bank, ids);
   if (rows.length === 0) return <p className="pasked pasked--none">No public record found of a company asking this.</p>;
-  const names = rows.slice(0, SHOWN).map((r) => r.company.name);
+  const shown = rows.slice(0, SHOWN).map((r) => r.company.name);
   const product = rows.filter((r) => r.company.kind === 'product').length;
-  const more = rows.length - names.length;
+  const more = rows.length - shown.length;
   return (
     <details className="pasked">
       <summary className="pasked__sum">
-        <span className="pasked__label">Asked at</span> {names.join(', ')}
+        <span className="pasked__label">Asked at</span>
+        {shown.map((n, i) => {
+          const last = i === shown.length - 1;
+          return (
+            <span key={n} className="pasked__co">
+              {' '}
+              <CompanyLogo name={n} titled />
+              <span className={companyLogo(n) === undefined ? undefined : 'u-visually-hidden'}>
+                {n}
+                {!last && ','}
+              </span>
+            </span>
+          );
+        })}
         {more > 0 && ` and ${String(more)} more`}
       </summary>
       {product > 0 && (
@@ -32,6 +47,9 @@ export function CompaniesAsked({ bank, ids }: { bank: Bank; ids: ReadonlyArray<s
       <ul className="pasked__list">
         {rows.map((r) => (
           <li key={r.company.id} className="pasked__row">
+            <span className="pasked__logo">
+              <CompanyLogo name={r.company.name} />
+            </span>
             <span className="pasked__name">
               {r.company.name}
               <span className="pasked__kind">{KIND_LABEL[r.company.kind]}</span>

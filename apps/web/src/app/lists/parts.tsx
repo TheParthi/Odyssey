@@ -1,5 +1,7 @@
 import { Icon, ProgressBar, ProvenanceMark, StateMessage, type ProgressTone } from '@odyssey/ui';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { companyLogo } from '../../content/companies/logos.js';
+import { CompanyLogo } from '../CompanyLogo.js';
 import type { Lang, ListItem, ListSource, Tier } from './types.js';
 
 /** Three ascending bars, 1-3 filled. The tier's shape survives greyscale; the word sits beside it. */
@@ -44,19 +46,28 @@ export function LangSlots({ langs }: { langs: ReadonlyArray<Lang> }) {
   );
 }
 
-/** Names a row shows before the count: two fit beside a long title. */
-const COMPANIES_SHOWN = 2;
+/** Logos a row shows before the count: three fit beside a long title. */
+const COMPANIES_SHOWN = 3;
 
-/** The companies on record for a row. All of them are in the hover text and read out in full. */
+/**
+ * The companies on record for a row, as their logos. A company without a logo is in the count; its
+ * name is printed only when the row has no logo at all. Every name is in the hover text and read out.
+ */
 export function CompanyTags({ names }: { names: ReadonlyArray<string> }) {
-  const more = names.length - COMPANIES_SHOWN;
+  const marked = names.filter((n) => companyLogo(n) !== undefined);
+  const shown = (marked.length > 0 ? marked : names.slice(0, 1)).slice(0, COMPANIES_SHOWN);
+  const more = names.length - shown.length;
   return (
     <span className="lco" title={`Asked at: ${names.join(', ')}`}>
-      {names.slice(0, COMPANIES_SHOWN).map((n) => (
-        <span key={n} className="lco__tag" aria-hidden="true">
-          {n}
-        </span>
-      ))}
+      {shown.map((n) =>
+        marked.length > 0 ? (
+          <CompanyLogo key={n} name={n} titled />
+        ) : (
+          <span key={n} className="lco__tag" aria-hidden="true">
+            {n}
+          </span>
+        ),
+      )}
       {more > 0 && (
         <span className="lco__more" aria-hidden="true">
           +{more}

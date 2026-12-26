@@ -148,8 +148,12 @@ export const SOURCES: ReadonlyArray<CreditEntry> = [
     id: 'company-reports',
     name: 'Which companies asked a problem',
     used: 'Only the fact that a company is named beside a problem, and a link to the place that says so, read on 2026-12-26. The candidates’ own reports are first-hand; the question lists name companies without proof of each interview, so they can be wrong. No question text, solution or note was copied.',
-    licence: 'Daily-Coding-Problem-Solutions, Daily-Coding-Problem and Placement-Resources: MIT. FAANG-Coding-Interview-Questions: GPL-3.0. The other four state no licence; only facts were recorded.',
+    licence: 'Daily-Coding-Problem-Solutions, Daily-Coding-Problem and Placement-Resources: MIT. FAANG-Coding-Interview-Questions: GPL-3.0. Tech-Interview-Questions by TrueInterview: CC BY 4.0; we matched its company and question names to our own problems and changed nothing else. The others state no licence; only facts were recorded.',
     links: [
+      { label: 'TrueInterview', url: 'https://trueinterview.io' },
+      { label: 'kevin-2023-code/Tech-Interview-Questions', url: 'https://github.com/kevin-2023-code/Tech-Interview-Questions' },
+      { label: 'prsnt558908/codezym-low-level-design-solutions', url: 'https://github.com/prsnt558908/codezym-low-level-design-solutions' },
+      { label: 'hthuwal/iitd-placements-experience', url: 'https://github.com/hthuwal/iitd-placements-experience' },
       { label: 'ombharatiya/FAANG-Coding-Interview-Questions', url: 'https://github.com/ombharatiya/FAANG-Coding-Interview-Questions' },
       { label: 'ruppysuppy/Daily-Coding-Problem-Solutions', url: 'https://github.com/ruppysuppy/Daily-Coding-Problem-Solutions' },
       { label: 'Younes-Charfaoui/Daily-Coding-Problem', url: 'https://github.com/Younes-Charfaoui/Daily-Coding-Problem' },
@@ -161,6 +165,21 @@ export const SOURCES: ReadonlyArray<CreditEntry> = [
     ],
     where: 'The company names on problem rows, the “Asked at” filter and the “Asked at” line of each problem.',
     evidence: 'apps/web/src/content/companies/source/*.json, scripts/companies/build.mjs',
+  },
+  {
+    id: 'company-logos',
+    name: 'Company logos',
+    used: 'The logo beside a company name, trimmed to its edges and set on a white tile. Each logo is a trademark of its company. It is here only to say which company is meant; no company named here has endorsed Odyssey or checked these pages.',
+    licence: 'The drawings come from Simple Icons and gilbarbara/logos (CC0), Lobe Icons and theSVG (MIT), and Wikimedia Commons (files marked public domain). These licences cover the drawing, not the trademark.',
+    links: [
+      { label: 'Simple Icons', url: 'https://github.com/simple-icons/simple-icons' },
+      { label: 'gilbarbara/logos', url: 'https://github.com/gilbarbara/logos' },
+      { label: 'Lobe Icons', url: 'https://github.com/lobehub/lobe-icons' },
+      { label: 'theSVG', url: 'https://github.com/glincker/thesvg' },
+      { label: 'Wikimedia Commons', url: 'https://commons.wikimedia.org' },
+    ],
+    where: 'Problem rows, and the “Asked at” line of each problem.',
+    evidence: 'apps/web/src/content/companies/source/logos.json (the origin of every file), apps/web/public/companies/',
   },
 ];
 

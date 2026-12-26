@@ -1,0 +1,6 @@
+/* A logo tile: symbols stand at one height; a logo that is a word is lower and longer, so the two
+   weigh the same in a row. */
+.clogo { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.75rem; padding-inline: 0.3125rem; border: 1px solid var(--c-border-strong); border-radius: var(--r-sm); background: var(--c-logo-ground); }
+.clogo img { display: block; width: auto; max-width: 4.5rem; height: 1.125rem; object-fit: contain; }
+.clogo[data-wide] { padding-inline: var(--s-2); }
+.clogo[data-wide] img { height: 0.875rem; }

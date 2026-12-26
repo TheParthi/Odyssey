@@ -59,6 +59,9 @@ add(
   'TeaVM javac',
 );
 
+add(read('licences', 'Lobe-Icons-MIT.txt'), 'Lobe Icons (some company logos)');
+add(read('licences', 'theSVG-MIT.txt'), 'theSVG (some company logos)');
+
 const line = '='.repeat(78);
 const out = [
   'Odyssey is (c) 2026 Parthiban Gunasekaran, all rights reserved. It is sent to you together with\nthe software below, which belongs to other people. Each keeps its own licence, printed here.',

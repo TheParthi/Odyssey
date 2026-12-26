@@ -1,0 +1,14 @@
+{
+ "id": "college-delhi",
+ "kind": "report",
+ "repo": "https://github.com/hthuwal/iitd-placements-experience",
+ "commit": "5ddaa6e5478148762ce76f3327ead002029917d5",
+ "licence": "Not stated",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0186", "company": "Alphonso", "at": "Alphonso/Readme.md?plain=1#L32" },
+  { "problem": "dsa:x010", "company": "Amazon", "at": "Amazon/Readme.md?plain=1#L17" },
+  { "problem": "dsa:t0209", "company": "Amazon", "at": "Amazon/Readme.md?plain=1#L55" },
+  { "problem": "dsa:t0145", "company": "Harness", "at": "Harness/Readme.md?plain=1#L34" }
+ ]
+}
