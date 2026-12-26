@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardE
 import type { PracticeStudio } from '../../practice/catalogues.js';
 import { localDate, parseRevision, type useBank } from '../../studios/dsa/bank/bankStore.js';
 import { ContinueCard, useContinue } from './ContinueCard.js';
-import { DifficultyChip, LangSlots, Popover, ProgressCard, TierGlyph } from './parts.js';
+import { CompanyTags, DifficultyChip, LangSlots, Popover, ProgressCard, TierGlyph } from './parts.js';
 import type { Lang, ListItem, ListSource } from './types.js';
 import { readListView, writeListView } from './viewState.js';
 import './lists.css';
@@ -138,6 +138,8 @@ export function ListPage({
   /** `${tagKey}\u0000${value}` pairs for the source's extra tag filters. */
   const [tagSel, setTagSel] = useState<ReadonlySet<string>>(new Set());
   const [topicQuery, setTopicQuery] = useState('');
+  /** What is typed in the search box of a tag filter that has one, by filter key. */
+  const [tagQuery, setTagQuery] = useState<Readonly<Record<string, string>>>({});
   const activeCount = tiers.size + statuses.size + topics.size + langs.size + facets.size + tagSel.size;
   const filtering = q !== '' || activeCount > 0;
   const clearAll = () => {
@@ -617,17 +619,29 @@ export function ListPage({
               )}
               {tagValues
                 .filter((f) => f.values.length > 1)
-                .map((f) => (
-                  <fieldset key={f.key} className="lfilter">
-                    <legend>{f.legend}</legend>
-                    {f.values.map((v) => (
-                      <label key={v} className="lcheck">
-                        <input type="checkbox" checked={tagSel.has(`${f.key}\u0000${v}`)} onChange={() => toggleIn(tagSel, `${f.key}\u0000${v}`, setTagSel)} />
-                        {v}
-                      </label>
-                    ))}
-                  </fieldset>
-                ))}
+                .map((f) => {
+                  const typed = (tagQuery[f.key] ?? '').trim().toLowerCase();
+                  const values = f.values.filter((v) => v.toLowerCase().includes(typed));
+                  const checks = values.map((v) => (
+                    <label key={v} className="lcheck">
+                      <input type="checkbox" checked={tagSel.has(`${f.key}\u0000${v}`)} onChange={() => toggleIn(tagSel, `${f.key}\u0000${v}`, setTagSel)} />
+                      {v}
+                    </label>
+                  ));
+                  return (
+                    <fieldset key={f.key} className="lfilter">
+                      <legend>{f.legend}</legend>
+                      {f.find === undefined ? (
+                        checks
+                      ) : (
+                        <>
+                          <input className="lfilter__find" type="search" aria-label={f.find} placeholder={f.find} value={tagQuery[f.key] ?? ''} onChange={(e) => setTagQuery({ ...tagQuery, [f.key]: e.target.value })} />
+                          <div className="lfilter__scroll">{checks.length > 0 ? checks : <p className="lfilter__none">Nothing on record by that name.</p>}</div>
+                        </>
+                      )}
+                    </fieldset>
+                  );
+                })}
               {source.facetLegend !== undefined && allFacets.length > 1 && (
                 <fieldset className="lfilter">
                   <legend>{source.facetLegend}</legend>
@@ -956,6 +970,7 @@ const ProblemRow = memo(function ProblemRow({
             <span className="u-visually-hidden"> (opens the source page in a new tab)</span>
           </a>
         )}
+        {item.companies !== undefined && item.companies.length > 0 && <CompanyTags names={item.companies} />}
       </span>
       <span className="lrow__meta">
         <span className="lmeta__diff">

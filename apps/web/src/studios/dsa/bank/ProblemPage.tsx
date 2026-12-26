@@ -1,6 +1,7 @@
 import { ALGORITHM_BY_ID, ALGORITHM_FOR_PROBLEM, LESSONS, MAX_STEPS, foreignSupport, type AlgorithmDef, type Lesson } from '@odyssey/engine-dsa/algo';
 import { Button, ProvenanceMark, StateMessage } from '@odyssey/ui';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CompaniesAsked } from '../../../app/CompaniesAsked.js';
 import { SourcesLine } from '../../../app/SourcesLine.js';
 import { TIER_LABELS } from '../../../app/lists/difficulty.js';
 import { RichText } from '../../../learning/RichText.js';
@@ -438,6 +439,7 @@ function FramedProblem({ entry, def, catalogue, bank, onOpen, onBack, onSheet, p
           <div className="ptabs__panel bprob__about">
             {/* A phone has one column: the "no workspace" message leads it, since there is no Code side. */}
             {bp === 'phone' && notBuilt}
+            {entry.kind === 'problem' && <CompaniesAsked bank="dsa" ids={[entry.id]} />}
             <About entry={entry} />
             <Marks entry={entry} bank={bank} />
             <StatusLadder entry={entry} />
@@ -665,6 +667,7 @@ function ProblemText({
         {/* The header can cut a title short, so the statement is headed with it in full. */}
         <p className="pprob__title">{entry.title}</p>
         <Concepts entry={entry} def={def} />
+        <CompaniesAsked bank="dsa" ids={[entry.id]} />
       </header>
       <div className="pprob__lead">
         <div className="pprob__statement u-measure">

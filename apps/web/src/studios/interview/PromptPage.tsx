@@ -8,6 +8,7 @@ import type { useBank } from '../dsa/bank/bankStore.js';
 import { useTimedLock } from '../../practice/index.js';
 import { useState, type ReactNode } from 'react';
 import { RichText } from '../../learning/RichText.js';
+import { CompaniesAsked } from '../../app/CompaniesAsked.js';
 import { SourcesLine } from '../../app/SourcesLine.js';
 import { DesignCanvas } from './canvas/DesignCanvas.js';
 import { CodeBench, CodeSim, CodeTab } from './code/CodeIt.js';
@@ -127,7 +128,7 @@ export function PromptPage({
    * and the experiments and exercises are all still here, filed under the step they serve.
    */
   const tabs: ReadonlyArray<LeftTab> = [
-    { id: 'requirements', label: 'Requirements', render: () => <div className="iprompt__tab">{range(1, 4)}{credit}</div> },
+    { id: 'requirements', label: 'Requirements', render: () => <div className="iprompt__tab"><CompaniesAsked bank="sd" ids={[p.id]} />{range(1, 4)}{credit}</div> },
     { id: 'estimate', label: 'Estimate', render: () => <div className="iprompt__tab">{range(5, 7)}</div> },
     { id: 'design', label: 'Design', render: () => <div className="iprompt__tab">{range(8, 11)}</div> },
     { id: 'solution', label: 'Solution', render: () => <div className="iprompt__tab"><SolutionTab prompt={p} onWatch={setWatching} /></div> },

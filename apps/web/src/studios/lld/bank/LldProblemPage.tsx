@@ -27,6 +27,7 @@ import { recordAttempt, useTimedLock } from '../../../practice/index.js';
 import { draftKey, writeDraft } from '../../../ide/drafts.js';
 import { writeLanguage } from '../../../ide/languagePreference.js';
 import type { LanguageId } from '../../../ide/languages.js';
+import { CompaniesAsked } from '../../../app/CompaniesAsked.js';
 import { SourcesLine } from '../../../app/SourcesLine.js';
 import type { SourceFile } from '../../../ide/runners/types.js';
 
@@ -123,7 +124,7 @@ export function LldProblemPage({
 
   const sections = (on: string) => (
     <div className="lprob lprob--tab">
-
+      {on === 'problem' && <CompaniesAsked bank="lld" ids={[p.id]} />}
       <Section id="statement" title="The problem" show={on === 'problem' && (p.statement !== '')}>
         <p className="u-measure">{RX(p.statement)}</p>
       </Section>

@@ -1,0 +1,11 @@
+{
+ "id": "flipkart",
+ "kind": "report",
+ "repo": "https://github.com/shumbul/Interview-Experiences",
+ "commit": "cd1d20b5a49cc65cf2a925c7a67f2ae3daa3c624",
+ "licence": "Not stated",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0132", "company": "Flipkart", "at": "Flipkart/My Interview/Readme.md" }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "zoho",
+ "kind": "report",
+ "repo": "https://github.com/ishaaq48/zoho-interview-experience",
+ "commit": "c0e299b22b19babeffc0dc8bea62fd2e369c3dc2",
+ "licence": "Not stated",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0070", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0016", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0116", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0278", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0695", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0107", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "dsa:t0292", "company": "Zoho", "at": "Round-2-Technical.md" },
+  { "problem": "lld:lld-38", "company": "Zoho", "at": "Round-3-Technical.md" },
+  { "problem": "lld:lld-05", "company": "Zoho", "at": "Round-3-Technical.md" }
+ ]
+}

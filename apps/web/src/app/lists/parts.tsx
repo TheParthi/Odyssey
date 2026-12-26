@@ -44,6 +44,29 @@ export function LangSlots({ langs }: { langs: ReadonlyArray<Lang> }) {
   );
 }
 
+/** Names a row shows before the count: two fit beside a long title. */
+const COMPANIES_SHOWN = 2;
+
+/** The companies on record for a row. All of them are in the hover text and read out in full. */
+export function CompanyTags({ names }: { names: ReadonlyArray<string> }) {
+  const more = names.length - COMPANIES_SHOWN;
+  return (
+    <span className="lco" title={`Asked at: ${names.join(', ')}`}>
+      {names.slice(0, COMPANIES_SHOWN).map((n) => (
+        <span key={n} className="lco__tag" aria-hidden="true">
+          {n}
+        </span>
+      ))}
+      {more > 0 && (
+        <span className="lco__more" aria-hidden="true">
+          +{more}
+        </span>
+      )}
+      <span className="u-visually-hidden">Asked at: {names.join(', ')}</span>
+    </span>
+  );
+}
+
 const TONE: Readonly<Record<1 | 2 | 3, ProgressTone>> = { 1: 'diff-1', 2: 'diff-2', 3: 'diff-3' };
 
 interface Tally {

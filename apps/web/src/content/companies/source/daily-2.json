@@ -1,0 +1,17 @@
+{
+ "id": "daily-2",
+ "kind": "list",
+ "repo": "https://github.com/Younes-Charfaoui/Daily-Coding-Problem",
+ "commit": "3d3e18496b384889d4845fc4af24ecd713a0c3b6",
+ "licence": "MIT",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0148", "company": "Google", "at": "google_problems/problem_87.cpp" },
+  { "problem": "dsa:t1108", "company": "Microsoft", "at": "microsoft_problems/problem_27.py" },
+  { "problem": "dsa:t0105", "company": "Pinterest", "at": "pinterest_problems/problem_4.py" },
+  { "problem": "dsa:t0137", "company": "Robinhood", "at": "robinhood_problems/problem_1.py" },
+  { "problem": "dsa:t0303", "company": "Twitter", "at": "twitter_problems/problem_12.py" },
+  { "problem": "dsa:x070", "company": "Uber", "at": "uber_problems/problem_11.py" },
+  { "problem": "dsa:t0187", "company": "WeWork", "at": "wework_problems/problem_1.py" }
+ ]
+}

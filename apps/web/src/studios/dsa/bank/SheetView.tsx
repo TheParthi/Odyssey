@@ -2,6 +2,7 @@ import { ALGORITHM_FOR_PROBLEM, LESSONS } from '@odyssey/engine-dsa/algo';
 import { Button } from '@odyssey/ui';
 import { useMemo } from 'react';
 import { CATALOGUE } from '../../../content/dsa-bank/catalogue.generated.js';
+import { companyFields, companyFilter } from '../../../content/companies/companies.js';
 import { creditsRoute } from '../../../app/creditSources.js';
 import { TIER_LABELS } from '../../../app/lists/difficulty.js';
 import { ListPage } from '../../../app/lists/ListPage.js';
@@ -94,6 +95,7 @@ export function sheetItems(): ReadonlyArray<ListItem> {
       open: target !== null ? { kind: 'odyssey', route: target } : tuf !== undefined ? { kind: 'external', url: tuf, site: 'TakeUForward' } : { kind: 'odyssey', route: item.catalogueIds[0] ?? '' },
       workspace: lesson ? 'n/a' : target !== null ? 'built' : 'missing',
       languages: lesson || target === null ? [] : dsaLanguages(target),
+      ...(lesson ? {} : companyFields('dsa', item.catalogueIds)),
       ...(target !== null && tuf !== undefined ? { source: { url: tuf, site: 'TakeUForward' } } : {}),
     };
   });
@@ -129,6 +131,7 @@ export function SheetView({
       tierLabels: TIER_LABELS,
       filters: { topic: true, language: true },
       topicOrder: DSA_TOPIC_ORDER,
+      tagFilters: [companyFilter(items)],
       sourceUrl: { url: SHEET.source.url, label: 'Open the live source sheet' },
       passedCount: items.filter((i) => i.markIds.some((id) => bank.state.passed[id] !== undefined)).length,
       coverageLegend: (built) => `${String(built)} of ${String(problems)} problems open an Odyssey workspace; the ${String(SHEET.counts.learning)} lessons open Odyssey's lesson page.`,

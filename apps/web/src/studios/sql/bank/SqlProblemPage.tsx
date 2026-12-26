@@ -2,6 +2,7 @@ import { Button, StateMessage } from '@odyssey/ui';
 import { useEffect, useMemo } from 'react';
 import type { SqlCatalogueEntry } from '../../../content/sql-bank/catalogue-source.js';
 import { localDate, parseRevision, type useBank } from '../../dsa/bank/bankStore.js';
+import { CompaniesAsked } from '../../../app/CompaniesAsked.js';
 import { SourcesLine } from '../../../app/SourcesLine.js';
 import { creditIdOf, sourceUrlOf } from './SourceLine.js';
 import { tufFact } from '../../../content/sql-bank/tuf-facts.js';
@@ -162,6 +163,7 @@ export function SqlProblemPage({
         <p className="bprob__meta">
           {topic}
         </p>
+        <CompaniesAsked bank="sql" ids={[entry.id]} />
         <ul className="bprob__sources">
           <li>
             List row {entry.row}, titled “{entry.title}”

@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { TIER_LABELS } from '../../../app/lists/difficulty.js';
 import { ListPage } from '../../../app/lists/ListPage.js';
 import type { ListItem, ListSource } from '../../../app/lists/types.js';
+import { companyFields, companyFilter } from '../../../content/companies/companies.js';
 import type { CatalogueEntry } from '../../../content/dsa-bank/catalogue-source.js';
 import { BANK_KEY, type useBank } from './bankStore.js';
 import { DSA_TIER, dsaDifficulty, dsaLanguages, dsaTopicOf, dsaTopicRank } from './lists.js';
@@ -36,6 +37,7 @@ export function bankItems(catalogue: ReadonlyArray<CatalogueEntry>): ReadonlyArr
       open: { kind: 'odyssey', route: e.id },
       workspace: built ? 'built' : 'missing',
       languages: dsaLanguages(e.id),
+      ...companyFields('dsa', [e.id]),
     };
   });
 }
@@ -55,6 +57,7 @@ export function BankView({
   onSheet: () => void;
 }) {
   const items = useMemo(() => bankItems(catalogue), [catalogue]);
+  const companies = useMemo(() => companyFilter(items), [items]);
   const counts = useMemo(() => {
     let tufRows = 0;
     let a2zEntries = 0;
@@ -78,6 +81,7 @@ export function BankView({
     tierLabels: TIER_LABELS,
     filters: { topic: true, language: true },
     facetLegend: 'Listed in',
+    tagFilters: [companies],
     passedCount: Object.keys(bank.state.passed).filter((id) => ids.has(id)).length,
     coverageLegend: (built, total) => `${built.toLocaleString('en')} are ready to practise. ${(total - built).toLocaleString('en')} are not ready yet, and their page says so.`,
     description: (

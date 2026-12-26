@@ -144,6 +144,24 @@ export const SOURCES: ReadonlyArray<CreditEntry> = [
     where: 'The LLD problem bank.',
     evidence: 'packages/engine-lld/src/bank/types.ts (lldCredit), packages/engine-lld/src/bank/batch-*/*.ts',
   },
+  {
+    id: 'company-reports',
+    name: 'Which companies asked a problem',
+    used: 'Only the fact that a company is named beside a problem, and a link to the place that says so, read on 2026-12-26. The candidates’ own reports are first-hand; the question lists name companies without proof of each interview, so they can be wrong. No question text, solution or note was copied.',
+    licence: 'Daily-Coding-Problem-Solutions, Daily-Coding-Problem and Placement-Resources: MIT. FAANG-Coding-Interview-Questions: GPL-3.0. The other four state no licence; only facts were recorded.',
+    links: [
+      { label: 'ombharatiya/FAANG-Coding-Interview-Questions', url: 'https://github.com/ombharatiya/FAANG-Coding-Interview-Questions' },
+      { label: 'ruppysuppy/Daily-Coding-Problem-Solutions', url: 'https://github.com/ruppysuppy/Daily-Coding-Problem-Solutions' },
+      { label: 'Younes-Charfaoui/Daily-Coding-Problem', url: 'https://github.com/Younes-Charfaoui/Daily-Coding-Problem' },
+      { label: 'prakharjadaun/Placement-Resources', url: 'https://github.com/prakharjadaun/Placement-Resources' },
+      { label: 'GCT-Open-Source-Community/Interview-Experience-2021', url: 'https://github.com/GCT-Open-Source-Community/Interview-Experience-2021' },
+      { label: 'ishaaq48/zoho-interview-experience', url: 'https://github.com/ishaaq48/zoho-interview-experience' },
+      { label: 'shumbul/Interview-Experiences', url: 'https://github.com/shumbul/Interview-Experiences' },
+      { label: 'yavinav08/Bluebook-IITG', url: 'https://github.com/yavinav08/Bluebook-IITG' },
+    ],
+    where: 'The company names on problem rows, the “Asked at” filter and the “Asked at” line of each problem.',
+    evidence: 'apps/web/src/content/companies/source/*.json, scripts/companies/build.mjs',
+  },
 ];
 
 /**

@@ -1,5 +1,6 @@
 import type { SqlProblemDef } from '@odyssey/engine-sql';
 import type { ReactNode } from 'react';
+import { CompaniesAsked } from '../../../app/CompaniesAsked.js';
 import { RichText } from '../../../learning/RichText.js';
 import { ResultTable } from '../ResultTable.js';
 
@@ -40,6 +41,7 @@ export function StatementTab({ p, about }: { p: SqlProblemDef; about: ReactNode 
             </li>
           ))}
         </ul>
+        {p.catalogueIds.length > 0 && <CompaniesAsked bank="sql" ids={p.catalogueIds} />}
       </header>
 
       <div className="pprob__lead">

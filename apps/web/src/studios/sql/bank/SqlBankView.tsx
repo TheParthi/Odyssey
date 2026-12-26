@@ -5,6 +5,7 @@ import { creditsRoute } from '../../../app/creditSources.js';
 import { TIER_LABELS, difficultyFromWord } from '../../../app/lists/difficulty.js';
 import { ListPage } from '../../../app/lists/ListPage.js';
 import type { ListItem, ListSource, Tier } from '../../../app/lists/types.js';
+import { companyFields, companyFilter } from '../../../content/companies/companies.js';
 import type { SqlCatalogueEntry } from '../../../content/sql-bank/catalogue-source.js';
 import type { useBank } from '../../dsa/bank/bankStore.js';
 import { AreaMap } from './AreaMap.js';
@@ -42,6 +43,7 @@ export function sqlItems(catalogue: ReadonlyArray<SqlCatalogueEntry>): ReadonlyA
       open: { kind: 'odyssey', route: e.id },
       workspace: built !== undefined ? 'built' : 'missing',
       languages: built !== undefined ? ['sql'] : [],
+      ...companyFields('sql', [e.id]),
     };
   });
 }
@@ -64,6 +66,7 @@ export function SqlBankView({
   onLesson: (lessonId: string) => void;
 }) {
   const items = useMemo(() => sqlItems(catalogue), [catalogue]);
+  const companies = useMemo(() => companyFilter(items), [items]);
   const counts = useMemo(() => {
     const refs = catalogue.flatMap((e) => e.sources);
     return {
@@ -83,6 +86,7 @@ export function SqlBankView({
     tierLabels: TIER_LABELS,
     filters: { topic: true, language: false },
     facetLegend: 'Listed in',
+    tagFilters: [companies],
     passedCount: Object.keys(bank.state.passed).filter((id) => ids.has(id)).length,
     coverageLegend: (built, total) => `${String(built)} are ready to practise. ${String(total - built)} not ready yet; its page says so.`,
     description: (

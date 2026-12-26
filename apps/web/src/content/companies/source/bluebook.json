@@ -1,0 +1,11 @@
+{
+ "id": "bluebook",
+ "kind": "report",
+ "repo": "https://github.com/yavinav08/Bluebook-IITG",
+ "commit": "79450c2663ff345a8165bda9301bfd6fea1bf8ab",
+ "licence": "Not stated",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0056", "company": "Juniper Networks", "at": "content/responses/bluebook/9.md" }
+ ]
+}

@@ -31,6 +31,8 @@ export interface ListItem {
   readonly facet?: string;
   /** Values for the source's `tagFilters`, keyed by filter. A row may carry several. */
   readonly tags?: Readonly<Record<string, ReadonlyArray<string>>>;
+  /** Companies on public record as having asked this, the ones to show first at the front. */
+  readonly companies?: ReadonlyArray<string>;
   /** A secondary link to the source page, kept when the title already opens Odyssey's page. */
   readonly source?: { readonly url: string; readonly site: string };
 }
@@ -55,7 +57,7 @@ export interface ListSource {
   /** The legend for `ListItem.facet` in the filter popover, when the list has one. */
   readonly facetLegend?: string;
   /** Further filter fieldsets read from `ListItem.tags` (SD status, SQL difficulty as printed). */
-  readonly tagFilters?: ReadonlyArray<{ readonly key: string; readonly legend: string; readonly order?: ReadonlyArray<string> }>;
+  readonly tagFilters?: ReadonlyArray<{ readonly key: string; readonly legend: string; readonly order?: ReadonlyArray<string>; /** Label of a search box, for a filter with too many values to read down. */ readonly find?: string }>;
   /** One line under the coverage strip, stating both meanings. */
   readonly coverageLegend: (built: number, total: number) => string;
   /** How many rows the browser itself saw pass every test; null when the list records none. */

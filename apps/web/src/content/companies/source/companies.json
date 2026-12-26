@@ -1,0 +1,16 @@
+{
+ "note": "What each company mainly does. product: builds and sells its own software or online service (a product-based company, PBC). finance: bank, trading firm or fund. service: builds software for clients. other: anything else. Set by hand on 2026-12-26.",
+ "rename": { "Facebook": "Meta (Facebook)", "Meta": "Meta (Facebook)", "ContextLogic": "ContextLogic (Wish)", "Waymo": "Waymo (Google)" },
+ "sameProblem": [
+  ["dsa:t0031", "dsa:t0231"], ["dsa:t0075", "dsa:x035"], ["dsa:t0055", "dsa:x036"], ["dsa:t0013", "dsa:x034"],
+  ["dsa:t0230", "dsa:x041"], ["dsa:t0244", "dsa:t0358"], ["dsa:t0142", "dsa:t0619"], ["dsa:t0010", "dsa:t0120"],
+  ["dsa:t0361", "dsa:x040"], ["dsa:t0323", "dsa:x044"], ["dsa:t0099", "dsa:t0114"], ["dsa:t0195", "dsa:x072"],
+  ["dsa:t0292", "dsa:t1325"], ["dsa:t0051", "lld:lld-40"]
+ ],
+ "kinds": {
+  "product": ["Affirm", "Airbnb", "Alibaba", "Amazon", "Anthropic", "Apple", "Atlassian", "Bloomberg", "Burning Glass", "ByteDance", "Cerebras", "Character.AI", "Cohere", "ContextLogic (Wish)", "Coursera", "Databricks", "DoorDash", "Dropbox", "Epic", "Etsy", "FactSet", "Figma", "Flipkart", "Glassdoor", "Glean", "Google", "Google DeepMind", "Hugging Face", "IBM", "Juniper Networks", "LinkedIn", "Mailchimp", "Meta (Facebook)", "Microsoft", "Mozilla", "NVIDIA", "Netflix", "OnceHub", "OneBill", "OneDirect", "OpenAI", "Oracle", "Palantir", "Pandora", "PayPal", "Perplexity AI", "Pinterest", "Quantcast", "Ramp", "Rippling", "Robinhood", "Roblox", "Salesforce", "Scale AI", "Slack", "Snapchat", "Snowflake", "Square", "Stitch Fix", "Stripe", "Sumo Logic", "SurveySparrow", "Tesla", "Twitter", "Uber", "Veritas Technologies", "Waymo (Google)", "Yahoo", "Yelp", "Zoho", "xAI"],
+  "finance": ["D. E. Shaw", "Goldman Sachs", "Jane Street"],
+  "service": ["Accolite", "Celebal Technologies", "HCL", "Kuliza", "LTI", "Thoughtworks"],
+  "other": ["British Telecom", "Procmart", "Schneider Electric", "Siemens", "WeWork", "Yamaha Motors"]
+ }
+}

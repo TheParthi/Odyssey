@@ -1,0 +1,25 @@
+{
+ "id": "placement",
+ "kind": "report",
+ "repo": "https://github.com/prakharjadaun/Placement-Resources",
+ "commit": "fa404f71252f830b357b4041273828f7b7189804",
+ "licence": "MIT",
+ "read": "2026-12-26",
+ "facts": [
+  { "problem": "dsa:t0189", "company": "NVIDIA", "at": "Company Experiences/Nvidia/OnCampus Process 2024.md" },
+  { "problem": "dsa:t0164", "company": "NVIDIA", "at": "Company Experiences/Nvidia/OnCampus Process 2024.md" },
+  { "problem": "dsa:t0081", "company": "NVIDIA", "at": "Company Experiences/Nvidia/OnCampus Process 2024.md" },
+  { "problem": "dsa:t0052", "company": "OnceHub", "at": "Company Experiences/OnceHub/Process 2022.md" },
+  { "problem": "dsa:t0050", "company": "OnceHub", "at": "Company Experiences/OnceHub/Process 2022.md" },
+  { "problem": "dsa:t0601", "company": "OnceHub", "at": "Company Experiences/OnceHub/On Campus Process 2023.md" },
+  { "problem": "dsa:t0278", "company": "OnceHub", "at": "Company Experiences/OnceHub/On Campus Process 2023.md" },
+  { "problem": "dsa:t1020", "company": "Schneider Electric", "at": "Company Experiences/Schneider Electric/On Campus process 2023.md" },
+  { "problem": "dsa:t0012", "company": "Schneider Electric", "at": "Company Experiences/Schneider Electric/On Campus process 2023.md" },
+  { "problem": "dsa:t0045", "company": "Celebal Technologies", "at": "Company Experiences/Celebal Technologies/Data Science/On Campus process 2023.md" },
+  { "problem": "dsa:t0095", "company": "Celebal Technologies", "at": "Company Experiences/Celebal Technologies/Data Science/On Campus process 2023.md" },
+  { "problem": "dsa:t0012", "company": "Veritas Technologies", "at": "Company Experiences/Veritas Technologies/On Campus I - 2023.md" },
+  { "problem": "dsa:t0180", "company": "British Telecom", "at": "Company Experiences/British Telecom (BT)/Process 2022 II.md" },
+  { "problem": "dsa:t1020", "company": "Procmart", "at": "Company Experiences/Procmart/Process 2022.md" },
+  { "problem": "dsa:t1020", "company": "Yamaha Motors", "at": "Company Experiences/Yamaha Motors/On Campus Process 2024 batch.md" }
+ ]
+}

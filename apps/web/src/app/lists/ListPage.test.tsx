@@ -127,4 +127,19 @@ describe('the list keyboard and filters', () => {
     expect(g1).toHaveTextContent('0 / 2');
     expect(within(g1).getByTitle('Easy: 0 of 2 marked done')).toBeInTheDocument();
   });
+
+  it('a long filter has a search box, and choosing a value keeps only its rows', () => {
+    render(<ListPage source={{ ...SOURCE, tagFilters: [{ key: 'printed', legend: 'Company', find: 'Find a company' }] }} bank={bank()} onOpen={() => undefined} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const box = screen.getByRole('searchbox', { name: 'Find a company' });
+    fireEvent.change(box, { target: { value: 'har' } });
+    // The list's own difficulty filter also has a "Hard", so look inside this filter only.
+    const company = within(screen.getByRole('group', { name: 'Company' }));
+    expect(company.queryByRole('checkbox', { name: 'Basic' })).toBeNull();
+    fireEvent.click(company.getByRole('checkbox', { name: 'Hard' }));
+    expect(screen.getByRole('button', { name: 'Problem b' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Problem a' })).toBeNull();
+    fireEvent.change(box, { target: { value: 'zzz' } });
+    expect(screen.getByText('Nothing on record by that name.')).toBeInTheDocument();
+  });
 });

@@ -5,6 +5,7 @@ import { BANK_KEYS } from '../../../app/bankKeys.js';
 import { ListPage } from '../../../app/lists/ListPage.js';
 import { TIER_LABELS, difficultyFromWord } from '../../../app/lists/difficulty.js';
 import type { ListItem, ListSource } from '../../../app/lists/types.js';
+import { companyFields, companyFilter } from '../../../content/companies/companies.js';
 import type { useBank } from '../../dsa/bank/bankStore.js';
 
 export type Problem = lldBank.LldProblem<never, never>;
@@ -38,6 +39,7 @@ export function lldItems(problems: ReadonlyArray<Problem>): ReadonlyArray<ListIt
       open: { kind: 'odyssey', route: `problem-${p.id}` },
       workspace: 'built',
       languages: ['js', 'cpp'],
+      ...companyFields('lld', [p.id]),
     }),
   );
 }
@@ -55,6 +57,7 @@ export function LldBankView({
   onLessons: () => void;
 }) {
   const items = useMemo(() => lldItems(problems), [problems]);
+  const companies = useMemo(() => companyFilter(items), [items]);
   const owner = problems.filter((p) => p.source.origin === 'owner-brief').length;
   const source: ListSource = {
     key: BANK_KEYS.lld,
@@ -64,6 +67,7 @@ export function LldBankView({
     items,
     tierLabels: TIER_LABELS,
     filters: { topic: false, language: false },
+    tagFilters: [companies],
     passedCount: null,
     coverageLegend: (b, t) => (b === t ? `All ${String(t)} have a workspace whose reference classes really run.` : `${String(b)} of ${String(t)} have a workspace.`),
     description: (

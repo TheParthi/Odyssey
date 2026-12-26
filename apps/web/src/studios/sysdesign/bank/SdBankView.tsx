@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { BANK_KEYS } from '../../../app/bankKeys.js';
 import { ListPage } from '../../../app/lists/ListPage.js';
 import type { ListItem, ListSource, Tier } from '../../../app/lists/types.js';
+import { companyFields, companyFilter } from '../../../content/companies/companies.js';
 import { STATES, type State, type SysCatalogue } from '../../../content/sysdesign-bank/catalogue.js';
 import type { useBank } from '../../dsa/bank/bankStore.js';
 import type { SdEntry } from './SdBank.js';
@@ -51,6 +52,7 @@ export function sdItems(entries: ReadonlyArray<SdEntry>, catalogue: SysCatalogue
       open: { kind: 'odyssey', route: `interview-${p.id}` },
       workspace: 'n/a',
       languages: [],
+      ...companyFields('sd', [p.id]),
     }),
   );
   return [...problems, ...prompts];
@@ -71,6 +73,7 @@ export function SdBankView({
   onLessons: () => void;
 }) {
   const items = useMemo(() => sdItems(entries, catalogue), [entries, catalogue]);
+  const companies = useMemo(() => companyFilter(items), [items]);
   const premium = entries.filter((e) => e.row.access === 'premium').length;
   const built = entries.filter((e) => e.problem !== undefined).length;
   const source: ListSource = {
@@ -83,7 +86,7 @@ export function SdBankView({
     filters: { topic: true, language: false },
     facetLegend: 'Access in the checklist',
     // Statuses in the order catalogue.ts lists its states; only those some row has are offered.
-    tagFilters: [{ key: 'status', legend: 'Implementation status', order: STATES.filter((st) => entries.some((e) => currentState(e) === st)).map(stateLabel) }],
+    tagFilters: [{ key: 'status', legend: 'Implementation status', order: STATES.filter((st) => entries.some((e) => currentState(e) === st)).map(stateLabel) }, companies],
     passedCount: null,
     coverageLegend: (b) => `${String(b)} of ${String(entries.length)} implementation problems are ready to practise. The ${String(catalogue.interview.length)} interview prompts open a design page instead.`,
     description: (

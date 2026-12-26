@@ -1,0 +1,20 @@
+/* Who asked this problem: one quiet line under the title that opens to the proof. */
+.pasked { margin: 0; font-size: var(--t-14); color: var(--c-text-secondary); }
+.pasked__sum { min-height: var(--tap-min); padding: var(--s-3) 0; color: var(--c-text); cursor: pointer; overflow-wrap: anywhere; }
+.pasked__sum:focus-visible,
+.pasked__link:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.pasked__label { color: var(--c-text-secondary); }
+.pasked__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--c-border); }
+.pasked__row { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); align-items: center; gap: 0 var(--s-4); padding: var(--s-2) 0; border-top: 1px solid var(--c-border); }
+.pasked__name { color: var(--c-text); font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.pasked__kind { display: block; color: var(--c-text-secondary); font-weight: var(--w-regular); }
+.pasked__proof { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+.pasked__link { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--c-text-secondary); text-decoration: underline; text-underline-offset: var(--s-1); }
+.pasked__link:hover { color: var(--c-text); }
+.pasked__note { margin: 0; padding: var(--s-3) 0; }
+/* First in a tab whose sections already keep a gap: the line's own tap padding is not added to it. */
+.lprob > .pasked,
+.iprompt__tab > .pasked { margin-block: calc(-1 * var(--s-3)); }
+@media (max-width: 767px) {
+  .pasked__row { grid-template-columns: minmax(0, 1fr); padding-top: var(--s-2); }
+}

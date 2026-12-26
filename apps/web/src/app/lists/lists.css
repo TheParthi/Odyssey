@@ -276,6 +276,7 @@
   font-size: var(--t-16);
 }
 .lfilter__scroll { max-height: 12rem; overflow-y: auto; }
+.lfilter__none { margin: 0; padding: var(--s-3) 0; font-size: var(--t-14); color: var(--c-text-secondary); }
 .lfilter__foot { display: flex; justify-content: flex-end; padding-top: var(--s-2); border-top: 1px solid var(--c-border); }
 .lcheck { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font-size: var(--t-14); cursor: pointer; }
 .lcheck input { width: var(--s-4); height: var(--s-4); margin: 0; accent-color: var(--c-accent-solid, var(--c-primary)); }
@@ -479,6 +480,13 @@
 .lstar[aria-pressed='true'] { color: var(--c-text); }
 .lstar[aria-pressed='true'] svg { fill: currentColor; }
 
+/* Who asked it: at the end of the title's track, so the names stand in one place down the page
+   and the title gives way first. */
+.lco { flex: none; display: inline-flex; align-items: center; gap: var(--s-1); margin-inline-start: auto; padding-inline: var(--s-3); font-size: var(--t-12); color: var(--c-text-secondary); white-space: nowrap; }
+.lco__tag { max-width: 9rem; padding: 0 var(--s-2); border: 1px solid var(--c-border-strong); border-radius: var(--r-sm); line-height: var(--s-6); overflow: hidden; text-overflow: ellipsis; }
+.lco__more { padding-inline-start: var(--s-1); font-variant-numeric: tabular-nums; }
+.lrow--item .lrow__open { min-width: 0; }
+
 /* ---------------------------------------------------------------- nothing matches
  * Set like the page's other headlines, with the learner's own search above it as the reading. */
 .lempty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-8) 0 var(--s-12); border-top: 1px solid var(--c-text); border-bottom: 1px solid var(--c-border); }
@@ -519,6 +527,9 @@
   }
   .lrow--item .lrow__meta { grid-template-columns: 7.5rem var(--list-lead) var(--list-lead) 6.25rem; }
   .lmeta__src { display: none; }
+  /* The names take their own line under the title, which would not fit beside them. */
+  .lrow--item .lrow__title { flex-wrap: wrap; }
+  .lco { width: 100%; margin: 0; padding: 0 0 var(--s-1); }
   .ltool { grid-template-columns: minmax(0, 1fr) auto; }
   .ltool__search { grid-column: 1 / -1; }
 }
