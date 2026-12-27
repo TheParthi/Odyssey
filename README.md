@@ -1,5 +1,7 @@
 # Odyssey
 
+**Live: https://odyssey-tech.pages.dev**
+
 **Practise software engineering, and watch every line run.**
 
 Odyssey is a free website for learning and practising software engineering: data structures and
